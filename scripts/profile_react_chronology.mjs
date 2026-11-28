@@ -1,6 +1,6 @@
 // Profiles the actual React calculation function, not React commits or useMemo overhead.
 import { performance } from 'node:perf_hooks';
-import { chronology } from '../frontend/app/internal/incident-history/chronology.mjs';
+import { chronology } from '../uis/website/app/internal/incident-history/chronology.mjs';
 const results = [];
 for (const count of [20, 200, 2000]) {
   const status = Array.from({ length: count / 2 }, (_, i) => ({ id: `synthetic-${i}`, changed_at: new Date(Date.UTC(2026, 0, 1) + ((i * 17) % count) * 1000).toISOString() }));

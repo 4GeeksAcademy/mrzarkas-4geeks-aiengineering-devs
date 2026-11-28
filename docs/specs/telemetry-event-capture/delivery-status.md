@@ -24,7 +24,7 @@ Fecha2026-11-01. Rama feature/telemetryEventCapture. Revisión/documentación au
 
 Contrato1.2.0;39 tipos,14 nullable y25 US/UK-only; tres copias JSON byte-identical. SHA256 del artefacto revisado: a7fccbdc278b83472eb039183fb87e9c6882aa238fa71b8fd6192f4b0d2db2bf. Este hash registra el estado inspeccionado, no inventa una aprobación externa del hash.
 
-API real backend/app, backoffice uis/backoffice/operational-incidents y Management; no servicios duplicados. Tecnología validó un front/back compartido; HMAC servidor y no entrega de claves al front aprobados por Cumplimiento en conversación. Clínica determina US/UK; null general no sustituye fallo clínico. Keyrings separados general/US/UK y14 claves activas; contexto firmado y revalidación clínica, sin cambiar auth/policies.
+API real services/central-api/app, backoffice uis/backoffice/operational-incidents y Management; no servicios duplicados. Tecnología validó un front/back compartido; HMAC servidor y no entrega de claves al front aprobados por Cumplimiento en conversación. Clínica determina US/UK; null general no sustituye fallo clínico. Keyrings separados general/US/UK y14 claves activas; contexto firmado y revalidación clínica, sin cambiar auth/policies.
 
 track público permite cinco tipos. Diagnósticos frontend2 sólo internos, producer=frontend/contexto general/session/userHMAC/requestId=null; backend rechaza afirmaciones api/worker/clínicas desde navegador. Fuentes servidor se entregan por cola interna, sin aceptar hechos de negocio browser.
 

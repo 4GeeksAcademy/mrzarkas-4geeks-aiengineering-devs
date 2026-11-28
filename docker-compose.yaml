@@ -1,4 +1,6 @@
-name: healthcore-stack
+# Preserve the verified existing project-scoped PostgreSQL volume.
+# Use a different -p project name for isolated validation; never down -v.
+name: healthcore-inventory-validation
 services:
   db:
     image: postgres:16-alpine
@@ -16,7 +18,7 @@ services:
 
   db-init:
     build:
-      context: ./backend
+      context: ./services/central-api
       target: production
     environment:
       DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
@@ -35,7 +37,7 @@ services:
 
   backend:
     build:
-      context: ./backend
+      context: ./services/central-api
       target: production
     environment:
       DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
@@ -64,7 +66,7 @@ services:
       TELEMETRY_UK_RESOURCE_KEY: ${TELEMETRY_UK_RESOURCE_KEY:-}
       TELEMETRY_UK_ENDPOINT: ${TELEMETRY_UK_ENDPOINT:-}
     ports:
-      - "127.0.0.1:${API_PORT:-8000}:8000"
+      - "127.0.0.1:${API_PORT:-8080}:8000"
     depends_on:
       db-init:
         condition: service_completed_successfully
@@ -79,10 +81,10 @@ services:
 
   frontend:
     build:
-      context: ./frontend
+      context: ./uis/website
     environment:
-      BACKEND_URL: ${BACKEND_URL:?Set BACKEND_URL in .env}
-      BACKOFFICE_URL: ${BACKOFFICE_URL:?Set BACKOFFICE_URL in .env}
+      BACKEND_URL: ${BACKEND_URL:-http://backend:8000}
+      BACKOFFICE_URL: ${BACKOFFICE_URL:-http://localhost:${BACKOFFICE_PORT:-3001}/next}
     ports:
       - "127.0.0.1:${FRONTEND_PORT:-3000}:3000"
     depends_on:
@@ -97,26 +99,47 @@ services:
       retries: 5
       start_period: 10s
 
+  backoffice-next:
+    build:
+      context: ./uis/backoffice
+    environment:
+      APP_ENVIRONMENT: ${APP_ENVIRONMENT:?Set synthetic development or test}
+      BACKEND_URL: ${BACKEND_URL:-http://backend:8000}
+      TELEMETRY_ENABLED: ${TELEMETRY_ENABLED:-false}
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          node -e "fetch('http://127.0.0.1:3100/next').then(r => { if (!r.ok) process.exit(1); }).catch(() => process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   backoffice:
     image: nginx:1.27-alpine
     environment:
       TELEMETRY_ENABLED: ${TELEMETRY_ENABLED:-false}
       APP_ENVIRONMENT: ${APP_ENVIRONMENT:?Set APP_ENVIRONMENT in .env}
-      BACKOFFICE_TELEMETRY_ENDPOINT: ${BACKOFFICE_TELEMETRY_ENDPOINT:-http://localhost:8000/telemetry/events}
+      BACKOFFICE_TELEMETRY_ENDPOINT: ${BACKOFFICE_TELEMETRY_ENDPOINT:-http://localhost:${API_PORT:-8080}/telemetry/events}
     ports:
-      - "127.0.0.1:${BACKOFFICE_PORT:-8080}:80"
+      - "127.0.0.1:${BACKOFFICE_PORT:-3001}:80"
     volumes:
       - ./uis/backoffice/operational-incidents:/usr/share/nginx/html:ro
       - ./uis/backoffice/management:/usr/share/nginx/html/management:ro
-      - ./uis/backoffice/operational-incidents/nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./uis/backoffice/nginx/next.conf.template:/etc/nginx/templates/default.conf.template:ro
     depends_on:
       backend:
+        condition: service_healthy
+      backoffice-next:
         condition: service_healthy
 
   test:
     profiles: ["test"]
     build:
-      context: ./backend
+      context: ./services/central-api
       target: test
     environment:
       DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}

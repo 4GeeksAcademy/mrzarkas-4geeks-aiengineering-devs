@@ -70,7 +70,12 @@ if settings.app_environment in {"development", "test"}:
     # through a same-origin reverse proxy with an explicitly reviewed policy.
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=["http://localhost:8080", "http://127.0.0.1:8080"],
+        allow_origins=[
+            "http://localhost:8080",
+            "http://127.0.0.1:8080",
+            "http://localhost:3001",
+            "http://127.0.0.1:3001",
+        ],
         allow_methods=["GET", "POST", "PATCH"],
         allow_headers=["Authorization", "Content-Type", "X-Telemetry-Context"],
     )

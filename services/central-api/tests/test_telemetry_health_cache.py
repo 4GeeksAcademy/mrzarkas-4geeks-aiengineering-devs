@@ -154,8 +154,13 @@ def test_real_postgresql_status_and_optional_sampler(monkeypatch):
                 assert (await client.get('/health')).status_code==200
                 assert (await client.get('/status')).status_code==200
                 while service.queue.pending:await service.queue.flush()
-                assert len(received)==2 and {e.properties.check for e in received}=={'liveness','database'}
-                assert all(e.properties.jurisdiction is None and e.properties.outcome=='ok' for e in received)
+                health_events=[e for e in received if e.event_type=='service_health_checked']
+                request_events=[e for e in received if e.event_type=='api_request_completed']
+                assert len(received)==4 and len(health_events)==len(request_events)==2
+                assert {e.properties.check for e in health_events}=={'liveness','database'}
+                assert all(e.properties.jurisdiction is None and e.properties.outcome=='ok' for e in health_events)
+                assert {e.requestId for e in health_events}=={e.requestId for e in request_events}
+                assert all(e.properties.statusCode==200 and e.properties.jurisdiction is None for e in request_events)
                 async def broken(body):raise RuntimeError('Synthetic sink failure')
                 service.queue.sink=broken
                 assert (await client.get('/status')).status_code==200

@@ -1,0 +1,106 @@
+{
+  "date": "2026-11-28",
+  "branch": "refactor/restore-monorepo-architecture",
+  "baseline": "d5d8da4ebec02d9f8d2169236f56ee18def7da59",
+  "project": "hc-monorepo-review-20261128-ec421d",
+  "existing_volume": "healthcore-inventory-validation_mvp-postgres-data",
+  "validation_volume": "hc-monorepo-review-20261128-ec421d_mvp-postgres-data",
+  "backend": {
+    "tests": 739,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "time_seconds": 18.183
+  },
+  "backoffice_unit": {
+    "tests": 67,
+    "failed": 0,
+    "files": 7
+  },
+  "backoffice_e2e": {
+    "tests": 19,
+    "failed": 0,
+    "time_seconds": 19.1,
+    "last_run": {
+      "status": "passed",
+      "failedTests": []
+    }
+  },
+  "browser_checks": [
+    "API and PostgreSQL connected",
+    "OpenAPI identical to baseline",
+    "CORS permits reviewed local origins and rejects an untrusted origin",
+    "Backoffice root redirects to /next without a wrong port",
+    "Next.js and legacy entry points return HTTP200",
+    "Proxy rejects anonymous access and never caches it",
+    "Website images, links, skip keyboard and reflow at 1350px",
+    "Website images, links, skip keyboard and reflow at 393px",
+    "Website images, links, skip keyboard and reflow at 320px"
+  ],
+  "uncaught_page_errors": [],
+  "screenshots": [
+    {
+      "name": "website-1350.png",
+      "sha256": "34e3bf36f45df536cc208272ceddf35b32dd00379b9f933a752de7b10e707bc8",
+      "artifact": "/private/tmp/hc-monorepo-review-20261128-ec421d/visual/website-1350.png"
+    },
+    {
+      "name": "management-1350.png",
+      "sha256": "df253f24a0da3c32f887d3c6337934c71d171b6c3862c1931d2851b08377a7b7",
+      "artifact": "/private/tmp/hc-monorepo-review-20261128-ec421d/visual/management-1350.png"
+    },
+    {
+      "name": "website-393.png",
+      "sha256": "22f530893ffbc68a95c48e20457c2762db99d5911df25e8a0393d546828750da",
+      "artifact": "/private/tmp/hc-monorepo-review-20261128-ec421d/visual/website-393.png"
+    },
+    {
+      "name": "management-393.png",
+      "sha256": "6f87fee047e8b5570b4c11815547deede19cfeaede69d3f42e27e63d3c89a210",
+      "artifact": "/private/tmp/hc-monorepo-review-20261128-ec421d/visual/management-393.png"
+    },
+    {
+      "name": "website-320.png",
+      "sha256": "235c4b2df11613a1e031ee731570cf35dd053bc1b48c7302a88feed304e24b3c",
+      "artifact": "/private/tmp/hc-monorepo-review-20261128-ec421d/visual/website-320.png"
+    },
+    {
+      "name": "management-320.png",
+      "sha256": "e9050706fbb970c482cd9996bcdfb17e7d1f71b651a94e09d0a999e87f9a15c6",
+      "artifact": "/private/tmp/hc-monorepo-review-20261128-ec421d/visual/management-320.png"
+    }
+  ],
+  "builds": {
+    "api_production": "e1bf540a75e46efe4e3d0df49884b555169ac2828a8ae898038a4dfe19477d75",
+    "api_test": "1dcb14b3c2683d39c05a175350ea1d41ac2b27bcb6bd01256ae79fe0c8bf82bd",
+    "website": "15f884def8bc46b64fa1f13e29438c7e4742037c2d80afce97423af08d2d5901",
+    "backoffice_runtime": "deb7304b0d0f3244cdf4ce131573b79c6bd78e272839db20e4c5911ecfd77ec4"
+  },
+  "types_check": "PASS",
+  "typecheck": "PASS",
+  "nginx_config": "PASS",
+  "openapi_identical": true,
+  "production_cors_and_token_issuance_closed": true,
+  "compose_fallback_ports": "PASS",
+  "final_readme_links": "PASS: no unresolved relative links in changed READMEs",
+  "limited_secret_scan": {
+    "files": 224,
+    "findings": 0,
+    "excludes": "docs/company-knowledge-base (out of scope)"
+  },
+  "existing_containers": "remain stopped",
+  "staged_files": 0,
+  "commits_created": 0,
+  "git_metadata_scope": "validation phase before later authorization to create two commits",
+  "structural_commit": "009861d",
+  "structural_index_validation": {
+    "tests": 739,
+    "failed": 0,
+    "skipped": 0,
+    "time_seconds": 17.127,
+    "database": "fresh isolated commit-review PostgreSQL",
+    "website_build": "PASS, baseline image 3ca9ad2bb583",
+    "compose_config": "PASS",
+    "readme_links": "PASS"
+  }
+}

@@ -169,7 +169,7 @@ test("Management read parity, safe table text and responsive accessibility", asy
   );
   await expect(
     page.getByRole("link", { name: "Incidencias anteriores" }),
-  ).toHaveAttribute("href", "/#/incidents");
+  ).toHaveAttribute("href", "/index.html#/incidents");
 });
 
 test("JWT input is cleared, reload disconnects, and invalid token cannot connect", async ({
@@ -588,7 +588,7 @@ test("Forwarding fails closed and private responses remain uncached", async ({
   expect(excluded.status()).toBe(404);
   const config = await request.get(`${base}/next/telemetry/config.json`);
   expect(await config.json()).toMatchObject({
-    enabled: false,
+    enabled: process.env.BACKOFFICE_TEST_TELEMETRY_ENABLED === "true",
     environment: "test",
   });
   expect(Object.keys(await config.json()).sort()).toEqual([

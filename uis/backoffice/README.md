@@ -1,3 +1,17 @@
+## Unified local Compose
+
+`docker-compose.yaml` is the sole active configuration; no Next.js override is required. The default project is `healthcore-inventory-validation`, preserving its existing database volume. Website: http://localhost:3000; Next.js backoffice: http://localhost:3001/next; API: http://localhost:8080/docs. Nginx redirects the backoffice root to Next.js and preserves legacy `/index.html` and `/management/` routes. Both Next.js apps use the same internal API at `http://backend:8000`. Inventory is available at `/next/inventory`.
+
+Ports are read from .env: API_PORT=8080, FRONTEND_PORT=3000, BACKOFFICE_PORT=3001. BACKEND_URL=http://backend:8000 is internal; BACKOFFICE_URL=http://localhost:3001/next is browser-facing. Restart from the repository root with:
+
+```sh
+podman compose -f docker-compose.yaml up --build -d
+```
+
+For a fresh instance, supply your own approved environment values; never copy secrets into documentation. Do not delete database volumes.
+
+The existing volume is `healthcore-inventory-validation_mvp-postgres-data`; both project and volume names determine its identity. A different `-p` creates an independent stack and volume. Verify the intended volume before starting `db-init`. `BACKOFFICE_URL` must be the base `/next` URL, without a screen suffix. The `.yaml` filename and default Next.js integration are explicitly authorized exceptions to the preserved historical `.yml` guidance. Current validation: [report](../../docs/specs/monorepo-architecture-restoration/current-validation-report.md).
+
 # HealthCore backoffice — progressive Next.js migration
 
 Internal pre-MVP prototype for isolated synthetic development. The native applications in `operational-incidents/` and `management/` remain available. This implementation does not authorize a pilot or production use.
@@ -36,11 +50,11 @@ Inventory clinical roles select assigned clinic UUIDs; regional/history queries 
 
 ## Local coexistence and rollback preparation
 
-The default stack and legacy files are unchanged. `../../docker-compose.backoffice-next.yml` is an optional override for the existing root Compose file. It adds a private standalone service and the alternative Nginx template. Review configuration with fictional variables and `--env-file /dev/null`; the override must only be used with an isolated synthetic backend. Running or deploying a shared stack requires separate authorization.
+The default stack now includes Next.js; legacy application files are preserved. `../../docker-compose.yaml` includes the private Next.js service and Nginx proxy by default. Open http://localhost:3001/next; the root redirects there. No override is required. Review configuration with fictional variables and `--env-file /dev/null`; the stack must only be used with an isolated synthetic backend. Running or deploying a shared stack requires separate authorization.
 
-The optional Nginx map preserves `/` and `/management/`, forwards `/next` and `/next/`, and aliases `/api-core/` to the fixed reviewed forwarding handler. Existing telemetry receiver paths remain intact. The public frontend and its React history stay in `/frontend`; the shell links to its local existing route and requires reconnection when switching applications.
+The Nginx map redirects `/` to `/next` and preserves `/index.html` and `/management/`, forwards `/next` and `/next/`, and aliases `/api-core/` to the fixed reviewed forwarding handler. Existing telemetry receiver paths remain intact. The public frontend and its React history stay in `/uis/website`; the shell links to its local existing route and requires reconnection when switching applications.
 
-Rollback is a UI-route change: restore the original Nginx template/omit the override using the same API/schema. Never delete database volumes or downgrade migrations. Inventory has no previous UI; disable its new routes rather than claiming a legacy fallback. Activation, retirement, production authentication, Compliance/Data Governance review and performance budgets remain separate gates.
+Rollback is a UI-route change: restore the original Nginx template and disable the Next.js service using the same API/schema. Never delete database volumes or downgrade migrations. Inventory has no previous UI; disable its new routes rather than claiming a legacy fallback. Activation, retirement, production authentication, Compliance/Data Governance review and performance budgets remain separate gates.
 
 ## Reproducible synthetic validation
 

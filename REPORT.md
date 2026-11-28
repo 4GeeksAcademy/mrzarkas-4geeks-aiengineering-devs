@@ -118,3 +118,11 @@ antes de añadir más complejidad.
 La skill [performance](skills/performance/SKILL.md), instalada con el instalador
 oficial, guio la interpretación secuencial TTFB→LCP→CLS→INP→Performance. Evidencia,
 clasificación de acciones y decisiones en [audit/skill-review.md](audit/skill-review.md).
+
+
+## Ubicaciones actuales — 2026-11-04
+
+La API está en `services/central-api/` y la web en `uis/website/`. Las rutas
+`backend/` y `frontend/` de mediciones y comandos ejecutados abajo describen
+la evidencia histórica. Para repetir comandos hoy, utilizar las ubicaciones
+canónicas; nombres de servicio Compose backend/frontend se conservan.

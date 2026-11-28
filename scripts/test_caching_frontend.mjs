@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { chronology } from '../frontend/app/internal/incident-history/chronology.mjs';
-import { POST } from '../frontend/app/api/incident-history/route.js';
+import { chronology } from '../uis/website/app/internal/incident-history/chronology.mjs';
+import { POST } from '../uis/website/app/api/incident-history/route.js';
 const first = Object.freeze([{ id: 'a', changed_at: '2026-01-02T00:00:00Z' }]);
 const second = Object.freeze([{ id: 'b', changed_at: '2026-01-01T00:00:00Z' }]);
 assert.deepEqual(chronology(first, second).map(x => x.id), ['b', 'a']);

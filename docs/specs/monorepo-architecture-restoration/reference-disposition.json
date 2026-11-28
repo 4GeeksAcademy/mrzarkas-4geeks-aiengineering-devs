@@ -1,0 +1,500 @@
+[
+  {
+    "original_file": ".agents/skills/validate-delivery/SKILL.md",
+    "current_file": ".agents/skills/validate-delivery/SKILL.md",
+    "disposition": "protected-preserved",
+    "reason": "D04: excluded; original guidance/history preserved, canonical paths in restoration SDD."
+  },
+  {
+    "original_file": "AGENTS.md",
+    "current_file": "AGENTS.md",
+    "disposition": "protected-preserved",
+    "reason": "D04: excluded; original guidance/history preserved, canonical paths in restoration SDD."
+  },
+  {
+    "original_file": "AUDIT.md",
+    "current_file": "AUDIT.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "README.es.md",
+    "current_file": "README.es.md",
+    "disposition": "current-updated",
+    "reason": "Operational paths rebased; Compose hostnames and historical mentions remain meaningful."
+  },
+  {
+    "original_file": "README.md",
+    "current_file": "README.md",
+    "disposition": "current-updated",
+    "reason": "Operational paths rebased; Compose hostnames and historical mentions remain meaningful."
+  },
+  {
+    "original_file": "REPORT.md",
+    "current_file": "REPORT.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "audit/README.md",
+    "current_file": "audit/README.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "audit/steps/01-lcp-priority/README.md",
+    "current_file": "audit/steps/01-lcp-priority/README.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "backend/README.es.md",
+    "current_file": "services/central-api/README.es.md",
+    "disposition": "current-updated",
+    "reason": "Operational paths rebased; Compose hostnames and historical mentions remain meaningful."
+  },
+  {
+    "original_file": "backend/README.md",
+    "current_file": "services/central-api/README.md",
+    "disposition": "current-updated",
+    "reason": "Operational paths rebased; Compose hostnames and historical mentions remain meaningful."
+  },
+  {
+    "original_file": "backend/app/inventory/README.es.md",
+    "current_file": "services/central-api/app/inventory/README.es.md",
+    "disposition": "current-updated",
+    "reason": "Operational paths rebased; Compose hostnames and historical mentions remain meaningful."
+  },
+  {
+    "original_file": "backend/app/inventory/README.md",
+    "current_file": "services/central-api/app/inventory/README.md",
+    "disposition": "current-updated",
+    "reason": "Operational paths rebased; Compose hostnames and historical mentions remain meaningful."
+  },
+  {
+    "original_file": "backend/env.example",
+    "current_file": "services/central-api/env.example",
+    "disposition": "current-updated",
+    "reason": "Operational paths rebased; Compose hostnames and historical mentions remain meaningful."
+  },
+  {
+    "original_file": "docker-compose.operational-incidents.yml",
+    "current_file": "docker-compose.operational-incidents.yml",
+    "disposition": "current-updated",
+    "reason": "Operational paths rebased; Compose hostnames and historical mentions remain meaningful."
+  },
+  {
+    "original_file": "docker-compose.yml",
+    "current_file": "docker-compose.yml",
+    "disposition": "current-updated",
+    "reason": "Operational paths rebased; Compose hostnames and historical mentions remain meaningful."
+  },
+  {
+    "original_file": "docs/CACHING_DELIVERY.md",
+    "current_file": "docs/CACHING_DELIVERY.md",
+    "disposition": "current-updated",
+    "reason": "Operational paths rebased; Compose hostnames and historical mentions remain meaningful."
+  },
+  {
+    "original_file": "docs/CACHING_DEMO.md",
+    "current_file": "docs/CACHING_DEMO.md",
+    "disposition": "current-updated",
+    "reason": "Operational paths rebased; Compose hostnames and historical mentions remain meaningful."
+  },
+  {
+    "original_file": "docs/CACHING_REPORT.md",
+    "current_file": "docs/CACHING_REPORT.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/caching-after.json",
+    "current_file": "docs/caching-after.json",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/caching-baseline.json",
+    "current_file": "docs/caching-baseline.json",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/serialization-audit.md",
+    "current_file": "docs/serialization-audit.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/specs/telemetry-event-capture/api-request-producer.md",
+    "current_file": "docs/specs/telemetry-event-capture/api-request-producer.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/specs/telemetry-event-capture/catalog-request-completion-producer.md",
+    "current_file": "docs/specs/telemetry-event-capture/catalog-request-completion-producer.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/specs/telemetry-event-capture/deferred-domain-scope.md",
+    "current_file": "docs/specs/telemetry-event-capture/deferred-domain-scope.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/specs/telemetry-event-capture/delivery-status.md",
+    "current_file": "docs/specs/telemetry-event-capture/delivery-status.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/specs/telemetry-event-capture/diagnostic-producers.md",
+    "current_file": "docs/specs/telemetry-event-capture/diagnostic-producers.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/specs/telemetry-event-capture/frontend-diagnostics.md",
+    "current_file": "docs/specs/telemetry-event-capture/frontend-diagnostics.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/specs/telemetry-event-capture/general-request-completion-producer.md",
+    "current_file": "docs/specs/telemetry-event-capture/general-request-completion-producer.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/specs/telemetry-event-capture/general-technical-scope.md",
+    "current_file": "docs/specs/telemetry-event-capture/general-technical-scope.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/specs/telemetry-event-capture/health-cache-producers.md",
+    "current_file": "docs/specs/telemetry-event-capture/health-cache-producers.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/specs/telemetry-event-capture/integrity-producer.md",
+    "current_file": "docs/specs/telemetry-event-capture/integrity-producer.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/specs/telemetry-event-capture/inventory-audit-and-close.md",
+    "current_file": "docs/specs/telemetry-event-capture/inventory-audit-and-close.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/specs/telemetry-event-capture/inventory-direct-stock-producer.md",
+    "current_file": "docs/specs/telemetry-event-capture/inventory-direct-stock-producer.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/specs/telemetry-event-capture/inventory-producers.md",
+    "current_file": "docs/specs/telemetry-event-capture/inventory-producers.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/specs/telemetry-event-capture/inventory-threshold-producers.md",
+    "current_file": "docs/specs/telemetry-event-capture/inventory-threshold-producers.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/specs/telemetry-event-capture/inventory-ui-flow-producers.md",
+    "current_file": "docs/specs/telemetry-event-capture/inventory-ui-flow-producers.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/specs/telemetry-event-capture/inventory-validation-producer.md",
+    "current_file": "docs/specs/telemetry-event-capture/inventory-validation-producer.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/specs/telemetry-event-capture/inventory-view-producer.md",
+    "current_file": "docs/specs/telemetry-event-capture/inventory-view-producer.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/specs/telemetry-event-capture/local-activation-validation.md",
+    "current_file": "docs/specs/telemetry-event-capture/local-activation-validation.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/specs/telemetry-event-capture/management-producers.md",
+    "current_file": "docs/specs/telemetry-event-capture/management-producers.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/specs/telemetry-event-capture/plan.md",
+    "current_file": "docs/specs/telemetry-event-capture/plan.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/specs/telemetry-event-capture/remaining-producers.md",
+    "current_file": "docs/specs/telemetry-event-capture/remaining-producers.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/specs/telemetry-event-capture/security-producers.md",
+    "current_file": "docs/specs/telemetry-event-capture/security-producers.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/specs/telemetry-event-capture/server-producers.md",
+    "current_file": "docs/specs/telemetry-event-capture/server-producers.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/specs/telemetry-event-capture/spec.md",
+    "current_file": "docs/specs/telemetry-event-capture/spec.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/specs/telemetry-event-capture/tasks.md",
+    "current_file": "docs/specs/telemetry-event-capture/tasks.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/telemetry/plan.md",
+    "current_file": "docs/telemetry/plan.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/telemetry/specs.md",
+    "current_file": "docs/telemetry/specs.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/telemetry/tasks.md",
+    "current_file": "docs/telemetry/tasks.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/telemetry/telemetry-plan.md",
+    "current_file": "docs/telemetry/telemetry-plan.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/telemetry/traceability-matrix.md",
+    "current_file": "docs/telemetry/traceability-matrix.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "docs/telemetry/validation-report.md",
+    "current_file": "docs/telemetry/validation-report.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "memory-bank/current-state.md",
+    "current_file": "memory-bank/current-state.md",
+    "disposition": "protected-preserved",
+    "reason": "D04: excluded; original guidance/history preserved, canonical paths in restoration SDD."
+  },
+  {
+    "original_file": "memory-bank/specs/OperationalIncident/OperationalIncident-migrations-seeds.md",
+    "current_file": "memory-bank/specs/OperationalIncident/OperationalIncident-migrations-seeds.md",
+    "disposition": "protected-preserved",
+    "reason": "D04: excluded; original guidance/history preserved, canonical paths in restoration SDD."
+  },
+  {
+    "original_file": "memory-bank/specs/OperationalIncident/OperationalIncident-status.md",
+    "current_file": "memory-bank/specs/OperationalIncident/OperationalIncident-status.md",
+    "disposition": "protected-preserved",
+    "reason": "D04: excluded; original guidance/history preserved, canonical paths in restoration SDD."
+  },
+  {
+    "original_file": "memory-bank/specs/OperationalIncident/puesta-en-marcha-desarrollo.md",
+    "current_file": "memory-bank/specs/OperationalIncident/puesta-en-marcha-desarrollo.md",
+    "disposition": "protected-preserved",
+    "reason": "D04: excluded; original guidance/history preserved, canonical paths in restoration SDD."
+  },
+  {
+    "original_file": "memory-bank/specs/cachingOptimisation/plan.md",
+    "current_file": "memory-bank/specs/cachingOptimisation/plan.md",
+    "disposition": "protected-preserved",
+    "reason": "D04: excluded; original guidance/history preserved, canonical paths in restoration SDD."
+  },
+  {
+    "original_file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "current_file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "disposition": "protected-preserved",
+    "reason": "D04: excluded; original guidance/history preserved, canonical paths in restoration SDD."
+  },
+  {
+    "original_file": "memory-bank/specs/cachingOptimisation/tasks.md",
+    "current_file": "memory-bank/specs/cachingOptimisation/tasks.md",
+    "disposition": "protected-preserved",
+    "reason": "D04: excluded; original guidance/history preserved, canonical paths in restoration SDD."
+  },
+  {
+    "original_file": "memory-bank/specs/inventory-manager-ui/plan.md",
+    "current_file": "memory-bank/specs/inventory-manager-ui/plan.md",
+    "disposition": "protected-preserved",
+    "reason": "D04: excluded; original guidance/history preserved, canonical paths in restoration SDD."
+  },
+  {
+    "original_file": "memory-bank/specs/inventory-manager-ui/spec.md",
+    "current_file": "memory-bank/specs/inventory-manager-ui/spec.md",
+    "disposition": "protected-preserved",
+    "reason": "D04: excluded; original guidance/history preserved, canonical paths in restoration SDD."
+  },
+  {
+    "original_file": "memory-bank/specs/inventory-manager-ui/tasks.md",
+    "current_file": "memory-bank/specs/inventory-manager-ui/tasks.md",
+    "disposition": "protected-preserved",
+    "reason": "D04: excluded; original guidance/history preserved, canonical paths in restoration SDD."
+  },
+  {
+    "original_file": "memory-bank/specs/inventory-manager/plan.md",
+    "current_file": "memory-bank/specs/inventory-manager/plan.md",
+    "disposition": "protected-preserved",
+    "reason": "D04: excluded; original guidance/history preserved, canonical paths in restoration SDD."
+  },
+  {
+    "original_file": "memory-bank/specs/inventory-manager/spec.md",
+    "current_file": "memory-bank/specs/inventory-manager/spec.md",
+    "disposition": "protected-preserved",
+    "reason": "D04: excluded; original guidance/history preserved, canonical paths in restoration SDD."
+  },
+  {
+    "original_file": "memory-bank/specs/inventory-manager/tasks.md",
+    "current_file": "memory-bank/specs/inventory-manager/tasks.md",
+    "disposition": "protected-preserved",
+    "reason": "D04: excluded; original guidance/history preserved, canonical paths in restoration SDD."
+  },
+  {
+    "original_file": "memory-bank/specs/migrationBackoffice/nextjs-migration/execution.md",
+    "current_file": "memory-bank/specs/migrationBackoffice/nextjs-migration/execution.md",
+    "disposition": "protected-preserved",
+    "reason": "D04: excluded; original guidance/history preserved, canonical paths in restoration SDD."
+  },
+  {
+    "original_file": "memory-bank/specs/migrationBackoffice/nextjs-migration/plan.md",
+    "current_file": "memory-bank/specs/migrationBackoffice/nextjs-migration/plan.md",
+    "disposition": "protected-preserved",
+    "reason": "D04: excluded; original guidance/history preserved, canonical paths in restoration SDD."
+  },
+  {
+    "original_file": "memory-bank/specs/migrationBackoffice/nextjs-migration/spec.md",
+    "current_file": "memory-bank/specs/migrationBackoffice/nextjs-migration/spec.md",
+    "disposition": "protected-preserved",
+    "reason": "D04: excluded; original guidance/history preserved, canonical paths in restoration SDD."
+  },
+  {
+    "original_file": "memory-bank/specs/migrationBackoffice/nextjs-migration/tasks.md",
+    "current_file": "memory-bank/specs/migrationBackoffice/nextjs-migration/tasks.md",
+    "disposition": "protected-preserved",
+    "reason": "D04: excluded; original guidance/history preserved, canonical paths in restoration SDD."
+  },
+  {
+    "original_file": "memory-bank/specs/serialization-audit/plan.md",
+    "current_file": "memory-bank/specs/serialization-audit/plan.md",
+    "disposition": "protected-preserved",
+    "reason": "D04: excluded; original guidance/history preserved, canonical paths in restoration SDD."
+  },
+  {
+    "original_file": "memory-bank/specs/serialization-audit/spec.md",
+    "current_file": "memory-bank/specs/serialization-audit/spec.md",
+    "disposition": "protected-preserved",
+    "reason": "D04: excluded; original guidance/history preserved, canonical paths in restoration SDD."
+  },
+  {
+    "original_file": "memory-bank/specs/serialization-audit/tasks.md",
+    "current_file": "memory-bank/specs/serialization-audit/tasks.md",
+    "disposition": "protected-preserved",
+    "reason": "D04: excluded; original guidance/history preserved, canonical paths in restoration SDD."
+  },
+  {
+    "original_file": "scripts/caching_inventory.py",
+    "current_file": "scripts/caching_inventory.py",
+    "disposition": "current-updated",
+    "reason": "Operational paths rebased; Compose hostnames and historical mentions remain meaningful."
+  },
+  {
+    "original_file": "scripts/profile_react_chronology.mjs",
+    "current_file": "scripts/profile_react_chronology.mjs",
+    "disposition": "current-updated",
+    "reason": "Operational paths rebased; Compose hostnames and historical mentions remain meaningful."
+  },
+  {
+    "original_file": "scripts/test_caching_frontend.mjs",
+    "current_file": "scripts/test_caching_frontend.mjs",
+    "disposition": "current-updated",
+    "reason": "Operational paths rebased; Compose hostnames and historical mentions remain meaningful."
+  },
+  {
+    "original_file": "uis/backoffice/management/README.es.md",
+    "current_file": "uis/backoffice/management/README.es.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "uis/backoffice/management/README.md",
+    "current_file": "uis/backoffice/management/README.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "uis/backoffice/management/styles.css",
+    "current_file": "uis/backoffice/management/styles.css",
+    "disposition": "non-operational-comment",
+    "reason": "Historical brand reference comment; no runtime path resolution, independent UI intact."
+  },
+  {
+    "original_file": "uis/backoffice/operational-incidents/README.es.md",
+    "current_file": "uis/backoffice/operational-incidents/README.es.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "uis/backoffice/operational-incidents/README.md",
+    "current_file": "uis/backoffice/operational-incidents/README.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "uis/backoffice/operational-incidents/styles.css",
+    "current_file": "uis/backoffice/operational-incidents/styles.css",
+    "disposition": "non-operational-comment",
+    "reason": "Historical brand reference comment; no runtime path resolution, independent UI intact."
+  },
+  {
+    "original_file": "uis/backoffice/operational-incidents/telemetry/README.es.md",
+    "current_file": "uis/backoffice/operational-incidents/telemetry/README.es.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  },
+  {
+    "original_file": "uis/backoffice/operational-incidents/telemetry/README.md",
+    "current_file": "uis/backoffice/operational-incidents/telemetry/README.md",
+    "disposition": "historical-preserved",
+    "reason": "Prior SDD, executed command/evidence or report; retain provenance. Current paths documented in root README/restoration SDD."
+  }
+]

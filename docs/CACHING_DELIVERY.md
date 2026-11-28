@@ -2,7 +2,7 @@
 
 Fecha: 2026-11-01. Rama: `feature/caching-optimisation`. Referencia de implementación: `e3edee3`.
 
-Esta revisión prepara la evaluación de 4Geeks; no representa una calificación del evaluador ni autorización de producción. Fuente de criterios: briefing inicial del usuario y [cobertura SDD](../memory-bank/specs/cachingOptimisation/spec.md), con la revisión tecnológica posterior expresamente aprobada. El backend real está en `backend/`; el backoffice conserva JavaScript nativo.
+Esta revisión prepara la evaluación de 4Geeks; no representa una calificación del evaluador ni autorización de producción. Fuente de criterios: briefing inicial del usuario y [cobertura SDD](../memory-bank/specs/cachingOptimisation/spec.md), con la revisión tecnológica posterior expresamente aprobada. El backend real está en `services/central-api/`; el backoffice conserva JavaScript nativo.
 
 ## Cobertura de criterios
 
@@ -10,7 +10,7 @@ Esta revisión prepara la evaluación de 4Geeks; no representa una calificación
 | --- | --- | --- | --- |
 | Dos Lazy Loading | FR-CACHE-003/004, NFR-CACHE-002 | Timeline y EventDetails mediante next/dynamic; [chunks](caching-lazy-chunks.json), [navegador](caching-browser.json) | Verificado técnicamente; sustituye los candidatos nativos iniciales tras aprobación |
 | useMemo no trivial | FR-CACHE-005 | Merge/sort de historiales, dependencias statusHistory/assignmentHistory; [A/B React](caching-react-comparison.json) | Verificado: 200→0 recálculos por ronda de selección; nuevos arrays sí recalculan |
-| Dos endpoints TTL | FR-CACHE-006/007/009 | Catálogo activo 60 s y páginas Management 30 s; [benchmark](caching-benchmark.json), backend/tests/test_caching.py | Verificado; actor/rol/área, catálogo, generación y página aislados |
+| Dos endpoints TTL | FR-CACHE-006/007/009 | Catálogo activo 60 s y páginas Management 30 s; [benchmark](caching-benchmark.json), services/central-api/tests/test_caching.py | Verificado; actor/rol/área, catálogo, generación y página aislados |
 | Invalidación | FR-CACHE-008 | Generación version+updated_at, recheck y vigencia UTC; [dos procesos](caching-workers.json) | Verificado tras alta, edición y desactivación, sin modificar auditoría |
 | Datos y mediciones | NFR-CACHE-001/002/003 | 28→228→28 valores con rollback; A/B secuencial y HTTP concurrente; Node y React Profiler | Verificado dentro de escenarios sintéticos; no se implementó un seeder persistente de incidencias |
 | Seguridad y regresión | SEC-CACHE-001–005, FR-CACHE-001, NFR-CACHE-004–007 | 150 tests, OpenAPI conservado, errores/aislamiento/TTL/locks; proxy privado no-store | Validación técnica sintética; revisión formal de privacidad pendiente antes de uso real |

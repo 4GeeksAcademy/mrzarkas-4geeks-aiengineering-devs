@@ -325,3 +325,11 @@ Los campos/entradas/códigos/consumidores se conservan en el inventario inicial;
 ### Límites de cierre
 
 No se modifican migraciones, persistencia de negocio, retención, permisos, dependencias, secretos ni configuración de entorno. La sintaxis de una key técnica válida no permite detectar un secreto arbitrario colocado allí; tampoco hay detector universal de PHI en texto de detalle autorizado o en errores de validación que reflejan entradas. Esta entrega verifica contratos y política específica de auditoría con datos sintéticos. Clientes externos no conocidos y aprobación M0/datos reales siguen fuera del alcance. No se crearon commits, push, PR ni despliegues externos.
+
+
+## Ubicaciones actuales — 2026-11-04
+
+La API está en `services/central-api/` y la web en `uis/website/`. Las rutas
+`backend/` y `frontend/` de mediciones y comandos ejecutados abajo describen
+la evidencia histórica. Para repetir comandos hoy, utilizar las ubicaciones
+canónicas; nombres de servicio Compose backend/frontend se conservan.

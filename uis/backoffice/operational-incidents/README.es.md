@@ -18,10 +18,10 @@ para escritura compartida, datos reales, piloto ni producción.
 
 Desde la raíz del monorepo: `podman compose up --build -d` o
 `docker compose up --build -d`, con el `.env` raíz preparado según la
-[guía de configuración](../../../frontend/README.es.md).
-Abrir http://localhost:8080 y usar http://localhost:8000 como URL API.
+[guía de configuración](../../website/README.es.md).
+Abrir http://localhost:3001/index.html#/incidents y usar http://localhost:8080 como URL API.
 El arranque aplica migraciones y seeds sintéticos. Next.js está en 3000 y
-Management en http://localhost:8080/management/.
+Management estático en http://localhost:3001/management/.
 
 Para servir solo la UI: `python -m http.server 8080 --directory uis/backoffice/operational-incidents`.
 Introducir la URL API y un JWT de desarrollo. El JWT solo vive en memoria,
@@ -74,6 +74,6 @@ Optional shared capture is disabled by default. See [documentación de telemetr�
 
 ## Configuración local de telemetría en Compose
 
-Compose raíz inyecta configuración/claves telemetry sólo al backend. Backoffice recibe únicamente TELEMETRY_ENABLED, APP_ENVIRONMENT y BACKOFFICE_TELEMETRY_ENDPOINT (por defecto http://localhost:8000/telemetry/events). El entrypoint envsubst oficial de Nginx renderiza nginx/default.conf.template y sirve /telemetry/config.json con sólo enabled/endpoint/environment y Cache-Control:no-store. Incidencias y Management usan esa misma configuración/API. Ninguna clave HMAC ni JWT pasa a Nginx o navegador. Actualizar la URL pública si cambia API_PORT; CORS vigente admite backoffice local8080.
+Compose raíz inyecta configuración/claves telemetry sólo al backend. Backoffice recibe únicamente TELEMETRY_ENABLED, APP_ENVIRONMENT y BACKOFFICE_TELEMETRY_ENDPOINT (por defecto http://localhost:8080/telemetry/events). El entrypoint envsubst oficial de Nginx renderiza ../nginx/next.conf.template y sirve /telemetry/config.json con sólo enabled/endpoint/environment y Cache-Control:no-store. Incidencias y Management usan esa misma configuración/API. Ninguna clave HMAC ni JWT pasa a Nginx o navegador. Actualizar la URL pública si cambia API_PORT; CORS vigente admite backoffice de desarrollo local8080 y3001.
 
 Fuera de Compose se conserva telemetry/config.json desactivado por defecto. Activar sólo con datos sintéticos y claves servidor válidas; sin contexto no hay captura. Referencias a colectores externos siguen sin forwarding/persistencia. Aplicar configuración local con podman compose up --no-deps --build -d backend backoffice; reinicia sólo estos servicios, sin ejecutar db-init ni modificar registros de base de datos. No autoriza producción.

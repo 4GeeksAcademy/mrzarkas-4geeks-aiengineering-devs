@@ -172,3 +172,11 @@ Revisión final antes de commits: 40 archivos de texto changed/untracked inspecc
 La [matriz de entrega](CACHING_DELIVERY.md) enlaza los siete criterios del reto con requisitos, código y artefactos. La [demostración](CACHING_DEMO.md) ofrece un recorrido de seis minutos con fixture sintético; distingue render/chunks de autenticación API. El [borrador de PR](CACHING_PR_DRAFT.md) está preparado localmente, sin push ni publicación. No se modificaron los SDD protegidos ni código de aplicación en esta preparación. No representa calificación académica ni aprobación de privacidad/producción.
 
 Validación de preparación documental (2026-11-01): tests Node y fixture JS en VM sin red aprobados, 32 enlaces locales verificados y git diff --check sin errores. Matriz AC-01–AC-10 de esta preparación en CACHING_DELIVERY. No se repitieron benchmarks/builds porque el código no cambia.
+
+
+## Ubicaciones actuales — 2026-11-04
+
+La API está en `services/central-api/` y la web en `uis/website/`. Las rutas
+`backend/` y `frontend/` de mediciones y comandos ejecutados abajo describen
+la evidencia histórica. Para repetir comandos hoy, utilizar las ubicaciones
+canónicas; nombres de servicio Compose backend/frontend se conservan.

@@ -37,16 +37,16 @@ export default async function Home() {
       connected = data.status === "ok" && data.database === "connected";
     }
   } catch {
-    // Keep the landing and existing tool links available during an outage.
+    // Keep the landing and tool links available during an outage.
   }
 
-  const backofficeUrl = process.env.BACKOFFICE_URL;
+  const backofficeUrl = (process.env.BACKOFFICE_URL ?? "http://localhost:3001/next").replace(/\/+$/, "");
   const tools = [
     {
       name: "Gestión de incidencias",
       description: "Registra, consulta y realiza el seguimiento de las incidencias operativas de nuestros centros.",
       icon: "incident",
-      href: backofficeUrl,
+      href: `${backofficeUrl}/incidents`,
       color: styles.coralIcon,
       label: "Acceder a incidencias",
     },
@@ -54,7 +54,7 @@ export default async function Home() {
       name: "Management",
       description: "Consulta catálogos, datos de referencia y registros de auditoría, según tus permisos de acceso.",
       icon: "management",
-      href: `${backofficeUrl}/management/`,
+      href: `${backofficeUrl}/management/catalogs`,
       color: styles.tealIcon,
       label: "Acceder a Management",
     },
