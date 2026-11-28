@@ -38,7 +38,7 @@ Inventory clinical roles select assigned clinic UUIDs; regional/history queries 
 
 The default stack and legacy files are unchanged. `../../docker-compose.backoffice-next.yml` is an optional override for the existing root Compose file. It adds a private standalone service and the alternative Nginx template. Review configuration with fictional variables and `--env-file /dev/null`; the override must only be used with an isolated synthetic backend. Running or deploying a shared stack requires separate authorization.
 
-The optional Nginx map preserves `/` and `/management/`, forwards `/next` and `/next/`, and aliases `/api-core/` to the fixed reviewed forwarding handler. Existing telemetry receiver paths remain intact. The public frontend and its React history stay in `/frontend`; the shell links to its local existing route and requires reconnection when switching applications.
+The optional Nginx map preserves `/` and `/management/`, forwards `/next` and `/next/`, and aliases `/api-core/` to the fixed reviewed forwarding handler. Existing telemetry receiver paths remain intact. The public frontend and its React history stay in `/uis/website`; the shell links to its local existing route and requires reconnection when switching applications.
 
 Rollback is a UI-route change: restore the original Nginx template/omit the override using the same API/schema. Never delete database volumes or downgrade migrations. Inventory has no previous UI; disable its new routes rather than claiming a legacy fallback. Activation, retirement, production authentication, Compliance/Data Governance review and performance budgets remain separate gates.
 

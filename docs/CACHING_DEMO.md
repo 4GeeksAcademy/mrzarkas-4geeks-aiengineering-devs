@@ -62,13 +62,13 @@ Estos comandos son pruebas del cálculo/proxy y perfil Node, respectivamente; no
 
 ## 4. Dos cachés y frescura — 90 segundos
 
-Mostrar `backend/app/catalogs/cache.py` y los dos routers. Explicar TTL 60/30 s, digest de partición, JSON inmutable, límites de memoria, single-flight y consulta de generación incluso en hits. Abrir [caching-benchmark.json](caching-benchmark.json): SELECT 2→1 y 3→1, bytes iguales, p95 menor en las tres rondas; datos 28→228→28 mediante rollback.
+Mostrar `services/central-api/app/catalogs/cache.py` y los dos routers. Explicar TTL 60/30 s, digest de partición, JSON inmutable, límites de memoria, single-flight y consulta de generación incluso en hits. Abrir [caching-benchmark.json](caching-benchmark.json): SELECT 2→1 y 3→1, bytes iguales, p95 menor en las tres rondas; datos 28→228→28 mediante rollback.
 
 Abrir [caching-workers.json](caching-workers.json): dos procesos previamente calientes; las tres mutaciones son visibles en el otro. Mostrar el A/B HTTP con concurrencia 10. No comparar sus latencias absolutas con el benchmark secuencial: tienen transporte y datasets distintos.
 
-Mostrar la prueba de vigencia temporal y aislamiento en `backend/tests/test_caching.py`. Autorización se ejecuta antes del lookup; errores fuente no se convierten en 200. No cachear JWT, historial, auditoría, mutaciones ni decisiones de permisos.
+Mostrar la prueba de vigencia temporal y aislamiento en `services/central-api/tests/test_caching.py`. Autorización se ejecuta antes del lookup; errores fuente no se convierten en 200. No cachear JWT, historial, auditoría, mutaciones ni decisiones de permisos.
 
-No ejecutar escrituras sobre los catálogos de la aplicación durante la demo. La evidencia de mutación procede del validador que crea y elimina una base temporal aislada. Su comando reproducible y permisos requeridos están en backend/README.md.
+No ejecutar escrituras sobre los catálogos de la aplicación durante la demo. La evidencia de mutación procede del validador que crea y elimina una base temporal aislada. Su comando reproducible y permisos requeridos están en services/central-api/README.md.
 
 ## 5. Regresión y cierre — 45 segundos
 

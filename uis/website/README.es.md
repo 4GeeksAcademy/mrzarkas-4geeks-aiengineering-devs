@@ -83,7 +83,7 @@ configuración anterior; ya no se necesita para levantar el proyecto.
 
 La página principal contiene cabecera, hero de bienvenida, tarjetas de
 Incidencias operativas y Management, presentación institucional y footer.
-Los destinos originales se mantienen. Inventario no está implementado y no
+Los destinos originales se mantienen. La portada no enlaza Inventario, implementado en el backoffice separado, y no
 se presenta como herramienta disponible. Un indicador discreto en el footer
 conserva la consulta existente a /status desde el servidor.
 
@@ -109,14 +109,14 @@ no existir scripts configurados.
 
 El hero conserva next/image, dimensiones intrínsecas y preload, y añade
 `fetchPriority="high"` para su petición LCP. Mediciones reproducibles de
-producción y capturas en `../audit/`; análisis en `../AUDIT.md`.
+producción y capturas en `../../audit/`; análisis en `../../AUDIT.md`.
 `app/icon.svg` proporciona la marca existente mediante los metadatos de Next.js
 y evita la petición fallida del favicon predeterminado.
 `app/section-heading.js` comparte la estructura eyebrow/h2 de herramientas
 y presentación institucional, conservando ids, niveles y CSS Modules.
 En esta auditoría se completaron comprobaciones de navegador a 1350/393 px,
 salto con teclado, ambos destinos, imagen y excepciones no controladas;
-evidencia en `../audit/steps/05-section-heading/browser-checks.json` y `../REPORT.md`.
+evidencia en `../../audit/steps/05-section-heading/browser-checks.json` y `../../REPORT.md`.
 
 ## Cronología interna de incidencias
 
@@ -131,4 +131,4 @@ el cálculo. Portada y backoffice nativo se conservan. Si falla la carga diferid
 se ofrece recargar; hay que introducir el token otra vez.
 Build: `podman compose build frontend`. Pruebas desde raíz:
 `node --experimental-default-type=module scripts/test_caching_frontend.mjs`.
-Carga/recuperación en Chrome y reutilización con React Profiler verificadas con fixtures sintéticos; comparativas y límites en ../docs/CACHING_REPORT.md.
+Carga/recuperación en Chrome y reutilización con React Profiler verificadas con fixtures sintéticos; comparativas y límites en ../../docs/CACHING_REPORT.md.

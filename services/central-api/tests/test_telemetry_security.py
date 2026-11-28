@@ -162,7 +162,13 @@ def test_real_api_security_and_regional_http_correlation(monkeypatch):
                 ids={}
                 for name in ['entryChannel','incidentType','severity']:
                     ids[name]=(await client.get('/catalogs/'+name,headers=headers)).json()['values'][0]['id']
-                await drain();assert len(received)==1 and received[0].event_type=='authentication_succeeded'
+                await drain()
+                authentication_events=[e for e in received if e.event_type=='authentication_succeeded']
+                catalog_requests=[e for e in received if e.event_type=='api_request_completed']
+                assert len(received)==4 and len(authentication_events)==1 and len(catalog_requests)==3
+                assert all(e.properties.route=='catalogs' and e.properties.statusCode==200 and e.properties.jurisdiction is None for e in catalog_requests)
+                assert len({e.requestId for e in catalog_requests})==3
+                assert authentication_events[0].requestId in {e.requestId for e in catalog_requests}
                 payload=dict(title='Synthetic security telemetry',description='Synthetic fixture',clinic_id=str(US),jurisdiction_id='00000000-0000-0000-0000-000000000001',affected_system_id='00000000-0000-0000-0000-000000000301',responsible_area_id='00000000-0000-0000-0000-000000000201',entry_channel_value_id=ids['entryChannel'],incident_type_value_id=ids['incidentType'],severity_value_id=ids['severity'])
                 created=await client.post('/incidents',json=payload,headers=headers);assert created.status_code==201
                 await drain();received.clear()

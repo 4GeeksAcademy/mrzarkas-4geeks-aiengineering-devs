@@ -1,0 +1,10 @@
+{
+  "command": "/private/tmp/healthcore-inventory-py312/bin/python /private/tmp/architecture_validation.py services/central-api",
+  "exit_code": 1,
+  "summary": "2 failed, 737 passed in 7.27s",
+  "known_failures": [
+    "tests/test_telemetry_health_cache.py::test_real_postgresql_status_and_optional_sampler",
+    "tests/test_telemetry_security.py::test_real_api_security_and_regional_http_correlation"
+  ],
+  "isolation": "new pgserver PostgreSQL databases telemetry_validation/inventory_validation_architecture; seed and NullPool validation-only adapter; no shared DB"
+}

@@ -1,0 +1,882 @@
+[
+  {
+    "source": "backend/.dockerignore",
+    "destination": "services/central-api/.dockerignore",
+    "sha256": "8c8152f6dfda77aef81dd911873181a21b863d54f55c736b052eb0f76310b41d"
+  },
+  {
+    "source": "backend/Dockerfile",
+    "destination": "services/central-api/Dockerfile",
+    "sha256": "f38d2823f154ebdb63bef12ac884ff9855ef0715b40f3a7df1686cdfebf5d8cc"
+  },
+  {
+    "source": "backend/README.es.md",
+    "destination": "services/central-api/README.es.md",
+    "sha256": "aa938ada5cccac11e68c30ed187c51ffd9378ac713d6d9168701efc3ed7e3c94"
+  },
+  {
+    "source": "backend/README.md",
+    "destination": "services/central-api/README.md",
+    "sha256": "c02da6673c918197f4a48a01153504129dad5fe4e071c89edfa759e6dfd05255"
+  },
+  {
+    "source": "backend/alembic.ini",
+    "destination": "services/central-api/alembic.ini",
+    "sha256": "17f05b863a98c4d64a89bdf5e270c3f578f96622d6884483fd62601e59445fd2"
+  },
+  {
+    "source": "backend/alembic/env.py",
+    "destination": "services/central-api/alembic/env.py",
+    "sha256": "1e1a4381e73c14d7334adca90eba7315d4b90d848100aebbddcda36b6995e4b2"
+  },
+  {
+    "source": "backend/alembic/script.py.mako",
+    "destination": "services/central-api/alembic/script.py.mako",
+    "sha256": "81d998df1b81aa066fbe5e3b5fc6c50f9fce832594265facdff9a3e094811641"
+  },
+  {
+    "source": "backend/alembic/versions/0001_initial_schema.py",
+    "destination": "services/central-api/alembic/versions/0001_initial_schema.py",
+    "sha256": "ea941c06f7c5e55aef5300e28a268b285a2cd5a836f17d6baed21a9a6566c73b"
+  },
+  {
+    "source": "backend/alembic/versions/0002_create_catalog_tables.py",
+    "destination": "services/central-api/alembic/versions/0002_create_catalog_tables.py",
+    "sha256": "005041393771852d57697a552bf27148eaa65360467fae3a596136ca42743e3b"
+  },
+  {
+    "source": "backend/alembic/versions/0003_create_operational_incident.py",
+    "destination": "services/central-api/alembic/versions/0003_create_operational_incident.py",
+    "sha256": "7264f3fe6911c5b6f9fad41b27929dbdc0a112af81044ab2afd484fc204d571c"
+  },
+  {
+    "source": "backend/alembic/versions/0004_add_incident_history_and_audit.py",
+    "destination": "services/central-api/alembic/versions/0004_add_incident_history_and_audit.py",
+    "sha256": "f9a4dd047bf9df8dd0adadd6f490a35e399e07c1ecac44cd000f16b779c08ea9"
+  },
+  {
+    "source": "backend/alembic/versions/0005_add_incident_assignment_history.py",
+    "destination": "services/central-api/alembic/versions/0005_add_incident_assignment_history.py",
+    "sha256": "3030d034742f68225129d87b0ea1fb11b83cf98e1362ec38209dd2c4f308ae5e"
+  },
+  {
+    "source": "backend/alembic/versions/0006_create_reference_data.py",
+    "destination": "services/central-api/alembic/versions/0006_create_reference_data.py",
+    "sha256": "a387c23f85e034ac585706e42a5992eba10b9192a2a0036735acbb3b667baea9"
+  },
+  {
+    "source": "backend/alembic/versions/0007_add_incident_reference_foreign_keys.py",
+    "destination": "services/central-api/alembic/versions/0007_add_incident_reference_foreign_keys.py",
+    "sha256": "c3478e942572cf4a20f984b1f0758f15a6d93d66082f14daca1ce60017566e11"
+  },
+  {
+    "source": "backend/alembic/versions/0008_create_compliance_review.py",
+    "destination": "services/central-api/alembic/versions/0008_create_compliance_review.py",
+    "sha256": "08c4772caac50bfc6a2aad0ba4e2b54fd22e75059de9f8fe16a1ffebfb1fddd1"
+  },
+  {
+    "source": "backend/alembic/versions/0009_management_audit.py",
+    "destination": "services/central-api/alembic/versions/0009_management_audit.py",
+    "sha256": "027058076d303cd8407882ea9bfd0b0532e56ea18fbb51ce1c16485a91e86505"
+  },
+  {
+    "source": "backend/alembic/versions/0010_inventory.py",
+    "destination": "services/central-api/alembic/versions/0010_inventory.py",
+    "sha256": "5ec85bcaf6af889429f58c2390fa92587b1e8f5327f7a216626dec9c55e862f3"
+  },
+  {
+    "source": "backend/alembic/versions/0011_inventory_audit_policy.py",
+    "destination": "services/central-api/alembic/versions/0011_inventory_audit_policy.py",
+    "sha256": "2e050248028de392191edf91978861d2e24c63d7f167cd76703b2a7b571939ab"
+  },
+  {
+    "source": "backend/alembic/versions/0012_inventory_thresholds.py",
+    "destination": "services/central-api/alembic/versions/0012_inventory_thresholds.py",
+    "sha256": "8c5b5e612b529c4bc2523bf501566b4cf966b8bd3ed91c80042075c08b80d76e"
+  },
+  {
+    "source": "backend/alembic/versions/0013_inventory_flows.py",
+    "destination": "services/central-api/alembic/versions/0013_inventory_flows.py",
+    "sha256": "792000fe93322733da5fc0671740818ff765c7ba91fe214d6156e1c72d8339e3"
+  },
+  {
+    "source": "backend/app/__init__.py",
+    "destination": "services/central-api/app/__init__.py",
+    "sha256": "2fe7c844b41985c9fed3b47f81aa3f1879a24e60b190896c83054ce75be5bce6"
+  },
+  {
+    "source": "backend/app/audit_serialization.py",
+    "destination": "services/central-api/app/audit_serialization.py",
+    "sha256": "51ea3b457d7be5f7db4c6f0e4a4642dee5e936a7c868cc441864c90da666e518"
+  },
+  {
+    "source": "backend/app/auth/__init__.py",
+    "destination": "services/central-api/app/auth/__init__.py",
+    "sha256": "7befc09beefa18848b78c651d2193c0084b546f9464fa0e8d006d920f8c8f8fa"
+  },
+  {
+    "source": "backend/app/auth/dependencies.py",
+    "destination": "services/central-api/app/auth/dependencies.py",
+    "sha256": "150d7b3f2c1e049be91c36f86e9c5b2d5a63e71a244f2b3b5305ae60671fa7bc"
+  },
+  {
+    "source": "backend/app/auth/policies.py",
+    "destination": "services/central-api/app/auth/policies.py",
+    "sha256": "4d92d9a2d8ed6b82d1246a835e155a721dbc6797f2ac45633c23b36a18786328"
+  },
+  {
+    "source": "backend/app/auth/roles.py",
+    "destination": "services/central-api/app/auth/roles.py",
+    "sha256": "34046200648c48b3c661fbc591157f99fa1ec5c2b6ebd07e555eff25b518b472"
+  },
+  {
+    "source": "backend/app/auth/router.py",
+    "destination": "services/central-api/app/auth/router.py",
+    "sha256": "a0294c5104f0dd17c2cb736259a350bc588cc692649193b7540a8a456da48ada"
+  },
+  {
+    "source": "backend/app/auth/security.py",
+    "destination": "services/central-api/app/auth/security.py",
+    "sha256": "3f99ba173f235ee882968b5a2c5e1e26f35f64341c7204a7a30e3a6771b9d7f3"
+  },
+  {
+    "source": "backend/app/catalogs/__init__.py",
+    "destination": "services/central-api/app/catalogs/__init__.py",
+    "sha256": "9abb34a34d7b7c0bc72aba6d493ed242bcff7cb626bb4c2650aa2b3e8b389fbe"
+  },
+  {
+    "source": "backend/app/catalogs/cache.py",
+    "destination": "services/central-api/app/catalogs/cache.py",
+    "sha256": "2495184f6cca242583deca60e87ff5eacc7a247694f02dc80f08141d4f992f8c"
+  },
+  {
+    "source": "backend/app/catalogs/router.py",
+    "destination": "services/central-api/app/catalogs/router.py",
+    "sha256": "0685b021587cc7fda6f63e4de63965c6d0d11debe5819048a6fd4e0d6080708f"
+  },
+  {
+    "source": "backend/app/catalogs/schemas.py",
+    "destination": "services/central-api/app/catalogs/schemas.py",
+    "sha256": "0429a1a7a3e41dbffedf1de0b4e83d96f38c3061d8d03111e150b137416e311e"
+  },
+  {
+    "source": "backend/app/catalogs/seed.py",
+    "destination": "services/central-api/app/catalogs/seed.py",
+    "sha256": "2b190f90f82af055eab448aaaef821991f0cdfccc2fb45e6d62e02c9c678c352"
+  },
+  {
+    "source": "backend/app/compliance/__init__.py",
+    "destination": "services/central-api/app/compliance/__init__.py",
+    "sha256": "a90bca3ce8d91c3016d284080d744d57fa27378d008fc0f6eb8e8fcc81120434"
+  },
+  {
+    "source": "backend/app/compliance/models.py",
+    "destination": "services/central-api/app/compliance/models.py",
+    "sha256": "2f3a2e1cf9cb7493668a4b72c446196d672a1a83d20f69657b86028a6af6764d"
+  },
+  {
+    "source": "backend/app/compliance/router.py",
+    "destination": "services/central-api/app/compliance/router.py",
+    "sha256": "92ea937f0523efe134d7fdaeb51851200871a45739e114fc324dbcabbacd47db"
+  },
+  {
+    "source": "backend/app/core/__init__.py",
+    "destination": "services/central-api/app/core/__init__.py",
+    "sha256": "7366d8aa6625943319e97e07f642a856dec05cacf33f3539d6b356cd8cd1d751"
+  },
+  {
+    "source": "backend/app/core/config.py",
+    "destination": "services/central-api/app/core/config.py",
+    "sha256": "a7bf23b3bc6ce7243b0e233d8261a86ba384acfd7f97577839000910359593c3"
+  },
+  {
+    "source": "backend/app/db/__init__.py",
+    "destination": "services/central-api/app/db/__init__.py",
+    "sha256": "d3fd340e9add1b656b475362cba3d3bb738570fdda00599da17ed57184b6682f"
+  },
+  {
+    "source": "backend/app/db/base.py",
+    "destination": "services/central-api/app/db/base.py",
+    "sha256": "2d914937e4162dda789f26d16dfc25029dcd2924b222da1bbb0f80ea9d45be85"
+  },
+  {
+    "source": "backend/app/db/models/__init__.py",
+    "destination": "services/central-api/app/db/models/__init__.py",
+    "sha256": "c14c17d2c9a2f44bd5347a9c67ef284d1a6e702195b49caa66f57ce298c103bb"
+  },
+  {
+    "source": "backend/app/db/models/catalog.py",
+    "destination": "services/central-api/app/db/models/catalog.py",
+    "sha256": "771670ef14299c849f4e61b92b24279d9cd3d246634ec44b4846c66a99252c58"
+  },
+  {
+    "source": "backend/app/db/session.py",
+    "destination": "services/central-api/app/db/session.py",
+    "sha256": "b19de124d55a71da028ac48407bb7e6797e57e3f1f3a4dbe705425d9c9a4cf63"
+  },
+  {
+    "source": "backend/app/error_contracts.py",
+    "destination": "services/central-api/app/error_contracts.py",
+    "sha256": "ea4e2e9ee07dfd4637301989eb79af768484922aa134369893782c2478f64b7e"
+  },
+  {
+    "source": "backend/app/incidents/__init__.py",
+    "destination": "services/central-api/app/incidents/__init__.py",
+    "sha256": "d8e1016a9a692edbffdd029ae89cf92364a4ff2457158fa68da750fbf376f83c"
+  },
+  {
+    "source": "backend/app/incidents/history.py",
+    "destination": "services/central-api/app/incidents/history.py",
+    "sha256": "1c88aebf80de6240bc8ad1e191ecdedbfd9c966bec8a2621ffbb0cb7f3b38fbe"
+  },
+  {
+    "source": "backend/app/incidents/models.py",
+    "destination": "services/central-api/app/incidents/models.py",
+    "sha256": "5868f7e4e3ec2463cf4ad155c0cea2db1c7a862752e137017652a7d98163755d"
+  },
+  {
+    "source": "backend/app/incidents/router.py",
+    "destination": "services/central-api/app/incidents/router.py",
+    "sha256": "f5324a7db296aa83bcc03273d5de95c2725842039db1e8fca50263f247ea920b"
+  },
+  {
+    "source": "backend/app/incidents/schemas.py",
+    "destination": "services/central-api/app/incidents/schemas.py",
+    "sha256": "b7fe6bf03c75a70a00041ee9d7588b63d48231ad902342db27acaf510d30cc92"
+  },
+  {
+    "source": "backend/app/inventory/README.es.md",
+    "destination": "services/central-api/app/inventory/README.es.md",
+    "sha256": "d2d20d15ac9e1140495ecf548acfa3b09ce661a6a70ca8d866c0518f039a0fb9"
+  },
+  {
+    "source": "backend/app/inventory/README.md",
+    "destination": "services/central-api/app/inventory/README.md",
+    "sha256": "b5f6793a80c6a20c87ab46cef932cb2e4056ae03077fb018849f708dfaad4b51"
+  },
+  {
+    "source": "backend/app/inventory/__init__.py",
+    "destination": "services/central-api/app/inventory/__init__.py",
+    "sha256": "96b2aa642768e4b00418203b829c7b7ea01c809026d579623b5bd22502281079"
+  },
+  {
+    "source": "backend/app/inventory/access_audit.py",
+    "destination": "services/central-api/app/inventory/access_audit.py",
+    "sha256": "7a0a0c9aa904913b092febe33b83412efa020419d008a7bd3f6ca7cad4e70703"
+  },
+  {
+    "source": "backend/app/inventory/demo.py",
+    "destination": "services/central-api/app/inventory/demo.py",
+    "sha256": "37a731a0e2c13d60937f7e73421311dcc75a1ccd21e7bd3668bdeb1626a54e58"
+  },
+  {
+    "source": "backend/app/inventory/direct_stock.py",
+    "destination": "services/central-api/app/inventory/direct_stock.py",
+    "sha256": "aa44be36721dbfdfcceb96868a32e29508ce9e3eecdf2f6f7e71225e130082ed"
+  },
+  {
+    "source": "backend/app/inventory/flow_lifecycle.py",
+    "destination": "services/central-api/app/inventory/flow_lifecycle.py",
+    "sha256": "166fac712deeed4786f10c56904aca45b4b9466df623e6b1053d5dc40d4be1dc"
+  },
+  {
+    "source": "backend/app/inventory/flow_models.py",
+    "destination": "services/central-api/app/inventory/flow_models.py",
+    "sha256": "bca006101b805b89beb784a2b887c61f9b35cf77e9091bac9ed802f7ee375a86"
+  },
+  {
+    "source": "backend/app/inventory/models.py",
+    "destination": "services/central-api/app/inventory/models.py",
+    "sha256": "5c17b63c686a63e199997cfbf570b57021e82d458acdcb4c4ce33d3008f5d56e"
+  },
+  {
+    "source": "backend/app/inventory/policies.py",
+    "destination": "services/central-api/app/inventory/policies.py",
+    "sha256": "e0ed926fcf60a32a2ee1ba90ce8055fd6c5260268a256c26f1848a31f4ed7c44"
+  },
+  {
+    "source": "backend/app/inventory/reconciliation.py",
+    "destination": "services/central-api/app/inventory/reconciliation.py",
+    "sha256": "94a4d39a1b088f35d5d05632314e3de0eeeb0b0132cc76edff6aea7f31472a23"
+  },
+  {
+    "source": "backend/app/inventory/retention.py",
+    "destination": "services/central-api/app/inventory/retention.py",
+    "sha256": "49b61a4896617b3579c467195d49ac6fc5c25bb670b03af291dce2d9e0f49379"
+  },
+  {
+    "source": "backend/app/inventory/router.py",
+    "destination": "services/central-api/app/inventory/router.py",
+    "sha256": "c6932f8708936d81ca8c5aa60347174e435a6d406b1abb01311cf5eff743f415"
+  },
+  {
+    "source": "backend/app/inventory/schemas.py",
+    "destination": "services/central-api/app/inventory/schemas.py",
+    "sha256": "36b6ca076e43ac0f46481e2b860cc026bd7a99a4692531d28de74677fde94a6e"
+  },
+  {
+    "source": "backend/app/inventory/service.py",
+    "destination": "services/central-api/app/inventory/service.py",
+    "sha256": "2c109d662f18365dbc39cc61e40879f2603dd373563bb8e4873869c090975f95"
+  },
+  {
+    "source": "backend/app/inventory/threshold_models.py",
+    "destination": "services/central-api/app/inventory/threshold_models.py",
+    "sha256": "55425071ff68e70b3ac1c12734a29d110839f8be07ca54d03c56fda3c13a2929"
+  },
+  {
+    "source": "backend/app/inventory/thresholds.py",
+    "destination": "services/central-api/app/inventory/thresholds.py",
+    "sha256": "ef05a0f21714399cd4a8dd0e38d00616b01b7e08cbaa8557f78ff5f4a157dd00"
+  },
+  {
+    "source": "backend/app/inventory/validation.py",
+    "destination": "services/central-api/app/inventory/validation.py",
+    "sha256": "d2bcea44324e2783a6370ad5c060b3e7e4f7de119acd66e7fd38b7cb1c7b9691"
+  },
+  {
+    "source": "backend/app/main.py",
+    "destination": "services/central-api/app/main.py",
+    "sha256": "57734331520782b8ca5ffc8344264dc3c6817c24a3904f401cb918811d2aca23"
+  },
+  {
+    "source": "backend/app/management/__init__.py",
+    "destination": "services/central-api/app/management/__init__.py",
+    "sha256": "99beea8ea110dfaa06cb0b30f35404d3d3a1dd046f14c9e59d463279d558f9b3"
+  },
+  {
+    "source": "backend/app/management/audit.py",
+    "destination": "services/central-api/app/management/audit.py",
+    "sha256": "4e82da603ed27921019a335470bf8aa2d07baf348cbcdd65647ef079b32a1266"
+  },
+  {
+    "source": "backend/app/management/router.py",
+    "destination": "services/central-api/app/management/router.py",
+    "sha256": "ba91e14289ac89f0b54931f40ffc9cc1008bb3e1d2d79a521fee31c0af994074"
+  },
+  {
+    "source": "backend/app/management/schemas.py",
+    "destination": "services/central-api/app/management/schemas.py",
+    "sha256": "88eb86a32caf7ff85c8c562f64d461dde4d20438e24e0363ffd8d19b3fec304d"
+  },
+  {
+    "source": "backend/app/management/service.py",
+    "destination": "services/central-api/app/management/service.py",
+    "sha256": "d0aae5e980d9483dff6a51e8af98ec02f85706d402c63494ed4802a6027c3df8"
+  },
+  {
+    "source": "backend/app/reference_data/__init__.py",
+    "destination": "services/central-api/app/reference_data/__init__.py",
+    "sha256": "e02344a6d7b9eadd14444b6118e615af68344c64fade2a523f987744171bceaf"
+  },
+  {
+    "source": "backend/app/reference_data/models.py",
+    "destination": "services/central-api/app/reference_data/models.py",
+    "sha256": "f908f29edda109afa35aafe4d3060b8929cbbcb870a93d72a2e2a9135cc350ef"
+  },
+  {
+    "source": "backend/app/reference_data/seed.py",
+    "destination": "services/central-api/app/reference_data/seed.py",
+    "sha256": "ac7509e80db764b45ed1256f368f47e9b64297e716b9e0f8cc110bfddd619417"
+  },
+  {
+    "source": "backend/app/reference_data/validation.py",
+    "destination": "services/central-api/app/reference_data/validation.py",
+    "sha256": "72a4dc986afbe31214a2f277a467e5fbb0aa75d771b3e92656a013bd8a0163b8"
+  },
+  {
+    "source": "backend/app/telemetry/__init__.py",
+    "destination": "services/central-api/app/telemetry/__init__.py",
+    "sha256": "50be0185893c8b0e274ac17411844171c75711f12e13d4a7c7a7d5fe670cba62"
+  },
+  {
+    "source": "backend/app/telemetry/audit_completion.py",
+    "destination": "services/central-api/app/telemetry/audit_completion.py",
+    "sha256": "5363b93693ec0e42f81e6f335ed49c0eec8adf544ae119a49a3b33efced17504"
+  },
+  {
+    "source": "backend/app/telemetry/audit_producer.py",
+    "destination": "services/central-api/app/telemetry/audit_producer.py",
+    "sha256": "766cc9b204d628e6bdf2aec91a16fd5bb5cc6154907e175327419493e6cd3a42"
+  },
+  {
+    "source": "backend/app/telemetry/context.py",
+    "destination": "services/central-api/app/telemetry/context.py",
+    "sha256": "e61feaf3efaf67e10b048f87cd403b88ad6780f3b696b679fe592f4f2365d2c5"
+  },
+  {
+    "source": "backend/app/telemetry/diagnostic_completion.py",
+    "destination": "services/central-api/app/telemetry/diagnostic_completion.py",
+    "sha256": "aea9ba1d507da4498193b055cc5899043146d21cb1dff47c089c576318254220"
+  },
+  {
+    "source": "backend/app/telemetry/diagnostic_producer.py",
+    "destination": "services/central-api/app/telemetry/diagnostic_producer.py",
+    "sha256": "35f67328dca03aa556a81cc968a0a5e1f51b5c61d0b1754cb739720119ee4d74"
+  },
+  {
+    "source": "backend/app/telemetry/event-contract.json",
+    "destination": "services/central-api/app/telemetry/event-contract.json",
+    "sha256": "7065d4703487f7478ffbc144421c728dcd883a8c9608339854cc4271f0aa248e"
+  },
+  {
+    "source": "backend/app/telemetry/health_cache_producer.py",
+    "destination": "services/central-api/app/telemetry/health_cache_producer.py",
+    "sha256": "12a1535258d4a1d7098c311cbec917b761933a8bfd2c5b963b6a0735570c1e7e"
+  },
+  {
+    "source": "backend/app/telemetry/health_completion.py",
+    "destination": "services/central-api/app/telemetry/health_completion.py",
+    "sha256": "e6ca73db4de453ee9f115c059b66ac3f8848a224ebf8e172e06a55b49a62076c"
+  },
+  {
+    "source": "backend/app/telemetry/identity.py",
+    "destination": "services/central-api/app/telemetry/identity.py",
+    "sha256": "d5eb85283de46c3c8879da2f676e7efae826688cda6d0b9864198e3dcdf5cd3a"
+  },
+  {
+    "source": "backend/app/telemetry/incident_producer.py",
+    "destination": "services/central-api/app/telemetry/incident_producer.py",
+    "sha256": "17fb4c34fccac23a6bd8b5f723c0fc39695894182e4281973ce129af40d34127"
+  },
+  {
+    "source": "backend/app/telemetry/integrity_producer.py",
+    "destination": "services/central-api/app/telemetry/integrity_producer.py",
+    "sha256": "d9bbdb2af840ec940d09d275924d26fdbd9ff7ad49badc41af499ff37b883180"
+  },
+  {
+    "source": "backend/app/telemetry/inventory_abandonment_producer.py",
+    "destination": "services/central-api/app/telemetry/inventory_abandonment_producer.py",
+    "sha256": "07e8f505349ec6367910c915f4d08e0d1d0b961b9de1c46be2c7b40bd0842687"
+  },
+  {
+    "source": "backend/app/telemetry/inventory_audit_producer.py",
+    "destination": "services/central-api/app/telemetry/inventory_audit_producer.py",
+    "sha256": "6585ad7fcfdf3f5af9d0c132e396f2235d09de2c453f9fa20dd273452093c557"
+  },
+  {
+    "source": "backend/app/telemetry/inventory_direct_stock_producer.py",
+    "destination": "services/central-api/app/telemetry/inventory_direct_stock_producer.py",
+    "sha256": "0e3410ff1700a85c0859f1243c2f70344641ce8dad93c53b8193a5dd4ea0434f"
+  },
+  {
+    "source": "backend/app/telemetry/inventory_flow_identity.py",
+    "destination": "services/central-api/app/telemetry/inventory_flow_identity.py",
+    "sha256": "9644bb0f125e48d92e31b3c839a0239911486db33066f0e64ecc85ef07e7b6bf"
+  },
+  {
+    "source": "backend/app/telemetry/inventory_flow_producer.py",
+    "destination": "services/central-api/app/telemetry/inventory_flow_producer.py",
+    "sha256": "69e81b861f00cecb1c042b2a1042820eea6a626e6989cbb7fa5c3d5dcc3b0cf7"
+  },
+  {
+    "source": "backend/app/telemetry/inventory_flow_router.py",
+    "destination": "services/central-api/app/telemetry/inventory_flow_router.py",
+    "sha256": "90996901155ad0a7e59ac016d531f0f63bca7c1252b4bfd8921c4b9adb6311a6"
+  },
+  {
+    "source": "backend/app/telemetry/inventory_producer.py",
+    "destination": "services/central-api/app/telemetry/inventory_producer.py",
+    "sha256": "4d8116b422efc5550e73385248bf3eb129ef39fe59f5f10fe4bf4c4f18726c4d"
+  },
+  {
+    "source": "backend/app/telemetry/inventory_reconciliation_producer.py",
+    "destination": "services/central-api/app/telemetry/inventory_reconciliation_producer.py",
+    "sha256": "15e91458961e422c8497362af1b21fdad77c7e78b7fa0310e5ed38b5f76fce9f"
+  },
+  {
+    "source": "backend/app/telemetry/inventory_threshold_producer.py",
+    "destination": "services/central-api/app/telemetry/inventory_threshold_producer.py",
+    "sha256": "7bc1a4c325e836fb9b792b3eb7dbd1d5bbf26f19ab33f723fe566a78a01974a8"
+  },
+  {
+    "source": "backend/app/telemetry/inventory_validation_producer.py",
+    "destination": "services/central-api/app/telemetry/inventory_validation_producer.py",
+    "sha256": "920c80e8d11781deb8a50365bf369891f2bea637f4c489ec09fe1fa089929865"
+  },
+  {
+    "source": "backend/app/telemetry/inventory_view_completion.py",
+    "destination": "services/central-api/app/telemetry/inventory_view_completion.py",
+    "sha256": "9815781165e6e0ef89b3140fa62f99de65c43d013f653a4c5c041ab6debe964d"
+  },
+  {
+    "source": "backend/app/telemetry/inventory_view_producer.py",
+    "destination": "services/central-api/app/telemetry/inventory_view_producer.py",
+    "sha256": "922c878aecce4c2f26c90edac530efcfd736ab6a83381bfab0452fc179464175"
+  },
+  {
+    "source": "backend/app/telemetry/management_producer.py",
+    "destination": "services/central-api/app/telemetry/management_producer.py",
+    "sha256": "528d05c830a78fa58fed0d0e9a45d50d3a0fe48857fe4e59749682784d81fe7c"
+  },
+  {
+    "source": "backend/app/telemetry/request_completion.py",
+    "destination": "services/central-api/app/telemetry/request_completion.py",
+    "sha256": "fd6f96eb144054549eae7a219b7df841c6b3b9f764dbf071b1197d9a763d0c01"
+  },
+  {
+    "source": "backend/app/telemetry/request_producer.py",
+    "destination": "services/central-api/app/telemetry/request_producer.py",
+    "sha256": "7482a72580009efae447765e693c2c31ee066175147307fc9860fa65935286bb"
+  },
+  {
+    "source": "backend/app/telemetry/router.py",
+    "destination": "services/central-api/app/telemetry/router.py",
+    "sha256": "23b5ba8e3f640514d0901314cd69549903d3015f9a530bdf5eca0a39001b32b6"
+  },
+  {
+    "source": "backend/app/telemetry/schemas.py",
+    "destination": "services/central-api/app/telemetry/schemas.py",
+    "sha256": "913a7f92f109792bbae3a98a05008fa641063261604bea1e9757fd47411bcdbb"
+  },
+  {
+    "source": "backend/app/telemetry/security_completion.py",
+    "destination": "services/central-api/app/telemetry/security_completion.py",
+    "sha256": "cfa3bd9d78a485ce11305311eceae3a245c19c1aec1a304b880cdf3c4ebb9340"
+  },
+  {
+    "source": "backend/app/telemetry/security_producer.py",
+    "destination": "services/central-api/app/telemetry/security_producer.py",
+    "sha256": "5e488a05024f8e748334888306823d2de6d90e72f7edb62ddb9f05690522684e"
+  },
+  {
+    "source": "backend/app/telemetry/server.py",
+    "destination": "services/central-api/app/telemetry/server.py",
+    "sha256": "ffee186d8ef6b51f125d3d78d626e3911f7444d83e9cbb9b55c31fdc117f2f67"
+  },
+  {
+    "source": "backend/env.example",
+    "destination": "services/central-api/env.example",
+    "sha256": "bb40307dab6116eace2e4d7278c34a1df53c8b6f6b4e6b01eb5cb3cfd280a6ef"
+  },
+  {
+    "source": "backend/pyproject.toml",
+    "destination": "services/central-api/pyproject.toml",
+    "sha256": "26fc6ebac5f925c5b0996d6f0ae7100e34a452a8a5599552f0bd6548e4d8f667"
+  },
+  {
+    "source": "backend/requirements.txt",
+    "destination": "services/central-api/requirements.txt",
+    "sha256": "91269c93ac2e28dfda255b2d450b62bd32299a498d3d604a94ae1480cf6ff438"
+  },
+  {
+    "source": "backend/tests/benchmark_caching.py",
+    "destination": "services/central-api/tests/benchmark_caching.py",
+    "sha256": "60869404ec251bdb707fb0217d2df1029b0c0a33cebc643e99a61354586773a7"
+  },
+  {
+    "source": "backend/tests/compliance_fixtures.py",
+    "destination": "services/central-api/tests/compliance_fixtures.py",
+    "sha256": "676cc00f638996a186f90ebeefd718bf7869fccf9f3e995e2896de0fce2f137b"
+  },
+  {
+    "source": "backend/tests/reference_fixtures.py",
+    "destination": "services/central-api/tests/reference_fixtures.py",
+    "sha256": "54fc065f8a3ddabd1611ede7b6f7eb6560858b1331b722fffa27c54781c124f7"
+  },
+  {
+    "source": "backend/tests/test_audit_serialization.py",
+    "destination": "services/central-api/tests/test_audit_serialization.py",
+    "sha256": "9e60fd09d6ca48df483cff6d883191adbe75314098c139df9ecd0cb1103c14dc"
+  },
+  {
+    "source": "backend/tests/test_auth.py",
+    "destination": "services/central-api/tests/test_auth.py",
+    "sha256": "80dd4356b277d17a5629ca287e34b85885c1ca2754197c854e353e00ac9214c4"
+  },
+  {
+    "source": "backend/tests/test_caching.py",
+    "destination": "services/central-api/tests/test_caching.py",
+    "sha256": "514e95e13c12146ed7db58934ea7c7151d4d9d0c566a3bc28dd71fc5e44ca820"
+  },
+  {
+    "source": "backend/tests/test_catalogs.py",
+    "destination": "services/central-api/tests/test_catalogs.py",
+    "sha256": "e907d381484882cb22a3c1def8c803f166918a1fefbf77cd7690750b2b7e08ad"
+  },
+  {
+    "source": "backend/tests/test_compliance_fixtures.py",
+    "destination": "services/central-api/tests/test_compliance_fixtures.py",
+    "sha256": "885ee63d192fa211b59335025fdc2f9a54340a5ee7ac1acc82a5bba3a7f3f97b"
+  },
+  {
+    "source": "backend/tests/test_http_authorization.py",
+    "destination": "services/central-api/tests/test_http_authorization.py",
+    "sha256": "45f089352091a6827653f77cf450a79a30a12b322691b801db621635c8e0490d"
+  },
+  {
+    "source": "backend/tests/test_incident_workflows.py",
+    "destination": "services/central-api/tests/test_incident_workflows.py",
+    "sha256": "04b8e5cc0699b6f76747fbaf399ccb80b84989c42eab27a2736870ab056e9c7b"
+  },
+  {
+    "source": "backend/tests/test_input_schema_policy.py",
+    "destination": "services/central-api/tests/test_input_schema_policy.py",
+    "sha256": "2b6b772930f890afed7055df310dd3482806710a9b81d166d49b946e228b33cb"
+  },
+  {
+    "source": "backend/tests/test_inventory.py",
+    "destination": "services/central-api/tests/test_inventory.py",
+    "sha256": "047c86bd02ddbafe2e0ce98eb066b5f1348459c51263ce7797e77f4aff77d65a"
+  },
+  {
+    "source": "backend/tests/test_inventory_audit_policy.py",
+    "destination": "services/central-api/tests/test_inventory_audit_policy.py",
+    "sha256": "e5fc26367d084bdbae3a69b09e3ae3c0ae830c1b8ad83f4e65e28833503d2de6"
+  },
+  {
+    "source": "backend/tests/test_inventory_demo.py",
+    "destination": "services/central-api/tests/test_inventory_demo.py",
+    "sha256": "e29bb1aad35181cf8f045cdddafbc70d7c06c7019e8519d7a7d7ddf40880fdca"
+  },
+  {
+    "source": "backend/tests/test_management_openapi.py",
+    "destination": "services/central-api/tests/test_management_openapi.py",
+    "sha256": "ca4703f0b393c22e334daf9ff8806d92843b769359fd904380ed7cb21760fcc3"
+  },
+  {
+    "source": "backend/tests/test_response_contracts.py",
+    "destination": "services/central-api/tests/test_response_contracts.py",
+    "sha256": "9f88852ee1ddc771611f1e1c33770e596130300b9c67f6221765be5076e9e535"
+  },
+  {
+    "source": "backend/tests/test_status.py",
+    "destination": "services/central-api/tests/test_status.py",
+    "sha256": "683f0ebfdbe43f64b42664b88fa64b1610165dd4f030f184070b925abd77d749"
+  },
+  {
+    "source": "backend/tests/test_telemetry.py",
+    "destination": "services/central-api/tests/test_telemetry.py",
+    "sha256": "6debe0caf150ae63021ab2a3c630e59291e23633e12d69e639e57ee0adc5776a"
+  },
+  {
+    "source": "backend/tests/test_telemetry_audit.py",
+    "destination": "services/central-api/tests/test_telemetry_audit.py",
+    "sha256": "3a3388d7a1e89cedcfaa7c10a0679fb888aefa0d9ab4d9a66225a026162f6662"
+  },
+  {
+    "source": "backend/tests/test_telemetry_catalog_request.py",
+    "destination": "services/central-api/tests/test_telemetry_catalog_request.py",
+    "sha256": "f67c5515664699eb2b5e179ff933f0125c179410caf977c309f19befc79072a2"
+  },
+  {
+    "source": "backend/tests/test_telemetry_context.py",
+    "destination": "services/central-api/tests/test_telemetry_context.py",
+    "sha256": "331caa242c7f1e5f81a6a285822d90c60c5d12827703c8784f37613582dfda35"
+  },
+  {
+    "source": "backend/tests/test_telemetry_diagnostics.py",
+    "destination": "services/central-api/tests/test_telemetry_diagnostics.py",
+    "sha256": "39daf6beb5143b5b45bdb4d1bc2bd96835efeeac15925ee5a6701f244102aeb1"
+  },
+  {
+    "source": "backend/tests/test_telemetry_frontend_diagnostics.py",
+    "destination": "services/central-api/tests/test_telemetry_frontend_diagnostics.py",
+    "sha256": "3f065c8d0a8567b503d314f2cb09103cd584f6f17afa16e058828395d6ec08a9"
+  },
+  {
+    "source": "backend/tests/test_telemetry_general_request.py",
+    "destination": "services/central-api/tests/test_telemetry_general_request.py",
+    "sha256": "03f9d8db127ed03dca657b13da5fafe36207354d97cf6de2acd2fa2546febd35"
+  },
+  {
+    "source": "backend/tests/test_telemetry_health_cache.py",
+    "destination": "services/central-api/tests/test_telemetry_health_cache.py",
+    "sha256": "ca2171c48670ab38e1b132a043d7a9309e5530d8e18c1f3cbd9e852b21fc59db"
+  },
+  {
+    "source": "backend/tests/test_telemetry_identity.py",
+    "destination": "services/central-api/tests/test_telemetry_identity.py",
+    "sha256": "2a811279d4106f51f3e362010d2d219bc77fdb1c4f3109f6318e4cf30bed7d26"
+  },
+  {
+    "source": "backend/tests/test_telemetry_incident_producer.py",
+    "destination": "services/central-api/tests/test_telemetry_incident_producer.py",
+    "sha256": "c6ac510ea83ff8348649aff0c2364f83890301499762e573b073c536ddf5d2d9"
+  },
+  {
+    "source": "backend/tests/test_telemetry_integrity.py",
+    "destination": "services/central-api/tests/test_telemetry_integrity.py",
+    "sha256": "db2f69736bd6c343c05834550420be30348632ab8339bd88146e4cfa55ce5629"
+  },
+  {
+    "source": "backend/tests/test_telemetry_inventory.py",
+    "destination": "services/central-api/tests/test_telemetry_inventory.py",
+    "sha256": "014fe027551f53cdbe3481b0d88d2107f7f96e6d725378722480c08b55ed9a99"
+  },
+  {
+    "source": "backend/tests/test_telemetry_inventory_abandonment.py",
+    "destination": "services/central-api/tests/test_telemetry_inventory_abandonment.py",
+    "sha256": "74a948d1562c658e8ea88583fc3a8f74d7a20d1555611f5c8852dd5a4e39526f"
+  },
+  {
+    "source": "backend/tests/test_telemetry_inventory_audit.py",
+    "destination": "services/central-api/tests/test_telemetry_inventory_audit.py",
+    "sha256": "70b824fff023218812df79382bcb9f40aa84a7a3511baabc40800c5ed4927357"
+  },
+  {
+    "source": "backend/tests/test_telemetry_inventory_direct_stock.py",
+    "destination": "services/central-api/tests/test_telemetry_inventory_direct_stock.py",
+    "sha256": "7c4f78a9f1186df572180711c263ad0526baf57e06d86df385b916caa9f253f3"
+  },
+  {
+    "source": "backend/tests/test_telemetry_inventory_flow.py",
+    "destination": "services/central-api/tests/test_telemetry_inventory_flow.py",
+    "sha256": "6c2d726b2316e16cd2090ce33786342435e4db5eec3e7c4a49dd9780173cb24e"
+  },
+  {
+    "source": "backend/tests/test_telemetry_inventory_reconciliation.py",
+    "destination": "services/central-api/tests/test_telemetry_inventory_reconciliation.py",
+    "sha256": "4df5f2f90978c4bd5aa0c4d00cc29fca78c7e8823c4693245a71fe8b7573bb72"
+  },
+  {
+    "source": "backend/tests/test_telemetry_inventory_thresholds.py",
+    "destination": "services/central-api/tests/test_telemetry_inventory_thresholds.py",
+    "sha256": "101907e83bbaa205468b6aa4c1411e76dd61dc205d522a9fb7ee5863ed50eb31"
+  },
+  {
+    "source": "backend/tests/test_telemetry_inventory_validation.py",
+    "destination": "services/central-api/tests/test_telemetry_inventory_validation.py",
+    "sha256": "fdb98bca47a7d76969c66be1af8398f1414c49e73fbadd981a0caae3dabd80e0"
+  },
+  {
+    "source": "backend/tests/test_telemetry_inventory_view.py",
+    "destination": "services/central-api/tests/test_telemetry_inventory_view.py",
+    "sha256": "f49c46e39e2be2fb4cbdda8f9258fa48b6840e1d7e8f7eb3a5b9bf01f44a90c3"
+  },
+  {
+    "source": "backend/tests/test_telemetry_management.py",
+    "destination": "services/central-api/tests/test_telemetry_management.py",
+    "sha256": "bfbeaee58c1811d0c04c4a00a067d9588fa957c04a6ffa20e4c89ea6627321a9"
+  },
+  {
+    "source": "backend/tests/test_telemetry_request.py",
+    "destination": "services/central-api/tests/test_telemetry_request.py",
+    "sha256": "69b7d6f3acb7af2277df130ea46c45b6c5049d299ebfc920fd9e197c4b247690"
+  },
+  {
+    "source": "backend/tests/test_telemetry_security.py",
+    "destination": "services/central-api/tests/test_telemetry_security.py",
+    "sha256": "c0f3ce167e2fde692c5eae766a9d58a1ec95c7b444c96e44d0a7f26554a6c078"
+  },
+  {
+    "source": "backend/tests/test_telemetry_server.py",
+    "destination": "services/central-api/tests/test_telemetry_server.py",
+    "sha256": "360013ffd209141d84a9a98ceae6f035881a7c8cc9d7a5872e60a4d7ae678714"
+  },
+  {
+    "source": "backend/tests/test_telemetry_shared.py",
+    "destination": "services/central-api/tests/test_telemetry_shared.py",
+    "sha256": "5479895e695fc63f3f102f84e9f52ff5345541d54b987eca842010fc2fdcb2d1"
+  },
+  {
+    "source": "backend/tests/validate_caching_workers.py",
+    "destination": "services/central-api/tests/validate_caching_workers.py",
+    "sha256": "4a27de2f9e35b0508d75aa4496cab23fac45d6e7b1b1a55da454ce714786fb93"
+  },
+  {
+    "source": "backend/uv.lock",
+    "destination": "services/central-api/uv.lock",
+    "sha256": "2b2e3168decb7895f497fd8911fccde787302611afc8e85fd835512d4c962cb5"
+  },
+  {
+    "source": "frontend/.dockerignore",
+    "destination": "uis/website/.dockerignore",
+    "sha256": "9b24f415729c6b876d2ecae98ade582857f9c66389c6b4e00968fc45ee12f524"
+  },
+  {
+    "source": "frontend/Dockerfile",
+    "destination": "uis/website/Dockerfile",
+    "sha256": "df7524ea6a71ac16b2d94f724ea84f9351f4d38e9687a2f077009c1756f7e5ee"
+  },
+  {
+    "source": "frontend/README.es.md",
+    "destination": "uis/website/README.es.md",
+    "sha256": "bab78a53f596361ae2460abc89f48e2c15885f546102a16650da7712ba1d71bc"
+  },
+  {
+    "source": "frontend/README.md",
+    "destination": "uis/website/README.md",
+    "sha256": "24438aaf38fdc29d48bccea415f4dbc4abfdd23939717f6fde8f5f503c71c0cb"
+  },
+  {
+    "source": "frontend/app/api/incident-history/route.js",
+    "destination": "uis/website/app/api/incident-history/route.js",
+    "sha256": "6fb717b2b7d246d53ddcf28820e187286197319d959362c0c339ed3ba03b7684"
+  },
+  {
+    "source": "frontend/app/assets/imgs/AdobeStock_2207054294.jpeg",
+    "destination": "uis/website/app/assets/imgs/AdobeStock_2207054294.jpeg",
+    "sha256": "11a01ab194dc8f77ed105c184128838252ed1e4d4017ce19ad65df56a1ed2b67"
+  },
+  {
+    "source": "frontend/app/icon.svg",
+    "destination": "uis/website/app/icon.svg",
+    "sha256": "1399ac9ba7a212fdd3c1cb8108d1ce0736cf7d2caa0ca9d1b8ab10bc54c11883"
+  },
+  {
+    "source": "frontend/app/internal/incident-history/chronology.mjs",
+    "destination": "uis/website/app/internal/incident-history/chronology.mjs",
+    "sha256": "2b1d7fd7746e7676a9626a19ca5c114fd6dc415a36678c1b1cff0fa8d668fa6b"
+  },
+  {
+    "source": "frontend/app/internal/incident-history/event-details.js",
+    "destination": "uis/website/app/internal/incident-history/event-details.js",
+    "sha256": "6f1c4aade6f0576cf1e61d8a677c17809606efe19eef4ef41adf75463cd0e779"
+  },
+  {
+    "source": "frontend/app/internal/incident-history/lazy-error-boundary.js",
+    "destination": "uis/website/app/internal/incident-history/lazy-error-boundary.js",
+    "sha256": "302d2b9e605e456678da00b67052592eeeed8e551e97398ab9d63e62c8abd1ad"
+  },
+  {
+    "source": "frontend/app/internal/incident-history/page.js",
+    "destination": "uis/website/app/internal/incident-history/page.js",
+    "sha256": "12a0b3c1098bd48c81ba03d2543cf0842a26db0a87207e1127c9e1ca45b73d23"
+  },
+  {
+    "source": "frontend/app/internal/incident-history/timeline.js",
+    "destination": "uis/website/app/internal/incident-history/timeline.js",
+    "sha256": "4d9827413a306a5dae92d8bfb17e4ff4c2fdf3d70c1dd9f00a1f5aeeab9ccee5"
+  },
+  {
+    "source": "frontend/app/internal/incident-history/workspace.js",
+    "destination": "uis/website/app/internal/incident-history/workspace.js",
+    "sha256": "d75710c878ecfcaf76459597f2afcf767fe0c7cddb27369ba971df666d40764d"
+  },
+  {
+    "source": "frontend/app/layout.js",
+    "destination": "uis/website/app/layout.js",
+    "sha256": "78bb36162d97a1a5de8e0f5dea4b0e1a8e1947cda983763ea1fcc4a77369eb38"
+  },
+  {
+    "source": "frontend/app/page.js",
+    "destination": "uis/website/app/page.js",
+    "sha256": "74d4415a1e5f0a9b801f175f01dedc15dc1b30004f04231aa08657834caac654"
+  },
+  {
+    "source": "frontend/app/page.module.css",
+    "destination": "uis/website/app/page.module.css",
+    "sha256": "cdb3086f43641d7e38ab099d2564a9742795ce481b9caa88f39730e56820c941"
+  },
+  {
+    "source": "frontend/app/section-heading.js",
+    "destination": "uis/website/app/section-heading.js",
+    "sha256": "664716e87b5976760f0121cc8d2538dce5e377978571f8bababfc9ce5f1b90dd"
+  },
+  {
+    "source": "frontend/next.config.mjs",
+    "destination": "uis/website/next.config.mjs",
+    "sha256": "9eb5e32787c151084614c59d1f512dfdf715338c44c65375a7a9bcf2e2c0ef81"
+  },
+  {
+    "source": "frontend/package.json",
+    "destination": "uis/website/package.json",
+    "sha256": "6876d8c9addf08d59e3c687e51a354d965354a49086ef525335e1da7f02b3581"
+  },
+  {
+    "source": "frontend/pnpm-lock.yaml",
+    "destination": "uis/website/pnpm-lock.yaml",
+    "sha256": "ff653458fa4e734bf0ec08d08be3070315bab521a13938cb85ab6cfa352ca56a"
+  }
+]

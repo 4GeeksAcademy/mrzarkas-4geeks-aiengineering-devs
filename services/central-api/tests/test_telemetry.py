@@ -69,9 +69,11 @@ def test_body_size_checked_even_without_content_length(telemetry):
 
 
 def test_packaged_schema_matches_single_source():
-    source = Path(__file__).resolve().parents[2] / 'docs/telemetry/event-schemas.json'
-    # Container test image does not copy monorepo docs; assert parity on the host in delivery.
-    if source.exists(): assert CONTRACT == json.loads(source.read_text())
+    source = next((parent / 'docs/telemetry/event-schemas.json'
+                   for parent in Path(__file__).resolve().parents
+                   if (parent / 'docs/telemetry/event-schemas.json').is_file()), None)
+    # Standalone images omit monorepo docs; delivery mounts them for explicit parity.
+    if source is not None: assert CONTRACT == json.loads(source.read_text())
     assert len(EVENT_MODELS) == 39
     with pytest.raises(ValidationError):
         TelemetryBatch.model_validate({'events': []})

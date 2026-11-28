@@ -1,0 +1,8 @@
+{
+  "command": "/private/tmp/healthcore-inventory-py312/bin/python /private/tmp/architecture_validation.py services/central-api",
+  "exit_code": 0,
+  "summary": "739 passed in 7.91s",
+  "failed": 0,
+  "skipped": 0,
+  "scope": "complete suite, fresh isolated synthetic PostgreSQL databases; NullPool test adapter only"
+}

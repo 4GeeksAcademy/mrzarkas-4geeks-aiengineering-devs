@@ -1,0 +1,2667 @@
+[
+  {
+    "file": ".agents/skills/validate-delivery/SKILL.md",
+    "line": 40,
+    "category": "protected-review"
+  },
+  {
+    "file": "AGENTS.md",
+    "line": 83,
+    "category": "protected-review"
+  },
+  {
+    "file": "AGENTS.md",
+    "line": 84,
+    "category": "protected-review"
+  },
+  {
+    "file": "AGENTS.md",
+    "line": 86,
+    "category": "protected-review"
+  },
+  {
+    "file": "AGENTS.md",
+    "line": 91,
+    "category": "protected-review"
+  },
+  {
+    "file": "AUDIT.md",
+    "line": 4,
+    "category": "documentary-review"
+  },
+  {
+    "file": "AUDIT.md",
+    "line": 5,
+    "category": "documentary-review"
+  },
+  {
+    "file": "AUDIT.md",
+    "line": 6,
+    "category": "documentary-review"
+  },
+  {
+    "file": "AUDIT.md",
+    "line": 109,
+    "category": "documentary-review"
+  },
+  {
+    "file": "README.es.md",
+    "line": 316,
+    "category": "documentary-review"
+  },
+  {
+    "file": "README.es.md",
+    "line": 317,
+    "category": "documentary-review"
+  },
+  {
+    "file": "README.es.md",
+    "line": 323,
+    "category": "documentary-review"
+  },
+  {
+    "file": "README.md",
+    "line": 316,
+    "category": "documentary-review"
+  },
+  {
+    "file": "README.md",
+    "line": 317,
+    "category": "documentary-review"
+  },
+  {
+    "file": "README.md",
+    "line": 323,
+    "category": "documentary-review"
+  },
+  {
+    "file": "REPORT.md",
+    "line": 3,
+    "category": "documentary-review"
+  },
+  {
+    "file": "audit/README.md",
+    "line": 6,
+    "category": "documentary-review"
+  },
+  {
+    "file": "audit/steps/01-lcp-priority/README.md",
+    "line": 5,
+    "category": "documentary-review"
+  },
+  {
+    "file": "backend/README.es.md",
+    "line": 84,
+    "category": "documentary-review"
+  },
+  {
+    "file": "backend/README.es.md",
+    "line": 264,
+    "category": "documentary-review"
+  },
+  {
+    "file": "backend/README.md",
+    "line": 97,
+    "category": "documentary-review"
+  },
+  {
+    "file": "backend/README.md",
+    "line": 278,
+    "category": "documentary-review"
+  },
+  {
+    "file": "backend/app/inventory/README.es.md",
+    "line": 3,
+    "category": "documentary-review"
+  },
+  {
+    "file": "backend/app/inventory/README.es.md",
+    "line": 5,
+    "category": "documentary-review"
+  },
+  {
+    "file": "backend/app/inventory/README.es.md",
+    "line": 113,
+    "category": "documentary-review"
+  },
+  {
+    "file": "backend/app/inventory/README.md",
+    "line": 3,
+    "category": "documentary-review"
+  },
+  {
+    "file": "backend/app/inventory/README.md",
+    "line": 5,
+    "category": "documentary-review"
+  },
+  {
+    "file": "backend/app/inventory/README.md",
+    "line": 110,
+    "category": "documentary-review"
+  },
+  {
+    "file": "backend/env.example",
+    "line": 1,
+    "category": "operational-review"
+  },
+  {
+    "file": "docker-compose.operational-incidents.yml",
+    "line": 5,
+    "category": "operational-review"
+  },
+  {
+    "file": "docker-compose.operational-incidents.yml",
+    "line": 22,
+    "category": "operational-review"
+  },
+  {
+    "file": "docker-compose.operational-incidents.yml",
+    "line": 25,
+    "category": "operational-review"
+  },
+  {
+    "file": "docker-compose.operational-incidents.yml",
+    "line": 41,
+    "category": "operational-review"
+  },
+  {
+    "file": "docker-compose.operational-incidents.yml",
+    "line": 44,
+    "category": "operational-review"
+  },
+  {
+    "file": "docker-compose.operational-incidents.yml",
+    "line": 65,
+    "category": "operational-review"
+  },
+  {
+    "file": "docker-compose.operational-incidents.yml",
+    "line": 68,
+    "category": "operational-review"
+  },
+  {
+    "file": "docker-compose.yml",
+    "line": 19,
+    "category": "operational-review"
+  },
+  {
+    "file": "docker-compose.yml",
+    "line": 38,
+    "category": "operational-review"
+  },
+  {
+    "file": "docker-compose.yml",
+    "line": 82,
+    "category": "operational-review"
+  },
+  {
+    "file": "docker-compose.yml",
+    "line": 119,
+    "category": "operational-review"
+  },
+  {
+    "file": "docs/CACHING_DELIVERY.md",
+    "line": 5,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/CACHING_DELIVERY.md",
+    "line": 13,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/CACHING_DEMO.md",
+    "line": 65,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/CACHING_DEMO.md",
+    "line": 69,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/CACHING_DEMO.md",
+    "line": 71,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/CACHING_REPORT.md",
+    "line": 7,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/CACHING_REPORT.md",
+    "line": 30,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/CACHING_REPORT.md",
+    "line": 31,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/CACHING_REPORT.md",
+    "line": 48,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/CACHING_REPORT.md",
+    "line": 130,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/CACHING_REPORT.md",
+    "line": 149,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 8,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 14,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 20,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 26,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 32,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 38,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 44,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 50,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 56,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 62,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 68,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 74,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 80,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 86,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 92,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 98,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 104,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 110,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 116,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 122,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 128,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 134,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 140,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 146,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 152,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 158,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 164,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 170,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-after.json",
+    "line": 183,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 8,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 14,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 20,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 26,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 32,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 38,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 44,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 50,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 56,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 62,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 68,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 74,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 80,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 86,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 92,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 98,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 104,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 110,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 116,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 122,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 128,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 134,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 140,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 146,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 152,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 158,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 164,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 170,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/caching-baseline.json",
+    "line": 183,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/serialization-audit.md",
+    "line": 11,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/serialization-audit.md",
+    "line": 26,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/serialization-audit.md",
+    "line": 27,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/serialization-audit.md",
+    "line": 29,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/serialization-audit.md",
+    "line": 33,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/serialization-audit.md",
+    "line": 34,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/serialization-audit.md",
+    "line": 42,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/serialization-audit.md",
+    "line": 43,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/serialization-audit.md",
+    "line": 44,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/serialization-audit.md",
+    "line": 47,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/serialization-audit.md",
+    "line": 57,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/serialization-audit.md",
+    "line": 61,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/serialization-audit.md",
+    "line": 65,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/serialization-audit.md",
+    "line": 68,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/serialization-audit.md",
+    "line": 69,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/serialization-audit.md",
+    "line": 81,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/serialization-audit.md",
+    "line": 97,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/serialization-audit.md",
+    "line": 106,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/serialization-audit.md",
+    "line": 123,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/serialization-audit.md",
+    "line": 205,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/serialization-audit.md",
+    "line": 274,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/api-request-producer.md",
+    "line": 22,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/api-request-producer.md",
+    "line": 23,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/api-request-producer.md",
+    "line": 26,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/api-request-producer.md",
+    "line": 27,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/api-request-producer.md",
+    "line": 28,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/api-request-producer.md",
+    "line": 49,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/catalog-request-completion-producer.md",
+    "line": 37,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/deferred-domain-scope.md",
+    "line": 9,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/deferred-domain-scope.md",
+    "line": 11,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/delivery-status.md",
+    "line": 5,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/delivery-status.md",
+    "line": 27,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/delivery-status.md",
+    "line": 29,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/delivery-status.md",
+    "line": 66,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/delivery-status.md",
+    "line": 67,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/delivery-status.md",
+    "line": 101,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/delivery-status.md",
+    "line": 120,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/diagnostic-producers.md",
+    "line": 33,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/diagnostic-producers.md",
+    "line": 34,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/diagnostic-producers.md",
+    "line": 37,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/diagnostic-producers.md",
+    "line": 38,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/diagnostic-producers.md",
+    "line": 39,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/diagnostic-producers.md",
+    "line": 40,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/frontend-diagnostics.md",
+    "line": 7,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/frontend-diagnostics.md",
+    "line": 27,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/frontend-diagnostics.md",
+    "line": 61,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/general-request-completion-producer.md",
+    "line": 35,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/general-technical-scope.md",
+    "line": 25,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/general-technical-scope.md",
+    "line": 29,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/general-technical-scope.md",
+    "line": 38,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/health-cache-producers.md",
+    "line": 24,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/health-cache-producers.md",
+    "line": 27,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/health-cache-producers.md",
+    "line": 28,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/health-cache-producers.md",
+    "line": 29,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/health-cache-producers.md",
+    "line": 30,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/health-cache-producers.md",
+    "line": 33,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/health-cache-producers.md",
+    "line": 46,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/integrity-producer.md",
+    "line": 7,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/integrity-producer.md",
+    "line": 11,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/integrity-producer.md",
+    "line": 25,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/integrity-producer.md",
+    "line": 26,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/integrity-producer.md",
+    "line": 27,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/integrity-producer.md",
+    "line": 28,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/inventory-audit-and-close.md",
+    "line": 5,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/inventory-audit-and-close.md",
+    "line": 15,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/inventory-audit-and-close.md",
+    "line": 27,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/inventory-audit-and-close.md",
+    "line": 28,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/inventory-direct-stock-producer.md",
+    "line": 20,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/inventory-direct-stock-producer.md",
+    "line": 38,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/inventory-producers.md",
+    "line": 12,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/inventory-producers.md",
+    "line": 85,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/inventory-producers.md",
+    "line": 86,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/inventory-producers.md",
+    "line": 87,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/inventory-producers.md",
+    "line": 132,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/inventory-threshold-producers.md",
+    "line": 119,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/inventory-ui-flow-producers.md",
+    "line": 33,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/inventory-ui-flow-producers.md",
+    "line": 74,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/inventory-ui-flow-producers.md",
+    "line": 126,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/inventory-validation-producer.md",
+    "line": 30,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/inventory-validation-producer.md",
+    "line": 57,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/inventory-validation-producer.md",
+    "line": 90,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/inventory-view-producer.md",
+    "line": 50,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/inventory-view-producer.md",
+    "line": 82,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/local-activation-validation.md",
+    "line": 3,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/local-activation-validation.md",
+    "line": 37,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/management-producers.md",
+    "line": 33,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/management-producers.md",
+    "line": 34,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/management-producers.md",
+    "line": 37,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/management-producers.md",
+    "line": 38,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/management-producers.md",
+    "line": 39,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/management-producers.md",
+    "line": 56,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/plan.md",
+    "line": 3,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/plan.md",
+    "line": 16,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/plan.md",
+    "line": 22,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/plan.md",
+    "line": 46,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/plan.md",
+    "line": 48,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/plan.md",
+    "line": 53,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/plan.md",
+    "line": 56,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/plan.md",
+    "line": 57,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/plan.md",
+    "line": 58,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/plan.md",
+    "line": 60,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/plan.md",
+    "line": 124,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/plan.md",
+    "line": 191,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/plan.md",
+    "line": 192,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/plan.md",
+    "line": 193,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/plan.md",
+    "line": 194,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/plan.md",
+    "line": 195,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/plan.md",
+    "line": 214,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/plan.md",
+    "line": 215,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/plan.md",
+    "line": 219,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/plan.md",
+    "line": 220,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/plan.md",
+    "line": 221,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/plan.md",
+    "line": 333,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/plan.md",
+    "line": 361,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/plan.md",
+    "line": 366,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/remaining-producers.md",
+    "line": 5,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/remaining-producers.md",
+    "line": 29,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/remaining-producers.md",
+    "line": 85,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/remaining-producers.md",
+    "line": 86,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/remaining-producers.md",
+    "line": 87,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/remaining-producers.md",
+    "line": 90,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/remaining-producers.md",
+    "line": 91,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/remaining-producers.md",
+    "line": 92,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/remaining-producers.md",
+    "line": 128,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/remaining-producers.md",
+    "line": 156,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/remaining-producers.md",
+    "line": 161,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/security-producers.md",
+    "line": 27,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/security-producers.md",
+    "line": 28,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/security-producers.md",
+    "line": 31,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/security-producers.md",
+    "line": 32,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/security-producers.md",
+    "line": 33,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/security-producers.md",
+    "line": 34,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/security-producers.md",
+    "line": 35,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/security-producers.md",
+    "line": 36,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/security-producers.md",
+    "line": 52,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/server-producers.md",
+    "line": 9,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/server-producers.md",
+    "line": 35,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/server-producers.md",
+    "line": 36,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/spec.md",
+    "line": 3,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/spec.md",
+    "line": 19,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/spec.md",
+    "line": 25,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/spec.md",
+    "line": 53,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/spec.md",
+    "line": 55,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/spec.md",
+    "line": 463,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/spec.md",
+    "line": 464,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/spec.md",
+    "line": 465,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/spec.md",
+    "line": 466,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/spec.md",
+    "line": 467,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/spec.md",
+    "line": 468,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/spec.md",
+    "line": 469,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/spec.md",
+    "line": 470,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/spec.md",
+    "line": 471,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/spec.md",
+    "line": 472,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/spec.md",
+    "line": 473,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/spec.md",
+    "line": 477,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/spec.md",
+    "line": 478,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/spec.md",
+    "line": 479,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/spec.md",
+    "line": 480,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/spec.md",
+    "line": 481,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/spec.md",
+    "line": 482,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/spec.md",
+    "line": 604,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/spec.md",
+    "line": 632,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/spec.md",
+    "line": 637,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/tasks.md",
+    "line": 5,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/tasks.md",
+    "line": 19,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/tasks.md",
+    "line": 36,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/tasks.md",
+    "line": 42,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/tasks.md",
+    "line": 134,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/tasks.md",
+    "line": 147,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/tasks.md",
+    "line": 160,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/tasks.md",
+    "line": 173,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/tasks.md",
+    "line": 186,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/tasks.md",
+    "line": 443,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/tasks.md",
+    "line": 465,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/tasks.md",
+    "line": 504,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/tasks.md",
+    "line": 514,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/tasks.md",
+    "line": 619,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/tasks.md",
+    "line": 647,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/specs/telemetry-event-capture/tasks.md",
+    "line": 652,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/plan.md",
+    "line": 11,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/plan.md",
+    "line": 13,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/plan.md",
+    "line": 19,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/plan.md",
+    "line": 20,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/plan.md",
+    "line": 21,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/plan.md",
+    "line": 22,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/plan.md",
+    "line": 23,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/plan.md",
+    "line": 30,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/specs.md",
+    "line": 9,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/specs.md",
+    "line": 11,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/specs.md",
+    "line": 17,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/specs.md",
+    "line": 18,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/specs.md",
+    "line": 19,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/specs.md",
+    "line": 20,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/specs.md",
+    "line": 21,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/specs.md",
+    "line": 28,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/specs.md",
+    "line": 133,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/specs.md",
+    "line": 141,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/specs.md",
+    "line": 149,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/specs.md",
+    "line": 157,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/specs.md",
+    "line": 165,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/specs.md",
+    "line": 173,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/specs.md",
+    "line": 181,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/specs.md",
+    "line": 189,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/specs.md",
+    "line": 197,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/specs.md",
+    "line": 205,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/specs.md",
+    "line": 213,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/specs.md",
+    "line": 245,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/specs.md",
+    "line": 253,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/specs.md",
+    "line": 261,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/specs.md",
+    "line": 269,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/specs.md",
+    "line": 277,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/specs.md",
+    "line": 285,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/tasks.md",
+    "line": 9,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/telemetry-plan.md",
+    "line": 3,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/telemetry-plan.md",
+    "line": 38,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/telemetry-plan.md",
+    "line": 40,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/telemetry-plan.md",
+    "line": 46,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/telemetry-plan.md",
+    "line": 47,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/telemetry-plan.md",
+    "line": 48,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/telemetry-plan.md",
+    "line": 49,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/telemetry-plan.md",
+    "line": 50,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/telemetry-plan.md",
+    "line": 57,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/telemetry-plan.md",
+    "line": 203,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/telemetry-plan.md",
+    "line": 213,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/telemetry-plan.md",
+    "line": 223,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/telemetry-plan.md",
+    "line": 233,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/telemetry-plan.md",
+    "line": 243,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/telemetry-plan.md",
+    "line": 253,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/telemetry-plan.md",
+    "line": 263,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/telemetry-plan.md",
+    "line": 273,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/telemetry-plan.md",
+    "line": 283,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/telemetry-plan.md",
+    "line": 293,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/telemetry-plan.md",
+    "line": 303,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/telemetry-plan.md",
+    "line": 343,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/telemetry-plan.md",
+    "line": 353,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/telemetry-plan.md",
+    "line": 363,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/telemetry-plan.md",
+    "line": 373,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/telemetry-plan.md",
+    "line": 383,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/telemetry-plan.md",
+    "line": 393,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/telemetry-plan.md",
+    "line": 568,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/traceability-matrix.md",
+    "line": 7,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/traceability-matrix.md",
+    "line": 23,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/traceability-matrix.md",
+    "line": 24,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/traceability-matrix.md",
+    "line": 25,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/traceability-matrix.md",
+    "line": 26,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/traceability-matrix.md",
+    "line": 27,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/traceability-matrix.md",
+    "line": 28,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/traceability-matrix.md",
+    "line": 29,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/traceability-matrix.md",
+    "line": 30,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/traceability-matrix.md",
+    "line": 31,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/traceability-matrix.md",
+    "line": 32,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/traceability-matrix.md",
+    "line": 33,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/traceability-matrix.md",
+    "line": 37,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/traceability-matrix.md",
+    "line": 38,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/traceability-matrix.md",
+    "line": 39,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/traceability-matrix.md",
+    "line": 40,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/traceability-matrix.md",
+    "line": 41,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/traceability-matrix.md",
+    "line": 42,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/validation-report.md",
+    "line": 9,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/validation-report.md",
+    "line": 19,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/validation-report.md",
+    "line": 40,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/validation-report.md",
+    "line": 53,
+    "category": "documentary-review"
+  },
+  {
+    "file": "docs/telemetry/validation-report.md",
+    "line": 71,
+    "category": "documentary-review"
+  },
+  {
+    "file": "memory-bank/current-state.md",
+    "line": 16,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/current-state.md",
+    "line": 35,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/OperationalIncident/OperationalIncident-migrations-seeds.md",
+    "line": 8,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/OperationalIncident/OperationalIncident-status.md",
+    "line": 160,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/OperationalIncident/OperationalIncident-status.md",
+    "line": 161,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/OperationalIncident/OperationalIncident-status.md",
+    "line": 175,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/OperationalIncident/OperationalIncident-status.md",
+    "line": 187,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/OperationalIncident/puesta-en-marcha-desarrollo.md",
+    "line": 19,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/plan.md",
+    "line": 3,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/plan.md",
+    "line": 22,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/plan.md",
+    "line": 40,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/plan.md",
+    "line": 58,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/plan.md",
+    "line": 67,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 13,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 14,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 18,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 26,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 27,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 28,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 29,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 30,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 31,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 32,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 33,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 34,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 35,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 36,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 37,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 38,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 39,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 40,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 41,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 42,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 43,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 44,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 45,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 46,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 47,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 48,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 49,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 50,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 51,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 52,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 53,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 61,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 62,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 82,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 87,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 88,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 93,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 94,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 96,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 97,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 98,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/spec.md",
+    "line": 99,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/tasks.md",
+    "line": 3,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/tasks.md",
+    "line": 22,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/tasks.md",
+    "line": 34,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/tasks.md",
+    "line": 46,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/tasks.md",
+    "line": 58,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/tasks.md",
+    "line": 82,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/tasks.md",
+    "line": 130,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/tasks.md",
+    "line": 142,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/tasks.md",
+    "line": 166,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/tasks.md",
+    "line": 238,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/cachingOptimisation/tasks.md",
+    "line": 252,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/inventory-manager-ui/plan.md",
+    "line": 13,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/inventory-manager-ui/plan.md",
+    "line": 17,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/inventory-manager-ui/plan.md",
+    "line": 19,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/inventory-manager-ui/plan.md",
+    "line": 79,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/inventory-manager-ui/plan.md",
+    "line": 94,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/inventory-manager-ui/plan.md",
+    "line": 122,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/inventory-manager-ui/spec.md",
+    "line": 13,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/inventory-manager-ui/spec.md",
+    "line": 34,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/inventory-manager-ui/tasks.md",
+    "line": 13,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/inventory-manager-ui/tasks.md",
+    "line": 349,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/inventory-manager/plan.md",
+    "line": 8,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/inventory-manager/plan.md",
+    "line": 51,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/inventory-manager/spec.md",
+    "line": 9,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/inventory-manager/spec.md",
+    "line": 49,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/inventory-manager/tasks.md",
+    "line": 34,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/inventory-manager/tasks.md",
+    "line": 44,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/inventory-manager/tasks.md",
+    "line": 54,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/inventory-manager/tasks.md",
+    "line": 64,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/inventory-manager/tasks.md",
+    "line": 84,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/inventory-manager/tasks.md",
+    "line": 94,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/inventory-manager/tasks.md",
+    "line": 114,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/inventory-manager/tasks.md",
+    "line": 162,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/execution.md",
+    "line": 13,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/execution.md",
+    "line": 21,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/execution.md",
+    "line": 22,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/execution.md",
+    "line": 116,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/plan.md",
+    "line": 26,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/plan.md",
+    "line": 153,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/plan.md",
+    "line": 159,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/plan.md",
+    "line": 174,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/plan.md",
+    "line": 190,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/plan.md",
+    "line": 211,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/plan.md",
+    "line": 217,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/plan.md",
+    "line": 225,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/plan.md",
+    "line": 238,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/plan.md",
+    "line": 240,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/plan.md",
+    "line": 247,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/plan.md",
+    "line": 264,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/plan.md",
+    "line": 271,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/plan.md",
+    "line": 287,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/plan.md",
+    "line": 308,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/spec.md",
+    "line": 11,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/spec.md",
+    "line": 19,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/spec.md",
+    "line": 20,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/spec.md",
+    "line": 21,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/spec.md",
+    "line": 22,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/spec.md",
+    "line": 23,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/spec.md",
+    "line": 26,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/spec.md",
+    "line": 31,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/tasks.md",
+    "line": 50,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/tasks.md",
+    "line": 65,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/tasks.md",
+    "line": 371,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/migrationBackoffice/nextjs-migration/tasks.md",
+    "line": 417,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/serialization-audit/plan.md",
+    "line": 8,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/serialization-audit/plan.md",
+    "line": 73,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/serialization-audit/plan.md",
+    "line": 85,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/serialization-audit/plan.md",
+    "line": 107,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/serialization-audit/plan.md",
+    "line": 117,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/serialization-audit/spec.md",
+    "line": 4,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/serialization-audit/spec.md",
+    "line": 8,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/serialization-audit/spec.md",
+    "line": 227,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/serialization-audit/spec.md",
+    "line": 237,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/serialization-audit/tasks.md",
+    "line": 14,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/serialization-audit/tasks.md",
+    "line": 48,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/serialization-audit/tasks.md",
+    "line": 59,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/serialization-audit/tasks.md",
+    "line": 65,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/serialization-audit/tasks.md",
+    "line": 72,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/serialization-audit/tasks.md",
+    "line": 84,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/serialization-audit/tasks.md",
+    "line": 95,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/serialization-audit/tasks.md",
+    "line": 106,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/serialization-audit/tasks.md",
+    "line": 112,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/serialization-audit/tasks.md",
+    "line": 119,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/serialization-audit/tasks.md",
+    "line": 130,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/serialization-audit/tasks.md",
+    "line": 142,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/serialization-audit/tasks.md",
+    "line": 154,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/serialization-audit/tasks.md",
+    "line": 164,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/serialization-audit/tasks.md",
+    "line": 174,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/serialization-audit/tasks.md",
+    "line": 200,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/serialization-audit/tasks.md",
+    "line": 229,
+    "category": "protected-review"
+  },
+  {
+    "file": "memory-bank/specs/serialization-audit/tasks.md",
+    "line": 239,
+    "category": "protected-review"
+  },
+  {
+    "file": "scripts/caching_inventory.py",
+    "line": 13,
+    "category": "operational-review"
+  },
+  {
+    "file": "scripts/caching_inventory.py",
+    "line": 26,
+    "category": "operational-review"
+  },
+  {
+    "file": "scripts/profile_react_chronology.mjs",
+    "line": 3,
+    "category": "operational-review"
+  },
+  {
+    "file": "scripts/test_caching_frontend.mjs",
+    "line": 2,
+    "category": "operational-review"
+  },
+  {
+    "file": "scripts/test_caching_frontend.mjs",
+    "line": 3,
+    "category": "operational-review"
+  },
+  {
+    "file": "uis/backoffice/management/README.es.md",
+    "line": 16,
+    "category": "documentary-review"
+  },
+  {
+    "file": "uis/backoffice/management/README.md",
+    "line": 19,
+    "category": "documentary-review"
+  },
+  {
+    "file": "uis/backoffice/management/styles.css",
+    "line": 46,
+    "category": "operational-review"
+  },
+  {
+    "file": "uis/backoffice/operational-incidents/README.es.md",
+    "line": 21,
+    "category": "documentary-review"
+  },
+  {
+    "file": "uis/backoffice/operational-incidents/README.md",
+    "line": 32,
+    "category": "documentary-review"
+  },
+  {
+    "file": "uis/backoffice/operational-incidents/styles.css",
+    "line": 172,
+    "category": "operational-review"
+  },
+  {
+    "file": "uis/backoffice/operational-incidents/telemetry/README.es.md",
+    "line": 3,
+    "category": "documentary-review"
+  },
+  {
+    "file": "uis/backoffice/operational-incidents/telemetry/README.es.md",
+    "line": 51,
+    "category": "documentary-review"
+  },
+  {
+    "file": "uis/backoffice/operational-incidents/telemetry/README.md",
+    "line": 3,
+    "category": "documentary-review"
+  },
+  {
+    "file": "uis/backoffice/operational-incidents/telemetry/README.md",
+    "line": 51,
+    "category": "documentary-review"
+  }
+]

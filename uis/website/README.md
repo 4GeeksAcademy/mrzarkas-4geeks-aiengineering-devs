@@ -82,7 +82,7 @@ copy; it is no longer needed to start this project.
 
 The homepage has a corporate header, welcome hero, cards for existing
 Operational incidents and Management, an institutional introduction and footer.
-The original tool URLs are unchanged. Inventory is not implemented and is not
+The original tool URLs are unchanged. The original landing does not expose Inventory, which is implemented in the separate backoffice and is not
 shown as an available tool. A small footer indicator preserves the existing
 server-side /status connectivity check.
 
@@ -108,14 +108,14 @@ Lint and tests were not run because no scripts are configured.
 
 The hero retains next/image optimization, intrinsic dimensions and preload,
 with explicit `fetchPriority="high"` for its LCP request. Reproducible production
-measurements and browser screenshots are in `../audit/`; see `../AUDIT.md`.
+measurements and browser screenshots are in `../../audit/`; see `../../AUDIT.md`.
 `app/icon.svg` supplies the existing HealthCore mark through Next.js icon
 metadata, avoiding the browser's failed default favicon request.
 `app/section-heading.js` shares the institutional eyebrow/h2 structure for
 tools and About, preserving section IDs, heading levels and CSS Modules.
 Audit follow-up: automated browser checks completed for 1350/393px layouts,
 keyboard skip navigation, both destinations, image loading and uncaught errors;
-see `../audit/steps/05-section-heading/browser-checks.json` and `../REPORT.md`.
+see `../../audit/steps/05-section-heading/browser-checks.json` and `../../REPORT.md`.
 
 ## Internal incident history
 
@@ -130,4 +130,4 @@ selection changes reuse it. The public homepage and native backoffice are unchan
 A lazy-load failure offers a reload; credentials must be entered again.
 Build: `podman compose build frontend`. Pure calculation/private forwarding tests:
 `node --experimental-default-type=module scripts/test_caching_frontend.mjs` from
-root. Chrome loading/recovery and React Profiler reuse checks passed with synthetic fixtures; see ../docs/CACHING_REPORT.md for comparison results and limitations.
+root. Chrome loading/recovery and React Profiler reuse checks passed with synthetic fixtures; see ../../docs/CACHING_REPORT.md for comparison results and limitations.

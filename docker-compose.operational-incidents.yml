@@ -2,7 +2,7 @@ services:
   postgres:
     image: postgres:16-alpine
     env_file:
-      - ./backend/.env
+      - ./services/central-api/.env
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-healthcore}
       POSTGRES_USER: ${POSTGRES_USER:-healthcore}
@@ -19,10 +19,10 @@ services:
 
   db-init:
     build:
-      context: ./backend
+      context: ./services/central-api
       target: production
     env_file:
-      - ./backend/.env
+      - ./services/central-api/.env
     environment:
       APP_ENVIRONMENT: development
     command:
@@ -38,10 +38,10 @@ services:
 
   api:
     build:
-      context: ./backend
+      context: ./services/central-api
       target: production
     env_file:
-      - ./backend/.env
+      - ./services/central-api/.env
     environment:
       APP_ENVIRONMENT: development
     ports:
@@ -62,10 +62,10 @@ services:
   test:
     profiles: ["test"]
     build:
-      context: ./backend
+      context: ./services/central-api
       target: test
     env_file:
-      - ./backend/.env
+      - ./services/central-api/.env
     environment:
       APP_ENVIRONMENT: test
     depends_on:

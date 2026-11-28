@@ -1,6 +1,6 @@
 # HealthCore central API
 
-The existing shared FastAPI service contains operational incidents, Management, catalogues, Compliance, authentication and local telemetry. It remains a synthetic pre-MVP prototype. Current telemetry scope and delivery limits: [delivery status](../docs/specs/telemetry-event-capture/delivery-status.md).
+The existing shared FastAPI service contains operational incidents, Management, catalogues, Compliance, authentication and local telemetry. It remains a synthetic pre-MVP prototype. Current telemetry scope and delivery limits: [delivery status](../../docs/specs/telemetry-event-capture/delivery-status.md).
 
 ## Requirements
 
@@ -94,7 +94,7 @@ The root Compose starts PostgreSQL, applies existing migrations and synthetic
 seeds through `db-init`, then starts the shared API, Next.js at port 3000,
 and the static backoffice at port 8080 (Management at `/management/`).
 All services share the root `.env` and the same database. See the
-[setup guide](../frontend/README.md).
+[setup guide](../../uis/website/README.md).
 `GET /status` runs `SELECT 1`, returning HTTP 200 with
 `{"status":"ok","database":"connected"}` or HTTP 503 with
 `{"status":"error","database":"unavailable"}`. `/health` is unchanged.
@@ -288,27 +288,27 @@ migration safety and isolated tests. No UI or production activation is included.
 
 ## Inventory telemetry / Telemetría de inventario — 2026-11-02
 
-Optional server capture observes committed HTTP in/out/adjust movements. It revalidates persisted actor, inventory permissions, clinic scope and historical country independently. Regional purpose-separated HMAC identifiers exclude operational UUIDs, quantities, reasons and snapshots. Rollback emits nothing; capture failure preserves the response. Corrections and direct service/demo calls are excluded. Browser ingestion cannot assert these facts. Delivery remains ephemeral best effort. No production activation. See [scope and validation](../docs/specs/telemetry-event-capture/inventory-producers.md).
+Optional server capture observes committed HTTP in/out/adjust movements. It revalidates persisted actor, inventory permissions, clinic scope and historical country independently. Regional purpose-separated HMAC identifiers exclude operational UUIDs, quantities, reasons and snapshots. Rollback emits nothing; capture failure preserves the response. Corrections and direct service/demo calls are excluded. Browser ingestion cannot assert these facts. Delivery remains ephemeral best effort. No production activation. See [scope and validation](../../docs/specs/telemetry-event-capture/inventory-producers.md).
 
 
 ## Inventory validation telemetry — 2026-11-02
 
-The optional inventory_validation_failed producer captures typed movement rejections for missing reorder configuration (reference), incompatible/missing lots (lot), unavailable pack presentation (unit), and insufficient stock. Capture is attempted only after rollback. It independently revalidates actor permissions, clinic scope and active country; failed context never falls back to general scope. Payload contains only regional HMAC operationId and allowlisted reasonCode plus jurisdiction/environment. Schema errors and unrelated HTTP errors do not emit. Status/detail, denial audit and browser rejection remain unchanged. See [validation lot](../docs/specs/telemetry-event-capture/inventory-validation-producer.md).
+The optional inventory_validation_failed producer captures typed movement rejections for missing reorder configuration (reference), incompatible/missing lots (lot), unavailable pack presentation (unit), and insufficient stock. Capture is attempted only after rollback. It independently revalidates actor permissions, clinic scope and active country; failed context never falls back to general scope. Payload contains only regional HMAC operationId and allowlisted reasonCode plus jurisdiction/environment. Schema errors and unrelated HTTP errors do not emit. Status/detail, denial audit and browser rejection remain unchanged. See [validation lot](../../docs/specs/telemetry-event-capture/inventory-validation-producer.md).
 
 
 ## Inventory view telemetry — 2026-11-02
 
-The optional inventory_viewed producer observes completed stock, movement-history and reorder reads with an explicit clinic. It emits once after the final successful HTTP response send, including authorized empty results. It revalidates existing read permissions, clinic scope and active country independently; properties contain only jurisdiction/environment/view and user identity uses regional HMAC. Failed/incomplete responses do not capture. Global/unfiltered reads and items catalogue remain excluded; inactive history still returns according to existing policy but does not capture. Browser cannot assert these facts. See [view scope](../docs/specs/telemetry-event-capture/inventory-view-producer.md).
+The optional inventory_viewed producer observes completed stock, movement-history and reorder reads with an explicit clinic. It emits once after the final successful HTTP response send, including authorized empty results. It revalidates existing read permissions, clinic scope and active country independently; properties contain only jurisdiction/environment/view and user identity uses regional HMAC. Failed/incomplete responses do not capture. Global/unfiltered reads and items catalogue remain excluded; inactive history still returns according to existing policy but does not capture. Browser cannot assert these facts. See [view scope](../../docs/specs/telemetry-event-capture/inventory-view-producer.md).
 
 
 ## Inventory UI-flow telemetry — 2026-11-02
 
-Synthetic UI-flow telemetry adds POST /telemetry/inventory-flow with a closed request (action, clinicId, itemId, optional direction/flowToken). Selection requires stock:read; start requires movement:write and clinic-item configuration. Both revalidate active resources and actor scope. The server issues a regional HMAC flowId and signed credential bound to actor/clinic/item/direction, expiring within 300s and Bearer lifetime without extension. Declared UI gestures use the internal queue; POST /telemetry/events still rejects these types. The credential is not a stock operation or evidence that a human clicked. No persistence or durable dedup. Next captures trusted stock-link clicks and first movement-field interaction using bounded session memory, without delaying business actions. See [UI-flow lot](../docs/specs/telemetry-event-capture/inventory-ui-flow-producers.md).
+Synthetic UI-flow telemetry adds POST /telemetry/inventory-flow with a closed request (action, clinicId, itemId, optional direction/flowToken). Selection requires stock:read; start requires movement:write and clinic-item configuration. Both revalidate active resources and actor scope. The server issues a regional HMAC flowId and signed credential bound to actor/clinic/item/direction, expiring within 300s and Bearer lifetime without extension. Declared UI gestures use the internal queue; POST /telemetry/events still rejects these types. The credential is not a stock operation or evidence that a human clicked. No persistence or durable dedup. Next captures trusted stock-link clicks and first movement-field interaction using bounded session memory, without delaying business actions. See [UI-flow lot](../../docs/specs/telemetry-event-capture/inventory-ui-flow-producers.md).
 
 
 ## Comparable threshold episodes — 2026-11-02
 
-Comparable threshold episodes now follow HTTP movements and compensations over aggregate article/clinic stock. Activation is >=→< reorder point; clearance is <→>= with the same known episode and unchanged threshold. Equality is clear; per-lot reads, zero-delta counts and configuration changes do not emit crossings. New migration0012 creates internal state and append-only transition tables without backfill. Tracking uses a savepoint under existing domain locks; an ordinary tracking failure omits capture while preserving the business movement. Post-commit regional HMAC events export no quantities or operational UUIDs. Persistent state does not guarantee event delivery. Legacy lows and changed thresholds do not receive fictitious paired closes; retention/disposition and Compliance review remain pending. See [threshold lot](../docs/specs/telemetry-event-capture/inventory-threshold-producers.md).
+Comparable threshold episodes now follow HTTP movements and compensations over aggregate article/clinic stock. Activation is >=→< reorder point; clearance is <→>= with the same known episode and unchanged threshold. Equality is clear; per-lot reads, zero-delta counts and configuration changes do not emit crossings. New migration0012 creates internal state and append-only transition tables without backfill. Tracking uses a savepoint under existing domain locks; an ordinary tracking failure omits capture while preserving the business movement. Post-commit regional HMAC events export no quantities or operational UUIDs. Persistent state does not guarantee event delivery. Legacy lows and changed thresholds do not receive fictitious paired closes; retention/disposition and Compliance review remain pending. See [threshold lot](../../docs/specs/telemetry-event-capture/inventory-threshold-producers.md).
 
 
 ## Rejected direct stock writes — 2026-11-03

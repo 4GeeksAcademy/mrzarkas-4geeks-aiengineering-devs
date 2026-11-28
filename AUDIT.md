@@ -123,3 +123,11 @@ y limitaciones están en [audit/skill-review.md](audit/skill-review.md).
 Primero se verifica la prioridad LCP; después favicon y contraste; finalmente
 las extracciones con comprobaciones de comportamiento. Cada problema se mide
 y documenta por separado.
+
+
+## Ubicaciones actuales — 2026-11-04
+
+La API está en `services/central-api/` y la web en `uis/website/`. Las rutas
+`backend/` y `frontend/` de mediciones y comandos ejecutados abajo describen
+la evidencia histórica. Para repetir comandos hoy, utilizar las ubicaciones
+canónicas; nombres de servicio Compose backend/frontend se conservan.

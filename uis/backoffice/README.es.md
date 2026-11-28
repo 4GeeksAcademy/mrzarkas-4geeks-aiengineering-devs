@@ -38,7 +38,7 @@ Los roles clínicos seleccionan UUID de clínicas asignadas; las consultas regio
 
 El stack por defecto y el legado están intactos. `../../docker-compose.backoffice-next.yml` es un override opcional del Compose raíz: añade servicio privado standalone y plantilla Nginx alternativa. Revisa su combinación con variables ficticias y `--env-file /dev/null`; úsalo únicamente contra backend sintético aislado. Arrancar/desplegar un stack compartido requiere autorización separada.
 
-Nginx conserva `/` y `/management/`, reenvía `/next` y `/next/`, y alias `/api-core/` al handler de contratos revisados. Conserva las rutas receptoras de telemetría. La web pública y su historial React permanecen en `/frontend`; el enlace del shell apunta a esa ruta local existente y cambiar de aplicación exige reconectar.
+Nginx conserva `/` y `/management/`, reenvía `/next` y `/next/`, y alias `/api-core/` al handler de contratos revisados. Conserva las rutas receptoras de telemetría. La web pública y su historial React permanecen en `/uis/website`; el enlace del shell apunta a esa ruta local existente y cambiar de aplicación exige reconectar.
 
 Rollback significa restaurar plantilla Nginx original/omitir override conservando API/esquema. Nunca eliminar volúmenes ni revertir migraciones. Inventory no tiene UI anterior: desactivar nuevas rutas no equivale a fallback legado. Activación, retirada, autenticación real, revisión de Cumplimiento/Gobierno del Dato y presupuestos de rendimiento siguen siendo gates separados.
 
