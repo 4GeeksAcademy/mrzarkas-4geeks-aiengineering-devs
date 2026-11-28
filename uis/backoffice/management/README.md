@@ -14,7 +14,7 @@ pending.
 ## Integrated startup
 
 From the monorepo root: `podman compose up --build -d` (or `docker compose`).
-Open http://localhost:8080/management/ and use http://localhost:8000 as the API URL.
+Open http://localhost:3001/management/ and use http://localhost:8080 as the API URL.
 Management shares the API, database and static server with operational incidents.
 See [configuration](../../website/README.md). Existing JWT controls remain required.
 
@@ -38,6 +38,6 @@ Optional shared capture is disabled by default. See [telemetry documentation](..
 
 ## Local Compose telemetry configuration
 
-The root Compose injects server telemetry settings/keys only into the backend. Backoffice receives only TELEMETRY_ENABLED, APP_ENVIRONMENT and BACKOFFICE_TELEMETRY_ENDPOINT (default http://localhost:8000/telemetry/events). The official Nginx envsubst entrypoint renders operational-incidents/nginx/default.conf.template and serves /telemetry/config.json with exactly enabled/endpoint/environment and Cache-Control:no-store. Incidents and Management use that same configuration/API. No HMAC or JWT key is passed to Nginx or the browser. Update the public URL if API_PORT changes; the existing CORS policy supports local backoffice port8080.
+The root Compose injects server telemetry settings/keys only into the backend. Backoffice receives only TELEMETRY_ENABLED, APP_ENVIRONMENT and BACKOFFICE_TELEMETRY_ENDPOINT (default http://localhost:8080/telemetry/events). The official Nginx envsubst entrypoint renders nginx/next.conf.template and serves /telemetry/config.json with exactly enabled/endpoint/environment and Cache-Control:no-store. Incidents and Management use that same configuration/API. No HMAC or JWT key is passed to Nginx or the browser. Update the public URL if API_PORT changes; the existing CORS policy supports local development backoffice ports8080 and3001.
 
 Static serving outside Compose retains telemetry/config.json disabled by default. Enable only with synthetic data and valid server keyrings; a missing context keeps capture inactive. Endpoint references for external collection still do not forward or persist. Apply local configuration with podman compose up --no-deps --build -d backend backoffice; this restarts these two services without rerunning db-init or changing database records. No production approval.

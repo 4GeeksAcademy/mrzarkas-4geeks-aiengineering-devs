@@ -1,3 +1,17 @@
+## Compose local unificado
+
+`docker-compose.yaml` es la única configuración activa; no requiere override para Next.js. El proyecto por defecto es `healthcore-inventory-validation`, que conserva su volumen de base de datos. Web: http://localhost:3000; backoffice Next.js: http://localhost:3001/next; API: http://localhost:8080/docs. Nginx redirige la raíz del backoffice a Next.js y conserva el legado en `/index.html` y `/management/`. Ambas aplicaciones Next.js usan la API interna `http://backend:8000`. Inventario está disponible en `/next/inventory`.
+
+Los puertos se leen de .env: API_PORT=8080, FRONTEND_PORT=3000, BACKOFFICE_PORT=3001. BACKEND_URL=http://backend:8000 es interno; BACKOFFICE_URL=http://localhost:3001/next es público. Reiniciar desde la raíz del repositorio con:
+
+```sh
+podman compose -f docker-compose.yaml up --build -d
+```
+
+Para una instancia nueva, proporcionar valores de entorno aprobados; nunca copiar secretos a la documentación. No borrar volúmenes de base de datos.
+
+El volumen existente es `healthcore-inventory-validation_mvp-postgres-data`; su identidad depende del nombre del proyecto y del volumen. Otro `-p` crea un stack y volumen independientes. Verificar el volumen previsto antes de iniciar `db-init`. `BACKOFFICE_URL` debe ser la URL base `/next`, sin sufijo de pantalla. El archivo `.yaml` y la integración Next.js por defecto son excepciones expresamente autorizadas a las instrucciones históricas `.yml`, que se conservan. Validación vigente: [informe](../../docs/specs/monorepo-architecture-restoration/current-validation-report.md).
+
 # Entorno integrado de HealthCore
 
 Un único proyecto Compose comparte API y PostgreSQL entre la página Next.js,
@@ -26,14 +40,14 @@ El volumen `mvp-postgres-data` conserva su nombre para no reemplazar la base loc
 | Aplicación | URL local |
 | --- | --- |
 | Página Next.js de estado y enlaces | http://localhost:3000 |
-| Incidencias operativas | http://localhost:8080 |
-| Management | http://localhost:8080/management/ |
-| Estado API y PostgreSQL | http://localhost:8000/status |
-| OpenAPI | http://localhost:8000/docs |
+| Incidencias operativas | http://localhost:3001/next/incidents |
+| Management | http://localhost:3001/next/management/catalogs |
+| Estado API y PostgreSQL | http://localhost:8080/status |
+| OpenAPI | http://localhost:8080/docs |
 
 Next.js consulta `http://backend:8000/status` en el servidor, sin caché y con
 límite de cinco segundos. El backend usa `db:5432`. Incidencias y Management
-usan el mismo origen 8080 y los controles de autorización existentes.
+usan el mismo origen 3001 y los controles de autorización existentes.
 Para utilizar sus pantallas, introducir la URL local de la API y un JWT de
 desarrollo siguiendo la guía existente de la API.
 
@@ -46,15 +60,17 @@ desarrollo siguiendo la guía existente de la API.
 | BACKEND_URL | http://backend:8000 |
 | APP_ENVIRONMENT | development |
 | JWT_SECRET_KEY | openssl rand -hex 32 |
-| API_PORT | 8000 |
+| API_PORT | 8080 |
 | FRONTEND_PORT | 3000 |
-| BACKOFFICE_PORT | 8080 |
-| BACKOFFICE_URL | http://localhost:8080 |
+| BACKOFFICE_PORT | 3001 |
+| BACKOFFICE_URL | http://localhost:3001/next |
 
 Usar en DATABASE_URL los mismos valores de usuario, contraseña y base definidos
 arriba. Generar cada secreto por separado. No reutilizar credenciales de otros
-entornos. BACKOFFICE_URL es una URL para el navegador; BACKEND_URL es interna.
-Si se cambia 8080, hay que revisar la política CORS existente antes de usar la UI.
+entornos. BACKOFFICE_URL es la URL base /next para el navegador; BACKEND_URL es
+interna. Compose admite valores de entorno para ambas. Al cambiar el puerto del
+backoffice, actualizar BACKOFFICE_URL y revisar CORS para la UI estática: sólo
+los puertos de desarrollo 8080 y 3001 se admiten explícitamente.
 Node 24 y Python 3.12 se instalan en las imágenes; la primera construcción
 requiere Internet. Se mantiene uv para Python y pnpm para Next.js.
 
@@ -63,10 +79,10 @@ requiere Internet. Se mantiene uv para Python y pnpm para Next.js.
 ```sh
 podman compose ps
 podman compose logs -f
-curl --fail http://localhost:8000/status
+curl --fail http://localhost:8080/status
 curl --fail http://localhost:3000
-curl --fail http://localhost:8080
-curl --fail http://localhost:8080/management/
+curl --fail http://localhost:3001
+curl --fail http://localhost:3001/next/management/catalogs
 podman compose down
 ```
 
@@ -83,8 +99,7 @@ configuración anterior; ya no se necesita para levantar el proyecto.
 
 La página principal contiene cabecera, hero de bienvenida, tarjetas de
 Incidencias operativas y Management, presentación institucional y footer.
-Los destinos originales se mantienen. La portada no enlaza Inventario, implementado en el backoffice separado, y no
-se presenta como herramienta disponible. Un indicador discreto en el footer
+Los destinos abren Next.js. Inventario está disponible en `/next/inventory`; la portada conserva sus dos tarjetas existentes. Un indicador discreto en el footer
 conserva la consulta existente a /status desde el servidor.
 
 Se utilizan CSS Modules nativos de Next.js (`app/page.module.css`), fuentes
@@ -130,5 +145,5 @@ useMemo combina y ordena historiales inmutables; cambiar la selección reutiliza
 el cálculo. Portada y backoffice nativo se conservan. Si falla la carga diferida,
 se ofrece recargar; hay que introducir el token otra vez.
 Build: `podman compose build frontend`. Pruebas desde raíz:
-`node --experimental-default-type=module scripts/test_caching_frontend.mjs`.
+`node scripts/test_caching_frontend.mjs`.
 Carga/recuperación en Chrome y reutilización con React Profiler verificadas con fixtures sintéticos; comparativas y límites en ../../docs/CACHING_REPORT.md.

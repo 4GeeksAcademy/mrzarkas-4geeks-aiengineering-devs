@@ -1,4 +1,6 @@
-# Revisión final de entrega — PASS (2026-11-04)
+# Revisión final de entrega — PASS (histórica, 2026-11-04)
+
+Este informe corresponde al cierre inicial y no describe el diff actual completo. La revisión vigente de restauración e integración autorizada está en [current-validation-report.md](current-validation-report.md).
 
 ## Tarea / referencia
 

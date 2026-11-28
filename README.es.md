@@ -1,3 +1,17 @@
+## Compose local unificado
+
+`docker-compose.yaml` es la única configuración activa; no requiere override para Next.js. El proyecto por defecto es `healthcore-inventory-validation`, que conserva su volumen de base de datos. Web: http://localhost:3000; backoffice Next.js: http://localhost:3001/next; API: http://localhost:8080/docs. Nginx redirige la raíz del backoffice a Next.js y conserva el legado en `/index.html` y `/management/`. Ambas aplicaciones Next.js usan la API interna `http://backend:8000`. Inventario está disponible en `/next/inventory`.
+
+Los puertos se leen de .env: API_PORT=8080, FRONTEND_PORT=3000, BACKOFFICE_PORT=3001. BACKEND_URL=http://backend:8000 es interno; BACKOFFICE_URL=http://localhost:3001/next es público. Reiniciar desde la raíz del repositorio con:
+
+```sh
+podman compose -f docker-compose.yaml up --build -d
+```
+
+Para una instancia nueva, proporcionar valores de entorno aprobados; nunca copiar secretos a la documentación. No borrar volúmenes de base de datos.
+
+El volumen existente es `healthcore-inventory-validation_mvp-postgres-data`; su identidad depende del nombre del proyecto y del volumen. Otro `-p` crea un stack y volumen independientes. Verificar el volumen previsto antes de iniciar `db-init`. `BACKOFFICE_URL` debe ser la URL base `/next`, sin sufijo de pantalla. El archivo `.yaml` y la integración Next.js por defecto son excepciones expresamente autorizadas a las instrucciones históricas `.yml`, que se conservan. Validación vigente: [informe](docs/specs/monorepo-architecture-restoration/current-validation-report.md).
+
 # Proyecto de Compañía - Ingeniería de IA — Plantilla para estudiantes
 
 [![4Geeks Academy](https://img.shields.io/badge/4Geeks-Academy-blue)](https://4geeksacademy.com)
@@ -68,7 +82,7 @@ Lee el `README.md` enlazado dentro de cada carpeta antes de empezar a programar 
 | Ruta                         | Propósito                                                            | Qué haces aquí                                                                                               |
 | ---------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | [`CONTEXT.md`](./CONTEXT.md) | Fuente única de verdad de tu empresa (Brasaland, TrackFlow o Nexova) | **Primer paso:** copia aquí el briefing de tu empresa para que apps, agentes y prompts usen el mismo dominio |
-| `docker-compose.yml`         | Orquestación local de todo el stack                                  | Mantener en la raíz del repo — conecta `services/`, bases de datos y otros contenedores desde un solo lugar  |
+| `docker-compose.yaml`         | Orquestación local de todo el stack                                  | Mantener en la raíz del repo — conecta `services/`, bases de datos y otros contenedores desde un solo lugar  |
 | `README.md` / `README.es.md` | Esta guía                                                            | Orientación — estás aquí                                                                                     |
 
 ### `uis/` — interfaces de usuario
@@ -209,7 +223,7 @@ Lee el `README.md` enlazado dentro de cada carpeta antes de empezar a programar 
 
 - Dockerfiles, Terraform, manifiestos K8s, configs Nginx, pipelines CI/CD
 
-**Mantener en la raíz del repo:** `docker-compose.yml` — orquesta el entorno local de `services/`, bases de datos y otros contenedores desde un solo lugar.
+**Mantener en la raíz del repo:** `docker-compose.yaml` — orquesta el entorno local de `services/`, bases de datos y otros contenedores desde un solo lugar.
 
 → Ver [`infra/README.md`](./infra/README.md)
 
@@ -270,7 +284,7 @@ Guía rápida de decisión:
 ai-engineering-company-project-monorepo/
 ├── README.md / README.es.md   # Esta guía
 ├── CONTEXT.md                 # ← Reemplazar con el briefing de tu empresa
-├── docker-compose.yml         # ← Orquestación local (raíz del repo)
+├── docker-compose.yaml         # ← Orquestación local (raíz del repo)
 ├── uis/                       # Frontends (website, backoffice, dashboards)
 ├── services/                  # API FastAPI centralizada de la empresa
 ├── data/
@@ -311,12 +325,16 @@ _Esta plantilla la mantiene 4Geeks Academy para el track de Ingeniería de IA. U
 ## Ubicación actual de aplicaciones
 
 ```text
-services/central-api/ # API FastAPI y Dockerfile existentes
-uis/website/         # Web Next.js e historial interno existentes
-docker-compose.yml   # Stack integrado; override backoffice-next opcional
+services/central-api/ # API FastAPI central existente
+uis/website/         # Web corporativa Next.js y vista de historial existentes
+uis/backoffice/      # Interfaces internas independientes
+docker-compose.yaml   # Stack integrado (raíz)
 ```
 
-Ejecutar Compose desde raíz. Web:3000, API:8000, backoffice estático:8080.
-Consultar [arranque](uis/website/README.es.md). Nombres Compose y rutas públicas
-se conservan en esta reubicación. La restauración estructural autorizada
-sustituye la excepción de carpetas Dockerization de octubre. Sólo pre-MVP sintético.
+Compose se ejecuta desde raíz; comandos locales API desde `services/central-api/`
+y pnpm desde `uis/website/`. Nombres Compose `backend`/`frontend` y contratos API se conservan. Los puertos
+y las rutas UI por defecto siguen el stack integrado descrito arriba. Consultar [arranque](uis/website/README.es.md) y
+[migración](docs/specs/monorepo-architecture-restoration/spec.md). La restauración
+del 4 de noviembre sustituye la excepción Dockerization de octubre. Evidencias
+históricas, Memory Bank y Rules protegidos permanecen intactos. Prototipo sintético
+pre-MVP; no autoriza producción.

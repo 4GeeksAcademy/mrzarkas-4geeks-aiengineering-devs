@@ -27,10 +27,10 @@ docker compose up --build
 # Podman: podman compose up --build
 ```
 
-Open `http://localhost:8080` and use `http://localhost:8000` as the API base
+Open `http://localhost:3001/index.html#/incidents` and use `http://localhost:8080` as the API base
 URL. Compose applies migrations and loads synthetic development catalogs and
 reference data before starting the API. Configure the root .env using the [integrated setup guide](../../website/README.md).
-Next.js runs at port 3000; Management is available at `/management/` on port 8080.
+Next.js runs at port 3000; Static Management is available at `/management/` on port 3001; `/` opens Next.js.
 
 To run only the static UI without Compose, serve this directory with a static
 HTTP server (opening `index.html` directly may prevent browser module loading):
@@ -98,6 +98,6 @@ Optional shared capture is disabled by default. See [telemetry documentation](./
 
 ## Local Compose telemetry configuration
 
-The root Compose injects server telemetry settings/keys only into the backend. Backoffice receives only TELEMETRY_ENABLED, APP_ENVIRONMENT and BACKOFFICE_TELEMETRY_ENDPOINT (default http://localhost:8000/telemetry/events). The official Nginx envsubst entrypoint renders nginx/default.conf.template and serves /telemetry/config.json with exactly enabled/endpoint/environment and Cache-Control:no-store. Incidents and Management use that same configuration/API. No HMAC or JWT key is passed to Nginx or the browser. Update the public URL if API_PORT changes; the existing CORS policy supports local backoffice port8080.
+The root Compose injects server telemetry settings/keys only into the backend. Backoffice receives only TELEMETRY_ENABLED, APP_ENVIRONMENT and BACKOFFICE_TELEMETRY_ENDPOINT (default http://localhost:8080/telemetry/events). The official Nginx envsubst entrypoint renders ../nginx/next.conf.template and serves /telemetry/config.json with exactly enabled/endpoint/environment and Cache-Control:no-store. Incidents and Management use that same configuration/API. No HMAC or JWT key is passed to Nginx or the browser. Update the public URL if API_PORT changes; the existing CORS policy supports local development backoffice ports8080 and3001.
 
 Static serving outside Compose retains telemetry/config.json disabled by default. Enable only with synthetic data and valid server keyrings; a missing context keeps capture inactive. Endpoint references for external collection still do not forward or persist. Apply local configuration with podman compose up --no-deps --build -d backend backoffice; this restarts these two services without rerunning db-init or changing database records. No production approval.

@@ -108,7 +108,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             El backoffice anterior sigue disponible. Cambiar de aplicación
             requiere reconectar.
           </p>
-          <a href="/#/incidents">Incidencias anteriores</a>
+          <a href="/index.html#/incidents">Incidencias anteriores</a>
           {" · "}
           <a href="/management/">Management anterior</a>
           {" · "}

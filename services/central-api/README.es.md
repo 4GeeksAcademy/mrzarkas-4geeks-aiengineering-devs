@@ -27,13 +27,12 @@ docker compose up --build
 
 Compose inicia PostgreSQL, aplica migraciones Alembic, carga los catálogos
 provisionales y los datos sintéticos de referencia, y después inicia la API y
-el backoffice estático. Abrir `http://localhost:8080` para la UI y
-`http://localhost:8000/health` para comprobar la API. Las credenciales de base
+la web y el backoffice Next.js. Abrir `http://localhost:3001/next` para la UI y
+`http://localhost:8080/health` para comprobar la API. Las credenciales de base
 de datos y la clave JWT se generan localmente en el `.env` raíz;
 `.env.example` contiene solo los nombres de variables. Git ignora `.env`.
 
-Detener con `docker compose down`. Añade `-v` únicamente si quieres borrar
-intencionadamente el volumen local de PostgreSQL y todos sus datos.
+Detener con `docker compose down`. No borrar volúmenes de base de datos.
 
 ## PostgreSQL, SQLAlchemy y Alembic
 
@@ -79,8 +78,9 @@ Documentación en inglés: [README.md](./README.md).
 
 El Compose raíz inicia PostgreSQL, aplica las migraciones existentes y los
 seeds sintéticos mediante `db-init`, y después inicia la API compartida,
-Next.js en el puerto 3000 y el backoffice estático en 8080 (Management en
-`/management/`). Todos usan el `.env` raíz y la misma base de datos. Consulta
+la web Next.js en el puerto 3000 y el backoffice Next.js en 3001 (Management en
+`/next/management/catalogs`). El legado sigue en `/index.html#/incidents` y
+`/management/` del puerto 3001. Todos usan el `.env` raíz y la misma base de datos. Consulta
 la [guía](../../uis/website/README.es.md).
 `GET /status` ejecuta `SELECT 1`, devolviendo HTTP 200 con
 `{"status":"ok","database":"connected"}` o HTTP 503 con
@@ -119,7 +119,7 @@ bajo el acceso existente; validar su sintaxis no detecta de forma general
 secretos incorporados en valores de identificadores. El backoffice conserva
 la presentación de motivos, ahora como el marcador de redacción.
 
-Cierre de serialización (2026-10-31): 145 pruebas superadas con PostgreSQL sintética; 28 operaciones y rutas de documentación verificadas. Las anotaciones OpenAPI describen errores existentes (detail string o lista de validación), sin cambiar su ejecución. Véase ../docs/serialization-audit.md para redacción aprobada, mediciones, pruebas manuales Swagger y límites. No implica aprobación de producción.
+Cierre de serialización (2026-10-31): 145 pruebas superadas con PostgreSQL sintética; 28 operaciones y rutas de documentación verificadas. Las anotaciones OpenAPI describen errores existentes (detail string o lista de validación), sin cambiar su ejecución. Véase ../../docs/serialization-audit.md para redacción aprobada, mediciones, pruebas manuales Swagger y límites. No implica aprobación de producción.
 
 ## Caché TTL de catálogos (desarrollo sintético)
 
@@ -325,3 +325,8 @@ api_request_completed observa GET de catálogos activos autorizado con catalog:r
 ## Cierre acotado de telemetría — 2026-11-03
 
 Contrato vigente 1.3.0: 39 tipos, 14 nullable. Auditoría de inventario con clínica explícita emite `audit_accessed`, `surface=inventory`, sólo servidor y después de respuesta 2xx completa. Revalida clínica/país activos, scope auditor e historia comparable; descarta historia desconocida/mixta sin alterar respuestas. API y consumidores requieren actualización conjunta: 1.2.0 se rechaza. Alcance sintético autorizado validado técnicamente: 31 tipos instrumentados parcialmente y 8 sin productores. Cobertura integral, entrega durable/retención y Cumplimiento pendientes. Véase `docs/specs/telemetry-event-capture/inventory-audit-and-close.md`; las versiones/matrices anteriores son históricas.
+
+
+## Validación integrada vigente
+
+El proyecto Compose por defecto conserva el volumen verificado `healthcore-inventory-validation_mvp-postgres-data`. Usar otro proyecto y base para pruebas aisladas; no ejecutar la suite completa contra el volumen compartido existente. `.env.example` de raíz describe el stack integrado; `env.example` local es sólo para la configuración histórica de incidencias. Uvicorn nativo conserva el puerto8000 por defecto. Alcance, autorizaciones y evidencia: [informe](../../docs/specs/monorepo-architecture-restoration/current-validation-report.md).

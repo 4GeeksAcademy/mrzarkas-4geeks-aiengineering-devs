@@ -26,14 +26,13 @@ docker compose up --build
 ```
 
 Compose starts PostgreSQL, applies Alembic migrations, seeds the provisional
-catalogs and synthetic reference data, and then starts the API and static
-backoffice. Open `http://localhost:8080` for the UI and
-`http://localhost:8000/health` for the API health check. The local database
+catalogs and synthetic reference data, and then starts the API, website and
+Next.js backoffice. Open `http://localhost:3001/next` for the UI and
+`http://localhost:8080/health` for the API health check. The local database
 credentials and JWT secret must be generated locally in the root `.env`;
 `.env.example` contains variable names only. Git ignores `.env`.
 
-Stop the stack with `docker compose down`. Add `-v` only if you intentionally
-want to delete the local PostgreSQL volume and all its data.
+Stop the stack with `docker compose down`. Do not delete database volumes.
 
 ## PostgreSQL, SQLAlchemy, and Alembic
 
@@ -78,7 +77,7 @@ reactivate a value that has been deliberately disabled.
 Read an active catalog through the API:
 
 ```sh
-curl http://localhost:8000/catalogs/severity
+curl http://localhost:8080/catalogs/severity
 ```
 
 The endpoint returns only active values currently within their effective date
@@ -92,7 +91,8 @@ Spanish documentation: [README.es.md](./README.es.md).
 
 The root Compose starts PostgreSQL, applies existing migrations and synthetic
 seeds through `db-init`, then starts the shared API, Next.js at port 3000,
-and the static backoffice at port 8080 (Management at `/management/`).
+and the Next.js backoffice at port 3001 (Management at `/next/management/catalogs`).
+Legacy pages remain at `/index.html#/incidents` and `/management/` on port 3001.
 All services share the root `.env` and the same database. See the
 [setup guide](../../uis/website/README.md).
 `GET /status` runs `SELECT 1`, returning HTTP 200 with
@@ -129,7 +129,7 @@ Technical keys remain visible under the existing access policy; their syntax
 validation is not a general detector of secrets embedded in identifier values.
 The backoffice continues to display reasons, now as the redaction marker.
 
-Final serialization audit (2026-10-31): 145 tests passed against synthetic PostgreSQL; all 28 operations and documentation routes verified. OpenAPI annotations describe existing errors (detail string or validation list), without changing exception handling. See ../docs/serialization-audit.md for approved redaction, measurements, manual Swagger checks and scope limitations. No production approval is implied.
+Final serialization audit (2026-10-31): 145 tests passed against synthetic PostgreSQL; all 28 operations and documentation routes verified. OpenAPI annotations describe existing errors (detail string or validation list), without changing exception handling. See ../../docs/serialization-audit.md for approved redaction, measurements, manual Swagger checks and scope limitations. No production approval is implied.
 
 ## Catalog TTL caching (synthetic development)
 
@@ -339,3 +339,8 @@ api_request_completed observes active catalogue GETs authorized with catalog:rea
 ## Bounded telemetry closure — 2026-11-03
 
 The current contract is 1.3.0 (39 types, 14 nullable). Clinic-explicit inventory audit reads now emit server-only `audit_accessed` with `surface=inventory` after a completed 2xx response. Active clinic/country, auditor scope and comparable historical country are independently revalidated; unknown/mixed history is discarded without changing the business response. API and consumers must use 1.3.0 together; 1.2.0 is rejected. The approved synthetic scope is technically validated, with 31 types partially instrumented and 8 without producers. Full coverage, durable delivery/retention and Compliance review remain pending. See `docs/specs/telemetry-event-capture/inventory-audit-and-close.md`; earlier version/coverage notes are historical.
+
+
+## Current integrated validation
+
+The default Compose project preserves the verified `healthcore-inventory-validation_mvp-postgres-data` volume. Isolated checks must use a different project name and database; do not run the complete suite against the existing shared volume. The root `.env.example` describes the integrated stack; `env.example` here is only for the historical operational-incidents configuration. Native uvicorn still defaults to port8000. Current scope, approvals and evidence: [report](../../docs/specs/monorepo-architecture-restoration/current-validation-report.md).

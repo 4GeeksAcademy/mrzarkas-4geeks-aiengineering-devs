@@ -1,6 +1,6 @@
 # Inventario por clínica
 
-Prototipo con datos sintéticos dentro de la API central existente (`backend/`).
+Prototipo con datos sintéticos dentro de la API central existente (`services/central-api/`).
 Las decisiones de inventario fueron aprobadas en la sesión del 2026-11-02. Las
 especificaciones antiguas siguen como borrador y apuntan a `services/central-api/`;
 Memory Bank queda fuera del alcance autorizado y no se ha reescrito.
@@ -110,7 +110,7 @@ migraciones anteriores, configuración de entorno ni bases operativas locales.
 Downgrade destruye historial: requiere autorización expresa y backup; sólo se
 valida en una base sintética desechable.
 
-Desde `backend/`, con conexión a PostgreSQL explícitamente aislada:
+Desde `services/central-api/`, con conexión a PostgreSQL explícitamente aislada:
 
 ```sh
 uv run --no-sync alembic upgrade head

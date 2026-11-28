@@ -40,3 +40,10 @@ Stack temporal healthcore-architecture-check: puertos 18380/13380/18381, volumen
 ## Cierre vigente — 2026-11-04
 
 Continuación autorizada: dos expectativas de tests actualizadas al comportamiento existente; suite completa739 PASS sin skips. Revisión Chrome nativa desktop/móvil393×852/teclado completada. Estado final PASS en validation-report.md; fallos/bloqueos anteriores son historia. Lógica funcional/protegidos/contratos intactos.
+
+
+## Alcance vigente autorizado — 2026-11-28
+
+El desarrollador confirmó corregir y validar la restauración junto con la integración actual de Compose/backoffice, CORS y plantillas de entorno, dejando los documentos de negocio fuera y sin commits. Esto amplía el alcance inicial: `.yaml`, Next.js por defecto, puertos8080/3000/3001, enlaces y redirección UI, CORS limitado a development/test, y expectativas de pruebas relacionadas están autorizados. No se amplían lógica de negocio, API pública, permisos, esquema, dependencias ni procesamiento de datos. `memory-bank/**`, `.agents/**`, CONTEXT y documentos de negocio se conservan.
+
+La preservación de REQ003/008/012/015 se evalúa con estas excepciones locales expresas; no se afirma identidad byte a byte de main.py/page.js ni del backoffice completo. El resto de la implementación, locks, migraciones, autenticación, auditoría y almacenamiento mantiene contenido. Los estados y comandos anteriores describen la entrega inicial. Resultado vigente y reproducción: [current-validation-report.md](current-validation-report.md), con evidencia en [current-validation-results.json](current-validation-results.json).

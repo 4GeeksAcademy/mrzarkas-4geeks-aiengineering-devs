@@ -1,3 +1,17 @@
+## Compose local unificado
+
+`docker-compose.yaml` es la única configuración activa; no requiere override para Next.js. El proyecto por defecto es `healthcore-inventory-validation`, que conserva su volumen de base de datos. Web: http://localhost:3000; backoffice Next.js: http://localhost:3001/next; API: http://localhost:8080/docs. Nginx redirige la raíz del backoffice a Next.js y conserva el legado en `/index.html` y `/management/`. Ambas aplicaciones Next.js usan la API interna `http://backend:8000`. Inventario está disponible en `/next/inventory`.
+
+Los puertos se leen de .env: API_PORT=8080, FRONTEND_PORT=3000, BACKOFFICE_PORT=3001. BACKEND_URL=http://backend:8000 es interno; BACKOFFICE_URL=http://localhost:3001/next es público. Reiniciar desde la raíz del repositorio con:
+
+```sh
+podman compose -f docker-compose.yaml up --build -d
+```
+
+Para una instancia nueva, proporcionar valores de entorno aprobados; nunca copiar secretos a la documentación. No borrar volúmenes de base de datos.
+
+El volumen existente es `healthcore-inventory-validation_mvp-postgres-data`; su identidad depende del nombre del proyecto y del volumen. Otro `-p` crea un stack y volumen independientes. Verificar el volumen previsto antes de iniciar `db-init`. `BACKOFFICE_URL` debe ser la URL base `/next`, sin sufijo de pantalla. El archivo `.yaml` y la integración Next.js por defecto son excepciones expresamente autorizadas a las instrucciones históricas `.yml`, que se conservan. Validación vigente: [informe](../../docs/specs/monorepo-architecture-restoration/current-validation-report.md).
+
 # HealthCore backoffice — migración progresiva a Next.js
 
 Prototipo interno pre-MVP para desarrollo sintético aislado. Las aplicaciones nativas de `operational-incidents/` y `management/` siguen disponibles. Esta entrega no autoriza piloto ni producción.
@@ -36,11 +50,11 @@ Los roles clínicos seleccionan UUID de clínicas asignadas; las consultas regio
 
 ## Convivencia local y preparación de rollback
 
-El stack por defecto y el legado están intactos. `../../docker-compose.backoffice-next.yml` es un override opcional del Compose raíz: añade servicio privado standalone y plantilla Nginx alternativa. Revisa su combinación con variables ficticias y `--env-file /dev/null`; úsalo únicamente contra backend sintético aislado. Arrancar/desplegar un stack compartido requiere autorización separada.
+El stack por defecto incorpora Next.js; se conservan los archivos de las aplicaciones estáticas. `../../docker-compose.yaml` integra Next.js y el proxy Nginx por defecto. Abrir http://localhost:3001/next; la raíz redirige allí. No requiere overrides. Revisa su combinación con variables ficticias y `--env-file /dev/null`; úsalo únicamente contra backend sintético aislado. Arrancar/desplegar un stack compartido requiere autorización separada.
 
-Nginx conserva `/` y `/management/`, reenvía `/next` y `/next/`, y alias `/api-core/` al handler de contratos revisados. Conserva las rutas receptoras de telemetría. La web pública y su historial React permanecen en `/uis/website`; el enlace del shell apunta a esa ruta local existente y cambiar de aplicación exige reconectar.
+Nginx redirige `/` a `/next` y conserva `/index.html` y `/management/`, reenvía `/next` y `/next/`, y alias `/api-core/` al handler de contratos revisados. Conserva las rutas receptoras de telemetría. La web pública y su historial React permanecen en `/uis/website`; el enlace del shell apunta a esa ruta local existente y cambiar de aplicación exige reconectar.
 
-Rollback significa restaurar plantilla Nginx original/omitir override conservando API/esquema. Nunca eliminar volúmenes ni revertir migraciones. Inventory no tiene UI anterior: desactivar nuevas rutas no equivale a fallback legado. Activación, retirada, autenticación real, revisión de Cumplimiento/Gobierno del Dato y presupuestos de rendimiento siguen siendo gates separados.
+Rollback significa restaurar plantilla Nginx original y desactivar el servicio Next.js conservando API/esquema. Nunca eliminar volúmenes ni revertir migraciones. Inventory no tiene UI anterior: desactivar nuevas rutas no equivale a fallback legado. Activación, retirada, autenticación real, revisión de Cumplimiento/Gobierno del Dato y presupuestos de rendimiento siguen siendo gates separados.
 
 ## Validación sintética reproducible
 

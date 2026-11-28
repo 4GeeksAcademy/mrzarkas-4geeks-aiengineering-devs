@@ -1,6 +1,6 @@
 # Clinic inventory
 
-Synthetic development prototype in the existing central API (`backend/`). The
+Synthetic development prototype in the existing central API (`services/central-api/`). The
 inventory decisions were approved in the working session on 2026-11-02. The
 older inventory specifications still describe a draft and `services/central-api/`;
 Memory Bank is outside the authorized edit scope and has not been rewritten.
@@ -107,7 +107,7 @@ migrations, environment configuration and local operational databases are untouc
 Downgrade drops inventory history: it requires explicit authorization and a backup;
 validation may only downgrade a disposable synthetic database.
 
-From `backend/`, with an explicitly isolated PostgreSQL test connection:
+From `services/central-api/`, with an explicitly isolated PostgreSQL test connection:
 
 ```sh
 uv run --no-sync alembic upgrade head
