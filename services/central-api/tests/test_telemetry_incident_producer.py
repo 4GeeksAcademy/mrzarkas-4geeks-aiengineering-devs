@@ -150,7 +150,7 @@ def test_real_postcommit_rollback_and_audit_links():
       producer=incident_producer._producer;assert producer is not None
       received=[]
       async def sink(body):
-       data=TelemetryBatch.model_validate_json(body);received.extend(e for e in data.events if e.event_type not in {'authentication_succeeded', 'authentication_failed', 'authorization_denied', 'service_health_checked', 'catalog_cache_observed', 'data_integrity_checked'});return TelemetryReceipt(received=len(data.events))
+       data=TelemetryBatch.model_validate_json(body);received.extend(e for e in data.events if e.event_type not in {'api_request_completed', 'authentication_succeeded', 'authentication_failed', 'authorization_denied', 'service_health_checked', 'catalog_cache_observed', 'data_integrity_checked'});return TelemetryReceipt(received=len(data.events))
       producer.queue.sink=sink
       async def drain():
        await asyncio.gather(*producer.tasks)
@@ -186,7 +186,7 @@ def test_real_postcommit_rollback_and_audit_links():
        async with SessionLocal() as db:
         audits=(await db.execute(select(AuditEvent).where(AuditEvent.entity_id==UUID(identity)))).scalars().all()
         assert len(audits)==3
-        expected={incident_producer.resource_id(producer.settings,'audit',row.id) for row in audits}
+        expected={incident_producer.resource_id(incident_producer.region_settings(producer.settings,'US'),'audit',row.id) for row in audits}
         assert {e.properties.auditId for e in received}==expected
        assert {e.event_type for e in received}=={'incident_created','incident_transitioned','incident_assigned'}
        assert all(e.properties.jurisdiction=='US' and e.sessionId is None and e.requestId is None for e in received)
