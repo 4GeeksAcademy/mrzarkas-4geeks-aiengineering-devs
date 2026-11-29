@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "usage_scope": "educational",
+  "transport": "FastAPI ASGI with real Qdrant and model requests",
+  "query_status": 200,
+  "seconds": 2.7251,
+  "health_status_during_query": 200,
+  "health_seconds": 0.0021,
+  "denied_role_status": 403,
+  "cache_control": "private, no-store",
+  "max_local_question_chars": 512,
+  "bound_probe_status": 200,
+  "bound_probe_seconds": 2.181,
+  "provider_maximum_input_tokens": null,
+  "answer": "Según el documento, Medicaid no se acepta actualmente en las clínicas de Georgia.\n\nFuentes: Cobertura de Seguros Aceptados.",
+  "llm_calls_expected_per_query": {
+    "embeddings": 1,
+    "generation": 1
+  }
+}

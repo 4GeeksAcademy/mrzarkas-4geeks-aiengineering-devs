@@ -1,3 +1,36 @@
+## Arranque local por defecto con RAG — 2026-11-29
+
+Desde la raíz del repositorio,con el .env privado existente:
+
+```sh
+podman compose up -d
+```
+
+El .env local configura RAG_ENABLED=true. Qdrant arranca sin perfil adicional;
+la API espera a su healthcheck /readyz. Los servicios de aplicación usan
+pull_policy: build para incorporar el código actual. COMPOSE_PARALLEL_LIMIT=1
+evita builds Next.js simultáneos en la VM local de2GB. El primer build puede
+llevar más tiempo; se reutiliza caché. Plantillas conservan RAG_ENABLED=false
+para entornos todavía sin preparar.
+
+URLs: web http://localhost:3000,backoffice http://localhost:3001/next,
+consultas http://localhost:3001/next/knowledge,API http://localhost:8080/docs.
+Se necesita JWT de desarrollo autorizado: admin/technology o responsibleArea
+patientAccess. BACKEND_URL=http://backend:8000 es interno entre contenedores.
+
+El proyecto sigue siendo healthcore-inventory-validation y conserva su volumen
+mvp-postgres-data. Qdrant reutiliza el volumen externo ya indexado
+healthcore-rag-validation_rag-qdrant-data (override RAG_QDRANT_VOLUME_NAME).
+Este host ya tiene índice de las cuatro políticas. Volumen,índice o claves ausentes
+son fallo explícito de preparación; startup no indexa ni inventa datos. Un entorno
+nuevo requiere configuración privada aprobada e indexación explícita. No borrar
+volúmenes ni indexar desde macOS concurrentemente con lectores de la VM. Aquí no
+se necesita compose.env temporal ni override de red adicional.
+
+Arranque local expresamente autorizado; sin aprobación clínica,producción,
+commit,push o PR. Evidencia vigente:
+[default-start](../../docs/specs/rag-knowledge-base/default-compose-start.md).
+
 # API central de HealthCore
 
 El servicio FastAPI compartido existente contiene incidencias, Management, catálogos, Compliance, autenticación y telemetría local. Sigue siendo un prototipo pre-MVP sintético. Alcance y límites vigentes: [estado de entrega](../../docs/specs/telemetry-event-capture/delivery-status.md).
@@ -330,3 +363,61 @@ Contrato vigente 1.3.0: 39 tipos, 14 nullable. Auditoría de inventario con clí
 ## Validación integrada vigente
 
 El proyecto Compose por defecto conserva el volumen verificado `healthcore-inventory-validation_mvp-postgres-data`. Usar otro proyecto y base para pruebas aisladas; no ejecutar la suite completa contra el volumen compartido existente. `.env.example` de raíz describe el stack integrado; `env.example` local es sólo para la configuración histórica de incidencias. Uvicorn nativo conserva el puerto8000 por defecto. Alcance, autorizaciones y evidencia: [informe](../../docs/specs/monorepo-architecture-restoration/current-validation-report.md).
+# Consultas educativas de conocimiento
+
+POST `/knowledge/query` recibe sólo `{ "question": "..." }` y devuelve sólo
+`{ "answer": "..." }`. Autentica Actors firmados antes de llamar al pipeline:
+admin, technology o responsibleArea del área patientAccess existente. Los demás
+permisos se conservan. Exclusivo de desarrollo/pruebas sintéticas, sin aprobación
+asistencial o de producción.
+
+El único pipeline es el paquete local instalado con uv en `data/pipelines/knowledge`.
+Los builds backend/db-init/test usan contexto raíz y el mismo Dockerfile de API,
+con copia selectiva y exclusión de secretos. `RAG_ENABLED=false` por defecto;
+el arranque no indexa. Qdrant y el CLI de indexación se ejecutan explícitamente,
+sin borrar volúmenes. Se utilizan las cuatro variables originales de modelos
+del .env raíz, modelos separados y claves sin fallback. Backend sólo recibe la
+clave Qdrant de lectura; el indexer necesita una clave operadora distinta.
+
+Pregunta máxima 512 caracteres, admisión de políticas con rechazo de marcadores
+sensibles/intención clínica, errores sanitizados y caché private/no-store.
+Un worker síncrono por proceso fuera de ASGI, con respuesta acotada a 9s por
+debajo de proxy 10s/browser 15s; no libera capacidad hasta terminar si hay timeout.
+Respuestas de modelos limitadas por bytes/deadline y citas contrastadas. Sin
+historial ni telemetría de contenido. La detección no es universal: sólo políticas
+educativas. [Autorización](../../docs/specs/rag-knowledge-base/educational-scope-authorization.md)
+y [evidencia por fases](../../docs/specs/rag-knowledge-base/implementation-status.md).
+
+## Operación y readiness del RAG — 2026-11-29
+
+[Diseño](../../docs/rag/rag-design.md) y [guía del paquete](../../data/pipelines/knowledge/README.es.md)
+detallan IDs exactos,dimensión1024/Cosine/umbral0.42578167,indexación explícita,
+evaluación y recuperación. Cuatro variables de modelos originales intactas.
+RAG_ENABLED=false sigue como valor local por defecto; no se hace rollout.
+Antes de consultar en el ejercicio,habilitar explícitamente y verificar corpus
+aprobado,clave read-only,colección/perfil y pointer publicado. Startup no arregla
+el índice.503 significa disabled/unready/proveedor/capacidad/deadline; nunca
+inventar evidencia o recrear una colección para evitar el error.
+
+Rutas de API nativa absolutas si se ejecuta en services/central-api; las del
+.env raíz son relativas al monorepo. Ajustar RAG_CORPUS_DIR,RAG_INDEX_STATE_DIR
+y RAG_TLS_CA_FILE en el entorno del proceso. Servidor recibe cuatro variables
+originales y clave Qdrant de lectura; excluir RAG_QDRANT_INDEX_API_KEY. Launcher
+que cargue .env raíz debe quitarla antes de iniciar el proceso hijo API.
+Compose ya la omite y monta corpus/state/CA en sólo lectura. API nativa también
+necesita DATABASE_URL accesible y sintético para probes de sesión/catálogos;
+macOS no resuelve automáticamente el hostname db de Compose. No usar bases
+compartidas para tests ni cambiar silenciosamente credenciales originales.
+
+Operador/lectores deben compartir kernel/filesystem local para flock. No indexar
+concurrentemente desde macOS mientras lectores están en VM Podman; parar lectores
+o usar mismo dominio. Capacidad1 por proceso API; timeout mantiene slot hasta
+terminar trabajo síncrono. /health prueba liveness de API,no readiness del índice
+ni proveedor.
+
+Feedback humano G07 señaló falta de identificación de Documento A y de regla
+para exactamente24h: abstención esperada,sin nueva política ni modificación de
+originales. Telemetría de39tipos sigue independiente; corrección autorizada del
+test de integración preserva auditoría de producción. [Entrega](../../docs/specs/rag-knowledge-base/implementation-status.md)
+registra verificaciones técnicas y sign-off humano pendiente. Sin uso clínico,
+aprobación real de Cumplimiento,commit,PR ni despliegue implícitos.

@@ -1,3 +1,35 @@
+## Local default start with RAG — 2026-11-29
+
+From the repository root,with the existing private .env:
+
+```sh
+podman compose up -d
+```
+
+The local .env now sets RAG_ENABLED=true. Qdrant starts without an extra profile;
+backend waits for its /readyz healthcheck. Application services use pull_policy:
+build to include current code; COMPOSE_PARALLEL_LIMIT=1 prevents simultaneous
+Next.js builds in the local2GB Podman VM. First build may take longer; layers
+are cached. Templates retain RAG_ENABLED=false for unconfigured environments.
+
+URLs: website http://localhost:3000,backoffice http://localhost:3001/next,
+knowledge http://localhost:3001/next/knowledge,API http://localhost:8080/docs.
+Existing development JWT is required for knowledge; admin/technology or
+patientAccess responsibleArea only. BACKEND_URL=http://backend:8000 is internal.
+
+Default project remains healthcore-inventory-validation and preserves its
+mvp-postgres-data volume. Qdrant reuses the existing external indexed volume
+healthcore-rag-validation_rag-qdrant-data (RAG_QDRANT_VOLUME_NAME override).
+This prepared local host already contains the four-policy index. Missing external
+volume,index or keys is an explicit preparation failure; startup does not index
+or invent data. New environments require approved private configuration and
+explicit indexing. Do not delete volumes or run concurrent native indexing while
+VM readers are active. No temporary compose.env/network override is needed here.
+
+This local startup is expressly authorized; it does not approve clinical use,
+production,commits,push or PR. Current evidence:
+[default-start](docs/specs/rag-knowledge-base/default-compose-start.md).
+
 ## Unified local Compose
 
 `docker-compose.yaml` is the sole active configuration; no Next.js override is required. The default project is `healthcore-inventory-validation`, preserving its existing database volume. Website: http://localhost:3000; Next.js backoffice: http://localhost:3001/next; API: http://localhost:8080/docs. Nginx redirects the backoffice root to Next.js and preserves legacy `/index.html` and `/management/` routes. Both Next.js apps use the same internal API at `http://backend:8000`. Inventory is available at `/next/inventory`.

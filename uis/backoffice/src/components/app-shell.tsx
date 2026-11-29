@@ -7,6 +7,7 @@ import {
   isInventory,
   canReadAudit,
   canReadStock,
+  canQueryKnowledge,
 } from "@/lib/auth/presentation";
 import { Alert, Button, Input, PageHeader } from "./ui";
 export function AppShell({ children }: { children: ReactNode }) {
@@ -30,6 +31,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       : [
           ["/summary", "Resumen"],
           ["/incidents", "Incidencias"],
+          ...(canQueryKnowledge(session.claims) ? [["/knowledge", "Conocimiento"]] : []),
           ...(session.claims.role !== "direction"
             ? [
                 ["/management/catalogs", "Catálogos"],

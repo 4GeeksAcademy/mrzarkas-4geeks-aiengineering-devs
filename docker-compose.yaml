@@ -17,8 +17,10 @@ services:
       retries: 10
 
   db-init:
+    pull_policy: build
     build:
-      context: ./services/central-api
+      context: .
+      dockerfile: services/central-api/Dockerfile
       target: production
     environment:
       DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
@@ -36,13 +38,33 @@ services:
         condition: service_healthy
 
   backend:
+    pull_policy: build
     build:
-      context: ./services/central-api
+      context: .
+      dockerfile: services/central-api/Dockerfile
       target: production
     environment:
       DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
       APP_ENVIRONMENT: ${APP_ENVIRONMENT:?Set APP_ENVIRONMENT in .env}
       JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY in .env}
+      LLM_API_URL: ${LLM_API_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      RAG_ENABLED: ${RAG_ENABLED:-false}
+      RAG_CORPUS_DIR: /workspace/docs/company-knowledge-base
+      RAG_INDEX_STATE_DIR: /workspace/data/process/rag-knowledge
+      RAG_QDRANT_URL: http://qdrant:6333
+      RAG_QDRANT_QUERY_API_KEY: ${RAG_QDRANT_QUERY_API_KEY:-}
+      RAG_EMBEDDING_DIMENSION: ${RAG_EMBEDDING_DIMENSION:-}
+      RAG_MIN_SCORE: ${RAG_MIN_SCORE:-}
+      RAG_EMBEDDING_TIMEOUT: ${RAG_EMBEDDING_TIMEOUT:-}
+      RAG_QDRANT_TIMEOUT: ${RAG_QDRANT_TIMEOUT:-}
+      RAG_GENERATION_TIMEOUT: ${RAG_GENERATION_TIMEOUT:-}
+      RAG_INDEX_LOCK_TIMEOUT: ${RAG_INDEX_LOCK_TIMEOUT:-}
+      RAG_TLS_CA_FILE: ${RAG_CONTAINER_TLS_CA_FILE:-}
+      RAG_REQUEST_TIMEOUT: ${RAG_REQUEST_TIMEOUT:-9}
+      RAG_MAX_CONCURRENCY: ${RAG_MAX_CONCURRENCY:-1}
       TELEMETRY_ENABLED: ${TELEMETRY_ENABLED:-false}
       TELEMETRY_PROCESSING_REGION: ${TELEMETRY_PROCESSING_REGION:-}
       TELEMETRY_KEY_VERSION: ${TELEMETRY_KEY_VERSION:-v1}
@@ -67,9 +89,18 @@ services:
       TELEMETRY_UK_ENDPOINT: ${TELEMETRY_UK_ENDPOINT:-}
     ports:
       - "127.0.0.1:${API_PORT:-8080}:8000"
+    volumes:
+      - ./docs/company-knowledge-base:/workspace/docs/company-knowledge-base:ro
+      - ./data/process/rag-knowledge:/workspace/data/process/rag-knowledge:ro
+      - ./infra/local-rag:/run/healthcore-rag:ro
+    networks:
+      - default
+      - knowledge
     depends_on:
       db-init:
         condition: service_completed_successfully
+      qdrant:
+        condition: service_healthy
     healthcheck:
       test:
         - CMD-SHELL
@@ -80,6 +111,7 @@ services:
       start_period: 10s
 
   frontend:
+    pull_policy: build
     build:
       context: ./uis/website
     environment:
@@ -100,6 +132,7 @@ services:
       start_period: 10s
 
   backoffice-next:
+    pull_policy: build
     build:
       context: ./uis/backoffice
     environment:
@@ -139,7 +172,8 @@ services:
   test:
     profiles: ["test"]
     build:
-      context: ./services/central-api
+      context: .
+      dockerfile: services/central-api/Dockerfile
       target: test
     environment:
       DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
@@ -149,5 +183,48 @@ services:
       db-init:
         condition: service_completed_successfully
 
+  qdrant:
+    image: localhost/qdrant/qdrant:v1.16.2
+    pull_policy: never
+    environment:
+      QDRANT__SERVICE__API_KEY: ${RAG_QDRANT_INDEX_API_KEY:-}
+      QDRANT__SERVICE__READ_ONLY_API_KEY: ${RAG_QDRANT_QUERY_API_KEY:-}
+      QDRANT__TELEMETRY_DISABLED: "true"
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - >-
+        test -n "$${QDRANT__SERVICE__API_KEY}"
+        && test -n "$${QDRANT__SERVICE__READ_ONLY_API_KEY}"
+        && test "$${QDRANT__SERVICE__API_KEY}" != "$${QDRANT__SERVICE__READ_ONLY_API_KEY}"
+        && exec /qdrant/qdrant
+    ports:
+      - "127.0.0.1:${RAG_QDRANT_PORT:-16333}:6333"
+    volumes:
+      - rag-qdrant-data:/qdrant/storage
+    networks:
+      - knowledge
+    healthcheck:
+      test:
+        - CMD
+        - /usr/bin/bash
+        - -ec
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/6333;
+          printf 'GET /readyz HTTP/1.0\r\nHost: localhost\r\n\r\n' >&3;
+          IFS= read -r status <&3;
+          [[ "$${status}" == *" 200 "* ]]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
 volumes:
   mvp-postgres-data:
+  rag-qdrant-data:
+    external: true
+    name: ${RAG_QDRANT_VOLUME_NAME:-healthcore-rag-validation_rag-qdrant-data}
+
+networks:
+  default:
+  knowledge:
+    internal: true

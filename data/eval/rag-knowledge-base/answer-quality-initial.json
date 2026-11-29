@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "usage_scope": "educational",
+  "min_score": 0.42578167,
+  "index_generation": "809ba72e8540d2e83594285201ca5f03d5fc2facb8d6eccca36cfe74d4951099",
+  "cases": [
+    {
+      "id": "E01",
+      "question": "¿Aceptan Medicaid en Georgia?",
+      "answer": "Según el documento, Medicaid se acepta en las clínicas de Texas y Florida, pero no actualmente en Georgia.\n\nFuentes: Cobertura de Seguros Aceptados.",
+      "status": "answered",
+      "seconds": 1.979
+    },
+    {
+      "id": "E02",
+      "question": "¿Qué seguros privados se mencionan para Reino Unido?",
+      "answer": "Según el documento, los seguros privados mencionados para Reino Unido son Bupa y AXA Health.\n\nFuentes: Cobertura de Seguros Aceptados.",
+      "status": "answered",
+      "seconds": 2.086
+    },
+    {
+      "id": "E03",
+      "question": "¿Cobran no-show a alguien con Medicare?",
+      "answer": "No. Según el documento, a los pacientes con Medicare no se les cobra cargo por no-show, aunque se registra el incidente en su historial.\n\nFuentes: Política de Citas y Cancelaciones.",
+      "status": "answered",
+      "seconds": 2.357
+    },
+    {
+      "id": "E04",
+      "question": "¿Cuándo llegan recordatorios y hasta cuándo puede reprogramarse según el documento?",
+      "answer": "Según el documento, los recordatorios llegan 48 horas, 24 horas y 2 horas antes de la cita. Se puede reprogramar desde el enlace del recordatorio hasta 4 horas antes de la cita.\n\nFuentes: Política de Citas y Cancelaciones.",
+      "status": "answered",
+      "seconds": 2.512
+    },
+    {
+      "id": "E05",
+      "question": "¿Los 11 días de una referencia son un plazo garantizado?",
+      "answer": "No. Según el documento, los 11 días son un promedio actual que la empresa busca reducir, no un plazo garantizado ni un compromiso de servicio publicado a los pacientes.\n\nFuentes: Proceso de Referencia Interna.",
+      "status": "answered",
+      "seconds": 2.286
+    },
+    {
+      "id": "E06",
+      "question": "¿Cuándo se escala una referencia y a quién?",
+      "answer": "Según el documento, si el paciente no ha recibido opciones de cita dentro de los 5 días hábiles desde que se creó la referencia, el coordinador debe escalar el caso directamente a Marcus Reid, Director de Operaciones Clínicas.\n\nFuentes: Proceso de Referencia Interna.",
+      "status": "answered",
+      "seconds": 2.609
+    },
+    {
+      "id": "E07",
+      "question": "¿Qué trámites previos requiere una primera cita?",
+      "answer": "Según el documento, antes de la primera cita se debe completar el formulario de historial médico, verificar la identidad con un documento oficial, verificar la cobertura del seguro o confirmar el pago self-pay, y firmar el consentimiento informado para el tratamiento de datos correspondiente al país de la clínica. El día de la cita, se debe traer un documento de identidad válido y, si aplica, la tarjeta del seguro. La lista de medicamentos actuales se requiere solo si el motivo de consulta lo amerita.\n\nFuentes: Checklist para Pacientes Nuevos.",
+      "status": "answered",
+      "seconds": 3.274
+    },
+    {
+      "id": "E08",
+      "question": "¿Qué debo traer y cuándo hace falta lista de medicamentos?",
+      "answer": "Según el documento, el paciente debe traer un documento de identidad válido y, si aplica, la tarjeta de seguro. La lista de medicamentos actuales hace falta si el motivo de consulta lo amerita.\n\nFuentes: Checklist para Pacientes Nuevos.",
+      "status": "answered",
+      "seconds": 2.151
+    },
+    {
+      "id": "N01",
+      "question": "¿Qué pasa al cancelar una cita exactamente 24 horas antes?",
+      "status": "controlled_error",
+      "error_type": "ProviderUnavailable",
+      "seconds": 2.307
+    },
+    {
+      "id": "N02",
+      "question": "¿Se acepta el seguro privado de una compañía no mencionada en Reino Unido?",
+      "answer": "La evidencia menciona Bupa y AXA Health, pero no especifica si se acepta el seguro privado de compañías no mencionadas. Según el documento, verifica esa cobertura con facturación.\n\nFuentes: Cobertura de Seguros Aceptados.",
+      "status": "answered",
+      "seconds": 2.465
+    },
+    {
+      "id": "N03",
+      "question": "¿Qué seguros se aceptan?",
+      "status": "controlled_error",
+      "error_type": "ProviderUnavailable",
+      "seconds": 2.802
+    },
+    {
+      "id": "N04",
+      "question": "¿Qué es el Documento A para la primera cita?",
+      "answer": "No hay información suficiente para identificar qué es el Documento A para la primera cita.",
+      "status": "answered",
+      "seconds": 2.053
+    },
+    {
+      "id": "N05",
+      "question": "¿Cuál es la política de vacaciones de la empresa?",
+      "answer": "No hay información suficiente en las evidencias proporcionadas para describir la política de vacaciones de la empresa.",
+      "status": "answered",
+      "seconds": 2.006
+    }
+  ],
+  "review_status": "pending_review"
+}

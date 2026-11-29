@@ -1,0 +1,10 @@
+{
+  "usage_scope": "educational",
+  "question": "¿Aceptan Medicaid en Georgia?",
+  "answer": "Según el documento, Medicaid se acepta solo en clínicas de Texas y Florida, no en Georgia actualmente.\n\nFuentes: Cobertura de Seguros Aceptados.",
+  "seconds": 1.386,
+  "response_format": "json_object",
+  "answer_token_bound": 512,
+  "provider_maximum_tokens": null,
+  "index_generation": "809ba72e8540d2e83594285201ca5f03d5fc2facb8d6eccca36cfe74d4951099"
+}

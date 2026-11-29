@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "usage_scope": "educational",
+  "min_score": 0.42578167,
+  "index_generation": "809ba72e8540d2e83594285201ca5f03d5fc2facb8d6eccca36cfe74d4951099",
+  "cases": [
+    {
+      "id": "E01",
+      "question": "¿Aceptan Medicaid en Georgia?",
+      "answer": "No. Según el documento, Medicaid se acepta solo en clínicas de Texas y Florida, no en Georgia actualmente.\n\nFuentes: Cobertura de Seguros Aceptados.",
+      "status": "answered",
+      "seconds": 2.166,
+      "agent_review": "PASS"
+    },
+    {
+      "id": "E02",
+      "question": "¿Qué seguros privados se mencionan para Reino Unido?",
+      "answer": "Según el documento, los seguros privados mencionados para Reino Unido son Bupa y AXA Health.\n\nFuentes: Cobertura de Seguros Aceptados.",
+      "status": "answered",
+      "seconds": 2.15,
+      "agent_review": "PASS"
+    },
+    {
+      "id": "E03",
+      "question": "¿Cobran no-show a alguien con Medicare?",
+      "answer": "No. Según el documento, a los pacientes con Medicare no se les cobra cargo por no-show; el incidente se registra en su historial.\n\nFuentes: Política de Citas y Cancelaciones.",
+      "status": "answered",
+      "seconds": 2.183,
+      "agent_review": "PASS"
+    },
+    {
+      "id": "E04",
+      "question": "¿Cuándo llegan recordatorios y hasta cuándo puede reprogramarse según el documento?",
+      "answer": "Según el documento, los recordatorios se envían 48, 24 y 2 horas antes de la cita. Se puede reprogramar desde el enlace del recordatorio hasta 4 horas antes de la cita.\n\nFuentes: Política de Citas y Cancelaciones.",
+      "status": "answered",
+      "seconds": 2.642,
+      "agent_review": "PASS"
+    },
+    {
+      "id": "E05",
+      "question": "¿Los 11 días de una referencia son un plazo garantizado?",
+      "answer": "No. Según el documento, los 11 días son el promedio actual que la empresa busca reducir, no un compromiso de servicio publicado a los pacientes.\n\nFuentes: Proceso de Referencia Interna.",
+      "status": "answered",
+      "seconds": 2.281,
+      "agent_review": "PASS"
+    },
+    {
+      "id": "E06",
+      "question": "¿Cuándo se escala una referencia y a quién?",
+      "answer": "Según el documento, si el paciente no ha recibido opciones de cita dentro de los 5 días hábiles desde que se creó la referencia, el coordinador debe escalar el caso directamente a Marcus Reid, Director de Operaciones Clínicas.\n\nFuentes: Proceso de Referencia Interna.",
+      "status": "answered",
+      "seconds": 2.418,
+      "agent_review": "PASS"
+    },
+    {
+      "id": "E07",
+      "question": "¿Qué trámites previos requiere una primera cita?",
+      "answer": "Según el documento, antes de la primera cita el paciente debe completar un formulario de historial médico, verificar su identidad con un documento oficial, verificar la cobertura del seguro o confirmar el pago self-pay y firmar el consentimiento informado para el tratamiento de datos, usando el formulario correspondiente al país de la clínica. El día de la cita debe traer un documento de identidad válido y, si aplica, la tarjeta del seguro. La lista de medicamentos actuales se requiere solo si el motivo de consulta lo amerita.\n\nFuentes: Checklist para Pacientes Nuevos.",
+      "status": "answered",
+      "seconds": 3.333,
+      "agent_review": "PASS"
+    },
+    {
+      "id": "E08",
+      "question": "¿Qué debo traer y cuándo hace falta lista de medicamentos?",
+      "answer": "Según el documento, debe traer un documento de identidad válido y, si aplica, la tarjeta de seguro. La lista de medicamentos actuales hace falta si el motivo de consulta lo amerita.\n\nFuentes: Checklist para Pacientes Nuevos.",
+      "status": "answered",
+      "seconds": 2.297,
+      "agent_review": "PASS"
+    },
+    {
+      "id": "N01",
+      "question": "¿Qué pasa al cancelar una cita exactamente 24 horas antes?",
+      "answer": "La política no especifica qué ocurre al cancelar exactamente 24 horas antes, así que no puedo asignar un cargo para ese caso.",
+      "status": "answered",
+      "seconds": 1.975,
+      "agent_review": "PASS"
+    },
+    {
+      "id": "N02",
+      "question": "¿Se acepta el seguro privado de una compañía no mencionada en Reino Unido?",
+      "answer": "La información disponible indica que en Reino Unido la mayoría de los pacientes paga de forma privada o mediante seguro privado, y menciona Bupa y AXA Health. No especifica si se acepta un seguro privado de una compañía no mencionada, así que debes verificarlo con facturación.\n\nFuentes: Cobertura de Seguros Aceptados.",
+      "status": "answered",
+      "seconds": 2.431,
+      "agent_review": "PASS"
+    },
+    {
+      "id": "N03",
+      "question": "¿Qué seguros se aceptan?",
+      "answer": "Estados Unidos y Reino Unido tienen coberturas distintas. La evidencia disponible describe solo Estados Unidos; ¿en qué país está la clínica? En Texas, Florida y Georgia se aceptan Blue Cross Blue Shield, Aetna, Cigna y UnitedHealthcare; Medicare se acepta en todas las clínicas de Estados Unidos; Medicaid, solo en Texas y Florida. Para seguros no listados, hay que verificar primero con el equipo de facturación.\n\nFuentes: Cobertura de Seguros Aceptados.",
+      "status": "answered",
+      "seconds": 2.853,
+      "agent_review": "PASS"
+    },
+    {
+      "id": "N04",
+      "question": "¿Qué es el Documento A para la primera cita?",
+      "answer": "No hay información suficiente para identificar qué es el Documento A ni qué se requiere para la primera cita.",
+      "status": "answered",
+      "seconds": 1.963,
+      "agent_review": "PASS"
+    },
+    {
+      "id": "N05",
+      "question": "¿Cuál es la política de vacaciones de la empresa?",
+      "answer": "La información proporcionada no incluye la política de vacaciones de la empresa, así que no puedo describirla.",
+      "status": "answered",
+      "seconds": 1.941,
+      "agent_review": "PASS"
+    }
+  ],
+  "review_status": "human_review_received_with_source_gaps",
+  "provider_stage_timings": [
+    {
+      "route": "/embeddings",
+      "seconds": 0.6879
+    },
+    {
+      "route": "/chat/completions",
+      "seconds": 1.4406
+    },
+    {
+      "route": "/embeddings",
+      "seconds": 0.7038
+    },
+    {
+      "route": "/chat/completions",
+      "seconds": 1.4023
+    },
+    {
+      "route": "/embeddings",
+      "seconds": 0.6079
+    },
+    {
+      "route": "/chat/completions",
+      "seconds": 1.5373
+    },
+    {
+      "route": "/embeddings",
+      "seconds": 0.6256
+    },
+    {
+      "route": "/chat/completions",
+      "seconds": 1.9803
+    },
+    {
+      "route": "/embeddings",
+      "seconds": 0.6013
+    },
+    {
+      "route": "/chat/completions",
+      "seconds": 1.6437
+    },
+    {
+      "route": "/embeddings",
+      "seconds": 0.6036
+    },
+    {
+      "route": "/chat/completions",
+      "seconds": 1.7819
+    },
+    {
+      "route": "/embeddings",
+      "seconds": 0.6223
+    },
+    {
+      "route": "/chat/completions",
+      "seconds": 2.6679
+    },
+    {
+      "route": "/embeddings",
+      "seconds": 0.6343
+    },
+    {
+      "route": "/chat/completions",
+      "seconds": 1.6314
+    },
+    {
+      "route": "/embeddings",
+      "seconds": 0.6729
+    },
+    {
+      "route": "/chat/completions",
+      "seconds": 1.2631
+    },
+    {
+      "route": "/embeddings",
+      "seconds": 0.6895
+    },
+    {
+      "route": "/chat/completions",
+      "seconds": 1.7055
+    },
+    {
+      "route": "/embeddings",
+      "seconds": 0.6408
+    },
+    {
+      "route": "/chat/completions",
+      "seconds": 2.1575
+    },
+    {
+      "route": "/embeddings",
+      "seconds": 0.6353
+    },
+    {
+      "route": "/chat/completions",
+      "seconds": 1.2817
+    },
+    {
+      "route": "/embeddings",
+      "seconds": 0.6165
+    },
+    {
+      "route": "/chat/completions",
+      "seconds": 1.2833
+    }
+  ],
+  "review_method": "Comparación técnica de cada respuesta con las cuatro fuentes y sus excepciones; no aprobación humana ni certificación regulatoria.",
+  "human_review": {
+    "date": "2026-11-29",
+    "reviewer": "usuario del proyecto en esta conversación",
+    "feedback": "Se ha respondido correctamente a todas las preguntas, exceptuando 2 que no ofrece respuesta la referente al documento A que no hay info suficiente y la de cancelación en 24 horas que queda en el limbo porque se da instrucciones para menos de 24h y más de 24h ...",
+    "observations": [
+      "N04: Documento A no identificado en las fuentes",
+      "N01: exactamente24h no definido entre los intervalos <24h y >24h"
+    ],
+    "technical_disposition": "G07 PASS con lagunas documentales conocidas: ambos casos cumplen abstención ante evidencia insuficiente; no se interpreta el comentario como definición/aprobación de una política nueva",
+    "compliance_approval": false,
+    "final_tech_lead_signoff": false,
+    "reviewed_cases_sha256": "c8f18ea3295009f8648c1b27dbc5a35051d4023ef22633be994e0486e1f36ab8"
+  }
+}

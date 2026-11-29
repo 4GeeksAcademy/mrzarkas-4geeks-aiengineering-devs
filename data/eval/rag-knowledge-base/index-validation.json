@@ -1,0 +1,82 @@
+{
+  "server_version": "1.16.2",
+  "dimension": 1024,
+  "runs": [
+    {
+      "run": 1,
+      "seconds": 9.4735,
+      "embedding_calls": 14,
+      "point_count": 14,
+      "ids_hash": "2f63e073bd52686b8f16d6610d1f0ad2572a034891b45ff267d19aae8206c3f2",
+      "generation": "809ba72e8540d2e83594285201ca5f03d5fc2facb8d6eccca36cfe74d4951099"
+    },
+    {
+      "run": 2,
+      "seconds": 0.0216,
+      "embedding_calls": 0,
+      "point_count": 14,
+      "ids_hash": "2f63e073bd52686b8f16d6610d1f0ad2572a034891b45ff267d19aae8206c3f2",
+      "generation": "809ba72e8540d2e83594285201ca5f03d5fc2facb8d6eccca36cfe74d4951099"
+    }
+  ],
+  "read_key_write_status": 403,
+  "distance": "Cosine",
+  "embedding_timings": [
+    {
+      "path": "/embeddings",
+      "seconds": 0.7446
+    },
+    {
+      "path": "/embeddings",
+      "seconds": 0.6829
+    },
+    {
+      "path": "/embeddings",
+      "seconds": 0.6616
+    },
+    {
+      "path": "/embeddings",
+      "seconds": 0.6966
+    },
+    {
+      "path": "/embeddings",
+      "seconds": 0.6317
+    },
+    {
+      "path": "/embeddings",
+      "seconds": 0.6458
+    },
+    {
+      "path": "/embeddings",
+      "seconds": 0.6453
+    },
+    {
+      "path": "/embeddings",
+      "seconds": 0.73
+    },
+    {
+      "path": "/embeddings",
+      "seconds": 0.6731
+    },
+    {
+      "path": "/embeddings",
+      "seconds": 0.6854
+    },
+    {
+      "path": "/embeddings",
+      "seconds": 0.6331
+    },
+    {
+      "path": "/embeddings",
+      "seconds": 0.6776
+    },
+    {
+      "path": "/embeddings",
+      "seconds": 0.625
+    },
+    {
+      "path": "/embeddings",
+      "seconds": 0.6483
+    }
+  ]
+}

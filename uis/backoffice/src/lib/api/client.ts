@@ -28,7 +28,7 @@ export async function request<T>(
   } = {},
 ): Promise<T> {
   const method = options.method ?? "GET";
-  const write = method !== "GET";
+  const write = method !== "GET" && !(method === "POST" && path === "/knowledge/query");
   let response: Response;
   try {
     response = await fetch(`/next/api-core${path}`, {

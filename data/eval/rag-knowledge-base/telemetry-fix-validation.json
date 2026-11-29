@@ -1,0 +1,40 @@
+{
+  "scope": "authorized two-line correction of existing telemetry integration test",
+  "authorization": "user: aplica la solucion de telemetría",
+  "production_code_changed": false,
+  "test_file": "services/central-api/tests/test_telemetry_incident_producer.py",
+  "changes": [
+    "exclude api_request_completed from business event counter",
+    "use US regional keyring for expected auditId"
+  ],
+  "telemetry_suites": {
+    "passed": 127,
+    "skipped": 0,
+    "exit": 0,
+    "command": "/private/tmp/adk-catalog-wheel-clean/bin/python /private/tmp/hc-rag-telemetry-tests.py",
+    "log": "/private/tmp/healthcore-rag-telemetry-fix-tests.log"
+  },
+  "base_suite": {
+    "passed": 751,
+    "skipped": 8,
+    "exit": 0,
+    "command": "/private/tmp/adk-catalog-wheel-clean/bin/python /private/tmp/hc-rag-full-tests.py",
+    "log": "/private/tmp/healthcore-rag-telemetry-fixed-base-tests.log"
+  },
+  "dedicated_integration": {
+    "passed": 8,
+    "skipped": 0,
+    "exit": 0,
+    "command": "/private/tmp/adk-catalog-wheel-clean/bin/python /private/tmp/hc-rag-telemetry-eight-tests.py",
+    "log": "/private/tmp/healthcore-rag-telemetry-eight-tests.log"
+  },
+  "unique_api_tests_passed": 759,
+  "single_all_keyrings_run": {
+    "passed": 758,
+    "failed": 1,
+    "reason": "telemetry context fixture tests missing-key configuration; globally preconfigured regional keys conflict with that fixture",
+    "log": "/private/tmp/healthcore-rag-telemetry-fixed-full-tests.log"
+  },
+  "rag_human_review": "pending",
+  "hito_status": "BLOCKED"
+}

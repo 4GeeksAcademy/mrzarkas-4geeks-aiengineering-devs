@@ -1,3 +1,36 @@
+## Arranque local por defecto con RAG — 2026-11-29
+
+Desde la raíz del repositorio,con el .env privado existente:
+
+```sh
+podman compose up -d
+```
+
+El .env local configura RAG_ENABLED=true. Qdrant arranca sin perfil adicional;
+la API espera a su healthcheck /readyz. Los servicios de aplicación usan
+pull_policy: build para incorporar el código actual. COMPOSE_PARALLEL_LIMIT=1
+evita builds Next.js simultáneos en la VM local de2GB. El primer build puede
+llevar más tiempo; se reutiliza caché. Plantillas conservan RAG_ENABLED=false
+para entornos todavía sin preparar.
+
+URLs: web http://localhost:3000,backoffice http://localhost:3001/next,
+consultas http://localhost:3001/next/knowledge,API http://localhost:8080/docs.
+Se necesita JWT de desarrollo autorizado: admin/technology o responsibleArea
+patientAccess. BACKEND_URL=http://backend:8000 es interno entre contenedores.
+
+El proyecto sigue siendo healthcore-inventory-validation y conserva su volumen
+mvp-postgres-data. Qdrant reutiliza el volumen externo ya indexado
+healthcore-rag-validation_rag-qdrant-data (override RAG_QDRANT_VOLUME_NAME).
+Este host ya tiene índice de las cuatro políticas. Volumen,índice o claves ausentes
+son fallo explícito de preparación; startup no indexa ni inventa datos. Un entorno
+nuevo requiere configuración privada aprobada e indexación explícita. No borrar
+volúmenes ni indexar desde macOS concurrentemente con lectores de la VM. Aquí no
+se necesita compose.env temporal ni override de red adicional.
+
+Arranque local expresamente autorizado; sin aprobación clínica,producción,
+commit,push o PR. Evidencia vigente:
+[default-start](../../docs/specs/rag-knowledge-base/default-compose-start.md).
+
 ## Compose local unificado
 
 `docker-compose.yaml` es la única configuración activa; no requiere override para Next.js. El proyecto por defecto es `healthcore-inventory-validation`, que conserva su volumen de base de datos. Web: http://localhost:3000; backoffice Next.js: http://localhost:3001/next; API: http://localhost:8080/docs. Nginx redirige la raíz del backoffice a Next.js y conserva el legado en `/index.html` y `/management/`. Ambas aplicaciones Next.js usan la API interna `http://backend:8000`. Inventario está disponible en `/next/inventory`.
@@ -101,3 +134,24 @@ order_abandoned sigue flujos UI persistidos por selección/inicio. Actividad y c
 ## Cierre acotado de telemetría — 2026-11-03
 
 Contrato vigente 1.3.0: 39 tipos, 14 nullable. Auditoría de inventario con clínica explícita emite `audit_accessed`, `surface=inventory`, sólo servidor y después de respuesta 2xx completa. Revalida clínica/país activos, scope auditor e historia comparable; descarta historia desconocida/mixta sin alterar respuestas. API y consumidores requieren actualización conjunta: 1.2.0 se rechaza. Alcance sintético autorizado validado técnicamente: 31 tipos instrumentados parcialmente y 8 sin productores. Cobertura integral, entrega durable/retención y Cumplimiento pendientes. Véase `docs/specs/telemetry-event-capture/inventory-audit-and-close.md`; las versiones/matrices anteriores son históricas.
+# Conocimiento educativo
+
+`/next/knowledge` envía una consulta autenticada POST a `/knowledge/query`.
+La navegación permite admin, technology y responsibleArea de patientAccess;
+la API autoriza cada solicitud. Estados de carga/error/respuesta separados,
+guard contra duplicados, reintento manual y descarte de respuestas tardías.
+Pregunta y respuesta sólo en memoria; se borran al desconectar/401/recargar.
+React muestra texto inerte. Sin configuración de modelos/proveedores/vectores
+en el navegador; sólo políticas educativas, sin datos personales ni clínicos.
+Proxy limitado a ese POST y respuestas sanitizadas; conserva los guards de
+resultado incierto de escrituras. [Evidencia RAG](../../docs/specs/rag-knowledge-base/implementation-status.md).
+
+## Evidencia RAG e incertidumbre documental — 2026-11-29
+
+[Diseño](../../docs/rag/rag-design.md) y [revisión humana](../../docs/specs/rag-knowledge-base/human-answer-review.md)
+registran dos vacíos esperados: Documento A no identificado y exactamente24h
+fuera de las reglas menos/más de24h. Mostrar incertidumbre generada como texto;
+nunca inventar cargo ni documento. Preguntas de512caracteres máximo; configuración
+del proveedor/claves vectoriales sólo en servidor. Budgets9s API/10s proxy/15s
+navegador,sin retry automático. RAG educativo opt-in,no habilitado por el enlace
+de navegación. El sign-off humano final sigue pendiente.

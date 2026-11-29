@@ -1,4 +1,63 @@
+## Local default start with RAG — 2026-11-29
+
+From the repository root,with the existing private .env:
+
+```sh
+podman compose up -d
+```
+
+The local .env now sets RAG_ENABLED=true. Qdrant starts without an extra profile;
+backend waits for its /readyz healthcheck. Application services use pull_policy:
+build to include current code; COMPOSE_PARALLEL_LIMIT=1 prevents simultaneous
+Next.js builds in the local2GB Podman VM. First build may take longer; layers
+are cached. Templates retain RAG_ENABLED=false for unconfigured environments.
+
+URLs: website http://localhost:3000,backoffice http://localhost:3001/next,
+knowledge http://localhost:3001/next/knowledge,API http://localhost:8080/docs.
+Existing development JWT is required for knowledge; admin/technology or
+patientAccess responsibleArea only. BACKEND_URL=http://backend:8000 is internal.
+
+Default project remains healthcore-inventory-validation and preserves its
+mvp-postgres-data volume. Qdrant reuses the existing external indexed volume
+healthcore-rag-validation_rag-qdrant-data (RAG_QDRANT_VOLUME_NAME override).
+This prepared local host already contains the four-policy index. Missing external
+volume,index or keys is an explicit preparation failure; startup does not index
+or invent data. New environments require approved private configuration and
+explicit indexing. Do not delete volumes or run concurrent native indexing while
+VM readers are active. No temporary compose.env/network override is needed here.
+
+This local startup is expressly authorized; it does not approve clinical use,
+production,commits,push or PR. Current evidence:
+[default-start](../../docs/specs/rag-knowledge-base/default-compose-start.md).
+
 # HealthCore central API
+
+## Educational knowledge queries
+
+POST `/knowledge/query` accepts only `{ "question": "..." }` and returns only
+`{ "answer": "..." }`. Existing signed Actors authenticate before pipeline
+calls; access is admin, technology, or responsibleArea with the existing
+patientAccess area. Other permissions remain unchanged. Synthetic development
+and test only; this is not clinical or production approval.
+
+The sole pipeline is the uv-installed local package in `data/pipelines/knowledge`.
+Backend/db-init/test builds now use the monorepo root context and the same API
+Dockerfile, with selective copying and secret exclusion. `RAG_ENABLED=false`
+by default; API startup never indexes. Initialize Qdrant explicitly through
+the knowledge profile and the index CLI; preserve all existing volumes.
+LLM_API_URL/LLM_API_KEY/EMBEDDING_MODEL/LLM_MODEL come from the existing root
+.env, with separate models and no credential fallback. Backend receives only
+the Qdrant read key; the indexer requires a separate operator key.
+
+Questions are bounded to 512 characters, policy admission rejects sensitive
+markers/clinical intent, errors are sanitized, and responses are private/no-store.
+One synchronous worker per API process runs outside ASGI with a 9s response
+budget below the 10s proxy/15s browser budgets; a timed-out worker keeps its
+capacity until completion. Model responses are byte/deadline bounded and
+validated against retrieved citations. No question/answer history or content
+telemetry. Detection is not universal: use educational policies only.
+See [authorization](../../docs/specs/rag-knowledge-base/educational-scope-authorization.md)
+and [phase evidence](../../docs/specs/rag-knowledge-base/implementation-status.md).
 
 The existing shared FastAPI service contains operational incidents, Management, catalogues, Compliance, authentication and local telemetry. It remains a synthetic pre-MVP prototype. Current telemetry scope and delivery limits: [delivery status](../../docs/specs/telemetry-event-capture/delivery-status.md).
 
@@ -344,3 +403,38 @@ The current contract is 1.3.0 (39 types, 14 nullable). Clinic-explicit inventory
 ## Current integrated validation
 
 The default Compose project preserves the verified `healthcore-inventory-validation_mvp-postgres-data` volume. Isolated checks must use a different project name and database; do not run the complete suite against the existing shared volume. The root `.env.example` describes the integrated stack; `env.example` here is only for the historical operational-incidents configuration. Native uvicorn still defaults to port8000. Current scope, approvals and evidence: [report](../../docs/specs/monorepo-architecture-restoration/current-validation-report.md).
+
+## RAG operation and readiness — 2026-11-29
+
+[Design](../../docs/rag/rag-design.md) and [pipeline guide](../../data/pipelines/knowledge/README.md)
+contain exact model IDs,measured1024/Cosine/cutoff0.42578167,explicit indexing,
+evaluation and recovery. The original four model variables remain unchanged.
+RAG_ENABLED=false remains the local default; no service rollout is performed.
+Before an education-only query,opt in locally,verify the complete pinned corpus,
+read key,Qdrant collection/profile and published index-state. Startup never fixes
+missing data. 503 means disabled/unready/provider/capacity/deadline; do not answer
+from fabricated evidence or recreate a collection.
+
+Native API paths must be absolute if running from services/central-api; the
+root .env paths are relative to the monorepo root. Set RAG_CORPUS_DIR,
+RAG_INDEX_STATE_DIR and RAG_TLS_CA_FILE accordingly in the process environment.
+Pass the four original model variables and the Qdrant query key to the server;
+exclude RAG_QDRANT_INDEX_API_KEY. A launcher loading the root .env must remove
+that key before spawning the API child. Compose already omits it and mounts
+corpus/state/CA read-only. A native server also needs an accessible approved
+synthetic DATABASE_URL for existing session/catalogue probes; Compose's db
+hostname is not automatically resolvable from macOS. Do not reuse a shared DB
+for tests or silently change the original database credentials.
+
+Operator/readers must share kernel/local filesystem for flock. Do not index
+concurrently from macOS while serving readers in a Podman VM; stop readers or
+use the same execution domain. API worker capacity is1 per process; timeout
+retains its slot until synchronous work finishes. Use existing /health for API
+liveness,not as proof that the index/provider is ready.
+
+G07 human feedback identified source gaps for Documento A and exactly24h:
+abstention is expected; no new policy or original-document amendment. API39-type
+telemetry remains independent; the authorized two-line integration test fix
+preserves production auditing. [Delivery evidence](../../docs/specs/rag-knowledge-base/implementation-status.md)
+records final technical checks and remaining human sign-off. No clinical use,
+real Compliance approval,commit,PR or deployment is implied.

@@ -1,0 +1,40 @@
+{
+  "chunk_count": 14,
+  "chunker_version": "healthcore-policy-bundles-v1",
+  "company": "healthcore",
+  "corpus_revision": "701834e69ec16a88fcea4802847fbada455559042a0d98310984480a16d14561",
+  "schema_version": 1,
+  "sources": [
+    {
+      "bytes": 1141,
+      "chunk_count": 3,
+      "filename": "healthcore-insurance-coverage.es.md",
+      "source_document": "insurance-coverage",
+      "source_sha256": "5334c9b316c3c02e1366e3bf90f583006927ee8e4e164dce154d7c5e098cd582"
+    },
+    {
+      "bytes": 1007,
+      "chunk_count": 4,
+      "filename": "healthcore-appointment-policy.es.md",
+      "source_document": "appointment-policy",
+      "source_sha256": "726f13b3553061a4bab9850f1683063545540d7393fe7054de3171b873658b44"
+    },
+    {
+      "bytes": 1184,
+      "chunk_count": 4,
+      "filename": "healthcore-referral-process.es.md",
+      "source_document": "referral-process",
+      "source_sha256": "2b6478da23aaf7b265c7f0eb7280c01c55979ef2fd0cf30deb4830c401e7e39b"
+    },
+    {
+      "bytes": 994,
+      "chunk_count": 3,
+      "filename": "healthcore-new-patient-checklist.es.md",
+      "source_document": "new-patient-checklist",
+      "source_sha256": "c8301ebc2a10eeb737f14e0367b1e9402c99aa8024e767a1cdc32dca8b585b92"
+    }
+  ],
+  "status": "prepared_unindexed",
+  "syllabus_revision": "161ac4e0ae0e4285ee1423aadf438cc79b108c73",
+  "usage_scope": "educational"
+}

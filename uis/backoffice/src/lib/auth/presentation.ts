@@ -49,6 +49,9 @@ export function readClaims(token: string): Claims {
   }
 }
 export const isInventory = (c: Claims) => c.role.startsWith("inventory");
+export const canQueryKnowledge = (c: Claims) =>
+  ["admin", "technology"].includes(c.role) ||
+  (c.role === "responsibleArea" && c.area_id === "00000000-0000-0000-0000-000000000203");
 export const canCreateIncident = (c: Claims) =>
   ["admin", "technology", "responsibleArea"].includes(c.role);
 export const canReadIncident = (c: Claims) =>

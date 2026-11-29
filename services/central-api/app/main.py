@@ -26,6 +26,11 @@ from app.telemetry.health_cache_producer import mark_health
 from app.telemetry.request_producer import mark_general_request
 from app.telemetry.inventory_view_completion import InventoryViewCompletionMiddleware
 from app.telemetry.inventory_flow_router import router as inventory_flow_router
+from app.knowledge.router import router as knowledge_router
+from app.knowledge.privacy import KnowledgePrivacyMiddleware, KnowledgeAccessFilter, PRIVATE_HEADERS
+from fastapi.exceptions import RequestValidationError
+from fastapi.exception_handlers import request_validation_exception_handler
+import logging
 
 
 class HealthResponse(BaseModel):
@@ -64,6 +69,8 @@ app.add_middleware(SecurityCompletionMiddleware)
 app.add_middleware(HealthCompletionMiddleware)
 app.add_middleware(DiagnosticCompletionMiddleware)
 app.add_middleware(RequestCompletionMiddleware)
+app.add_middleware(KnowledgePrivacyMiddleware)
+logging.getLogger("uvicorn.access").addFilter(KnowledgeAccessFilter())
 settings = get_settings()
 if settings.app_environment in {"development", "test"}:
     # Local static backoffice only. Shared environments should serve the UI
@@ -87,6 +94,14 @@ app.include_router(incidents_router)
 app.include_router(management_router)
 app.include_router(telemetry_router)
 app.include_router(inventory_flow_router)
+app.include_router(knowledge_router)
+
+
+@app.exception_handler(RequestValidationError)
+async def scoped_validation_error(request, error):
+    if request.url.path == "/knowledge/query":
+        return JSONResponse(status_code=422,content={"detail":"Invalid knowledge question"},headers=PRIVATE_HEADERS)
+    return await request_validation_exception_handler(request,error)
 
 
 @app.get("/health", response_model=HealthResponse)

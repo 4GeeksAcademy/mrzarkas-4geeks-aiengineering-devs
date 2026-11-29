@@ -11,6 +11,7 @@ dependencies = [
     "pydantic-settings>=2.7,<3",
     "sqlalchemy[asyncio]>=2.0,<3",
     "pyjwt>=2.9,<3",
+    "healthcore-knowledge",
 ]
 
 [build-system]
@@ -35,3 +36,6 @@ pythonpath = ["."]
 markers = [
     "integration: tests that require PostgreSQL",
 ]
+
+[tool.uv.sources]
+healthcore-knowledge = { path = "../../data/pipelines/knowledge", editable = true }
