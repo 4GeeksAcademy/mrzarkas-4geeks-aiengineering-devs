@@ -344,3 +344,7 @@ The current contract is 1.3.0 (39 types, 14 nullable). Clinic-explicit inventory
 ## Current integrated validation
 
 The default Compose project preserves the verified `healthcore-inventory-validation_mvp-postgres-data` volume. Isolated checks must use a different project name and database; do not run the complete suite against the existing shared volume. The root `.env.example` describes the integrated stack; `env.example` here is only for the historical operational-incidents configuration. Native uvicorn still defaults to port8000. Current scope, approvals and evidence: [report](../../docs/specs/monorepo-architecture-restoration/current-validation-report.md).
+
+## Educational knowledge endpoint
+
+POST /knowledge/query accepts only question and returns only the generated answer. Access is admin,technology or responsibleArea in patientAccess. Queries are educational development/test only,private/no-store,bounded and sanitized. The router calls the independent knowledge pipeline;startup never indexes. Other capabilities remain unchanged.

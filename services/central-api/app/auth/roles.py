@@ -89,3 +89,8 @@ AREA_SCOPED_CAPABILITIES = {
 
 def has_capability(role: str, capability: str) -> bool:
     return capability in CAPABILITIES.get(role, set())
+
+
+# HC-RAG-COMPLIANCE-001: educational read access; area checked by knowledge policy.
+for _knowledge_role in (ADMIN, TECHNOLOGY, RESPONSIBLE_AREA):
+    CAPABILITIES[_knowledge_role].add("knowledge:query")

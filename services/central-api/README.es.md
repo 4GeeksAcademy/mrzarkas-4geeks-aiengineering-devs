@@ -330,3 +330,7 @@ Contrato vigente 1.3.0: 39 tipos, 14 nullable. Auditoría de inventario con clí
 ## Validación integrada vigente
 
 El proyecto Compose por defecto conserva el volumen verificado `healthcore-inventory-validation_mvp-postgres-data`. Usar otro proyecto y base para pruebas aisladas; no ejecutar la suite completa contra el volumen compartido existente. `.env.example` de raíz describe el stack integrado; `env.example` local es sólo para la configuración histórica de incidencias. Uvicorn nativo conserva el puerto8000 por defecto. Alcance, autorizaciones y evidencia: [informe](../../docs/specs/monorepo-architecture-restoration/current-validation-report.md).
+
+## Endpoint educativo de conocimiento
+
+POST /knowledge/query sólo acepta question ydevuelve answer generado. Acceso admin,technology oresponsibleArea patientAccess. Sólo ejercicio development/test,private/no-store,límites yerrores seguros. Router reutiliza pipeline independiente,sin setup automático. Resto de permisos intactos.
