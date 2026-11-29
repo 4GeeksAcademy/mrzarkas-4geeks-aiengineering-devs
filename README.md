@@ -1,11 +1,34 @@
-## Prepared local RAG stack
+## Local default start with RAG — 2026-11-29
 
-Run `podman compose up -d` from the root with the existing private .env. Local
-RAG is enabled,Qdrant is default anduses the prepared external indexed volume.
-Builds include current code andrun sequentially on the2GB VM. Website3000,
-backoffice3001/next/knowledge,API8080/docs. Preserve existing volumes andsecrets;
-new environments require explicit index/key preparation. This is educational
-local activation,not clinical/production approval.
+From the repository root,with the existing private .env:
+
+```sh
+podman compose up -d
+```
+
+The local .env now sets RAG_ENABLED=true. Qdrant starts without an extra profile;
+backend waits for its /readyz healthcheck. Application services use pull_policy:
+build to include current code; COMPOSE_PARALLEL_LIMIT=1 prevents simultaneous
+Next.js builds in the local2GB Podman VM. First build may take longer; layers
+are cached. Templates retain RAG_ENABLED=false for unconfigured environments.
+
+URLs: website http://localhost:3000,backoffice http://localhost:3001/next,
+knowledge http://localhost:3001/next/knowledge,API http://localhost:8080/docs.
+Existing development JWT is required for knowledge; admin/technology or
+patientAccess responsibleArea only. BACKEND_URL=http://backend:8000 is internal.
+
+Default project remains healthcore-inventory-validation and preserves its
+mvp-postgres-data volume. Qdrant reuses the existing external indexed volume
+healthcore-rag-validation_rag-qdrant-data (RAG_QDRANT_VOLUME_NAME override).
+This prepared local host already contains the four-policy index. Missing external
+volume,index or keys is an explicit preparation failure; startup does not index
+or invent data. New environments require approved private configuration and
+explicit indexing. Do not delete volumes or run concurrent native indexing while
+VM readers are active. No temporary compose.env/network override is needed here.
+
+This local startup is expressly authorized; it does not approve clinical use,
+production,commits,push or PR. Current evidence:
+[default-start](docs/specs/rag-knowledge-base/default-compose-start.md).
 
 ## Unified local Compose
 

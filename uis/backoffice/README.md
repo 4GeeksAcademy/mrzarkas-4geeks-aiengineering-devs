@@ -1,3 +1,35 @@
+## Local default start with RAG — 2026-11-29
+
+From the repository root,with the existing private .env:
+
+```sh
+podman compose up -d
+```
+
+The local .env now sets RAG_ENABLED=true. Qdrant starts without an extra profile;
+backend waits for its /readyz healthcheck. Application services use pull_policy:
+build to include current code; COMPOSE_PARALLEL_LIMIT=1 prevents simultaneous
+Next.js builds in the local2GB Podman VM. First build may take longer; layers
+are cached. Templates retain RAG_ENABLED=false for unconfigured environments.
+
+URLs: website http://localhost:3000,backoffice http://localhost:3001/next,
+knowledge http://localhost:3001/next/knowledge,API http://localhost:8080/docs.
+Existing development JWT is required for knowledge; admin/technology or
+patientAccess responsibleArea only. BACKEND_URL=http://backend:8000 is internal.
+
+Default project remains healthcore-inventory-validation and preserves its
+mvp-postgres-data volume. Qdrant reuses the existing external indexed volume
+healthcore-rag-validation_rag-qdrant-data (RAG_QDRANT_VOLUME_NAME override).
+This prepared local host already contains the four-policy index. Missing external
+volume,index or keys is an explicit preparation failure; startup does not index
+or invent data. New environments require approved private configuration and
+explicit indexing. Do not delete volumes or run concurrent native indexing while
+VM readers are active. No temporary compose.env/network override is needed here.
+
+This local startup is expressly authorized; it does not approve clinical use,
+production,commits,push or PR. Current evidence:
+[default-start](../../docs/specs/rag-knowledge-base/default-compose-start.md).
+
 ## Unified local Compose
 
 `docker-compose.yaml` is the sole active configuration; no Next.js override is required. The default project is `healthcore-inventory-validation`, preserving its existing database volume. Website: http://localhost:3000; Next.js backoffice: http://localhost:3001/next; API: http://localhost:8080/docs. Nginx redirects the backoffice root to Next.js and preserves legacy `/index.html` and `/management/` routes. Both Next.js apps use the same internal API at `http://backend:8000`. Inventory is available at `/next/inventory`.
@@ -13,6 +45,19 @@ For a fresh instance, supply your own approved environment values; never copy se
 The existing volume is `healthcore-inventory-validation_mvp-postgres-data`; both project and volume names determine its identity. A different `-p` creates an independent stack and volume. Verify the intended volume before starting `db-init`. `BACKOFFICE_URL` must be the base `/next` URL, without a screen suffix. The `.yaml` filename and default Next.js integration are explicitly authorized exceptions to the preserved historical `.yml` guidance. Current validation: [report](../../docs/specs/monorepo-architecture-restoration/current-validation-report.md).
 
 # HealthCore backoffice — progressive Next.js migration
+
+## Educational knowledge
+
+`/next/knowledge` submits an authenticated POST read to `/knowledge/query`.
+Navigation is shown for admin, technology and responsibleArea in patientAccess;
+the API authorizes every call. Loading/error/answer are separate, duplicate
+submissions are blocked, retries are manual, and late responses are discarded.
+Questions and answers stay in component memory and clear on disconnect/401/reload.
+React renders responses as inert text; no provider, model or vector configuration
+is exposed. Only educational policies, without personal or clinical patient data.
+The proxy permits only this exact POST and sanitizes its upstream responses;
+all business-write uncertainty guards remain intact. Source/measurement evidence:
+[RAG](../../docs/specs/rag-knowledge-base/implementation-status.md).
 
 Internal pre-MVP prototype for isolated synthetic development. The native applications in `operational-incidents/` and `management/` remain available. This implementation does not authorize a pilot or production use.
 
@@ -102,6 +147,12 @@ order_abandoned follows persisted UI selection/start flows. Authenticated activi
 
 The current contract is 1.3.0 (39 types, 14 nullable). Clinic-explicit inventory audit reads now emit server-only `audit_accessed` with `surface=inventory` after a completed 2xx response. Active clinic/country, auditor scope and comparable historical country are independently revalidated; unknown/mixed history is discarded without changing the business response. API and consumers must use 1.3.0 together; 1.2.0 is rejected. The approved synthetic scope is technically validated, with 31 types partially instrumented and 8 without producers. Full coverage, durable delivery/retention and Compliance review remain pending. See `docs/specs/telemetry-event-capture/inventory-audit-and-close.md`; earlier version/coverage notes are historical.
 
-## Educational knowledge UI
+## RAG evidence and source uncertainty — 2026-11-29
 
-/next/knowledge provides an authenticated policy question form with loading,error and generated-answer states. Navigation follows the approved roles/area;API authorizes. No duplicate submits or automatic retries. Question,answer andtoken are ephemeral;disconnect/reload/401 clear them andlate answers are discarded. React renders inert text;no provider secrets or vector data enter browser configuration.
+[Design](../../docs/rag/rag-design.md) and [human review](../../docs/specs/rag-knowledge-base/human-answer-review.md)
+record the two expected gaps: Documento A is unidentified; exactly24h is not
+covered by the less/more-than24h rules. Show the generated uncertainty as text;
+never invent charges or a document identity. Questions are512characters max;
+provider configuration and vector keys remain server-only. Server budget9s,
+proxy10s,browser15s; no automatic retry. RAG is opt-in educational configuration,
+not enabled by a navigation link. Final human sign-off remains pending.
