@@ -11,6 +11,7 @@ const modules = [
   "management",
   "inventory",
   "telemetry",
+  "knowledge",
 ];
 const managementReads = [
   "/management/catalogs",
@@ -21,6 +22,7 @@ export function allowedRoute(
   segments: string[],
   method: string,
 ): string | null {
+  if (segments[0] === "knowledge" && (method !== "POST" || segments.join("/") !== "knowledge/query")) return null;
   if (
     !modules.includes(segments[0]) ||
     !["GET", "POST", "PATCH"].includes(method)
@@ -95,6 +97,7 @@ export async function forward(
     return json(503, "Synthetic development environment required");
   const template = allowedRoute(segments, request.method);
   if (!template) return json(404, "Not found");
+  if (template === "/knowledge/query" && new URL(request.url).search) return json(422, "URL parameters are forbidden");
   const bearer = request.headers.get("authorization");
   if (!bearer?.startsWith("Bearer "))
     return json(401, "Authentication required");
@@ -140,6 +143,12 @@ export async function forward(
     // Only the reviewed JSON API is forwarded. Never pass cookies or arbitrary upstream headers.
     if (!response.headers.get("content-type")?.includes("application/json"))
       return json(503, "API unavailable");
+    if (template === "/knowledge/query") {
+      if (!response.ok) return json([401,403,413,422,503].includes(response.status) ? response.status : 503, "Knowledge query unavailable");
+      const value: unknown = await response.json();
+      if (!value || typeof value !== "object" || Object.keys(value).join() !== "answer" || typeof (value as {answer?:unknown}).answer !== "string" || !(value as {answer:string}).answer.trim() || (value as {answer:string}).answer.length > 8192) return json(503, "Knowledge response unavailable");
+      return Response.json(value, {headers:privateHeaders});
+    }
     return new Response(await response.arrayBuffer(), {
       status: response.status,
       headers: privateHeaders,

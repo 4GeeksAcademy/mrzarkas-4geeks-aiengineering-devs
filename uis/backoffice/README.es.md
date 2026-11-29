@@ -101,3 +101,7 @@ order_abandoned sigue flujos UI persistidos por selección/inicio. Actividad y c
 ## Cierre acotado de telemetría — 2026-11-03
 
 Contrato vigente 1.3.0: 39 tipos, 14 nullable. Auditoría de inventario con clínica explícita emite `audit_accessed`, `surface=inventory`, sólo servidor y después de respuesta 2xx completa. Revalida clínica/país activos, scope auditor e historia comparable; descarta historia desconocida/mixta sin alterar respuestas. API y consumidores requieren actualización conjunta: 1.2.0 se rechaza. Alcance sintético autorizado validado técnicamente: 31 tipos instrumentados parcialmente y 8 sin productores. Cobertura integral, entrega durable/retención y Cumplimiento pendientes. Véase `docs/specs/telemetry-event-capture/inventory-audit-and-close.md`; las versiones/matrices anteriores son históricas.
+
+## UI educativa de conocimiento
+
+/next/knowledge contiene formulario autenticado de políticas,carga,error yrespuesta generada. Navegación porroles/área aprobados;API autoriza. Sin duplicados niretry automático,pregunta/respuesta/token enmemoria efímera,limpieza porlogout/reload/401 ydescarte tardío. Texto inerte,sin secretos ni vectores en navegador.

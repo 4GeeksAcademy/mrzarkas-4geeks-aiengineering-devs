@@ -101,3 +101,7 @@ order_abandoned follows persisted UI selection/start flows. Authenticated activi
 ## Bounded telemetry closure — 2026-11-03
 
 The current contract is 1.3.0 (39 types, 14 nullable). Clinic-explicit inventory audit reads now emit server-only `audit_accessed` with `surface=inventory` after a completed 2xx response. Active clinic/country, auditor scope and comparable historical country are independently revalidated; unknown/mixed history is discarded without changing the business response. API and consumers must use 1.3.0 together; 1.2.0 is rejected. The approved synthetic scope is technically validated, with 31 types partially instrumented and 8 without producers. Full coverage, durable delivery/retention and Compliance review remain pending. See `docs/specs/telemetry-event-capture/inventory-audit-and-close.md`; earlier version/coverage notes are historical.
+
+## Educational knowledge UI
+
+/next/knowledge provides an authenticated policy question form with loading,error and generated-answer states. Navigation follows the approved roles/area;API authorizes. No duplicate submits or automatic retries. Question,answer andtoken are ephemeral;disconnect/reload/401 clear them andlate answers are discarded. React renders inert text;no provider secrets or vector data enter browser configuration.
