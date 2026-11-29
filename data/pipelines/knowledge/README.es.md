@@ -15,3 +15,5 @@ uv run --project services/central-api --no-sync python -m pytest data/pipelines/
 setup() yembed() públicos e independientes de FastAPI. Variables originales
 del.env privado,claves distintas de operador/consulta. Indexación explícita con
 Qdrant/modelos aprobados. No se reescriben originales. [English](README.md).
+
+El pipeline también expone retrieve(),generate_answer() yquery(). Compone recuperación ygeneración una vez;sin contexto se genera insuficiencia explícita. Evaluación con8casos congelados ycalibración separada.

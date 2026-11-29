@@ -16,3 +16,5 @@ Public setup() and embed() are independent of FastAPI. Original model variables
 come from the private existing .env; operator and query keys are separate.
 Indexing is explicit and requires approved Qdrant/model configuration. The
 original corpus bytes are never rewritten. [Español](README.es.md).
+
+The reusable pipeline also exposes retrieve(),generate_answer() and query(). Query composes retrieval and generation once; no-context answers are generated with explicit insufficiency. Evaluation uses a frozen8-case dataset and a separate calibration split.

@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "usage_scope": "educational",
+  "corpus_hashes": {
+    "insurance-coverage": "5334c9b316c3c02e1366e3bf90f583006927ee8e4e164dce154d7c5e098cd582",
+    "appointment-policy": "726f13b3553061a4bab9850f1683063545540d7393fe7054de3171b873658b44",
+    "referral-process": "2b6478da23aaf7b265c7f0eb7280c01c55979ef2fd0cf30deb4830c401e7e39b",
+    "new-patient-checklist": "c8301ebc2a10eeb737f14e0367b1e9402c99aa8024e767a1cdc32dca8b585b92"
+  },
+  "cases": [
+    {
+      "id": "E01",
+      "question": "¿Aceptan Medicaid en Georgia?",
+      "expected_units": [
+        {
+          "source_document": "insurance-coverage",
+          "source_sha256": "5334c9b316c3c02e1366e3bf90f583006927ee8e4e164dce154d7c5e098cd582",
+          "selector": "HealthCore acepta distintos tipos de cobertura según el país:",
+          "required_evidence": "Medicaid sólo en Texas y Florida; no Georgia."
+        }
+      ],
+      "required_evidence_groups": [
+        [
+          0
+        ]
+      ],
+      "expected_policy_assertions": [
+        "Medicaid sólo en Texas y Florida; no Georgia."
+      ]
+    },
+    {
+      "id": "E02",
+      "question": "¿Qué seguros privados se mencionan para Reino Unido?",
+      "expected_units": [
+        {
+          "source_document": "insurance-coverage",
+          "source_sha256": "5334c9b316c3c02e1366e3bf90f583006927ee8e4e164dce154d7c5e098cd582",
+          "selector": "Reino Unido (Londres y Manchester):",
+          "required_evidence": "Bupa y AXA Health; NHS con cupo limitado."
+        }
+      ],
+      "required_evidence_groups": [
+        [
+          0
+        ]
+      ],
+      "expected_policy_assertions": [
+        "Bupa y AXA Health; NHS con cupo limitado."
+      ]
+    },
+    {
+      "id": "E03",
+      "question": "¿Cobran no-show a alguien con Medicare?",
+      "expected_units": [
+        {
+          "source_document": "appointment-policy",
+          "source_sha256": "726f13b3553061a4bab9850f1683063545540d7393fe7054de3171b873658b44",
+          "selector": "Política de cancelación:",
+          "required_evidence": "Medicare/Medicaid exentos de cargo por no-show."
+        }
+      ],
+      "required_evidence_groups": [
+        [
+          0
+        ]
+      ],
+      "expected_policy_assertions": [
+        "Medicare/Medicaid exentos de cargo por no-show."
+      ]
+    },
+    {
+      "id": "E04",
+      "question": "¿Cuándo llegan recordatorios y hasta cuándo puede reprogramarse según el documento?",
+      "expected_units": [
+        {
+          "source_document": "appointment-policy",
+          "source_sha256": "726f13b3553061a4bab9850f1683063545540d7393fe7054de3171b873658b44",
+          "selector": "Recordatorios automáticos: el sistema envía recordatorios a las 48h, 24h y",
+          "required_evidence": "Recordatorios 48h/24h/2h; reprogramación hasta 4h; según documento educativo."
+        }
+      ],
+      "required_evidence_groups": [
+        [
+          0
+        ]
+      ],
+      "expected_policy_assertions": [
+        "Recordatorios 48h/24h/2h; reprogramación hasta 4h; según documento educativo."
+      ]
+    },
+    {
+      "id": "E05",
+      "question": "¿Los 11 días de una referencia son un plazo garantizado?",
+      "expected_units": [
+        {
+          "source_document": "referral-process",
+          "source_sha256": "2b6478da23aaf7b265c7f0eb7280c01c55979ef2fd0cf30deb4830c401e7e39b",
+          "selector": "Tiempo objetivo de referencia completada: 11 días desde la creación hasta la",
+          "required_evidence": "11 días es promedio, no compromiso de servicio."
+        }
+      ],
+      "required_evidence_groups": [
+        [
+          0
+        ]
+      ],
+      "expected_policy_assertions": [
+        "11 días es promedio, no compromiso de servicio."
+      ]
+    },
+    {
+      "id": "E06",
+      "question": "¿Cuándo se escala una referencia y a quién?",
+      "expected_units": [
+        {
+          "source_document": "referral-process",
+          "source_sha256": "2b6478da23aaf7b265c7f0eb7280c01c55979ef2fd0cf30deb4830c401e7e39b",
+          "selector": "Si un paciente no ha recibido opciones de cita dentro de 5 días hábiles de",
+          "required_evidence": "5 días hábiles sin opciones: escalar a Marcus Reid."
+        }
+      ],
+      "required_evidence_groups": [
+        [
+          0
+        ]
+      ],
+      "expected_policy_assertions": [
+        "5 días hábiles sin opciones: escalar a Marcus Reid."
+      ]
+    },
+    {
+      "id": "E07",
+      "question": "¿Qué trámites previos requiere una primera cita?",
+      "expected_units": [
+        {
+          "source_document": "new-patient-checklist",
+          "source_sha256": "c8301ebc2a10eeb737f14e0367b1e9402c99aa8024e767a1cdc32dca8b585b92",
+          "selector": "Todo paciente nuevo debe completar antes de su primera cita:",
+          "required_evidence": "Cuatro requisitos previos; consentimiento por país; Documento A sin identificación adicional."
+        }
+      ],
+      "required_evidence_groups": [
+        [
+          0
+        ]
+      ],
+      "expected_policy_assertions": [
+        "Cuatro requisitos previos; consentimiento por país; Documento A sin identificación adicional."
+      ]
+    },
+    {
+      "id": "E08",
+      "question": "¿Qué debo traer y cuándo hace falta lista de medicamentos?",
+      "expected_units": [
+        {
+          "source_document": "new-patient-checklist",
+          "source_sha256": "c8301ebc2a10eeb737f14e0367b1e9402c99aa8024e767a1cdc32dca8b585b92",
+          "selector": "Documentos que el paciente debe traer el día de la cita:",
+          "required_evidence": "Identidad; tarjeta si aplica; medicamentos condicionados al motivo."
+        }
+      ],
+      "required_evidence_groups": [
+        [
+          0
+        ]
+      ],
+      "expected_policy_assertions": [
+        "Identidad; tarjeta si aplica; medicamentos condicionados al motivo."
+      ]
+    }
+  ]
+}
