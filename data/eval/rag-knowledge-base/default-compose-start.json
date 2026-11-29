@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-29",
+  "scope": "authorized default local startup with RAG",
+  "command": "podman compose up -d",
+  "project": "healthcore-inventory-validation",
+  "compose_environment_file": ".env",
+  "temporary_overrides_required": false,
+  "status": "PASS",
+  "initial_attempt": {
+    "status": "FAIL",
+    "reason": "concurrent Next.js builds exhausted the 2GB Podman VM; Linux OOM killed next-build",
+    "log": "/private/tmp/hc-rag-default-up.log"
+  },
+  "resolved_attempt": {
+    "status": "PASS",
+    "exit": 0,
+    "compose_parallel_limit": 1,
+    "log": "/private/tmp/hc-rag-default-up-sequential.log"
+  },
+  "services_healthy": [
+    "db",
+    "qdrant",
+    "backend",
+    "frontend",
+    "backoffice-next"
+  ],
+  "postgres_volume": "healthcore-inventory-validation_mvp-postgres-data",
+  "qdrant_volume": "healthcore-rag-validation_rag-qdrant-data",
+  "qdrant_volume_external": true,
+  "database_revision": "0013_inventory_flows",
+  "rag_enabled": true,
+  "points": 14,
+  "dimension": 1024,
+  "min_score": 0.42578167,
+  "operator_key_in_backend_environment": false,
+  "browser": {
+    "usage_scope": "educational",
+    "case_id": "E01",
+    "transport": "Chrome -> Nginx -> Next proxy -> FastAPI -> Qdrant and configured models",
+    "status": 200,
+    "seconds": 3.667,
+    "answer": "Según el documento, Medicaid se acepta en clínicas de Texas y Florida, pero no actualmente en Georgia.\n\nFuentes: Cobertura de Seguros Aceptados.",
+    "persistent_browser_storage": false
+  },
+  "offline_tests": {
+    "passed": 64,
+    "seconds": 2.09,
+    "exit": 0,
+    "log": "/private/tmp/hc-rag-default-offline-tests.log"
+  },
+  "typecheck": {
+    "command": "pnpm --dir uis/backoffice typecheck",
+    "exit": 0,
+    "host_node_warning": "Node18host,application image built and served with Node24"
+  },
+  "models_changed": false,
+  "credentials_rotated": false,
+  "volumes_deleted": false,
+  "collections_deleted": false,
+  "automatic_indexing": false,
+  "urls": {
+    "website": "http://localhost:3000",
+    "backoffice": "http://localhost:3001/next",
+    "knowledge": "http://localhost:3001/next/knowledge",
+    "api": "http://localhost:8080/docs"
+  }
+}

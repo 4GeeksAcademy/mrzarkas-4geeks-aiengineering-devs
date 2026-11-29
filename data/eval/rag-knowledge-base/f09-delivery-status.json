@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-29",
+  "technical_checks": "satisfactory",
+  "g07": "PASS_with_two_expected_source_gaps",
+  "g08": "PASS",
+  "g09": "BLOCKED_human_final_signoff_pending",
+  "requirements_reviewed": 60,
+  "report": "docs/specs/rag-knowledge-base/delivery-review.md",
+  "new_provider_calls": 0,
+  "new_index_writes": 0,
+  "context_sha256": "d1c3541a4cad712cabc447d725d965fc10394234d08440e29969141bf94a5a98",
+  "commits": 0,
+  "push": false,
+  "pr": false,
+  "deployment": false
+}

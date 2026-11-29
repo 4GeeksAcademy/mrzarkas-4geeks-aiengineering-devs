@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-29",
+  "g07": "PASS_with_documented_source_gaps",
+  "g08": "PASS",
+  "human_review": "docs/specs/rag-knowledge-base/human-answer-review.md",
+  "design": "docs/rag/rag-design.md",
+  "document_check": {
+    "files": 8,
+    "python_examples_parsed": 6,
+    "broken_links": 0,
+    "sources": 4,
+    "chunks": 14,
+    "command": "services/central-api/.venv/bin/python /private/tmp/hc-rag-check-f08.py",
+    "exit": 0
+  },
+  "offline_tests": {
+    "command": "services/central-api/.venv/bin/python -m pytest data/pipelines/knowledge/tests -q",
+    "passed": 64,
+    "seconds": 2.16,
+    "exit": 0,
+    "log": "/private/tmp/hc-rag-f09-pipeline-tests.log"
+  },
+  "readiness": {
+    "points": 14,
+    "dimension": 1024,
+    "min_score": 0.42578167,
+    "enabled_default": false,
+    "operator_key_in_query_runtime": false,
+    "provider_calls": 0,
+    "writes": 0
+  },
+  "model_variables_unchanged": true,
+  "human_final_signoff": false
+}

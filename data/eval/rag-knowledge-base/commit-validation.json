@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-29",
+  "scope": "explicitly authorized local commits by functionality; not final milestone sign-off",
+  "authorization": "hagamos los commits, segmentados por funcionalidad",
+  "pre_commit_base": "09cc3ac3ef827b11c3e7d2255bae4a17a43c1af8",
+  "pipeline": {
+    "passed": 64,
+    "exit": 0,
+    "log": "/private/tmp/hc-rag-precommit-pipeline.log"
+  },
+  "intermediate_trees": [
+    {
+      "segment": "indexing",
+      "exit": 0,
+      "pytest": "......................................                                   [100%]\n38 passed in 1.42s"
+    },
+    {
+      "segment": "query",
+      "exit": 0,
+      "pytest": "................................................................         [100%]\n64 passed in 2.04s"
+    }
+  ],
+  "api_base": {
+    "passed": 751,
+    "skipped": 8,
+    "exit": 0
+  },
+  "api_dedicated": {
+    "passed": 8,
+    "skipped": 0,
+    "exit": 0
+  },
+  "api_unique_tests_passed": 759,
+  "api_environment": "new native PostgreSQL16.2,authenticated private Unix socket,NullPool QA adapter only",
+  "ui": {
+    "node": 24,
+    "passed": 73,
+    "max_workers": 1,
+    "types_check": "PASS",
+    "typecheck": "PASS",
+    "network": "none"
+  },
+  "initial_validation_failures": [
+    "previous temporary pgserver Python package unavailable; no application issue",
+    "Docker-host DB path: one existing best-effort telemetry capture exceeded 100ms budget; native rerun passed without changing producer or budget",
+    "incomplete old native PostgreSQL installation; used complete already-cached PostgreSQL16.2 binaries"
+  ],
+  "portable_corpus_test": "verifies approved source hashes and UTF8 bytes from the project corpus; no neighbouring syllabus checkout required",
+  "runtime_files_excluded": [
+    ".env",
+    "infra/local-rag/ca.pem",
+    "data/process/rag-knowledge/index-state.json",
+    "data/process/rag-knowledge/*.lock",
+    "data/process/rag-knowledge/index-state.pending"
+  ],
+  "known_pending": [
+    "dark mode conditional exercise requirement not implemented",
+    "final tech-lead sign-off after delivery review",
+    "push and PR not authorized"
+  ],
+  "new_model_calls": 0,
+  "production_activation": false,
+  "status": "PASS_for_authorized_commit_scope"
+}

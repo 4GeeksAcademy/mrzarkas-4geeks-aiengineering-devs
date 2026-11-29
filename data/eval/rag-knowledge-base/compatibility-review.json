@@ -1,0 +1,18 @@
+{
+  "old_permissions_preserved": true,
+  "added_capability_roles": [
+    "admin",
+    "technology",
+    "responsibleArea"
+  ],
+  "old_openapi_paths_and_schemas_identical": true,
+  "added_path": "/knowledge/query",
+  "prior_dependency_versions_preserved": true,
+  "public_signatures": {
+    "setup": "() -> None",
+    "embed": "(text: str) -> list[float]",
+    "retrieve": "(query: str, *, k: int = 5, min_score: float) -> list[dict]",
+    "generate_answer": "(question: str, context: list[dict]) -> str",
+    "query": "(question: str) -> str"
+  }
+}

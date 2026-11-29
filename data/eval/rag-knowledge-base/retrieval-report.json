@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "usage_scope": "educational",
+  "n": 8,
+  "course_recall_at_3": 1.0,
+  "classic_recall_at_3": 1.0,
+  "all_evidence_group_rate": 1.0,
+  "min_score": 0.42578167,
+  "index_generation": "809ba72e8540d2e83594285201ca5f03d5fc2facb8d6eccca36cfe74d4951099",
+  "embedding_fingerprint": "cc83c8be74b89edc7c8f7e9cd1e1375a5d330a5de1c91df8dba3d1b17d004919",
+  "cases": [
+    {
+      "id": "E01",
+      "retrieved_ids": [
+        "34f2629b-be72-5ea0-81c4-51aa4e455986"
+      ],
+      "relevant_ids": [
+        "34f2629b-be72-5ea0-81c4-51aa4e455986"
+      ],
+      "hit": true,
+      "all_evidence_groups": true,
+      "classic_recall": 1.0
+    },
+    {
+      "id": "E02",
+      "retrieved_ids": [
+        "cbca3e18-01e6-5d5a-85c9-11120264f5c5"
+      ],
+      "relevant_ids": [
+        "cbca3e18-01e6-5d5a-85c9-11120264f5c5"
+      ],
+      "hit": true,
+      "all_evidence_groups": true,
+      "classic_recall": 1.0
+    },
+    {
+      "id": "E03",
+      "retrieved_ids": [
+        "41a29992-5667-560a-9fa1-948dd1b8dadb"
+      ],
+      "relevant_ids": [
+        "41a29992-5667-560a-9fa1-948dd1b8dadb"
+      ],
+      "hit": true,
+      "all_evidence_groups": true,
+      "classic_recall": 1.0
+    },
+    {
+      "id": "E04",
+      "retrieved_ids": [
+        "1306be00-9bc1-5cc9-85da-a5b065f01a18"
+      ],
+      "relevant_ids": [
+        "1306be00-9bc1-5cc9-85da-a5b065f01a18"
+      ],
+      "hit": true,
+      "all_evidence_groups": true,
+      "classic_recall": 1.0
+    },
+    {
+      "id": "E05",
+      "retrieved_ids": [
+        "bcc99c71-024e-55da-8f25-db528903994c",
+        "69b0459a-a419-5853-90fc-0453a23edb57"
+      ],
+      "relevant_ids": [
+        "bcc99c71-024e-55da-8f25-db528903994c"
+      ],
+      "hit": true,
+      "all_evidence_groups": true,
+      "classic_recall": 1.0
+    },
+    {
+      "id": "E06",
+      "retrieved_ids": [
+        "69b0459a-a419-5853-90fc-0453a23edb57"
+      ],
+      "relevant_ids": [
+        "69b0459a-a419-5853-90fc-0453a23edb57"
+      ],
+      "hit": true,
+      "all_evidence_groups": true,
+      "classic_recall": 1.0
+    },
+    {
+      "id": "E07",
+      "retrieved_ids": [
+        "4585553f-326c-5e7c-b05e-44a47ca6105e",
+        "22ecef0b-56e8-5649-8d02-cddcdc3efbd0"
+      ],
+      "relevant_ids": [
+        "4585553f-326c-5e7c-b05e-44a47ca6105e"
+      ],
+      "hit": true,
+      "all_evidence_groups": true,
+      "classic_recall": 1.0
+    },
+    {
+      "id": "E08",
+      "retrieved_ids": [
+        "22ecef0b-56e8-5649-8d02-cddcdc3efbd0"
+      ],
+      "relevant_ids": [
+        "22ecef0b-56e8-5649-8d02-cddcdc3efbd0"
+      ],
+      "hit": true,
+      "all_evidence_groups": true,
+      "classic_recall": 1.0
+    }
+  ],
+  "dataset_sha256": "f88e4ab5d33607a6fec7e7b2ee93c342e5480893b4b176d7e35124c6fe1cc76f",
+  "seconds": 5.614,
+  "formula": "queries with relevant unit in filtered top3 / all queries",
+  "seeds": null
+}

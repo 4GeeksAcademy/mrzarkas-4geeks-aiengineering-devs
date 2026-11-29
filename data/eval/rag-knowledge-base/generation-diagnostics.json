@@ -1,0 +1,14 @@
+[
+  {
+    "question": "¿Qué pasa al cancelar una cita exactamente 24 horas antes?",
+    "status": "answered",
+    "answer": "La política no especifica qué pasa al cancelar exactamente 24 horas antes; distingue entre cancelar con más de 24 horas y con menos de 24 horas de anticipación.\n\nFuentes: Política de Citas y Cancelaciones.",
+    "raw_educational_response": "{\"answer\":\"La política no especifica qué pasa al cancelar exactamente 24 horas antes; distingue entre cancelar con más de 24 horas y con menos de 24 horas de anticipación.\",\"evidence\":[{\"source_document\":\"appointment-policy\",\"quote\":\"- Cancelar con más de 24 horas de anticipación: sin cargo.\\n- Cancelar con menos de 24 horas o no presentarse (no-show): cargo de 50 USD (o 40 GBP en Reino Unido) para pacientes de pago privado.\"}],\"insufficient_context\":true}"
+  },
+  {
+    "question": "¿Qué seguros se aceptan?",
+    "status": "controlled_error",
+    "reason": "Country distinction is missing",
+    "raw_educational_response": "{\"answer\":\"Según el documento, en Estados Unidos (Texas, Florida y Georgia) se aceptan Blue Cross Blue Shield, Aetna, Cigna y UnitedHealthcare. Medicare se acepta en todas las clínicas de Estados Unidos; Medicaid, solo en Texas y Florida, no en Georgia. Para seguros no listados, hay que verificar primero con el equipo de facturación.\",\"evidence\":[{\"source_document\":\"insurance-coverage\",\"quote\":\"Seguros comerciales aceptados: Blue Cross Blue Shield, Aetna, Cigna, UnitedHealthcare.\"},{\"source_document\":\"insurance-coverage\",\"quote\":\"Medicare: aceptado en todas las clínicas de Estados Unidos.\"},{\"source_document\":\"insurance-coverage\",\"quote\":\"Medicaid: aceptado solo en clínicas de Texas y Florida, no en Georgia actualmente.\"},{\"source_document\":\"insurance-coverage\",\"quote\":\"Ningún coordinador debe confirmar cobertura de un seguro no listado aquí sin verificarlo primero con el equipo de facturación (Tom Callahan).\"}],\"insufficient_context\":false}"
+  }
+]
