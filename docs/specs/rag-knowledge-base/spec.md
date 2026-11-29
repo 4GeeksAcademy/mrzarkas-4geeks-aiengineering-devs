@@ -1,5 +1,20 @@
 # HealthCore — Hito 7: RAG & Knowledge Base — Especificación
 
+## Cierre vigente del ejercicio — 2026-11-29
+
+**Hito 7 educativo terminado; F09/G09 PASS.** El usuario registra la aceptación
+humana final y declara que el modo oscuro **no aplica**. Evidencia:
+[aceptación humana final](human-final-acceptance.md) y
+[validate-delivery final](final-delivery-review.md).
+Implementación integrada y publicada en `main` mediante merge `ca3ecab`, con
+ocho commits funcionales conservados. No se creó PR para el RAG; se utilizó el
+merge directo expresamente solicitado. No implica autorización de producción.
+
+Este cierre prevalece sobre todos los estados anteriores de este documento,
+incluidos los encabezados históricos que dicen «vigente», «pendiente» o
+«BLOCKED». Se conservan para trazabilidad; no describen el estado final actual.
+
+
 ## Autorización de commits — 2026-11-29
 
 El usuario autoriza commits locales segmentados porfuncionalidad. Revisión

@@ -21,4 +21,4 @@ Una futura aclaración requiere documentos revisados y autorización de admisió
 un nuevo pin y nueva evaluación; no se modifica el corpus para pasar estos casos.
 
 No equivale a revisión de Cumplimiento de Claire ni a sign-off del tech lead,
-commit,PR,despliegue,piloto o producción. La revisión final del hito sigue pendiente.
+commit,PR,despliegue,piloto o producción. La aceptación final posterior se registra por separado en [human-final-acceptance.md](human-final-acceptance.md).

@@ -1,5 +1,20 @@
 # HealthCore — Hito 7: RAG & Knowledge Base — Tareas
 
+## Cierre vigente del ejercicio — 2026-11-29
+
+**Hito 7 educativo terminado; F09/G09 PASS.** El usuario registra la aceptación
+humana final y declara que el modo oscuro **no aplica**. Evidencia:
+[aceptación humana final](human-final-acceptance.md) y
+[validate-delivery final](final-delivery-review.md).
+Implementación integrada y publicada en `main` mediante merge `ca3ecab`, con
+ocho commits funcionales conservados. No se creó PR para el RAG; se utilizó el
+merge directo expresamente solicitado. No implica autorización de producción.
+
+Este cierre prevalece sobre todos los estados anteriores de este documento,
+incluidos los encabezados históricos que dicen «vigente», «pendiente» o
+«BLOCKED». Se conservan para trazabilidad; no describen el estado final actual.
+
+
 ## Autorización de commits — 2026-11-29
 
 El usuario autoriza commits locales segmentados porfuncionalidad. Revisión
@@ -706,6 +721,7 @@ PRECONDITION: CONTEXT.md reviewed and validated.
 | Atributo | Especificación de la tarea |
 |---|---|
 | Estado inicial | Pendiente |
+| Estado actual — 2026-11-29 | PASS; revisión final y evidencia en final-delivery-review.md |
 | Objetivo | Resolver cada criterio con evidencia antes de entrega. |
 | Descripción | Trabajo incremental de esta fase, limitado a los archivos enumerados y autorizaciones del gate; no implementar fases posteriores ni modificar originales/protegidos por inferencia. |
 | Requisitos EARS | [RAG-REQ-001](spec.md#rag-req-001), [RAG-REQ-002](spec.md#rag-req-002), [RAG-REQ-003](spec.md#rag-req-003), [RAG-REQ-004](spec.md#rag-req-004), [RAG-REQ-005](spec.md#rag-req-005), [RAG-REQ-006](spec.md#rag-req-006), [RAG-REQ-007](spec.md#rag-req-007), [RAG-REQ-008](spec.md#rag-req-008), [RAG-REQ-009](spec.md#rag-req-009), [RAG-REQ-010](spec.md#rag-req-010), [RAG-REQ-011](spec.md#rag-req-011), [RAG-REQ-012](spec.md#rag-req-012), [RAG-REQ-013](spec.md#rag-req-013), [RAG-REQ-014](spec.md#rag-req-014), [RAG-REQ-015](spec.md#rag-req-015), [RAG-REQ-016](spec.md#rag-req-016), [RAG-REQ-017](spec.md#rag-req-017), [RAG-REQ-018](spec.md#rag-req-018), [RAG-REQ-019](spec.md#rag-req-019), [RAG-REQ-020](spec.md#rag-req-020), [RAG-REQ-021](spec.md#rag-req-021), [RAG-REQ-022](spec.md#rag-req-022), [RAG-REQ-023](spec.md#rag-req-023), [RAG-REQ-024](spec.md#rag-req-024), [RAG-REQ-025](spec.md#rag-req-025), [RAG-REQ-026](spec.md#rag-req-026), [RAG-REQ-027](spec.md#rag-req-027), [RAG-REQ-028](spec.md#rag-req-028), [RAG-REQ-029](spec.md#rag-req-029), [RAG-REQ-030](spec.md#rag-req-030), [RAG-REQ-031](spec.md#rag-req-031), [RAG-REQ-032](spec.md#rag-req-032), [RAG-REQ-033](spec.md#rag-req-033), [RAG-REQ-034](spec.md#rag-req-034), [RAG-REQ-035](spec.md#rag-req-035), [RAG-REQ-036](spec.md#rag-req-036), [RAG-REQ-037](spec.md#rag-req-037), [RAG-REQ-038](spec.md#rag-req-038), [RAG-REQ-039](spec.md#rag-req-039), [RAG-REQ-040](spec.md#rag-req-040), [RAG-REQ-041](spec.md#rag-req-041), [RAG-REQ-042](spec.md#rag-req-042), [RAG-REQ-043](spec.md#rag-req-043), [RAG-REQ-044](spec.md#rag-req-044), [RAG-REQ-045](spec.md#rag-req-045), [RAG-REQ-046](spec.md#rag-req-046), [RAG-REQ-047](spec.md#rag-req-047), [RAG-REQ-048](spec.md#rag-req-048), [RAG-REQ-049](spec.md#rag-req-049), [RAG-REQ-050](spec.md#rag-req-050), [RAG-REQ-051](spec.md#rag-req-051), [RAG-REQ-052](spec.md#rag-req-052), [RAG-REQ-053](spec.md#rag-req-053), [RAG-REQ-054](spec.md#rag-req-054), [RAG-REQ-055](spec.md#rag-req-055), [RAG-REQ-056](spec.md#rag-req-056), [RAG-REQ-057](spec.md#rag-req-057), [RAG-REQ-058](spec.md#rag-req-058), [RAG-REQ-059](spec.md#rag-req-059), [RAG-REQ-060](spec.md#rag-req-060) |
@@ -723,6 +739,7 @@ PRECONDITION: CONTEXT.md reviewed and validated.
 | Atributo | Especificación de la tarea |
 |---|---|
 | Estado inicial | Pendiente |
+| Estado actual — 2026-11-29 | Completada mediante ocho commits y merge directo autorizado ca3ecab; PR no creado |
 | Objetivo | Preparar entrega incremental revisable. |
 | Descripción | Trabajo incremental de esta fase, limitado a los archivos enumerados y autorizaciones del gate; no implementar fases posteriores ni modificar originales/protegidos por inferencia. |
 | Requisitos EARS | [RAG-REQ-015](spec.md#rag-req-015), [RAG-REQ-040](spec.md#rag-req-040), [RAG-REQ-049](spec.md#rag-req-049), [RAG-REQ-059](spec.md#rag-req-059), [RAG-REQ-060](spec.md#rag-req-060) |
@@ -740,6 +757,7 @@ PRECONDITION: CONTEXT.md reviewed and validated.
 | Atributo | Especificación de la tarea |
 |---|---|
 | Estado inicial | Pendiente |
+| Estado actual — 2026-11-29 | PASS; aceptación humana final registrada en human-final-acceptance.md |
 | Objetivo | Cerrar el hito sólo con aceptación humana registrada. |
 | Descripción | Trabajo incremental de esta fase, limitado a los archivos enumerados y autorizaciones del gate; no implementar fases posteriores ni modificar originales/protegidos por inferencia. |
 | Requisitos EARS | [RAG-REQ-013](spec.md#rag-req-013), [RAG-REQ-014](spec.md#rag-req-014), [RAG-REQ-040](spec.md#rag-req-040), [RAG-REQ-053](spec.md#rag-req-053), [RAG-REQ-060](spec.md#rag-req-060) |

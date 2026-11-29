@@ -829,16 +829,24 @@
     {
       "id": "RAG-REQ-060",
       "technical_status": "PASS",
-      "method": "workflow respeta gates y exclusiones; cierre humano final pendiente,ninguna aprobación clínica ficticia",
+      "method": "Gates y bloqueos históricos conservados; aceptación humana final explícita del responsable del proyecto registrada; cierre educativo sin aprobación clínica o de producción.",
       "evidence": [
         "docs/specs/rag-knowledge-base/spec.md",
         "docs/specs/rag-knowledge-base/tasks.md",
         "docs/specs/rag-knowledge-base/human-answer-review.md",
-        "docs/specs/rag-knowledge-base/educational-scope-authorization.md"
+        "docs/specs/rag-knowledge-base/educational-scope-authorization.md",
+        "docs/specs/rag-knowledge-base/human-final-acceptance.md"
       ],
-      "criterion": "IF a required source, approval, safe execution condition or phase gate is missing, THEN THE DEVELOPMENT WORKFLOW SHALL block dependent implementation and SHALL NOT declare delivery or production readiness."
+      "criterion": "IF a required source, approval, safe execution condition or phase gate is missing, THEN THE DEVELOPMENT WORKFLOW SHALL block dependent implementation and SHALL NOT declare delivery or production readiness.",
+      "previous_method": "workflow respeta gates y exclusiones; cierre humano final pendiente,ninguna aprobación clínica ficticia"
     }
   ],
-  "human_final_signoff": false,
-  "hito_final_status": "BLOCKED"
+  "human_final_signoff": true,
+  "hito_final_status": "PASS",
+  "previous_closure_state": {
+    "human_final_signoff": false,
+    "hito_final_status": "BLOCKED"
+  },
+  "human_acceptance": "docs/specs/rag-knowledge-base/human-final-acceptance.md",
+  "dark_mode": "NOT_APPLICABLE_by_explicit_user_decision"
 }

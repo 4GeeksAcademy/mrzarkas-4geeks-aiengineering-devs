@@ -1,5 +1,14 @@
 # HealthCore — Diseño y operación del RAG educativo
 
+## Aceptación final del ejercicio — 2026-11-29
+
+Hito 7 educativo cerrado con aceptación humana del responsable del proyecto.
+**Modo oscuro: no aplica**, por decisión expresa del usuario; se mantiene la
+paleta clara existente. [Registro de aceptación](../specs/rag-knowledge-base/human-final-acceptance.md)
+y [validate-delivery final](../specs/rag-knowledge-base/final-delivery-review.md).
+Esta actualización resuelve las referencias históricas al sign-off pendiente.
+
+
 ## Actualización de arranque local — 2026-11-29
 
 La petición posterior delusuario autoriza `podman compose up -d` conRAG disponible.
@@ -11,13 +20,13 @@ pull_policy:build yCOMPOSE_PARALLEL_LIMIT1 incorporan código actual sinbuilds
 Next simultáneos. [Informe yE2E real](../specs/rag-knowledge-base/default-compose-start.md).
 Datos,modelos,secretos ypermisos preservados. Medidas yestados deshabilitados
 anteriores describen F00–F08;ya no son elestado deactivación deesta máquina.
-Sign-off humano delhito yproducción no concedidos.
+En ese momento no se había concedido sign-off humano; la aceptación posterior consta arriba. Producción sigue fuera de alcance.
 
 
 Fecha: 2026-11-29. Implementación del SDD aprobado en
 [spec/plan/tasks](../specs/rag-knowledge-base/spec.md). Las mediciones se obtuvieron
 el 28 de noviembre; la [revisión humana](../specs/rag-knowledge-base/human-answer-review.md)
-se recibió el 29. El sign-off final del hito sigue pendiente. No autoriza pacientes,
+se recibió el 29. El sign-off final del ejercicio se registró posteriormente y está enlazado arriba. No autoriza pacientes,
 PHI, piloto, producción ni certifica HIPAA/UK GDPR.
 
 ## Arquitectura implementada
