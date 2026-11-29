@@ -1,3 +1,12 @@
+## Prepared local RAG stack
+
+Run `podman compose up -d` from the root with the existing private .env. Local
+RAG is enabled,Qdrant is default anduses the prepared external indexed volume.
+Builds include current code andrun sequentially on the2GB VM. Website3000,
+backoffice3001/next/knowledge,API8080/docs. Preserve existing volumes andsecrets;
+new environments require explicit index/key preparation. This is educational
+local activation,not clinical/production approval.
+
 ## Unified local Compose
 
 `docker-compose.yaml` is the sole active configuration; no Next.js override is required. The default project is `healthcore-inventory-validation`, preserving its existing database volume. Website: http://localhost:3000; Next.js backoffice: http://localhost:3001/next; API: http://localhost:8080/docs. Nginx redirects the backoffice root to Next.js and preserves legacy `/index.html` and `/management/` routes. Both Next.js apps use the same internal API at `http://backend:8000`. Inventory is available at `/next/inventory`.

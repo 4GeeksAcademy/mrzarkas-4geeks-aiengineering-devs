@@ -7,6 +7,12 @@ __pycache__/
 node_modules/
 .next/
 *.tsbuildinfo
+/infra/local-rag/ca.pem
+
+# Runtime publication and coordination files; recreate through explicit setup.
+/data/process/rag-knowledge/index-state.json
+/data/process/rag-knowledge/index-state.pending
+/data/process/rag-knowledge/*.lock
 
 # Generated backoffice dependencies, assets and test output
 /uis/backoffice/.pnpm-store/
