@@ -2,17 +2,18 @@ FROM python:3.12-slim AS base
 
 RUN pip install --no-cache-dir uv==0.8.22
 
-WORKDIR /app
+WORKDIR /workspace/services/central-api
 
-COPY pyproject.toml uv.lock requirements.txt ./
-COPY app ./app
-COPY alembic.ini ./alembic.ini
-COPY alembic ./alembic
+COPY services/central-api/pyproject.toml services/central-api/uv.lock services/central-api/requirements.txt ./
+COPY services/central-api/app ./app
+COPY services/central-api/alembic.ini ./alembic.ini
+COPY services/central-api/alembic ./alembic
+COPY data/pipelines/knowledge /workspace/data/pipelines/knowledge
 
 FROM base AS production
 
 # Install the project itself so [project.scripts] creates seed-catalogs.
-RUN uv export --frozen --no-dev --no-emit-project --output-file /tmp/requirements.txt --quiet \
+RUN uv export --frozen --no-dev --no-emit-local --output-file /tmp/requirements.txt --quiet \
     && cmp requirements.txt /tmp/requirements.txt \
     && uv venv \
     && uv pip install -r requirements.txt \
@@ -23,7 +24,7 @@ CMD ["uv", "run", "--no-sync", "uvicorn", "app.main:app", "--host", "0.0.0.0", "
 
 FROM base AS test
 
-COPY tests ./tests
+COPY services/central-api/tests ./tests
 RUN uv sync --frozen
 
 CMD ["uv", "run", "--no-sync", "pytest", "-q"]

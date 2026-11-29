@@ -18,7 +18,8 @@ services:
 
   db-init:
     build:
-      context: ./services/central-api
+      context: .
+      dockerfile: services/central-api/Dockerfile
       target: production
     environment:
       DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
@@ -37,7 +38,8 @@ services:
 
   backend:
     build:
-      context: ./services/central-api
+      context: .
+      dockerfile: services/central-api/Dockerfile
       target: production
     environment:
       DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
@@ -139,7 +141,8 @@ services:
   test:
     profiles: ["test"]
     build:
-      context: ./services/central-api
+      context: .
+      dockerfile: services/central-api/Dockerfile
       target: test
     environment:
       DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}

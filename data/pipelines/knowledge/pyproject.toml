@@ -1,0 +1,16 @@
+[project]
+name = "healthcore-knowledge"
+version = "0.1.0"
+description = "Educational HealthCore knowledge corpus and reusable RAG pipeline"
+requires-python = ">=3.12,<3.13"
+dependencies = ["markdown-it-py==4.0.0", "httpx==0.28.1", "qdrant-client==1.16.0"]
+
+[project.scripts]
+healthcore-knowledge-index = "healthcore_knowledge.indexing:main"
+
+[build-system]
+requires = ["hatchling==1.28.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/healthcore_knowledge"]
