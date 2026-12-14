@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 from uuid import UUID, uuid4
 
 from app.telemetry.identity import keys
-from app.telemetry.schemas import TelemetryBatch, TelemetryReceipt, VERSION
+from app.telemetry.schemas import VERSION
 from app.telemetry.server import ServerQueue
 
 DIAGNOSTIC_EVENTS = frozenset({'telemetry_contract_rejected', 'telemetry_delivery_failed'})
@@ -13,12 +13,8 @@ logger = logging.getLogger('healthcore.telemetry.diagnostics')
 
 
 async def diagnostic_sink(body):
-    batch = TelemetryBatch.model_validate_json(body)
-    if any(event.event_type not in DIAGNOSTIC_EVENTS for event in batch.events):
-        raise ValueError('Diagnostic unavailable')
-    logger.info('Telemetry diagnostic count=%d event_types=%s', len(batch.events),
-                ','.join(sorted({event.event_type for event in batch.events})))
-    return TelemetryReceipt(received=len(batch.events))
+    from app.telemetry.storage_sink import receive_internal
+    return await receive_internal(body, DIAGNOSTIC_EVENTS, logger)
 
 
 class DiagnosticChannel:

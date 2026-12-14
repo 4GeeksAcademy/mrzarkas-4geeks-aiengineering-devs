@@ -17,7 +17,7 @@ def event(context):
             'properties': {'jurisdiction': None, 'environment': 'test', 'view': 'management'}}
 
 
-def test_batch_acknowledges_count_with_safe_log_and_no_database(telemetry, caplog, monkeypatch):
+def test_batch_acknowledges_committed_count_with_safe_log(telemetry, caplog, monkeypatch):
     from app.db import session
     def forbidden():
         raise AssertionError('No database session allowed')
@@ -27,12 +27,13 @@ def test_batch_acknowledges_count_with_safe_log_and_no_database(telemetry, caplo
     with caplog.at_level(logging.INFO, logger='healthcore.telemetry'):
         response = request('/telemetry/events', {'events': [event(context)]*20}, {'X-Telemetry-Context': context['contextToken']})
     assert response.status_code == 200 and response.json() == {'received': 20}
+    assert len(request.stored_rows) == 20
     assert 'count=20' in caplog.text and 'navigation_viewed' in caplog.text
     assert context['userId'] not in caplog.text and context['contextToken'] not in caplog.text
 
 
 @pytest.mark.parametrize('mutation', ['empty', 'over-count', 'extra', 'secret', 'invalid-date', 'nan'])
-def test_invalid_batch_is_atomic_and_does_not_reflect_input(telemetry, mutation):
+def test_invalid_envelope_or_event_does_not_reflect_input(telemetry, mutation):
     _, request = telemetry
     ctx = request('/telemetry/context', {'clinicId': None}).json()
     value = event(ctx)
@@ -45,7 +46,10 @@ def test_invalid_batch_is_atomic_and_does_not_reflect_input(telemetry, mutation)
     if mutation == 'nan': value['properties']['jurisdiction'] = float('nan')
     # Send explicit JSON to exercise parser including non-standard NaN rejection.
     response = request('/telemetry/events', headers={'X-Telemetry-Context': ctx['contextToken'], 'Content-Type': 'application/json'}, content=json.dumps(batch))
-    assert response.status_code == 422
+    assert response.status_code == (422 if mutation in {'empty', 'over-count', 'extra'} else 200)
+    if response.status_code == 200:
+        assert response.json() == {'received': 1}
+    assert not request.stored_rows
     assert 'synthetic-sensitive-value' not in response.text
 
 
@@ -59,12 +63,14 @@ def test_context_mismatch_rejects_whole_batch(telemetry, field):
     else: wrong['properties'][field] = 'UK' if field == 'jurisdiction' else 'production'
     response = request('/telemetry/events', {'events': [valid, wrong]}, {'X-Telemetry-Context': ctx['contextToken']})
     assert response.status_code == 403
+    assert not request.stored_rows
 
 
 def test_body_size_checked_even_without_content_length(telemetry):
     _, request = telemetry
     response = request('/telemetry/events', content=b'x'*(48*1024+1))
     assert response.status_code == 413
+    assert response.headers['cache-control'] == 'no-store'
     assert 'x'*100 not in response.text
 
 
@@ -183,4 +189,5 @@ def test_previous_schema_version_is_not_silently_normalized(telemetry):
     assert ctx['schemaVersion'] == '1.3.0'
     value = event(ctx); value['schemaVersion'] = '1.1.0'
     response = request('/telemetry/events', {'events': [value]}, {'X-Telemetry-Context': ctx['contextToken']})
-    assert response.status_code == 422
+    assert response.status_code == 200 and response.json() == {'received': 1}
+    assert not request.stored_rows

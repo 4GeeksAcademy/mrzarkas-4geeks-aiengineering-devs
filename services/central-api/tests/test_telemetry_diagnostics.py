@@ -165,7 +165,7 @@ def test_real_ingress_schema_rejection_keeps_response_and_does_not_reclassify_au
     asyncio.run(run())
 
 
-def test_diagnostic_sink_logs_counts_and_types_only(caplog):
+def test_diagnostic_sink_logs_counts_and_types_only(caplog, telemetry_rows):
     async def run():
         channel=DiagnosticChannel(shared(settings()))
         channel.capture('telemetry_delivery_failed','UK','unavailable')

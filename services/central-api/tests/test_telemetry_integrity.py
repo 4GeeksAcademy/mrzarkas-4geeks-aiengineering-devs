@@ -48,7 +48,7 @@ def test_runtime_discrepancies(monkeypatch,failure):
     assert integrity.check_contract()=='failed'
 
 
-def test_capture_once_anonymous_closed_and_disabled(monkeypatch):
+def test_capture_once_anonymous_closed_and_disabled(monkeypatch, telemetry_rows):
     async def run():
         calls=[]
         monkeypatch.setattr(integrity,'check_contract',lambda:calls.append(True) or 'failed')
