@@ -178,7 +178,62 @@ Requiere permiso PostgreSQL CREATE/DROP DATABASE; crea y elimina únicamente una
 base temporal de validación. No se ejecuta durante la colección de pytest.
 Evidencia: `docs/caching-workers.json` y `docs/CACHING_REPORT.md`.
 
-## Receptor temporal de telemetría (activación explícita)
+## Almacenamiento de telemetría (opt-in, alcance local sintético)
+
+`POST /telemetry/events` persiste los eventos válidos en PostgreSQL mediante un
+INSERT multi-row y una transacción por lote. La revisión Alembic
+`0014_telemetry_events` crea la tabla UUID/TIMESTAMPTZ/NUMERIC/JSONB y los índices
+B-tree timestamp/event_type y GIN tags. No cambia tablas de negocio ni revisiones
+anteriores. Aplicar migraciones sólo en una base de desarrollo autorizada con
+el comando Alembic existente.
+
+El contrato sigue en1.3.0. Frontend,TelemetryService,modelos publicados,URL,
+método y ACK siguen intactos: HTTP 200 `{"received":N}`. Pydantic TypeAdapter
+reutiliza la unión discriminada existente. Dentro de un envelope válido
+(1..20 eventos,48KiB), los elementos inválidos se rechazan individualmente y los
+válidos se almacenan juntos. Los contadores internos received/stored/rejected
+cumplen received=stored+rejected tras finalizar/confirmar commit. Un fallo DB
+revierte la transacción y devuelve 503 seguro, sin recibo de éxito. Un fallo de
+autenticación/contexto/admisión rechaza todo el lote sin insertar. Se conservan
+los cinco tipos técnicos y dos diagnósticos browser; el navegador no puede
+atribuirse hechos de inventario del servidor.
+
+ServerQueue y el sink diagnóstico existentes usan el mismo servicio de
+persistencia, sin cambiar triggers,agrupación ni timeout 1s del sink. Los commits
+y auditoría de negocio quedan separados del fallo de telemetría. Se reutilizan
+DATABASE_URL,engine y pool SessionLocal: sin proveedor,SDK,pool ni dependencia
+adicional. Telemetría permanece deshabilitada por defecto y requiere los mismos
+keyrings generales/regionales y contexto firmado.
+
+Mapping explícito por evento: service backoffice,level info,message NULL; sólo
+value de frontend timing se proyecta a NUMERIC. Tags conserva dimensiones
+permitidas,eventId/schemaVersion y requestId interno confiable no-null;
+userId/sessionId se validan pero no se guardan. Propiedades desconocidas rechazan
+el evento. No hay rutas update/delete/query de telemetría,dedup ni purgas.
+Respuestas perdidas pueden duplicar filas. Antes de activar uso real se necesita
+un rol runtime INSERT-only gestionado separadamente; su prueba QA no cambia
+roles compartidos ni certifica cumplimiento/retención. Privacidad y despliegue
+real permanecen pendientes.
+
+Validación:849 pruebas backend sin skips,75 Node de telemetría,73 pruebas del
+backoffice,checks de tipos/contratos y Chrome/PostgreSQL independiente. Verificados
+inventario Next y captura técnica legacy. La ruta config existente de Next
+anuncia 0.0.0.0:3100 como receptor en la topología proxy probada; este cambio de
+backend no habilita su captura general. El frontend permanece intacto y se
+registra la limitación.
+Ver [SDD](../../docs/specs/telemetry-event-storage/spec.md),
+[evidencia](../../docs/specs/telemetry-event-storage/implementation-status.md) y
+[QA aislado](../../docs/specs/telemetry-event-storage/qa/README.es.md).
+
+Activación local de2026-12-09:0014 aplicada en la base sintética existente y actualización sólo del backend. Lote mixto received7/stored5/rejected2,con tablas de negocio y otros servicios preservados; [evidencia](../../docs/specs/telemetry-event-storage/local-activation.md).
+
+### Configuración histórica de captura
+
+Los textos de captura siguientes conservan las fases anteriores. Las referencias
+a sinks no persistentes,validación atómica y versiones antiguas son históricas;
+el comportamiento vigente de almacenamiento/contrato es el descrito arriba.
+Las reglas de autenticación,rotación,CORS,región y entrega best effort siguen
+aplicando.
 
 Existen `POST /telemetry/context` y `POST /telemetry/events`, autenticados. No se
 introduce almacenamiento de eventos, migraciones, exportadores externos ni

@@ -1,10 +1,10 @@
-"""Bounded process-local delivery to the validating, non-persistent stub sink."""
+"""Bounded process-local delivery to transactional telemetry storage."""
 import asyncio
 import json
 import logging
 from collections import deque
 
-from app.telemetry.schemas import EVENT_MODELS, TelemetryBatch, TelemetryReceipt
+from app.telemetry.schemas import EVENT_MODELS, TelemetryReceipt
 
 INCIDENT_EVENTS = frozenset({'incident_created', 'incident_transitioned', 'incident_assigned'})
 SERVER_EVENTS = INCIDENT_EVENTS | {'audit_accessed', 'management_mutation_completed', 'api_request_completed',
@@ -17,12 +17,9 @@ logger = logging.getLogger('healthcore.telemetry')
 
 
 async def stub_sink(body):
-    batch = TelemetryBatch.model_validate_json(body)
-    if any(event.event_type not in SERVER_EVENTS for event in batch.events):
-        raise ValueError('Producer unavailable')
-    logger.info('Telemetry received count=%d event_types=%s', len(batch.events),
-                ','.join(sorted({event.event_type for event in batch.events})))
-    return TelemetryReceipt(received=len(batch.events))
+    # Retain the callable name/API used by existing queues and integrations.
+    from app.telemetry.storage_sink import receive_internal
+    return await receive_internal(body, SERVER_EVENTS, logger)
 
 
 class ServerQueue:

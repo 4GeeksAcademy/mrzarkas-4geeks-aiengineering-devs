@@ -15,7 +15,7 @@ ACTOR = UUID('00000000-0000-4000-8000-000000000001')
 
 
 @pytest.fixture
-def telemetry(monkeypatch):
+def telemetry(monkeypatch, telemetry_rows):
     settings = Settings(_env_file=None, app_environment='test', database_url=None,
                         telemetry_enabled=True, telemetry_processing_region='US',
                         telemetry_user_key=SecretStr('u'*32), telemetry_subject_key=SecretStr('s'*32),
@@ -33,6 +33,7 @@ def telemetry(monkeypatch):
                     options['content'] = content
                 return await client.post(path, **options)
         return asyncio.run(run())
+    request.stored_rows = telemetry_rows
     return settings, request
 
 

@@ -1,0 +1,38 @@
+{
+  "itemId": "06524440-ab17-4a16-bfa0-125aa1212bf6",
+  "browser": "Chrome headless",
+  "frontend": "existing Next.js container;6 telemetry assets SHA256 identical",
+  "movementStatuses": [
+    201,
+    201
+  ],
+  "receipts": [
+    {
+      "status": 200,
+      "received": 2,
+      "events": [
+        {
+          "eventId": "e70f13a3-87ae-441b-8227-a09eee4da138",
+          "event_type": "session_started"
+        },
+        {
+          "eventId": "85681a1e-19a7-438e-9eea-3f9c88b96519",
+          "event_type": "navigation_viewed"
+        }
+      ],
+      "headersPresent": true
+    }
+  ],
+  "storage": "VERIFIED via independent PostgreSQL connection",
+  "inventory_events": [
+    "inbound_order_completed",
+    "outbound_order_completed"
+  ],
+  "technical_events": [
+    "session_started",
+    "navigation_viewed"
+  ],
+  "business_movements": 2,
+  "business_balance": 4,
+  "raw_user_or_session_persisted": false
+}

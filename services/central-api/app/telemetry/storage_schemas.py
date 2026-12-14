@@ -1,0 +1,27 @@
+"""Storage boundary types; the published event and receipt models stay unchanged."""
+from dataclasses import dataclass
+from typing import Any
+
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class EventIngress(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    events: list[Any] = Field(min_length=1, max_length=20)
+
+
+@dataclass(frozen=True)
+class ValidatedBatch:
+    received: int
+    events: tuple[BaseModel, ...]
+
+
+@dataclass(frozen=True)
+class StorageResult:
+    received: int
+    stored: int
+    rejected: int
+
+    def __post_init__(self):
+        if min(self.received, self.stored, self.rejected) < 0 or self.received != self.stored + self.rejected:
+            raise ValueError('Invalid telemetry accounting')

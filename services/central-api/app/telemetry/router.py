@@ -1,4 +1,4 @@
-"""Bounded authenticated ingress: acknowledges validation, never persists events."""
+"""Bounded authenticated ingress with individual validation and batch storage."""
 import hmac
 import logging
 
@@ -15,7 +15,10 @@ from app.core.config import get_settings
 from app.telemetry.context import issue_context, resolve_clinic
 from app.telemetry.identity import ConfigurationError, ContextError, decode_context, keys, user_id, region_settings
 from app.telemetry.diagnostic_producer import mark_contract_rejection
-from app.telemetry.schemas import ContextRequest, ContextResponse, GENERAL_EVENTS, TelemetryBatch, TelemetryReceipt
+from app.telemetry.schemas import ContextRequest, ContextResponse, GENERAL_EVENTS, TelemetryReceipt
+from app.telemetry.storage import StorageUnavailable, store_batch
+from app.telemetry.storage_schemas import EventIngress
+from app.telemetry.validation import validate_events
 
 logger = logging.getLogger('healthcore.telemetry')
 MAX_BODY_BYTES = 48 * 1024
@@ -30,7 +33,8 @@ class SafeTelemetryRoute(APIRoute):
                 async for chunk in request.stream():
                     size += len(chunk)
                     if size > MAX_BODY_BYTES:
-                        return JSONResponse({'detail': 'Telemetry payload too large'}, status_code=413)
+                        return JSONResponse({'detail': 'Telemetry payload too large'}, status_code=413,
+                                            headers={'Cache-Control': 'no-store'})
                     chunks.append(chunk)
                 request._body = b''.join(chunks)
                 response = await original(request)
@@ -40,6 +44,11 @@ class SafeTelemetryRoute(APIRoute):
             except RequestValidationError:
                 mark_contract_rejection(request)
                 response = JSONResponse({'detail': 'Invalid telemetry payload'}, status_code=422)
+            except (RecursionError, UnicodeError):
+                mark_contract_rejection(request)
+                response = JSONResponse({'detail': 'Invalid telemetry payload'}, status_code=422)
+            except StorageUnavailable:
+                response = JSONResponse({'detail': 'Telemetry storage unavailable'}, status_code=503)
             except ConfigurationError:
                 response = JSONResponse({'detail': 'Telemetry unavailable'}, status_code=503)
             except ContextError:
@@ -73,7 +82,7 @@ async def context(payload: ContextRequest, request: Request, actor: Actor = Depe
 
 
 @router.post('/events', response_model=TelemetryReceipt)
-async def events(payload: TelemetryBatch, actor: Actor = Depends(get_current_actor),
+async def events(payload: EventIngress, request: Request, actor: Actor = Depends(get_current_actor),
                  credential: str = Header(alias='X-Telemetry-Context')):
     settings = get_settings()
     claims = decode_context(settings, credential, actor)
@@ -81,7 +90,10 @@ async def events(payload: TelemetryBatch, actor: Actor = Depends(get_current_act
     if claims['clinicBinding'] is not None:
         await resolve_clinic(settings, actor, binding=claims['clinicBinding'])
     expected_user = user_id(settings, actor.id)
-    for event in payload.events:
+    batch = validate_events(payload.events)
+    if len(batch.events) != batch.received:
+        mark_contract_rejection(request)
+    for event in batch.events:
         # Only the reviewed frontend technical producer is enabled in this stub.
         # Server/worker facts cannot be asserted by a browser just because they fit JSON.
         diagnostic = event.event_type in {'telemetry_contract_rejected', 'telemetry_delivery_failed'}
@@ -96,6 +108,8 @@ async def events(payload: TelemetryBatch, actor: Actor = Depends(get_current_act
                 or event.properties.environment != claims['environment']
                 or not isinstance(event.userId, str) or not hmac.compare_digest(event.userId, expected_user)):
             raise HTTPException(403, 'Telemetry context mismatch')
-    logger.info('Telemetry received count=%d event_types=%s', len(payload.events),
-                ','.join(sorted({event.event_type for event in payload.events})))
-    return TelemetryReceipt(received=len(payload.events))
+    result = await store_batch(batch)
+    logger.info('Telemetry received count=%d stored=%d rejected=%d event_types=%s',
+                result.received, result.stored, result.rejected,
+                ','.join(sorted({event.event_type for event in batch.events})))
+    return TelemetryReceipt(received=result.received)

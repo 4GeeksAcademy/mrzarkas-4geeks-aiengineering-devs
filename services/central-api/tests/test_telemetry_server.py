@@ -84,11 +84,12 @@ def test_limits_validation_failure_and_shutdown_cleanup():
     asyncio.run(run())
 
 
-def test_stub_sink_contract_and_count_only_logging(caplog):
+def test_storage_sink_contract_and_count_only_logging(caplog, telemetry_rows):
     async def run():
         with caplog.at_level('INFO',logger='healthcore.telemetry'):
             result=await stub_sink(json.dumps({'events':[event()]}).encode())
         assert result.received==1
+        assert len(telemetry_rows)==1
         assert 'count=1' in caplog.text and 'incident_created' in caplog.text
         assert 'ps_' not in caplog.text and 'auditId' not in caplog.text
     asyncio.run(run())
