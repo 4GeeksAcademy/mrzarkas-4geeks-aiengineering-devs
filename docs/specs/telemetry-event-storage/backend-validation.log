@@ -1,0 +1,78 @@
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial_schema, Create the initial empty schema baseline.
+INFO  [alembic.runtime.migration] Running upgrade 0001_initial_schema -> 0002_create_catalog_tables, Create configurable catalog tables.
+INFO  [alembic.runtime.migration] Running upgrade 0002_create_catalog_tables -> 0003_create_operational_incident, Create the operational incident table.
+INFO  [alembic.runtime.migration] Running upgrade 0003_create_operational_incident -> 0004_history_audit, Add incident status history and audit events.
+INFO  [alembic.runtime.migration] Running upgrade 0004_history_audit -> 0005_assignment_history, Add incident assignment history.
+INFO  [alembic.runtime.migration] Running upgrade 0005_assignment_history -> 0006_reference_data, Create shared reference-data tables.
+INFO  [alembic.runtime.migration] Running upgrade 0006_reference_data -> 0007_incident_reference_fks, Add OperationalIncident reference-data foreign keys.
+INFO  [alembic.runtime.migration] Running upgrade 0007_incident_reference_fks -> 0008_compliance_review, Create ComplianceReview and link incidents.
+INFO  [alembic.runtime.migration] Running upgrade 0008_compliance_review -> 0009_management_audit, Add Management audit infrastructure.
+INFO  [alembic.runtime.migration] Running upgrade 0009_management_audit -> 0010_inventory, Clinic inventory, append-only movements and audit. No existing data changed.
+INFO  [alembic.runtime.migration] Running upgrade 0010_inventory -> 0011_inventory_audit_policy, Historical country and denial evidence. Legacy country stays explicitly unknown.
+INFO  [alembic.runtime.migration] Running upgrade 0011_inventory_audit_policy -> 0012_inventory_thresholds, Internal comparable threshold episodes; no backfill or business data changes.
+INFO  [alembic.runtime.migration] Running upgrade 0012_inventory_thresholds -> 0013_inventory_flows, Internal flow lifecycle; no backfill or existing table changes.
+INFO  [alembic.runtime.migration] Running upgrade 0013_inventory_flows -> 0014_telemetry_events, Persist telemetry batches without changing business tables.
+
+
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial_schema, Create the initial empty schema baseline.
+INFO  [alembic.runtime.migration] Running upgrade 0001_initial_schema -> 0002_create_catalog_tables, Create configurable catalog tables.
+INFO  [alembic.runtime.migration] Running upgrade 0002_create_catalog_tables -> 0003_create_operational_incident, Create the operational incident table.
+INFO  [alembic.runtime.migration] Running upgrade 0003_create_operational_incident -> 0004_history_audit, Add incident status history and audit events.
+INFO  [alembic.runtime.migration] Running upgrade 0004_history_audit -> 0005_assignment_history, Add incident assignment history.
+INFO  [alembic.runtime.migration] Running upgrade 0005_assignment_history -> 0006_reference_data, Create shared reference-data tables.
+INFO  [alembic.runtime.migration] Running upgrade 0006_reference_data -> 0007_incident_reference_fks, Add OperationalIncident reference-data foreign keys.
+INFO  [alembic.runtime.migration] Running upgrade 0007_incident_reference_fks -> 0008_compliance_review, Create ComplianceReview and link incidents.
+INFO  [alembic.runtime.migration] Running upgrade 0008_compliance_review -> 0009_management_audit, Add Management audit infrastructure.
+INFO  [alembic.runtime.migration] Running upgrade 0009_management_audit -> 0010_inventory, Clinic inventory, append-only movements and audit. No existing data changed.
+INFO  [alembic.runtime.migration] Running upgrade 0010_inventory -> 0011_inventory_audit_policy, Historical country and denial evidence. Legacy country stays explicitly unknown.
+INFO  [alembic.runtime.migration] Running upgrade 0011_inventory_audit_policy -> 0012_inventory_thresholds, Internal comparable threshold episodes; no backfill or business data changes.
+INFO  [alembic.runtime.migration] Running upgrade 0012_inventory_thresholds -> 0013_inventory_flows, Internal flow lifecycle; no backfill or existing table changes.
+INFO  [alembic.runtime.migration] Running upgrade 0013_inventory_flows -> 0014_telemetry_events, Persist telemetry batches without changing business tables.
+
+
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_initial_schema, Create the initial empty schema baseline.
+INFO  [alembic.runtime.migration] Running upgrade 0001_initial_schema -> 0002_create_catalog_tables, Create configurable catalog tables.
+INFO  [alembic.runtime.migration] Running upgrade 0002_create_catalog_tables -> 0003_create_operational_incident, Create the operational incident table.
+INFO  [alembic.runtime.migration] Running upgrade 0003_create_operational_incident -> 0004_history_audit, Add incident status history and audit events.
+INFO  [alembic.runtime.migration] Running upgrade 0004_history_audit -> 0005_assignment_history, Add incident assignment history.
+INFO  [alembic.runtime.migration] Running upgrade 0005_assignment_history -> 0006_reference_data, Create shared reference-data tables.
+INFO  [alembic.runtime.migration] Running upgrade 0006_reference_data -> 0007_incident_reference_fks, Add OperationalIncident reference-data foreign keys.
+INFO  [alembic.runtime.migration] Running upgrade 0007_incident_reference_fks -> 0008_compliance_review, Create ComplianceReview and link incidents.
+INFO  [alembic.runtime.migration] Running upgrade 0008_compliance_review -> 0009_management_audit, Add Management audit infrastructure.
+INFO  [alembic.runtime.migration] Running upgrade 0009_management_audit -> 0010_inventory, Clinic inventory, append-only movements and audit. No existing data changed.
+INFO  [alembic.runtime.migration] Running upgrade 0010_inventory -> 0011_inventory_audit_policy, Historical country and denial evidence. Legacy country stays explicitly unknown.
+INFO  [alembic.runtime.migration] Running upgrade 0011_inventory_audit_policy -> 0012_inventory_thresholds, Internal comparable threshold episodes; no backfill or business data changes.
+INFO  [alembic.runtime.migration] Running upgrade 0012_inventory_thresholds -> 0013_inventory_flows, Internal flow lifecycle; no backfill or existing table changes.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 0013_inventory_flows -> 0014_telemetry_events, Persist telemetry batches without changing business tables.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 0014_telemetry_events -> 0013_inventory_flows, Persist telemetry batches without changing business tables.
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 0013_inventory_flows -> 0014_telemetry_events, Persist telemetry batches without changing business tables.
+
+
+........................................................................ [  8%]
+........................................................................ [ 16%]
+........................................................................ [ 25%]
+........................................................................ [ 33%]
+........................................................................ [ 42%]
+........................................................................ [ 50%]
+........................................................................ [ 59%]
+........................................................................ [ 67%]
+........................................................................ [ 76%]
+........................................................................ [ 84%]
+........................................................................ [ 93%]
+.........................................................                [100%]
+- generated xml file: /Users/arkaitz.bregel/personales/4geeks/4geeks-aiengineering/docs/specs/telemetry-event-storage/backend-tests.xml -
+849 passed in 25.82s

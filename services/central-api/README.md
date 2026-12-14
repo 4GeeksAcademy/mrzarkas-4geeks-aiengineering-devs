@@ -214,7 +214,61 @@ This requires PostgreSQL CREATE/DROP DATABASE permission and creates/drops only
 an ephemeral validation database. It does not run during pytest collection.
 Evidence: `docs/caching-workers.json` and `docs/CACHING_REPORT.md`.
 
-## Temporary telemetry receiver (opt-in)
+## Telemetry event storage (opt-in, local synthetic scope)
+
+`POST /telemetry/events` now persists valid events in PostgreSQL using one
+multi-row INSERT and one transaction per batch. Alembic revision
+`0014_telemetry_events` creates the UUID/TIMESTAMPTZ/NUMERIC/JSONB table and the
+required timestamp/event_type B-tree indexes and tags GIN index. Existing
+business tables and earlier migrations are unchanged. Apply migrations only to
+an authorized development database using the existing Alembic command.
+
+The contract remains 1.3.0. Frontend, TelemetryService, published event models,
+URL, method and success receipt remain unchanged: HTTP 200 `{"received":N}`.
+The existing discriminated union is reused through Pydantic TypeAdapter.
+Within a valid envelope (1..20 events,48KiB), invalid elements are individually
+rejected; valid elements are stored together. Internal received/stored/rejected
+counts satisfy received=stored+rejected after successful processing/commit.
+Database failures return a safe 503 and rollback; there is no success receipt
+before commit. Authentication/context/producer failures reject the whole batch
+without inserting. The five browser technical types and two browser diagnostics
+retain their existing admission rules; server-only inventory facts cannot be
+asserted by a browser.
+
+Existing ServerQueue and diagnostic sinks use the same persistence service,
+without changing capture triggers, batching or the one-second sink timeout.
+Business commits/audit remain independent of telemetry failure. Reuse the
+existing DATABASE_URL,engine and SessionLocal pool; no extra provider,SDK,
+connection pool or dependency. Telemetry remains disabled by default and still
+requires the existing general/regional keyrings and signed context.
+
+Mapping is explicit by event type: service backoffice,level info,message NULL;
+only frontend timing value maps to NUMERIC. Tags preserve approved dimensions,
+eventId/schemaVersion and non-null trusted internal requestId; userId/sessionId
+are validated but not stored. Unknown properties reject the event. There are
+no update/delete/query telemetry routes, no deduplication or automatic purge.
+Lost responses can duplicate stored events. Use a separately managed insert-only
+runtime role before real activation; the QA role test does not change shared
+roles or certify compliance/retention. Privacy and real deployment remain gated.
+
+Validation:849 backend tests without skips,75 telemetry Node tests,73 existing
+backoffice tests,types/contract checks and Chrome/independent PostgreSQL E2E.
+The Next inventory UI and legacy technical capture are verified. The existing
+Next config route returns an internal 0.0.0.0:3100 telemetry URL in the tested
+proxy topology; its general capture is not enabled by this backend change.
+Frontend remains intact and that issue is documented separately.
+See [SDD](../../docs/specs/telemetry-event-storage/spec.md),
+[evidence](../../docs/specs/telemetry-event-storage/implementation-status.md) and
+[isolated QA](../../docs/specs/telemetry-event-storage/qa/README.md).
+
+Local development activation on2026-12-09 applied0014 to the existing synthetic database and replaced only the backend. A mixed HTTP batch received7/stored5/rejected2 with business tables and other services preserved; [activation evidence](../../docs/specs/telemetry-event-storage/local-activation.md).
+
+### Historical capture configuration
+
+The following capture descriptions preserve prior phases. References below to
+non-persistent sinks/atomic validation and older versions are historical; the
+storage and contract behavior above is current. Existing auth/key rotation,
+CORS,regional producer rules and best-effort delivery limits still apply.
 
 The backend now provides authenticated `POST /telemetry/context` and
 `POST /telemetry/events`. No event storage, migration, external exporter or
