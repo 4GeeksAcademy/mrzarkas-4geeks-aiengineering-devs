@@ -7,8 +7,10 @@ from app.reference_data.models import AffectedSystem, Clinic, Jurisdiction, Resp
 from app.inventory.models import InventoryItem, InventoryClinicItem, InventoryLot, InventoryMovement, InventoryAudit, InventoryAccessDenial
 from app.inventory.flow_models import InventoryTelemetryFlow
 from app.inventory.threshold_models import InventoryThresholdState, InventoryThresholdTransition
+from app.telemetry.models import TelemetryRecord
 
 __all__ = [
+    "TelemetryRecord",
     "InventoryTelemetryFlow",
     "InventoryThresholdState", "InventoryThresholdTransition",
     "InventoryAccessDenial",
