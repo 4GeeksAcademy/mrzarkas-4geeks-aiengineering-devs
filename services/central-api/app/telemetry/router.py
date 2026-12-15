@@ -15,9 +15,9 @@ from app.core.config import get_settings
 from app.telemetry.context import issue_context, resolve_clinic
 from app.telemetry.identity import ConfigurationError, ContextError, decode_context, keys, user_id, region_settings
 from app.telemetry.diagnostic_producer import mark_contract_rejection
-from app.telemetry.schemas import ContextRequest, ContextResponse, GENERAL_EVENTS, TelemetryReceipt
+from app.telemetry.schemas import ContextRequest, ContextResponse, GENERAL_EVENTS
 from app.telemetry.storage import StorageUnavailable, store_batch
-from app.telemetry.storage_schemas import EventIngress
+from app.telemetry.storage_schemas import EventIngress, TelemetryStorageReceipt
 from app.telemetry.validation import validate_events
 
 logger = logging.getLogger('healthcore.telemetry')
@@ -81,7 +81,7 @@ async def context(payload: ContextRequest, request: Request, actor: Actor = Depe
     return await issue_context(settings, actor, payload, expiry, previous)
 
 
-@router.post('/events', response_model=TelemetryReceipt)
+@router.post('/events', response_model=TelemetryStorageReceipt)
 async def events(payload: EventIngress, request: Request, actor: Actor = Depends(get_current_actor),
                  credential: str = Header(alias='X-Telemetry-Context')):
     settings = get_settings()
@@ -112,4 +112,4 @@ async def events(payload: EventIngress, request: Request, actor: Actor = Depends
     logger.info('Telemetry received count=%d stored=%d rejected=%d event_types=%s',
                 result.received, result.stored, result.rejected,
                 ','.join(sorted({event.event_type for event in batch.events})))
-    return TelemetryReceipt(received=result.received)
+    return TelemetryStorageReceipt(received=result.received, stored=result.stored, rejected=result.rejected)

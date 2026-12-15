@@ -8022,6 +8022,34 @@
         ],
         "title": "KnowledgeQueryResponse",
         "type": "object"
+      },
+      "TelemetryStorageReceipt": {
+        "additionalProperties": false,
+        "description": "Public batch accounting, returned only after storage has committed.",
+        "properties": {
+          "received": {
+            "minimum": 0,
+            "title": "Received",
+            "type": "integer"
+          },
+          "stored": {
+            "minimum": 0,
+            "title": "Stored",
+            "type": "integer"
+          },
+          "rejected": {
+            "minimum": 0,
+            "title": "Rejected",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "received",
+          "stored",
+          "rejected"
+        ],
+        "title": "TelemetryStorageReceipt",
+        "type": "object"
       }
     },
     "securitySchemes": {
@@ -12455,7 +12483,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TelemetryReceipt"
+                  "$ref": "#/components/schemas/TelemetryStorageReceipt"
                 }
               }
             },

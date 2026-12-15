@@ -48,7 +48,13 @@ export function createTelemetryService({ contract, config, fetcher = globalThis.
       if (batch.generation !== generation || destroyed) return;
       if (response.status === 200) {
         const receipt = await response.json();
-        if (receipt && Object.keys(receipt).length === 1 && receipt.received === batch.entries.length && Number.isInteger(receipt.received)) {
+        const keys = receipt && Object.keys(receipt).sort().join(',');
+        const legacy = keys === 'received';
+        const accounted = keys === 'received,rejected,stored'
+          && Number.isSafeInteger(receipt.stored) && receipt.stored >= 0
+          && Number.isSafeInteger(receipt.rejected) && receipt.rejected >= 0
+          && receipt.stored + receipt.rejected === receipt.received;
+        if ((legacy || accounted) && receipt.received === batch.entries.length && Number.isSafeInteger(receipt.received)) {
           finish(batch, true); return;
         }
       } else canRetry = recoverable(response.status);

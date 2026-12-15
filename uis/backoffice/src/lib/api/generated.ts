@@ -3761,6 +3761,18 @@ export interface components {
             /** Answer */
             answer: string;
         };
+        /**
+         * TelemetryStorageReceipt
+         * @description Public batch accounting, returned only after storage has committed.
+         */
+        TelemetryStorageReceipt: {
+            /** Received */
+            received: number;
+            /** Stored */
+            stored: number;
+            /** Rejected */
+            rejected: number;
+        };
     };
     responses: never;
     parameters: never;
@@ -6761,7 +6773,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TelemetryReceipt"];
+                    "application/json": components["schemas"]["TelemetryStorageReceipt"];
                 };
             };
             /** @description Unauthorized */
