@@ -476,3 +476,10 @@ originales. Telemetría de39tipos sigue independiente; corrección autorizada de
 test de integración preserva auditoría de producción. [Entrega](../../docs/specs/rag-knowledge-base/implementation-status.md)
 registra verificaciones técnicas y sign-off humano pendiente. Sin uso clínico,
 aprobación real de Cumplimiento,commit,PR ni despliegue implícitos.
+
+
+## Contadores de telemetría — incremento HTTP autorizado
+
+POST /telemetry/events devuelve HTTP200 exactamente con received, stored y rejected después delcommit. Son enteros no negativos yreceived=stored+rejected. Los inválidos se rechazan individualmente; fallo de persistencia sigue503. El contrato de eventos,tablaPostgreSQL yrecibos decolas internas no cambian.
+
+El cliente compartido acepta ACKlegacyreceived yeltrescampos durante transición, valida claves/cuentas yfinaliza ellotemixto procesado sinreintentar eventosalmacenados. Actualizar/recargarclientes antesdeactivar elbackend. OpenAPIrespuesta ytiposgeneradosactualizados;modelo original/schemaVersionintactos. Estaadaptaciónfrontendexpresamenteautorizada sustituye larestricciónanterior sólo para esteincremento.

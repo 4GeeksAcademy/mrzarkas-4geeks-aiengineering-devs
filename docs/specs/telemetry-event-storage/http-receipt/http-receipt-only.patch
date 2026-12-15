@@ -1,0 +1,990 @@
+diff --git a/docs/specs/telemetry-event-storage/adrs.md b/docs/specs/telemetry-event-storage/adrs.md
+index 2e79411..22207c5 100644
+--- a/docs/specs/telemetry-event-storage/adrs.md
++++ b/docs/specs/telemetry-event-storage/adrs.md
+@@ -60,3 +60,8 @@ Consecuencias: seudónimos de recurso todavía pueden ser sensibles y no son pru
+ El propietario autorizó PostgreSQL explícitamente y respondió «continua» a la recomendación de conservar el ACK received y completar documentación/evidencias. Se registra la ratificación actual de la solución adaptada: TypeAdapter sobre la unión original, ACK público de una clave y contadores internos tras commit, proyección value separada y metadata mínima. No cambia el texto histórico ni los IDs TEL-STO-002/005/008; no se modifica código o contrato.
+ 
+ La evidencia independiente de la aprobación preimplementación del9dediciembre no ha sido recuperada. Esta ratificación no se retrofecha ni se presenta como aprobación formal de4Geeks. El cumplimiento literal de proveedor/método/body permanece diferenciado. Alcance y referencias de sesión: [reconciliación actual](delivery-reconciliation-2026-12-15.md). Publicación/commits/PR no autorizados por esta continuación.
++
++
++## Sustitución posterior de la adaptación HTTP de ADR-002
++
++El propietario aprobó1(PostgreSQL) y2(TypeAdapter),yposteriormenteautorizó elnuevo incremento de tres contadores. La decisiónTypeAdapter se mantiene; ACKreceived ya noeselcontratopúblicovigente deHTTP. TelemetryStorageReceipt nuevo devuelve received/stored/rejected después delcommit, sin editar TelemetryEvent niTelemetryReceiptinterno. El cliente se adapta explícitamente para aceptar ambosformatos durante transición. Se conserva lahistoria yla falta deactaprevia; no seafirma aprobación académica ni se cambia infraestructura. [Nuevo plan](http-receipt/plan.md).
+diff --git a/docs/specs/telemetry-event-storage/http-receipt/activation-results.json b/docs/specs/telemetry-event-storage/http-receipt/activation-results.json
+new file mode 100644
+index 0000000..cdfd59c
+--- /dev/null
++++ b/docs/specs/telemetry-event-storage/http-receipt/activation-results.json
+@@ -0,0 +1,177 @@
++{
++  "date": "2026-12-15",
++  "scope": "authorized coordinated local synthetic rollout",
++  "client_first": {
++    "phase": "legacy",
++    "browser": "Chrome headless",
++    "receipts": [
++      {
++        "status": 200,
++        "body": {
++          "received": 2
++        },
++        "eventIds": [
++          "af80ec4f-3faf-461a-9fbb-d492699f6958",
++          "09c0a0f9-036a-408a-869d-6c81052d5951"
++        ],
++        "types": [
++          "session_started",
++          "navigation_viewed"
++        ],
++        "sameOrigin": true,
++        "headersPresent": true
++      }
++    ],
++    "mixed": null,
++    "pageErrors": []
++  },
++  "backend_after_client": {
++    "phase": "accounted",
++    "browser": "Chrome headless",
++    "receipts": [
++      {
++        "status": 200,
++        "body": {
++          "received": 2,
++          "stored": 2,
++          "rejected": 0
++        },
++        "eventIds": [
++          "cf947017-178f-475d-bc1b-6cb06dd7bbf8",
++          "0da93940-a795-4678-a9eb-e8990e1f2864"
++        ],
++        "types": [
++          "session_started",
++          "navigation_viewed"
++        ],
++        "sameOrigin": true,
++        "headersPresent": true
++      }
++    ],
++    "mixed": {
++      "status": 200,
++      "body": {
++        "received": 5,
++        "stored": 3,
++        "rejected": 2
++      },
++      "eventIds": [
++        "0a5a2f73-67f3-49b4-871b-300c15f1c84b",
++        "b6e345ac-e15b-44f1-9350-7c4aee7859d2",
++        "88e4361a-eba5-4876-9961-2e64a824ec15"
++      ]
++    },
++    "pageErrors": []
++  },
++  "sql": {
++    "business": {
++      "head": "0014_telemetry_events",
++      "incidents": 1,
++      "items": 3,
++      "movements": 6,
++      "lots": 1
++    },
++    "rows": [
++      {
++        "eventId": "cf947017-178f-475d-bc1b-6cb06dd7bbf8",
++        "event_type": "session_started",
++        "timestamp": "2026-12-15T00:54:19.585+00:00",
++        "tags": {
++          "eventId": "cf947017-178f-475d-bc1b-6cb06dd7bbf8",
++          "application": "incidents",
++          "environment": "development",
++          "jurisdiction": null,
++          "schemaVersion": "1.3.0"
++        }
++      },
++      {
++        "eventId": "0da93940-a795-4678-a9eb-e8990e1f2864",
++        "event_type": "navigation_viewed",
++        "timestamp": "2026-12-15T00:54:19.586+00:00",
++        "tags": {
++          "view": "incident_queue",
++          "eventId": "0da93940-a795-4678-a9eb-e8990e1f2864",
++          "environment": "development",
++          "jurisdiction": null,
++          "schemaVersion": "1.3.0"
++        }
++      },
++      {
++        "eventId": "af80ec4f-3faf-461a-9fbb-d492699f6958",
++        "event_type": "session_started",
++        "timestamp": "2026-12-15T00:53:24.156+00:00",
++        "tags": {
++          "eventId": "af80ec4f-3faf-461a-9fbb-d492699f6958",
++          "application": "incidents",
++          "environment": "development",
++          "jurisdiction": null,
++          "schemaVersion": "1.3.0"
++        }
++      },
++      {
++        "eventId": "09c0a0f9-036a-408a-869d-6c81052d5951",
++        "event_type": "navigation_viewed",
++        "timestamp": "2026-12-15T00:53:24.157+00:00",
++        "tags": {
++          "view": "incident_queue",
++          "eventId": "09c0a0f9-036a-408a-869d-6c81052d5951",
++          "environment": "development",
++          "jurisdiction": null,
++          "schemaVersion": "1.3.0"
++        }
++      },
++      {
++        "eventId": "0a5a2f73-67f3-49b4-871b-300c15f1c84b",
++        "event_type": "session_started",
++        "timestamp": "2026-12-15T00:54:19.585+00:00",
++        "tags": {
++          "eventId": "0a5a2f73-67f3-49b4-871b-300c15f1c84b",
++          "application": "incidents",
++          "environment": "development",
++          "jurisdiction": null,
++          "schemaVersion": "1.3.0"
++        }
++      },
++      {
++        "eventId": "b6e345ac-e15b-44f1-9350-7c4aee7859d2",
++        "event_type": "session_started",
++        "timestamp": "2026-12-15T00:54:19.585+00:00",
++        "tags": {
++          "eventId": "b6e345ac-e15b-44f1-9350-7c4aee7859d2",
++          "application": "incidents",
++          "environment": "development",
++          "jurisdiction": null,
++          "schemaVersion": "1.3.0"
++        }
++      },
++      {
++        "eventId": "88e4361a-eba5-4876-9961-2e64a824ec15",
++        "event_type": "session_started",
++        "timestamp": "2026-12-15T00:54:19.585+00:00",
++        "tags": {
++          "eventId": "88e4361a-eba5-4876-9961-2e64a824ec15",
++          "application": "incidents",
++          "environment": "development",
++          "jurisdiction": null,
++          "schemaVersion": "1.3.0"
++        }
++      }
++    ]
++  },
++  "business_counts_preserved": true,
++  "only_recreated": [
++    "healthcore-inventory-validation-backend-1",
++    "healthcore-inventory-validation-backoffice-next-1"
++  ],
++  "other_services_preserved": true,
++  "private_env_unchanged": true,
++  "recovery_tags": {
++    "next": "localhost/healthcore-next-receipt-recovery:2695a7eb",
++    "backend": "localhost/healthcore-api-receipt-recovery:2695a7eb"
++  },
++  "images": {
++    "next": "localhost/healthcore-next-http-receipt:2695a7eb",
++    "backend": "localhost/healthcore-api-http-receipt:2695a7eb"
++  },
++  "status": "PASS"
++}
+diff --git a/docs/specs/telemetry-event-storage/http-receipt/backend-tests.xml b/docs/specs/telemetry-event-storage/http-receipt/backend-tests.xml
+new file mode 100644
+index 0000000..e94d9ba
+--- /dev/null
++++ b/docs/specs/telemetry-event-storage/http-receipt/backend-tests.xml
+@@ -0,0 +1,2 @@
++<?xml version='1.0' encoding='utf-8'?>
++<testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="849" time="22.986" timestamp="2026-12-15T01:46:40.340617+01:00" hostname="ES-MAD-WKLM1100"><testcase classname="tests.test_audit_serialization" name="test_management_event_allowlists_redact_text_without_mutating_input[catalogValue-created]" time="0.001" /><testcase classname="tests.test_audit_serialization" name="test_management_event_allowlists_redact_text_without_mutating_input[catalogValue-updated]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_management_event_allowlists_redact_text_without_mutating_input[catalogValue-activated]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_management_event_allowlists_redact_text_without_mutating_input[catalogValue-deactivated]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_management_event_allowlists_redact_text_without_mutating_input[clinics-created]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_management_event_allowlists_redact_text_without_mutating_input[clinics-updated]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_management_event_allowlists_redact_text_without_mutating_input[clinics-activated]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_management_event_allowlists_redact_text_without_mutating_input[clinics-deactivated]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_management_event_allowlists_redact_text_without_mutating_input[jurisdictions-created]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_management_event_allowlists_redact_text_without_mutating_input[jurisdictions-updated]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_management_event_allowlists_redact_text_without_mutating_input[jurisdictions-activated]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_management_event_allowlists_redact_text_without_mutating_input[jurisdictions-deactivated]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_management_event_allowlists_redact_text_without_mutating_input[affected-systems-created]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_management_event_allowlists_redact_text_without_mutating_input[affected-systems-updated]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_management_event_allowlists_redact_text_without_mutating_input[affected-systems-activated]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_management_event_allowlists_redact_text_without_mutating_input[affected-systems-deactivated]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_management_event_allowlists_redact_text_without_mutating_input[responsible-areas-created]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_management_event_allowlists_redact_text_without_mutating_input[responsible-areas-updated]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_management_event_allowlists_redact_text_without_mutating_input[responsible-areas-activated]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_management_event_allowlists_redact_text_without_mutating_input[responsible-areas-deactivated]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_technical_snapshots_preserve_values[OperationalIncident-created-source0]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_technical_snapshots_preserve_values[OperationalIncident-status_changed-source1]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_technical_snapshots_preserve_values[OperationalIncident-assigned-source2]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_technical_snapshots_preserve_values[OperationalIncident-updated-source3]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_technical_snapshots_preserve_values[affected-systems-coverageChanged-source4]" time="0.001" /><testcase classname="tests.test_audit_serialization" name="test_technical_snapshots_preserve_values[complianceReview-created-source5]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_technical_snapshots_preserve_values[complianceReview-statusChanged-source6]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_technical_snapshots_preserve_values[complianceReview-associated-source7]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_technical_snapshots_preserve_values[complianceReview-disassociated-source8]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_unknown_root_shapes_are_explicitly_withheld[source0]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_unknown_root_shapes_are_explicitly_withheld[source1]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_unknown_root_shapes_are_explicitly_withheld[synthetic-secret]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_unknown_root_shapes_are_explicitly_withheld[1]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_invalid_and_nested_fields_do_not_hide_valid_references" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_histories_redact_reason_preserving_actor_and_references[StatusHistoryResponse]" time="0.001" /><testcase classname="tests.test_audit_serialization" name="test_histories_redact_reason_preserving_actor_and_references[AssignmentHistoryResponse]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_incident_audit_uses_same_policy_for_historical_events[2020]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_incident_audit_uses_same_policy_for_historical_events[2026]" time="0.000" /><testcase classname="tests.test_audit_serialization" name="test_audit_routes_keep_existing_denials[technology]" time="0.045" /><testcase classname="tests.test_audit_serialization" name="test_audit_routes_keep_existing_denials[responsibleArea]" time="0.002" /><testcase classname="tests.test_audit_serialization" name="test_audit_routes_keep_existing_denials[direction]" time="0.002" /><testcase classname="tests.test_audit_serialization" name="test_audit_routes_keep_existing_denials[None]" time="0.001" /><testcase classname="tests.test_audit_serialization" name="test_http_management_projection_preserves_persisted_current_and_historical_events" time="0.135" /><testcase classname="tests.test_auth" name="test_all_operations_have_explicit_contracts_and_documented_errors" time="0.093" /><testcase classname="tests.test_auth" name="test_documentation_routes_are_special_responses" time="0.004" /><testcase classname="tests.test_auth" name="test_token_response_is_exact_and_does_not_reflect_unknown_secret" time="0.002" /><testcase classname="tests.test_auth" name="test_admin_has_every_documented_capability" time="0.000" /><testcase classname="tests.test_auth" name="test_responsible_area_has_scoped_update_but_not_general_update" time="0.000" /><testcase classname="tests.test_auth" name="test_compliance_can_manage_reviews_but_not_catalogs_or_reference_data" time="0.000" /><testcase classname="tests.test_auth" name="test_technology_cannot_manage_catalogs_or_assign" time="0.000" /><testcase classname="tests.test_auth" name="test_management_capability_matrix_is_explicit_for_every_role" time="0.000" /><testcase classname="tests.test_auth" name="test_token_roundtrip_preserves_role_and_area" time="0.000" /><testcase classname="tests.test_auth" name="test_decode_rejects_tampered_token" time="0.000" /><testcase classname="tests.test_auth" name="test_ensure_area_scope_blocks_other_areas" time="0.000" /><testcase classname="tests.test_auth" name="test_ensure_area_scope_is_a_no_op_for_non_area_roles" time="0.000" /><testcase classname="tests.test_auth" name="test_compliance_review_visibility_policy_is_restricted_by_role" time="0.000" /><testcase classname="tests.test_auth" name="test_self_issued_tokens_are_disabled_outside_development" time="0.001" /><testcase classname="tests.test_auth" name="test_token_endpoint_is_not_exposed_in_production" time="0.003" /><testcase classname="tests.test_auth" name="test_incident_routes_reject_missing_or_invalid_bearer_token" time="0.007" /><testcase classname="tests.test_auth" name="test_management_openapi_contract_exposes_administration_routes" time="0.000" /><testcase classname="tests.test_caching" name="test_ttl_isolation_serialization_eviction" time="0.000" /><testcase classname="tests.test_caching" name="test_singleflight_stale_fill_and_source_failures" time="0.004" /><testcase classname="tests.test_caching" name="test_both_http_routes_hits_version_invalidation_and_auth" time="0.017" /><testcase classname="tests.test_caching" name="test_active_dates_are_projected_on_each_hit_without_mutation" time="0.003" /><testcase classname="tests.test_caching" name="test_real_mutations_invalidate_both_caches_with_outer_rollback" time="0.140" /><testcase classname="tests.test_catalogs" name="test_seed_contains_the_four_provisional_catalogs" time="0.000" /><testcase classname="tests.test_catalogs" name="test_status_seed_preserves_open_state" time="0.000" /><testcase classname="tests.test_catalogs" name="test_catalog_response_serializes_stable_keys" time="0.000" /><testcase classname="tests.test_compliance_fixtures" name="test_compliance_fixtures_are_stable_and_jurisdiction_scoped" time="0.000" /><testcase classname="tests.test_http_authorization" name="test_http_authorization_enforces_area_capability_and_audit_access" time="0.750" /><testcase classname="tests.test_http_authorization" name="test_management_routes_enforce_provisional_capabilities" time="0.254" /><testcase classname="tests.test_http_authorization" name="test_admin_manages_catalog_values_with_audit_and_no_physical_delete" time="0.636" /><testcase classname="tests.test_http_authorization" name="test_admin_manages_reference_data_without_invalidating_history" time="0.843" /><testcase classname="tests.test_http_authorization" name="test_compliance_review_lifecycle_and_jurisdiction_association_are_audited" time="0.493" /><testcase classname="tests.test_http_authorization" name="test_management_audit_endpoint_is_restricted_and_filterable" time="0.034" /><testcase classname="tests.test_incident_workflows" name="test_incident_create_does_not_require_reporter_identity" time="0.000" /><testcase classname="tests.test_incident_workflows" name="test_incident_update_transition_history_and_audit" time="0.230" /><testcase classname="tests.test_incident_workflows" name="test_invalid_transition_is_rejected" time="0.143" /><testcase classname="tests.test_incident_workflows" name="test_responsible_area_actor_is_limited_to_own_area_create_update_and_close" time="0.207" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_ignore_extra_fields[TokenRequest-payload0]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_ignore_extra_fields[ComplianceReviewCreate-payload1]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_ignore_extra_fields[ComplianceReviewStatusUpdate-payload2]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_ignore_extra_fields[IncidentCreate-payload3]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_ignore_extra_fields[IncidentUpdate-payload4]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_ignore_extra_fields[StatusTransitionRequest-payload5]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_ignore_extra_fields[IncidentAssignmentRequest-payload6]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_ignore_extra_fields[ActivationRequest-payload7]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[unexpected_field-CatalogValueCreate-payload0]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[unexpected_field-CatalogValueUpdate-payload1]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[unexpected_field-ReferenceValueCreate-payload2]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[unexpected_field-ReferenceValueUpdate-payload3]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[unexpected_field-SystemJurisdictionsUpdate-payload4]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[id-CatalogValueCreate-payload0]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[id-CatalogValueUpdate-payload1]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[id-ReferenceValueCreate-payload2]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[id-ReferenceValueUpdate-payload3]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[id-SystemJurisdictionsUpdate-payload4]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[created_by-CatalogValueCreate-payload0]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[created_by-CatalogValueUpdate-payload1]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[created_by-ReferenceValueCreate-payload2]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[created_by-ReferenceValueUpdate-payload3]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[created_by-SystemJurisdictionsUpdate-payload4]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[updated_by-CatalogValueCreate-payload0]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[updated_by-CatalogValueUpdate-payload1]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[updated_by-ReferenceValueCreate-payload2]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[updated_by-ReferenceValueUpdate-payload3]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[updated_by-SystemJurisdictionsUpdate-payload4]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[created_at-CatalogValueCreate-payload0]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[created_at-CatalogValueUpdate-payload1]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[created_at-ReferenceValueCreate-payload2]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[created_at-ReferenceValueUpdate-payload3]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[created_at-SystemJurisdictionsUpdate-payload4]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[updated_at-CatalogValueCreate-payload0]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[updated_at-CatalogValueUpdate-payload1]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[updated_at-ReferenceValueCreate-payload2]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[updated_at-ReferenceValueUpdate-payload3]" time="0.000" /><testcase classname="tests.test_input_schema_policy" name="test_write_models_forbid_extra_fields[updated_at-SystemJurisdictionsUpdate-payload4]" time="0.000" /><testcase classname="tests.test_inventory" name="test_item_rejects_balance_inputs[stock-4]" time="0.000" /><testcase classname="tests.test_inventory" name="test_item_rejects_balance_inputs[quantity-4]" time="0.000" /><testcase classname="tests.test_inventory" name="test_item_rejects_balance_inputs[reorder_point-5]" time="0.000" /><testcase classname="tests.test_inventory" name="test_only_positive_integer_movements[-1]" time="0.000" /><testcase classname="tests.test_inventory" name="test_only_positive_integer_movements[0]" time="0.000" /><testcase classname="tests.test_inventory" name="test_only_positive_integer_movements[1.5]" time="0.000" /><testcase classname="tests.test_inventory" name="test_only_positive_integer_movements[True]" time="0.000" /><testcase classname="tests.test_inventory" name="test_only_positive_integer_movements[4]" time="0.000" /><testcase classname="tests.test_inventory" name="test_count_semantics_and_item_update" time="0.000" /><testcase classname="tests.test_inventory" name="test_existing_roles_get_no_inventory_permissions[admin]" time="0.000" /><testcase classname="tests.test_inventory" name="test_existing_roles_get_no_inventory_permissions[technology]" time="0.000" /><testcase classname="tests.test_inventory" name="test_existing_roles_get_no_inventory_permissions[compliance]" time="0.000" /><testcase classname="tests.test_inventory" name="test_existing_roles_get_no_inventory_permissions[direction]" time="0.000" /><testcase classname="tests.test_inventory" name="test_existing_roles_get_no_inventory_permissions[responsibleArea]" time="0.000" /><testcase classname="tests.test_inventory" name="test_scopes_are_signed_and_role_specific" time="0.000" /><testcase classname="tests.test_inventory" name="test_http_denies_missing_identity_without_database" time="0.002" /><testcase classname="tests.test_inventory" name="test_inventory_http_lifecycle_lots_history_and_reorder" time="0.279" /><testcase classname="tests.test_inventory" name="test_postgresql_concurrent_exits_and_immutable_history" time="0.257" /><testcase classname="tests.test_inventory_audit_policy" name="test_retention_is_24_calendar_months_in_utc" time="0.000" /><testcase classname="tests.test_inventory_audit_policy" name="test_historical_country_controls_reads_after_clinic_country_changes" time="0.102" /><testcase classname="tests.test_inventory_audit_policy" name="test_denials_commit_without_business_changes_and_keep_no_request_text" time="0.363" /><testcase classname="tests.test_inventory_demo" name="test_demo_refuses_shared_environments[staging]" time="0.000" /><testcase classname="tests.test_inventory_demo" name="test_demo_refuses_shared_environments[production]" time="0.000" /><testcase classname="tests.test_inventory_demo" name="test_demo_preserves_changed_balances_on_repeat_and_rejects_conflicts" time="0.136" /><testcase classname="tests.test_knowledge" name="test_approved_roles_exact_answer_and_private_headers[admin-None]" time="0.005" /><testcase classname="tests.test_knowledge" name="test_approved_roles_exact_answer_and_private_headers[technology-None]" time="0.003" /><testcase classname="tests.test_knowledge" name="test_approved_roles_exact_answer_and_private_headers[responsibleArea-area2]" time="0.002" /><testcase classname="tests.test_knowledge" name="test_denials_happen_before_pipeline[direction-None]" time="0.002" /><testcase classname="tests.test_knowledge" name="test_denials_happen_before_pipeline[compliance-None]" time="0.002" /><testcase classname="tests.test_knowledge" name="test_denials_happen_before_pipeline[inventoryAdmin-None]" time="0.002" /><testcase classname="tests.test_knowledge" name="test_denials_happen_before_pipeline[inventoryOperator-None]" time="0.002" /><testcase classname="tests.test_knowledge" name="test_denials_happen_before_pipeline[inventoryAuditor-None]" time="0.002" /><testcase classname="tests.test_knowledge" name="test_denials_happen_before_pipeline[responsibleArea-None]" time="0.002" /><testcase classname="tests.test_knowledge" name="test_denials_happen_before_pipeline[responsibleArea-area6]" time="0.002" /><testcase classname="tests.test_knowledge" name="test_missing_invalid_and_expired_tokens" time="0.003" /><testcase classname="tests.test_knowledge" name="test_validation_is_strict_and_redacted[body0]" time="0.002" /><testcase classname="tests.test_knowledge" name="test_validation_is_strict_and_redacted[body1]" time="0.003" /><testcase classname="tests.test_knowledge" name="test_validation_is_strict_and_redacted[body2]" time="0.002" /><testcase classname="tests.test_knowledge" name="test_validation_is_strict_and_redacted[body3]" time="0.002" /><testcase classname="tests.test_knowledge" name="test_validation_is_strict_and_redacted[body4]" time="0.003" /><testcase classname="tests.test_knowledge" name="test_malformed_and_large_body_redacted" time="0.003" /><testcase classname="tests.test_knowledge" name="test_disabled_and_provider_failure_are_safe" time="0.003" /><testcase classname="tests.test_knowledge" name="test_worker_timeout_keeps_capacity_and_health_responsive" time="0.238" /><testcase classname="tests.test_knowledge" name="test_slow_body_consumes_query_budget_before_any_provider" time="0.040" /><testcase classname="tests.test_management_openapi" name="test_management_routes_publish_existing_contracts[/management/catalogs-get-200-CatalogListResponse-None]" time="0.002" /><testcase classname="tests.test_management_openapi" name="test_management_routes_publish_existing_contracts[/management/catalogs/{catalog_name}/values-get-200-CatalogValueListResponse-None]" time="0.001" /><testcase classname="tests.test_management_openapi" name="test_management_routes_publish_existing_contracts[/management/catalogs/{catalog_name}/values-post-201-ManagedCatalogValueResponse-CatalogValueCreate]" time="0.000" /><testcase classname="tests.test_management_openapi" name="test_management_routes_publish_existing_contracts[/management/catalogs/{catalog_name}/values/{value_id}-patch-200-ManagedCatalogValueResponse-CatalogValueUpdate]" time="0.000" /><testcase classname="tests.test_management_openapi" name="test_management_routes_publish_existing_contracts[/management/catalogs/{catalog_name}/values/{value_id}/activation-post-200-ManagedCatalogValueResponse-ActivationRequest]" time="0.000" /><testcase classname="tests.test_management_openapi" name="test_management_routes_publish_existing_contracts[/management/reference-data/{resource}-get-200-ReferenceValueListResponse-None]" time="0.000" /><testcase classname="tests.test_management_openapi" name="test_management_routes_publish_existing_contracts[/management/reference-data/{resource}-post-201-ReferenceValueResponse-ReferenceValueCreate]" time="0.000" /><testcase classname="tests.test_management_openapi" name="test_management_routes_publish_existing_contracts[/management/reference-data/{resource}/{resource_id}-patch-200-ReferenceValueResponse-ReferenceValueUpdate]" time="0.000" /><testcase classname="tests.test_management_openapi" name="test_management_routes_publish_existing_contracts[/management/reference-data/{resource}/{resource_id}/activation-post-200-ReferenceValueResponse-ActivationRequest]" time="0.000" /><testcase classname="tests.test_management_openapi" name="test_management_routes_publish_existing_contracts[/management/affected-systems/{system_id}/jurisdictions-put-200-None-SystemJurisdictionsUpdate]" time="0.000" /><testcase classname="tests.test_management_openapi" name="test_management_routes_publish_existing_contracts[/management/audit-events-get-200-ManagementAuditEventListResponse-None]" time="0.000" /><testcase classname="tests.test_management_openapi" name="test_catalog_value_list_has_dedicated_schema_with_unchanged_fields" time="0.000" /><testcase classname="tests.test_management_openapi" name="test_reference_list_has_dedicated_schema_with_unchanged_fields" time="0.000" /><testcase classname="tests.test_response_contracts" name="test_orm_response_exposes_only_published_fields[IncidentResponse-expected0]" time="0.000" /><testcase classname="tests.test_response_contracts" name="test_orm_response_exposes_only_published_fields[ComplianceReviewRead-expected1]" time="0.000" /><testcase classname="tests.test_response_contracts" name="test_orm_response_exposes_only_published_fields[ManagedCatalogValueResponse-expected2]" time="0.000" /><testcase classname="tests.test_response_contracts" name="test_orm_response_exposes_only_published_fields[CatalogValueListItem-expected3]" time="0.000" /><testcase classname="tests.test_response_contracts" name="test_orm_response_exposes_only_published_fields[ReferenceValueResponse-expected4]" time="0.000" /><testcase classname="tests.test_response_contracts" name="test_orm_response_exposes_only_published_fields[ReferenceValueListItem-expected5]" time="0.000" /><testcase classname="tests.test_response_contracts" name="test_read_contracts_do_not_inherit_write_contracts" time="0.000" /><testcase classname="tests.test_response_contracts" name="test_domain_routes_keep_response_contract[/incidents-post-201-IncidentResponse]" time="0.000" /><testcase classname="tests.test_response_contracts" name="test_domain_routes_keep_response_contract[/incidents/{incident_id}-get-200-IncidentResponse]" time="0.000" /><testcase classname="tests.test_response_contracts" name="test_domain_routes_keep_response_contract[/incidents/{incident_id}-patch-200-IncidentResponse]" time="0.000" /><testcase classname="tests.test_response_contracts" name="test_domain_routes_keep_response_contract[/incidents/{incident_id}/transitions-post-200-IncidentResponse]" time="0.000" /><testcase classname="tests.test_response_contracts" name="test_domain_routes_keep_response_contract[/incidents/{incident_id}/assignments-post-200-IncidentResponse]" time="0.000" /><testcase classname="tests.test_response_contracts" name="test_domain_routes_keep_response_contract[/compliance-reviews-post-201-ComplianceReviewRead]" time="0.000" /><testcase classname="tests.test_response_contracts" name="test_domain_routes_keep_response_contract[/compliance-reviews/{review_id}-get-200-ComplianceReviewRead]" time="0.000" /><testcase classname="tests.test_response_contracts" name="test_domain_routes_keep_response_contract[/compliance-reviews/{review_id}/status-patch-200-ComplianceReviewRead]" time="0.000" /><testcase classname="tests.test_status" name="test_health_response_matches_its_contract" time="0.001" /><testcase classname="tests.test_status" name="test_health_and_status_openapi_declare_success_and_unavailable_contracts" time="0.000" /><testcase classname="tests.test_status" name="test_status_confirms_database_without_application_tables" time="0.001" /><testcase classname="tests.test_status" name="test_status_without_database_configuration" time="0.001" /><testcase classname="tests.test_status" name="test_status_does_not_expose_database_errors" time="0.001" /><testcase classname="tests.test_telemetry" name="test_batch_acknowledges_committed_count_with_safe_log" time="0.004" /><testcase classname="tests.test_telemetry" name="test_invalid_envelope_or_event_does_not_reflect_input[empty]" time="0.003" /><testcase classname="tests.test_telemetry" name="test_invalid_envelope_or_event_does_not_reflect_input[over-count]" time="0.003" /><testcase classname="tests.test_telemetry" name="test_invalid_envelope_or_event_does_not_reflect_input[extra]" time="0.003" /><testcase classname="tests.test_telemetry" name="test_invalid_envelope_or_event_does_not_reflect_input[secret]" time="0.003" /><testcase classname="tests.test_telemetry" name="test_invalid_envelope_or_event_does_not_reflect_input[invalid-date]" time="0.003" /><testcase classname="tests.test_telemetry" name="test_invalid_envelope_or_event_does_not_reflect_input[nan]" time="0.003" /><testcase classname="tests.test_telemetry" name="test_context_mismatch_rejects_whole_batch[userId]" time="0.004" /><testcase classname="tests.test_telemetry" name="test_context_mismatch_rejects_whole_batch[sessionId]" time="0.004" /><testcase classname="tests.test_telemetry" name="test_context_mismatch_rejects_whole_batch[jurisdiction]" time="0.004" /><testcase classname="tests.test_telemetry" name="test_context_mismatch_rejects_whole_batch[environment]" time="0.006" /><testcase classname="tests.test_telemetry" name="test_body_size_checked_even_without_content_length" time="0.003" /><testcase classname="tests.test_telemetry" name="test_packaged_schema_matches_single_source" time="0.002" /><testcase classname="tests.test_telemetry" name="test_telemetry_openapi_exposes_typed_input_success_and_safe_errors" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[alert_triggered]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[api_request_completed]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[application_error_observed]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[appointment_period_aggregated]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[audit_accessed]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[authentication_failed]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[authentication_succeeded]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[authorization_denied]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[billing_period_aggregated]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[catalog_cache_observed]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[clinical_workload_aggregated]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[data_integrity_checked]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[experience_period_aggregated]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[frontend_timing_measured]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[inbound_order_completed]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[incident_assigned]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[incident_created]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[incident_transitioned]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[inventory_adjustment_completed]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[inventory_reconciliation_failed]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[inventory_threshold_activated]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[inventory_threshold_cleared]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[inventory_validation_failed]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[inventory_viewed]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[job_run_completed]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[management_mutation_completed]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[navigation_viewed]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[notification_delivery_completed]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[order_abandoned]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[order_started]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[outbound_order_completed]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[product_selected]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[service_health_checked]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[session_ended]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[session_started]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[stock_direct_update_rejected]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[telemetry_contract_rejected]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[telemetry_delivery_failed]" time="0.000" /><testcase classname="tests.test_telemetry" name="test_every_contract_model_checks_required_extras_nullable_and_dates[workforce_period_aggregated]" time="0.001" /><testcase classname="tests.test_telemetry" name="test_chunked_body_is_limited_before_json_parsing" time="0.003" /><testcase classname="tests.test_telemetry" name="test_context_header_cors_preserves_origin_allowlist[http://localhost:8080-200]" time="0.002" /><testcase classname="tests.test_telemetry" name="test_context_header_cors_preserves_origin_allowlist[https://untrusted.example-400]" time="0.002" /><testcase classname="tests.test_telemetry" name="test_nullable_scope_does_not_grant_browser_producer_admission" time="0.000" /><testcase classname="tests.test_telemetry" name="test_general_server_contract_still_rejected_at_browser_ingress[authentication_succeeded]" time="0.003" /><testcase classname="tests.test_telemetry" name="test_general_server_contract_still_rejected_at_browser_ingress[authentication_failed]" time="0.003" /><testcase classname="tests.test_telemetry" name="test_general_server_contract_still_rejected_at_browser_ingress[authorization_denied]" time="0.003" /><testcase classname="tests.test_telemetry" name="test_general_server_contract_still_rejected_at_browser_ingress[api_request_completed]" time="0.004" /><testcase classname="tests.test_telemetry" name="test_general_server_contract_still_rejected_at_browser_ingress[catalog_cache_observed]" time="0.004" /><testcase classname="tests.test_telemetry" name="test_general_server_contract_still_rejected_at_browser_ingress[service_health_checked]" time="0.004" /><testcase classname="tests.test_telemetry" name="test_general_server_contract_still_rejected_at_browser_ingress[data_integrity_checked]" time="0.004" /><testcase classname="tests.test_telemetry" name="test_general_server_contract_still_rejected_at_browser_ingress[telemetry_contract_rejected]" time="0.004" /><testcase classname="tests.test_telemetry" name="test_general_server_contract_still_rejected_at_browser_ingress[telemetry_delivery_failed]" time="0.004" /><testcase classname="tests.test_telemetry" name="test_previous_schema_version_is_not_silently_normalized" time="0.004" /><testcase classname="tests.test_telemetry_audit" name="test_capture_only_after_successful_final_body[200]" time="0.001" /><testcase classname="tests.test_telemetry_audit" name="test_capture_only_after_successful_final_body[201]" time="0.001" /><testcase classname="tests.test_telemetry_audit" name="test_capture_only_after_successful_final_body[204]" time="0.001" /><testcase classname="tests.test_telemetry_audit" name="test_capture_only_after_successful_final_body[400]" time="0.001" /><testcase classname="tests.test_telemetry_audit" name="test_capture_only_after_successful_final_body[401]" time="0.001" /><testcase classname="tests.test_telemetry_audit" name="test_capture_only_after_successful_final_body[403]" time="0.000" /><testcase classname="tests.test_telemetry_audit" name="test_capture_only_after_successful_final_body[404]" time="0.000" /><testcase classname="tests.test_telemetry_audit" name="test_capture_only_after_successful_final_body[422]" time="0.000" /><testcase classname="tests.test_telemetry_audit" name="test_capture_only_after_successful_final_body[500]" time="0.001" /><testcase classname="tests.test_telemetry_audit" name="test_failures_never_capture_and_preserve_exception[query]" time="0.000" /><testcase classname="tests.test_telemetry_audit" name="test_failures_never_capture_and_preserve_exception[serialization]" time="0.001" /><testcase classname="tests.test_telemetry_audit" name="test_failures_never_capture_and_preserve_exception[send]" time="0.001" /><testcase classname="tests.test_telemetry_audit" name="test_failures_never_capture_and_preserve_exception[cancel]" time="0.000" /><testcase classname="tests.test_telemetry_audit" name="test_missing_descriptor_non_http_and_broken_capture_are_isolated" time="0.000" /><testcase classname="tests.test_telemetry_audit" name="test_audit_capture_bounded_private_and_resolution_fail_closed[None]" time="0.003" /><testcase classname="tests.test_telemetry_audit" name="test_audit_capture_bounded_private_and_resolution_fail_closed[inactive]" time="0.002" /><testcase classname="tests.test_telemetry_audit" name="test_audit_capture_bounded_private_and_resolution_fail_closed[timeout]" time="0.103" /><testcase classname="tests.test_telemetry_audit" name="test_real_audit_reads_both_surfaces_and_denials" time="1.140" /><testcase classname="tests.test_telemetry_catalog_request" name="test_catalogue_identity_and_rejections[valid]" time="0.002" /><testcase classname="tests.test_telemetry_catalog_request" name="test_catalogue_identity_and_rejections[role]" time="0.002" /><testcase classname="tests.test_telemetry_catalog_request" name="test_catalogue_identity_and_rejections[regional]" time="0.002" /><testcase classname="tests.test_telemetry_catalog_request" name="test_catalogue_identity_and_rejections[bad-key]" time="0.002" /><testcase classname="tests.test_telemetry_catalog_request" name="test_catalogue_identity_and_rejections[id]" time="0.002" /><testcase classname="tests.test_telemetry_catalog_request" name="test_catalogue_identity_and_rejections[route]" time="0.002" /><testcase classname="tests.test_telemetry_catalog_request" name="test_catalogue_identity_and_rejections[closed]" time="0.002" /><testcase classname="tests.test_telemetry_catalog_request" name="test_catalogue_identity_and_rejections[nan]" time="0.002" /><testcase classname="tests.test_telemetry_catalog_request" name="test_catalogue_identity_and_rejections[disabled]" time="0.000" /><testcase classname="tests.test_telemetry_catalog_request" name="test_catalogue_identity_and_rejections[saturated]" time="0.002" /><testcase classname="tests.test_telemetry_catalog_request" name="test_authenticated_general_asgi_boundary[stream]" time="0.001" /><testcase classname="tests.test_telemetry_catalog_request" name="test_authenticated_general_asgi_boundary[send]" time="0.001" /><testcase classname="tests.test_telemetry_catalog_request" name="test_authenticated_general_asgi_boundary[cancel]" time="0.001" /><testcase classname="tests.test_telemetry_catalog_request" name="test_authenticated_general_asgi_boundary[incomplete]" time="0.000" /><testcase classname="tests.test_telemetry_catalog_request" name="test_authenticated_general_asgi_boundary[duplicate]" time="0.001" /><testcase classname="tests.test_telemetry_catalog_request" name="test_authenticated_general_asgi_boundary[clinical]" time="0.001" /><testcase classname="tests.test_telemetry_catalog_request" name="test_authenticated_general_asgi_boundary[anonymous]" time="0.001" /><testcase classname="tests.test_telemetry_catalog_request" name="test_authenticated_general_asgi_boundary[capture]" time="0.000" /><testcase classname="tests.test_telemetry_catalog_request" name="test_postgres_cache_hit_miss_and_authorized_catalogue" time="0.142" /><testcase classname="tests.test_telemetry_context" name="test_general_context_hides_operational_identity_and_never_calls_database" time="0.003" /><testcase classname="tests.test_telemetry_context" name="test_context_requires_authentication_and_closed_payload" time="0.007" /><testcase classname="tests.test_telemetry_context" name="test_disabled_missing_keys_and_staging_fail_closed" time="0.007" /><testcase classname="tests.test_telemetry_context" name="test_renewal_keeps_sid_and_invalid_previous_is_rejected" time="0.011" /><testcase classname="tests.test_telemetry_context" name="test_clinic_context_uses_server_resolution" time="0.004" /><testcase classname="tests.test_telemetry_context" name="test_real_resolver_reads_clinic_region_and_denies_invalid_contexts[valid]" time="0.002" /><testcase classname="tests.test_telemetry_context" name="test_real_resolver_reads_clinic_region_and_denies_invalid_contexts[inactive]" time="0.003" /><testcase classname="tests.test_telemetry_context" name="test_real_resolver_reads_clinic_region_and_denies_invalid_contexts[unknown-region]" time="0.002" /><testcase classname="tests.test_telemetry_context" name="test_real_resolver_reads_clinic_region_and_denies_invalid_contexts[foreign-region]" time="0.002" /><testcase classname="tests.test_telemetry_context" name="test_real_resolver_reads_clinic_region_and_denies_invalid_contexts[missing]" time="0.002" /><testcase classname="tests.test_telemetry_context" name="test_real_resolver_reads_clinic_region_and_denies_invalid_contexts[denied]" time="0.002" /><testcase classname="tests.test_telemetry_diagnostics" name="test_business_full_and_invalid_use_separate_anonymous_channel" time="0.004" /><testcase classname="tests.test_telemetry_diagnostics" name="test_terminal_batch_failure_one_diagnostic_per_validated_region[exception]" time="0.002" /><testcase classname="tests.test_telemetry_diagnostics" name="test_terminal_batch_failure_one_diagnostic_per_validated_region[timeout]" time="0.002" /><testcase classname="tests.test_telemetry_diagnostics" name="test_terminal_batch_failure_one_diagnostic_per_validated_region[ack]" time="0.002" /><testcase classname="tests.test_telemetry_diagnostics" name="test_same_scope_different_validated_regions_never_mixes" time="0.002" /><testcase classname="tests.test_telemetry_diagnostics" name="test_diagnostic_channel_failure_full_invalid_and_shutdown_do_not_recurse" time="0.006" /><testcase classname="tests.test_telemetry_diagnostics" name="test_diagnostic_queue_has_twenty_and_first_ten_second_deadline" time="0.002" /><testcase classname="tests.test_telemetry_diagnostics" name="test_schema_diagnostic_only_after_complete_422[None]" time="0.000" /><testcase classname="tests.test_telemetry_diagnostics" name="test_schema_diagnostic_only_after_complete_422[send]" time="0.000" /><testcase classname="tests.test_telemetry_diagnostics" name="test_schema_diagnostic_only_after_complete_422[cancel]" time="0.000" /><testcase classname="tests.test_telemetry_diagnostics" name="test_schema_diagnostic_only_after_complete_422[query]" time="0.001" /><testcase classname="tests.test_telemetry_diagnostics" name="test_schema_diagnostic_only_after_complete_422[capture]" time="0.000" /><testcase classname="tests.test_telemetry_diagnostics" name="test_schema_diagnostic_only_after_complete_422[no-marker]" time="0.000" /><testcase classname="tests.test_telemetry_diagnostics" name="test_schema_diagnostic_only_after_complete_422[wrong-status]" time="0.001" /><testcase classname="tests.test_telemetry_diagnostics" name="test_real_ingress_schema_rejection_keeps_response_and_does_not_reclassify_auth" time="0.005" /><testcase classname="tests.test_telemetry_diagnostics" name="test_diagnostic_sink_logs_counts_and_types_only" time="0.003" /><testcase classname="tests.test_telemetry_diagnostics" name="test_real_api_lifecycle_uses_independent_diagnostic_sink" time="0.150" /><testcase classname="tests.test_telemetry_frontend_diagnostics" name="test_frontend_diagnostics_only_general_authenticated_context[telemetry_contract_rejected]" time="0.008" /><testcase classname="tests.test_telemetry_frontend_diagnostics" name="test_frontend_diagnostics_only_general_authenticated_context[telemetry_delivery_failed]" time="0.006" /><testcase classname="tests.test_telemetry_frontend_diagnostics" name="test_clinical_context_cannot_assert_frontend_diagnostic" time="0.004" /><testcase classname="tests.test_telemetry_general_request" name="test_asgi_general_completion[stream]" time="0.000" /><testcase classname="tests.test_telemetry_general_request" name="test_asgi_general_completion[send-failure]" time="0.000" /><testcase classname="tests.test_telemetry_general_request" name="test_asgi_general_completion[cancel]" time="0.000" /><testcase classname="tests.test_telemetry_general_request" name="test_asgi_general_completion[incomplete]" time="0.000" /><testcase classname="tests.test_telemetry_general_request" name="test_asgi_general_completion[duplicate]" time="0.000" /><testcase classname="tests.test_telemetry_general_request" name="test_asgi_general_completion[capture-failure]" time="0.000" /><testcase classname="tests.test_telemetry_general_request" name="test_asgi_general_completion[unmarked]" time="0.000" /><testcase classname="tests.test_telemetry_general_request" name="test_asgi_general_completion[clinical]" time="0.000" /><testcase classname="tests.test_telemetry_general_request" name="test_http_anonymous_health_status_and_failure" time="0.005" /><testcase classname="tests.test_telemetry_general_request" name="test_optional_general_producer[disabled]" time="0.001" /><testcase classname="tests.test_telemetry_general_request" name="test_optional_general_producer[closed]" time="0.002" /><testcase classname="tests.test_telemetry_general_request" name="test_optional_general_producer[route]" time="0.002" /><testcase classname="tests.test_telemetry_general_request" name="test_optional_general_producer[id]" time="0.002" /><testcase classname="tests.test_telemetry_general_request" name="test_optional_general_producer[status]" time="0.002" /><testcase classname="tests.test_telemetry_general_request" name="test_optional_general_producer[nan]" time="0.002" /><testcase classname="tests.test_telemetry_general_request" name="test_optional_general_producer[negative]" time="0.002" /><testcase classname="tests.test_telemetry_general_request" name="test_optional_general_producer[saturated]" time="0.002" /><testcase classname="tests.test_telemetry_general_request" name="test_optional_general_producer[sink]" time="0.002" /><testcase classname="tests.test_telemetry_general_request" name="test_browser_rejects_general_api_fact" time="0.003" /><testcase classname="tests.test_telemetry_health_cache" name="test_counter_windows_delays_resets_invalid_and_rejection" time="0.002" /><testcase classname="tests.test_telemetry_health_cache" name="test_sampler_interval_and_lifecycle_without_real_sleep" time="0.002" /><testcase classname="tests.test_telemetry_health_cache" name="test_real_health_routes_keep_contracts_and_observed_outcomes[health]" time="0.003" /><testcase classname="tests.test_telemetry_health_cache" name="test_real_health_routes_keep_contracts_and_observed_outcomes[connected]" time="0.002" /><testcase classname="tests.test_telemetry_health_cache" name="test_real_health_routes_keep_contracts_and_observed_outcomes[absent]" time="0.002" /><testcase classname="tests.test_telemetry_health_cache" name="test_real_health_routes_keep_contracts_and_observed_outcomes[sql]" time="0.002" /><testcase classname="tests.test_telemetry_health_cache" name="test_real_health_routes_keep_contracts_and_observed_outcomes[io]" time="0.002" /><testcase classname="tests.test_telemetry_health_cache" name="test_real_health_routes_keep_contracts_and_observed_outcomes[timeout]" time="0.002" /><testcase classname="tests.test_telemetry_health_cache" name="test_final_send_only_and_correlated_id[None]" time="0.000" /><testcase classname="tests.test_telemetry_health_cache" name="test_final_send_only_and_correlated_id[send]" time="0.000" /><testcase classname="tests.test_telemetry_health_cache" name="test_final_send_only_and_correlated_id[cancel]" time="0.000" /><testcase classname="tests.test_telemetry_health_cache" name="test_final_send_only_and_correlated_id[query]" time="0.000" /><testcase classname="tests.test_telemetry_health_cache" name="test_final_send_only_and_correlated_id[capture]" time="0.000" /><testcase classname="tests.test_telemetry_health_cache" name="test_real_postgresql_status_and_optional_sampler" time="0.162" /><testcase classname="tests.test_telemetry_health_cache" name="test_optional_start_is_idempotent_and_stop_cancels_sampler" time="0.002" /><testcase classname="tests.test_telemetry_identity" name="test_hmac_is_stable_and_separated_by_purpose_and_key" time="0.002" /><testcase classname="tests.test_telemetry_identity" name="test_shared_or_login_keys_are_refused" time="0.001" /><testcase classname="tests.test_telemetry_identity" name="test_context_forgery_and_cross_scope_are_rejected[actor]" time="0.002" /><testcase classname="tests.test_telemetry_identity" name="test_context_forgery_and_cross_scope_are_rejected[region]" time="0.002" /><testcase classname="tests.test_telemetry_identity" name="test_context_forgery_and_cross_scope_are_rejected[expiry]" time="0.003" /><testcase classname="tests.test_telemetry_identity" name="test_context_forgery_and_cross_scope_are_rejected[audience]" time="0.002" /><testcase classname="tests.test_telemetry_identity" name="test_context_forgery_and_cross_scope_are_rejected[key-version]" time="0.002" /><testcase classname="tests.test_telemetry_identity" name="test_context_forgery_and_cross_scope_are_rejected[signature]" time="0.002" /><testcase classname="tests.test_telemetry_identity" name="test_receiver_reference_is_configurable_without_changing_route[http://localhost:8000/telemetry/events]" time="0.002" /><testcase classname="tests.test_telemetry_identity" name="test_receiver_reference_is_configurable_without_changing_route[https://regional.example/telemetry/events]" time="0.002" /><testcase classname="tests.test_telemetry_identity" name="test_invalid_receiver_reference_fails_closed[http://user:secret@host/telemetry/events]" time="0.002" /><testcase classname="tests.test_telemetry_identity" name="test_invalid_receiver_reference_fails_closed[https://host/wrong]" time="0.002" /><testcase classname="tests.test_telemetry_identity" name="test_invalid_receiver_reference_fails_closed[https://host/telemetry/events?token=secret]" time="0.002" /><testcase classname="tests.test_telemetry_identity" name="test_invalid_receiver_reference_fails_closed[not-a-url]" time="0.002" /><testcase classname="tests.test_telemetry_incident_producer" name="test_resource_key_separation_and_fail_closed" time="0.001" /><testcase classname="tests.test_telemetry_incident_producer" name="test_capture_is_async_bounded_and_exports_only_opaque_fields" time="0.002" /><testcase classname="tests.test_telemetry_incident_producer" name="test_resolution_failure_discards_without_general_fallback[inactive]" time="0.002" /><testcase classname="tests.test_telemetry_incident_producer" name="test_resolution_failure_discards_without_general_fallback[timeout]" time="0.103" /><testcase classname="tests.test_telemetry_incident_producer" name="test_resolution_failure_discards_without_general_fallback[unexpected]" time="0.002" /><testcase classname="tests.test_telemetry_incident_producer" name="test_optional_lifecycle_and_capture_failure_do_not_escape" time="0.001" /><testcase classname="tests.test_telemetry_incident_producer" name="test_incident_hooks_only_after_commit_and_before_refresh[None-create]" time="0.001" /><testcase classname="tests.test_telemetry_incident_producer" name="test_incident_hooks_only_after_commit_and_before_refresh[None-transition]" time="0.000" /><testcase classname="tests.test_telemetry_incident_producer" name="test_incident_hooks_only_after_commit_and_before_refresh[None-assign]" time="0.000" /><testcase classname="tests.test_telemetry_incident_producer" name="test_incident_hooks_only_after_commit_and_before_refresh[commit-create]" time="0.001" /><testcase classname="tests.test_telemetry_incident_producer" name="test_incident_hooks_only_after_commit_and_before_refresh[commit-transition]" time="0.001" /><testcase classname="tests.test_telemetry_incident_producer" name="test_incident_hooks_only_after_commit_and_before_refresh[commit-assign]" time="0.000" /><testcase classname="tests.test_telemetry_incident_producer" name="test_incident_hooks_only_after_commit_and_before_refresh[refresh-create]" time="0.001" /><testcase classname="tests.test_telemetry_incident_producer" name="test_incident_hooks_only_after_commit_and_before_refresh[refresh-transition]" time="0.001" /><testcase classname="tests.test_telemetry_incident_producer" name="test_incident_hooks_only_after_commit_and_before_refresh[refresh-assign]" time="0.001" /><testcase classname="tests.test_telemetry_incident_producer" name="test_real_postcommit_rollback_and_audit_links" time="0.735" /><testcase classname="tests.test_telemetry_integrity" name="test_packaged_contract_and_semantically_reordered_document" time="0.176" /><testcase classname="tests.test_telemetry_integrity" name="test_bounded_document_rejections[missing]" time="0.001" /><testcase classname="tests.test_telemetry_integrity" name="test_bounded_document_rejections[size]" time="0.002" /><testcase classname="tests.test_telemetry_integrity" name="test_bounded_document_rejections[json]" time="0.002" /><testcase classname="tests.test_telemetry_integrity" name="test_bounded_document_rejections[duplicate]" time="0.002" /><testcase classname="tests.test_telemetry_integrity" name="test_bounded_document_rejections[version]" time="0.003" /><testcase classname="tests.test_telemetry_integrity" name="test_bounded_document_rejections[catalog]" time="0.002" /><testcase classname="tests.test_telemetry_integrity" name="test_bounded_document_rejections[field]" time="0.002" /><testcase classname="tests.test_telemetry_integrity" name="test_runtime_discrepancies[model]" time="0.001" /><testcase classname="tests.test_telemetry_integrity" name="test_runtime_discrepancies[mapping]" time="0.001" /><testcase classname="tests.test_telemetry_integrity" name="test_runtime_discrepancies[version]" time="0.001" /><testcase classname="tests.test_telemetry_integrity" name="test_runtime_discrepancies[fields]" time="0.046" /><testcase classname="tests.test_telemetry_integrity" name="test_capture_once_anonymous_closed_and_disabled" time="0.004" /><testcase classname="tests.test_telemetry_integrity" name="test_capture_exception_and_full_queue_do_not_repeat" time="0.005" /><testcase classname="tests.test_telemetry_integrity" name="test_real_lifespan_optional_once_and_failed_check_preserves_health[True]" time="0.004" /><testcase classname="tests.test_telemetry_integrity" name="test_real_lifespan_optional_once_and_failed_check_preserves_health[False]" time="0.002" /><testcase classname="tests.test_telemetry_inventory" name="test_scoped_source_and_opaque_events[in-US]" time="0.002" /><testcase classname="tests.test_telemetry_inventory" name="test_scoped_source_and_opaque_events[in-UK]" time="0.002" /><testcase classname="tests.test_telemetry_inventory" name="test_scoped_source_and_opaque_events[out-US]" time="0.002" /><testcase classname="tests.test_telemetry_inventory" name="test_scoped_source_and_opaque_events[out-UK]" time="0.002" /><testcase classname="tests.test_telemetry_inventory" name="test_scoped_source_and_opaque_events[adjust-US]" time="0.002" /><testcase classname="tests.test_telemetry_inventory" name="test_scoped_source_and_opaque_events[adjust-UK]" time="0.002" /><testcase classname="tests.test_telemetry_inventory" name="test_source_rejects_invalid_or_unauthorized_facts[missing]" time="0.000" /><testcase classname="tests.test_telemetry_inventory" name="test_source_rejects_invalid_or_unauthorized_facts[actor]" time="0.000" /><testcase classname="tests.test_telemetry_inventory" name="test_source_rejects_invalid_or_unauthorized_facts[correction]" time="0.000" /><testcase classname="tests.test_telemetry_inventory" name="test_source_rejects_invalid_or_unauthorized_facts[result]" time="0.001" /><testcase classname="tests.test_telemetry_inventory" name="test_source_rejects_invalid_or_unauthorized_facts[scope]" time="0.000" /><testcase classname="tests.test_telemetry_inventory" name="test_source_rejects_invalid_or_unauthorized_facts[admin]" time="0.000" /><testcase classname="tests.test_telemetry_inventory" name="test_source_rejects_invalid_or_unauthorized_facts[regional]" time="0.000" /><testcase classname="tests.test_telemetry_inventory" name="test_source_rejects_invalid_or_unauthorized_facts[auditor]" time="0.000" /><testcase classname="tests.test_telemetry_inventory" name="test_source_rejects_invalid_or_unauthorized_facts[operator-adjust]" time="0.000" /><testcase classname="tests.test_telemetry_inventory" name="test_source_rejects_invalid_or_unauthorized_facts[clinic-missing]" time="0.000" /><testcase classname="tests.test_telemetry_inventory" name="test_source_rejects_invalid_or_unauthorized_facts[inactive]" time="0.000" /><testcase classname="tests.test_telemetry_inventory" name="test_source_rejects_invalid_or_unauthorized_facts[country-missing]" time="0.000" /><testcase classname="tests.test_telemetry_inventory" name="test_source_rejects_invalid_or_unauthorized_facts[country-inactive]" time="0.000" /><testcase classname="tests.test_telemetry_inventory" name="test_source_rejects_invalid_or_unauthorized_facts[country-id]" time="0.000" /><testcase classname="tests.test_telemetry_inventory" name="test_source_rejects_invalid_or_unauthorized_facts[country-key]" time="0.000" /><testcase classname="tests.test_telemetry_inventory" name="test_source_rejects_invalid_or_unauthorized_facts[unsupported]" time="0.001" /><testcase classname="tests.test_telemetry_inventory" name="test_preparation_failure_has_no_general_fallback[timeout]" time="0.102" /><testcase classname="tests.test_telemetry_inventory" name="test_preparation_failure_has_no_general_fallback[lookup]" time="0.002" /><testcase classname="tests.test_telemetry_inventory" name="test_preparation_failure_has_no_general_fallback[cancel]" time="0.002" /><testcase classname="tests.test_telemetry_inventory" name="test_hmac_version_region_purpose_and_configuration_separation" time="0.002" /><testcase classname="tests.test_telemetry_inventory" name="test_hook_only_after_successful_commit[None]" time="0.000" /><testcase classname="tests.test_telemetry_inventory" name="test_hook_only_after_successful_commit[business]" time="0.000" /><testcase classname="tests.test_telemetry_inventory" name="test_hook_only_after_successful_commit[commit]" time="0.001" /><testcase classname="tests.test_telemetry_inventory" name="test_hook_only_after_successful_commit[capture]" time="0.000" /><testcase classname="tests.test_telemetry_inventory" name="test_disabled_closed_invalid_and_saturated_capture" time="0.002" /><testcase classname="tests.test_telemetry_inventory" name="test_postgres_committed_movements_both_regions" time="0.668" /><testcase classname="tests.test_telemetry_inventory" name="test_browser_rejects_inventory_facts" time="0.006" /><testcase classname="tests.test_telemetry_inventory_abandonment" name="test_durable_lifecycle_idle_terminal_and_races[US]" time="1.089" /><testcase classname="tests.test_telemetry_inventory_abandonment" name="test_durable_lifecycle_idle_terminal_and_races[UK]" time="0.961" /><testcase classname="tests.test_telemetry_inventory_abandonment" name="test_browser_cannot_assert_abandonment" time="0.004" /><testcase classname="tests.test_telemetry_inventory_abandonment" name="test_worker_cancel_and_disabled" time="0.000" /><testcase classname="tests.test_telemetry_inventory_abandonment" name="test_lifecycle_binding[actor_id]" time="0.001" /><testcase classname="tests.test_telemetry_inventory_abandonment" name="test_lifecycle_binding[item_id]" time="0.001" /><testcase classname="tests.test_telemetry_inventory_abandonment" name="test_lifecycle_binding[clinic_id]" time="0.001" /><testcase classname="tests.test_telemetry_inventory_abandonment" name="test_lifecycle_binding[jurisdiction_key]" time="0.001" /><testcase classname="tests.test_telemetry_inventory_abandonment" name="test_lifecycle_binding[environment]" time="0.001" /><testcase classname="tests.test_telemetry_inventory_abandonment" name="test_lifecycle_binding[key_version]" time="0.001" /><testcase classname="tests.test_telemetry_inventory_abandonment" name="test_lifecycle_binding[valid]" time="0.001" /><testcase classname="tests.test_telemetry_inventory_abandonment" name="test_lifecycle_closed_request[valid]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_abandonment" name="test_lifecycle_closed_request[missing-flow]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_abandonment" name="test_lifecycle_closed_request[extra]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_abandonment" name="test_lifecycle_closed_request[direction]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_abandonment" name="test_lifecycle_closed_request[token]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_abandonment" name="test_lifecycle_closed_request[new-flow]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_complete_response_preserved_and_captured_once[True-200]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_complete_response_preserved_and_captured_once[True-204]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_complete_response_preserved_and_captured_once[True-401]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_complete_response_preserved_and_captured_once[True-403]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_complete_response_preserved_and_captured_once[True-404]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_complete_response_preserved_and_captured_once[True-409]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_complete_response_preserved_and_captured_once[True-422]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_complete_response_preserved_and_captured_once[True-500]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_complete_response_preserved_and_captured_once[False-200]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_complete_response_preserved_and_captured_once[False-204]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_complete_response_preserved_and_captured_once[False-401]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_complete_response_preserved_and_captured_once[False-403]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_complete_response_preserved_and_captured_once[False-404]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_complete_response_preserved_and_captured_once[False-409]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_complete_response_preserved_and_captured_once[False-422]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_complete_response_preserved_and_captured_once[False-500]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_failed_or_incomplete_delivery_never_becomes_success[send]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_failed_or_incomplete_delivery_never_becomes_success[cancel]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_failed_or_incomplete_delivery_never_becomes_success[app]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_failed_or_incomplete_delivery_never_becomes_success[incomplete]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_failed_or_incomplete_delivery_never_becomes_success[capture]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_minimal_regional_capture_and_discard[None-US]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_minimal_regional_capture_and_discard[None-UK]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_minimal_regional_capture_and_discard[unknown-US]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_minimal_regional_capture_and_discard[unknown-UK]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_minimal_regional_capture_and_discard[timeout-US]" time="0.103" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_minimal_regional_capture_and_discard[timeout-UK]" time="0.104" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_history_comparability_and_permissions[valid]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_history_comparability_and_permissions[empty]" time="0.001" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_history_comparability_and_permissions[unknown]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_history_comparability_and_permissions[mixed]" time="0.001" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_history_comparability_and_permissions[inactive]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_history_comparability_and_permissions[scope]" time="0.001" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_history_comparability_and_permissions[role]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_history_comparability_and_permissions[country-inactive]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_previous_contract_version_rejected" time="0.000" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_postgres_http_audits_explicit_clinic_and_empty_reads" time="0.488" /><testcase classname="tests.test_telemetry_inventory_audit" name="test_marker_limits_disabled_closed_and_precedence" time="0.002" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_regionally_scoped_minimal_event[in-US]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_regionally_scoped_minimal_event[in-UK]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_regionally_scoped_minimal_event[out-US]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_regionally_scoped_minimal_event[out-UK]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_regionally_scoped_minimal_event[adjust-US]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_regionally_scoped_minimal_event[adjust-UK]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_regionally_scoped_minimal_event[configuration-US]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_regionally_scoped_minimal_event[configuration-UK]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_context_rejects_invalid_attempt[admin]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_context_rejects_invalid_attempt[regional]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_context_rejects_invalid_attempt[auditor]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_context_rejects_invalid_attempt[scope]" time="0.001" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_context_rejects_invalid_attempt[operator-adjust]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_context_rejects_invalid_attempt[item-missing]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_context_rejects_invalid_attempt[item-inactive]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_context_rejects_invalid_attempt[clinic-missing]" time="0.001" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_context_rejects_invalid_attempt[clinic-inactive]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_context_rejects_invalid_attempt[country-missing]" time="0.001" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_context_rejects_invalid_attempt[country-inactive]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_context_rejects_invalid_attempt[region]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_context_rejects_invalid_attempt[kind]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_context_rejects_invalid_attempt[database]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_explicit_detector[positive]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_explicit_detector[null]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_explicit_detector[nested]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_explicit_detector[missing]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_explicit_detector[bad-kind]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_explicit_detector[bad-id]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_explicit_detector[global]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_explicit_detector[wrong-error]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_explicit_detector[wrong-method]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_postgres_direct_stock_preserves_contract_and_state" time="0.361" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_failed_preparation_is_discarded[lookup]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_failed_preparation_is_discarded[timeout]" time="0.103" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_failed_preparation_is_discarded[cancel]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_disabled_closed_invalid_and_quota" time="0.002" /><testcase classname="tests.test_telemetry_inventory_direct_stock" name="test_browser_cannot_assert_direct_stock" time="0.004" /><testcase classname="tests.test_telemetry_inventory_flow" name="test_flow_credentials_bound_and_do_not_extend[US]" time="0.004" /><testcase classname="tests.test_telemetry_inventory_flow" name="test_flow_credentials_bound_and_do_not_extend[UK]" time="0.004" /><testcase classname="tests.test_telemetry_inventory_flow" name="test_resource_scope[valid]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_flow" name="test_resource_scope[regional-selection]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_flow" name="test_resource_scope[operator-start]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_flow" name="test_resource_scope[admin]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_flow" name="test_resource_scope[scope]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_flow" name="test_resource_scope[regional-start]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_flow" name="test_resource_scope[clinic-missing]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_flow" name="test_resource_scope[clinic-inactive]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_flow" name="test_resource_scope[country-missing]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_flow" name="test_resource_scope[country-inactive]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_flow" name="test_resource_scope[region]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_flow" name="test_resource_scope[item-missing]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_flow" name="test_resource_scope[item-inactive]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_flow" name="test_resource_scope[config-missing]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_flow" name="test_ingress_and_existing_browser_rejection" time="0.011" /><testcase classname="tests.test_telemetry_inventory_flow" name="test_postgres_flow_ingress_both_regions" time="0.413" /><testcase classname="tests.test_telemetry_inventory_reconciliation" name="test_independent_sum[match]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_reconciliation" name="test_independent_sum[mismatch]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_reconciliation" name="test_independent_sum[zero]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_reconciliation" name="test_independent_sum[lot]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_reconciliation" name="test_independent_sum[legacy]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_reconciliation" name="test_independent_sum[foreign]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_reconciliation" name="test_independent_sum[limit]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_reconciliation" name="test_readonly_reconciliation_http_snapshot_and_minimal_event[US]" time="0.590" /><testcase classname="tests.test_telemetry_inventory_reconciliation" name="test_readonly_reconciliation_http_snapshot_and_minimal_event[UK]" time="0.556" /><testcase classname="tests.test_telemetry_inventory_reconciliation" name="test_browser_rejects_reconciliation" time="0.003" /><testcase classname="tests.test_telemetry_inventory_reconciliation" name="test_producer_revalidates_context[valid]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_reconciliation" name="test_producer_revalidates_context[role]" time="0.001" /><testcase classname="tests.test_telemetry_inventory_reconciliation" name="test_producer_revalidates_context[scope]" time="0.001" /><testcase classname="tests.test_telemetry_inventory_reconciliation" name="test_producer_revalidates_context[item]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_reconciliation" name="test_producer_revalidates_context[inactive-item]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_reconciliation" name="test_producer_revalidates_context[clinic]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_reconciliation" name="test_producer_revalidates_context[inactive-clinic]" time="0.001" /><testcase classname="tests.test_telemetry_inventory_reconciliation" name="test_producer_revalidates_context[country]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_reconciliation" name="test_producer_revalidates_context[inactive-country]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_reconciliation" name="test_producer_revalidates_context[region]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_reconciliation" name="test_timeout_is_inconclusive" time="1.003" /><testcase classname="tests.test_telemetry_inventory_reconciliation" name="test_optional_producer_failures" time="0.006" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_activation_crossing[5-4]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_activation_crossing[6-0]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_clear_reuses_episode[4-5]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_clear_reuses_episode[0-8]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_no_cross_or_unknown_legacy_episode[5-5]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_no_cross_or_unknown_legacy_episode[9-5]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_no_cross_or_unknown_legacy_episode[4-4]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_no_cross_or_unknown_legacy_episode[3-2]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_no_cross_or_unknown_legacy_episode[1-5]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_changed_threshold_and_missed_recovery_invalidate_state" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_threshold_hook_only_after_commit[None-movement]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_threshold_hook_only_after_commit[None-correction]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_threshold_hook_only_after_commit[commit-movement]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_threshold_hook_only_after_commit[commit-correction]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_threshold_hook_only_after_commit[capture-movement]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_threshold_hook_only_after_commit[capture-correction]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_producer_minimal_paired_identifiers[US]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_producer_minimal_paired_identifiers[UK]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_invalid_transition_is_not_exportable[missing]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_invalid_transition_is_not_exportable[kind]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_invalid_transition_is_not_exportable[movement]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_invalid_transition_is_not_exportable[actor]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_invalid_transition_is_not_exportable[result]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_invalid_transition_is_not_exportable[role]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_invalid_transition_is_not_exportable[scope]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_invalid_transition_is_not_exportable[clinic]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_invalid_transition_is_not_exportable[inactive]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_invalid_transition_is_not_exportable[country]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_invalid_transition_is_not_exportable[country-inactive]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_invalid_transition_is_not_exportable[historical]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_invalid_transition_is_not_exportable[movement-country]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_prepare_failure_never_uses_general_fallback[lookup]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_prepare_failure_never_uses_general_fallback[timeout]" time="0.104" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_prepare_failure_never_uses_general_fallback[cancel]" time="0.005" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_optional_limits_and_lifecycle" time="0.002" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_browser_rejects_threshold_facts" time="0.004" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_postgres_lot_aggregation_pairing_config_and_savepoint[US]" time="0.937" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_postgres_lot_aggregation_pairing_config_and_savepoint[UK]" time="0.901" /><testcase classname="tests.test_telemetry_inventory_thresholds" name="test_postgres_concurrent_crossing_and_outer_rollback" time="0.289" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_regionally_scoped_minimal_event[insufficient_stock-US]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_regionally_scoped_minimal_event[insufficient_stock-UK]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_regionally_scoped_minimal_event[lot-US]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_regionally_scoped_minimal_event[lot-UK]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_regionally_scoped_minimal_event[reference-US]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_regionally_scoped_minimal_event[reference-UK]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_regionally_scoped_minimal_event[unit-US]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_regionally_scoped_minimal_event[unit-UK]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_context_rejects_invalid_attempt[admin]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_context_rejects_invalid_attempt[regional]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_context_rejects_invalid_attempt[auditor]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_context_rejects_invalid_attempt[scope]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_context_rejects_invalid_attempt[operator-adjust]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_context_rejects_invalid_attempt[clinic-missing]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_context_rejects_invalid_attempt[clinic-inactive]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_context_rejects_invalid_attempt[country-missing]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_context_rejects_invalid_attempt[country-inactive]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_context_rejects_invalid_attempt[region]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_context_rejects_invalid_attempt[kind]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_context_rejects_invalid_attempt[database]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_hook_after_rollback_preserves_original_error[typed]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_hook_after_rollback_preserves_original_error[hook-failure]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_hook_after_rollback_preserves_original_error[rollback-failure]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_hook_after_rollback_preserves_original_error[untyped]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_hook_after_rollback_preserves_original_error[denial]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_browser_rejects_validation_event" time="0.003" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_preparation_failures_do_not_emit[lookup]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_preparation_failures_do_not_emit[timeout]" time="0.103" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_preparation_failures_do_not_emit[cancel]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_disabled_invalid_closed_and_saturated" time="0.002" /><testcase classname="tests.test_telemetry_inventory_validation" name="test_postgres_rejections_rollback_and_keep_http_contract" time="0.602" /><testcase classname="tests.test_telemetry_inventory_view" name="test_complete_response_preserved_and_captured_once[True-200]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_complete_response_preserved_and_captured_once[True-204]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_complete_response_preserved_and_captured_once[True-401]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_complete_response_preserved_and_captured_once[True-403]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_complete_response_preserved_and_captured_once[True-404]" time="0.001" /><testcase classname="tests.test_telemetry_inventory_view" name="test_complete_response_preserved_and_captured_once[True-409]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_complete_response_preserved_and_captured_once[True-422]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_complete_response_preserved_and_captured_once[True-500]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_complete_response_preserved_and_captured_once[False-200]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_complete_response_preserved_and_captured_once[False-204]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_complete_response_preserved_and_captured_once[False-401]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_complete_response_preserved_and_captured_once[False-403]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_complete_response_preserved_and_captured_once[False-404]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_complete_response_preserved_and_captured_once[False-409]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_complete_response_preserved_and_captured_once[False-422]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_complete_response_preserved_and_captured_once[False-500]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_failed_or_incomplete_delivery_never_becomes_success[send]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_failed_or_incomplete_delivery_never_becomes_success[cancel]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_failed_or_incomplete_delivery_never_becomes_success[app]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_failed_or_incomplete_delivery_never_becomes_success[incomplete]" time="0.001" /><testcase classname="tests.test_telemetry_inventory_view" name="test_failed_or_incomplete_delivery_never_becomes_success[capture]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_minimal_regional_event[stock-US]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_view" name="test_minimal_regional_event[stock-UK]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_view" name="test_minimal_regional_event[reorder-US]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_view" name="test_minimal_regional_event[reorder-UK]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_view" name="test_minimal_regional_event[movements-US]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_view" name="test_minimal_regional_event[movements-UK]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_view" name="test_context_permissions_and_scope[operator]" time="0.001" /><testcase classname="tests.test_telemetry_inventory_view" name="test_context_permissions_and_scope[manager]" time="0.001" /><testcase classname="tests.test_telemetry_inventory_view" name="test_context_permissions_and_scope[regional]" time="0.001" /><testcase classname="tests.test_telemetry_inventory_view" name="test_context_permissions_and_scope[auditor]" time="0.001" /><testcase classname="tests.test_telemetry_inventory_view" name="test_context_permissions_and_scope[admin]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_context_permissions_and_scope[foreign-role]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_context_permissions_and_scope[clinic-scope]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_context_permissions_and_scope[country-scope]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_context_permissions_and_scope[clinic-missing]" time="0.001" /><testcase classname="tests.test_telemetry_inventory_view" name="test_context_permissions_and_scope[inactive]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_context_permissions_and_scope[country-missing]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_context_permissions_and_scope[country-inactive]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_context_permissions_and_scope[region]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_context_permissions_and_scope[view]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_context_permissions_and_scope[database]" time="0.000" /><testcase classname="tests.test_telemetry_inventory_view" name="test_failed_preparation_discards[lookup]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_view" name="test_failed_preparation_discards[timeout]" time="0.102" /><testcase classname="tests.test_telemetry_inventory_view" name="test_failed_preparation_discards[cancel]" time="0.002" /><testcase classname="tests.test_telemetry_inventory_view" name="test_optional_marker_limits_and_lifecycle" time="0.002" /><testcase classname="tests.test_telemetry_inventory_view" name="test_browser_cannot_assert_view" time="0.003" /><testcase classname="tests.test_telemetry_inventory_view" name="test_postgres_http_views_explicit_clinic_and_empty_reads" time="0.855" /><testcase classname="tests.test_telemetry_management" name="test_persisted_snapshot_selects_historical_region[created]" time="0.001" /><testcase classname="tests.test_telemetry_management" name="test_persisted_snapshot_selects_historical_region[updated]" time="0.001" /><testcase classname="tests.test_telemetry_management" name="test_persisted_snapshot_selects_historical_region[activated]" time="0.001" /><testcase classname="tests.test_telemetry_management" name="test_persisted_snapshot_selects_historical_region[deactivated]" time="0.001" /><testcase classname="tests.test_telemetry_management" name="test_invalid_audit_scope_never_falls_back[missing]" time="0.000" /><testcase classname="tests.test_telemetry_management" name="test_invalid_audit_scope_never_falls_back[actor]" time="0.000" /><testcase classname="tests.test_telemetry_management" name="test_invalid_audit_scope_never_falls_back[resource]" time="0.000" /><testcase classname="tests.test_telemetry_management" name="test_invalid_audit_scope_never_falls_back[action]" time="0.001" /><testcase classname="tests.test_telemetry_management" name="test_invalid_audit_scope_never_falls_back[snapshot]" time="0.000" /><testcase classname="tests.test_telemetry_management" name="test_invalid_audit_scope_never_falls_back[unknown-region]" time="0.000" /><testcase classname="tests.test_telemetry_management" name="test_invalid_audit_scope_never_falls_back[denied]" time="0.000" /><testcase classname="tests.test_telemetry_management" name="test_management_hook_only_after_commit_and_before_refresh[None-create]" time="0.001" /><testcase classname="tests.test_telemetry_management" name="test_management_hook_only_after_commit_and_before_refresh[None-update]" time="0.000" /><testcase classname="tests.test_telemetry_management" name="test_management_hook_only_after_commit_and_before_refresh[None-activate]" time="0.000" /><testcase classname="tests.test_telemetry_management" name="test_management_hook_only_after_commit_and_before_refresh[commit-create]" time="0.000" /><testcase classname="tests.test_telemetry_management" name="test_management_hook_only_after_commit_and_before_refresh[commit-update]" time="0.001" /><testcase classname="tests.test_telemetry_management" name="test_management_hook_only_after_commit_and_before_refresh[commit-activate]" time="0.000" /><testcase classname="tests.test_telemetry_management" name="test_management_hook_only_after_commit_and_before_refresh[refresh-create]" time="0.000" /><testcase classname="tests.test_telemetry_management" name="test_management_hook_only_after_commit_and_before_refresh[refresh-update]" time="0.001" /><testcase classname="tests.test_telemetry_management" name="test_management_hook_only_after_commit_and_before_refresh[refresh-activate]" time="0.001" /><testcase classname="tests.test_telemetry_management" name="test_helper_return_and_patch_without_changes" time="0.001" /><testcase classname="tests.test_telemetry_management" name="test_shared_capture_private_and_bounded[None]" time="0.004" /><testcase classname="tests.test_telemetry_management" name="test_shared_capture_private_and_bounded[timeout]" time="0.103" /><testcase classname="tests.test_telemetry_management" name="test_shared_capture_private_and_bounded[invalid]" time="0.002" /><testcase classname="tests.test_telemetry_management" name="test_real_management_mutations_historical_region_and_rollback" time="0.603" /><testcase classname="tests.test_telemetry_request" name="test_final_response_measurement_and_private_id[200]" time="0.000" /><testcase classname="tests.test_telemetry_request" name="test_final_response_measurement_and_private_id[204]" time="0.000" /><testcase classname="tests.test_telemetry_request" name="test_final_response_measurement_and_private_id[400]" time="0.001" /><testcase classname="tests.test_telemetry_request" name="test_final_response_measurement_and_private_id[500]" time="0.000" /><testcase classname="tests.test_telemetry_request" name="test_incomplete_or_missing_context_and_capture_fault[query]" time="0.000" /><testcase classname="tests.test_telemetry_request" name="test_incomplete_or_missing_context_and_capture_fault[serialization]" time="0.000" /><testcase classname="tests.test_telemetry_request" name="test_incomplete_or_missing_context_and_capture_fault[send]" time="0.000" /><testcase classname="tests.test_telemetry_request" name="test_incomplete_or_missing_context_and_capture_fault[cancel]" time="0.000" /><testcase classname="tests.test_telemetry_request" name="test_incomplete_or_missing_context_and_capture_fault[missing]" time="0.000" /><testcase classname="tests.test_telemetry_request" name="test_incomplete_or_missing_context_and_capture_fault[capture]" time="0.000" /><testcase classname="tests.test_telemetry_request" name="test_bounded_regional_capture[None]" time="0.003" /><testcase classname="tests.test_telemetry_request" name="test_bounded_regional_capture[timeout]" time="0.103" /><testcase classname="tests.test_telemetry_request" name="test_bounded_regional_capture[inactive]" time="0.002" /><testcase classname="tests.test_telemetry_request" name="test_real_four_read_routes_us_uk_and_denials" time="1.125" /><testcase classname="tests.test_telemetry_security" name="test_actual_dependencies_deduplicate_and_keep_errors_anonymous" time="0.008" /><testcase classname="tests.test_telemetry_security" name="test_final_response_and_shared_request_id[200]" time="0.000" /><testcase classname="tests.test_telemetry_security" name="test_final_response_and_shared_request_id[401]" time="0.000" /><testcase classname="tests.test_telemetry_security" name="test_final_response_and_shared_request_id[403]" time="0.000" /><testcase classname="tests.test_telemetry_security" name="test_final_response_and_shared_request_id[404]" time="0.000" /><testcase classname="tests.test_telemetry_security" name="test_final_response_and_shared_request_id[500]" time="0.000" /><testcase classname="tests.test_telemetry_security" name="test_incomplete_and_capture_fault_are_isolated[query]" time="0.000" /><testcase classname="tests.test_telemetry_security" name="test_incomplete_and_capture_fault_are_isolated[send]" time="0.000" /><testcase classname="tests.test_telemetry_security" name="test_incomplete_and_capture_fault_are_isolated[cancel]" time="0.000" /><testcase classname="tests.test_telemetry_security" name="test_incomplete_and_capture_fault_are_isolated[capture]" time="0.000" /><testcase classname="tests.test_telemetry_security" name="test_cache_bound_expiry_and_queue_reservation" time="0.002" /><testcase classname="tests.test_telemetry_security" name="test_real_api_security_and_regional_http_correlation" time="0.277" /><testcase classname="tests.test_telemetry_server" name="test_deadline_from_first_capture_and_twenty_trigger" time="0.001" /><testcase classname="tests.test_telemetry_server" name="test_single_flight_preserves_new_events_and_partitions_clinics" time="0.001" /><testcase classname="tests.test_telemetry_server" name="test_limits_validation_failure_and_shutdown_cleanup" time="0.003" /><testcase classname="tests.test_telemetry_server" name="test_storage_sink_contract_and_count_only_logging" time="0.001" /><testcase classname="tests.test_telemetry_server" name="test_queue_inflight_quota_and_cancelled_sink_cleanup" time="0.002" /><testcase classname="tests.test_telemetry_server" name="test_malformed_ack_discards_without_retry_or_recursive_event" time="0.000" /><testcase classname="tests.test_telemetry_shared" name="test_one_api_accepts_both_regions_and_revalidates_clinics" time="0.009" /><testcase classname="tests.test_telemetry_shared" name="test_shared_general_scope_and_switch_preserve_session_not_identity" time="0.006" /><testcase classname="tests.test_telemetry_shared" name="test_shared_selector_cannot_override_signature_or_jurisdiction" time="0.003" /><testcase classname="tests.test_telemetry_shared" name="test_shared_keyrings_fail_closed[missing]" time="0.001" /><testcase classname="tests.test_telemetry_shared" name="test_shared_keyrings_fail_closed[reused]" time="0.001" /><testcase classname="tests.test_telemetry_shared" name="test_shared_keyrings_fail_closed[short]" time="0.001" /><testcase classname="tests.test_telemetry_shared" name="test_shared_keyrings_fail_closed[jwt]" time="0.001" /><testcase classname="tests.test_telemetry_shared" name="test_shared_keyrings_fail_closed[endpoint]" time="0.001" /><testcase classname="tests.test_telemetry_shared" name="test_shared_incident_producer_selects_regional_resource_keys_and_batches" time="0.002" /><testcase classname="tests.test_telemetry_shared" name="test_shared_postgresql_contexts_and_server_producer" time="0.119" /><testcase classname="tests.test_telemetry_storage" name="test_http_partial_batches_keep_exact_ack_and_store_only_valid_rows[5-0]" time="0.004" /><testcase classname="tests.test_telemetry_storage" name="test_http_partial_batches_keep_exact_ack_and_store_only_valid_rows[3-2]" time="0.004" /><testcase classname="tests.test_telemetry_storage" name="test_http_partial_batches_keep_exact_ack_and_store_only_valid_rows[0-4]" time="0.003" /><testcase classname="tests.test_telemetry_storage" name="test_internal_result_counts_after_persistence[5-0]" time="0.001" /><testcase classname="tests.test_telemetry_storage" name="test_internal_result_counts_after_persistence[3-2]" time="0.000" /><testcase classname="tests.test_telemetry_storage" name="test_internal_result_counts_after_persistence[0-4]" time="0.000" /><testcase classname="tests.test_telemetry_storage" name="test_invalid_envelope_has_no_insert[payload0]" time="0.003" /><testcase classname="tests.test_telemetry_storage" name="test_invalid_envelope_has_no_insert[payload1]" time="0.003" /><testcase classname="tests.test_telemetry_storage" name="test_invalid_envelope_has_no_insert[payload2]" time="0.003" /><testcase classname="tests.test_telemetry_storage" name="test_invalid_envelope_has_no_insert[payload3]" time="0.003" /><testcase classname="tests.test_telemetry_storage" name="test_invalid_envelope_has_no_insert[payload4]" time="0.003" /><testcase classname="tests.test_telemetry_storage" name="test_invalid_envelope_has_no_insert[payload5]" time="0.003" /><testcase classname="tests.test_telemetry_storage" name="test_invalid_envelope_has_no_insert[payload6]" time="0.003" /><testcase classname="tests.test_telemetry_storage" name="test_json_errors_depth_and_stream_size_are_safe" time="0.005" /><testcase classname="tests.test_telemetry_storage" name="test_security_mismatch_prevents_all_writes_in_mixed_batch" time="0.003" /><testcase classname="tests.test_telemetry_storage" name="test_storage_error_never_returns_success_or_database_details" time="0.003" /><testcase classname="tests.test_telemetry_storage" name="test_transaction_cleanup_and_errors_are_not_acknowledged[connect]" time="0.001" /><testcase classname="tests.test_telemetry_storage" name="test_transaction_cleanup_and_errors_are_not_acknowledged[execute]" time="0.001" /><testcase classname="tests.test_telemetry_storage" name="test_transaction_cleanup_and_errors_are_not_acknowledged[commit]" time="0.001" /><testcase classname="tests.test_telemetry_storage" name="test_transaction_cleanup_and_errors_are_not_acknowledged[cancel]" time="0.001" /><testcase classname="tests.test_telemetry_storage" name="test_missing_database_only_fails_when_valid_events_need_storage" time="0.001" /><testcase classname="tests.test_telemetry_storage" name="test_bulk_repository_emits_one_multirow_statement_and_none_for_empty" time="0.001" /><testcase classname="tests.test_telemetry_storage" name="test_storage_success_waits_for_commit_before_result" time="0.001" /><testcase classname="tests.test_telemetry_storage" name="test_no_telemetry_update_delete_routes_and_separate_public_receipt" time="0.000" /><testcase classname="tests.test_telemetry_storage_integration" name="test_real_schema_types_indexes_defaults_constraints_and_pool" time="0.057" /><testcase classname="tests.test_telemetry_storage_integration" name="test_http_actual_rows_partial_validation_and_single_bulk[5-0]" time="0.035" /><testcase classname="tests.test_telemetry_storage_integration" name="test_http_actual_rows_partial_validation_and_single_bulk[3-2]" time="0.036" /><testcase classname="tests.test_telemetry_storage_integration" name="test_http_actual_rows_partial_validation_and_single_bulk[0-4]" time="0.029" /><testcase classname="tests.test_telemetry_storage_integration" name="test_real_internal_counts_decimal_mapping_and_duplicate_policy" time="0.038" /><testcase classname="tests.test_telemetry_storage_integration" name="test_real_postgresql_error_rolls_back_entire_http_batch" time="0.035" /><testcase classname="tests.test_telemetry_storage_integration" name="test_real_envelope_security_and_unknown_properties_do_not_insert" time="0.036" /><testcase classname="tests.test_telemetry_storage_integration" name="test_insert_only_database_role_can_store_without_update_delete" time="0.047" /><testcase classname="tests.test_telemetry_storage_integration" name="test_inventory_commits_and_existing_sinks_persist_in_out_and_technical_event" time="0.103" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[alert_triggered]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[api_request_completed]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[application_error_observed]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[appointment_period_aggregated]" time="0.001" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[audit_accessed]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[authentication_failed]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[authentication_succeeded]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[authorization_denied]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[billing_period_aggregated]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[catalog_cache_observed]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[clinical_workload_aggregated]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[data_integrity_checked]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[experience_period_aggregated]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[frontend_timing_measured]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[inbound_order_completed]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[incident_assigned]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[incident_created]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[incident_transitioned]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[inventory_adjustment_completed]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[inventory_reconciliation_failed]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[inventory_threshold_activated]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[inventory_threshold_cleared]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[inventory_validation_failed]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[inventory_viewed]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[job_run_completed]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[management_mutation_completed]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[navigation_viewed]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[notification_delivery_completed]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[order_abandoned]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[order_started]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[outbound_order_completed]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[product_selected]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[service_health_checked]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[session_ended]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[session_started]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[stock_direct_update_rejected]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[telemetry_contract_rejected]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[telemetry_delivery_failed]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_mapping_preserves_only_contract_dimensions_and_minimal_metadata[workforce_period_aggregated]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_timing_decimal_and_unit_kept_without_duplicate_value" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_invalid_elements_are_rejected_independently[None]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_invalid_elements_are_rejected_independently[1]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_invalid_elements_are_rejected_independently[synthetic]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_invalid_elements_are_rejected_independently[raw3]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_invalid_elements_are_rejected_independently[raw4]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_invalid_elements_are_rejected_independently[raw5]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_invalid_elements_are_rejected_independently[raw6]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_unknown_secrets_nesting_size_dates_version_and_nonfinite_are_rejected[extra]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_unknown_secrets_nesting_size_dates_version_and_nonfinite_are_rejected[secret]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_unknown_secrets_nesting_size_dates_version_and_nonfinite_are_rejected[nested]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_unknown_secrets_nesting_size_dates_version_and_nonfinite_are_rejected[huge]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_unknown_secrets_nesting_size_dates_version_and_nonfinite_are_rejected[version]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_unknown_secrets_nesting_size_dates_version_and_nonfinite_are_rejected[date]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_unknown_secrets_nesting_size_dates_version_and_nonfinite_are_rejected[offset]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_unknown_secrets_nesting_size_dates_version_and_nonfinite_are_rejected[nan]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_unknown_secrets_nesting_size_dates_version_and_nonfinite_are_rejected[infinity]" time="0.000" /><testcase classname="tests.test_telemetry_storage_mapping" name="test_allowlist_is_complete_and_pinned_to_current_contract" time="0.000" /></testsuite></testsuites>
+\ No newline at end of file
+diff --git a/docs/specs/telemetry-event-storage/http-receipt/e2e-result.json b/docs/specs/telemetry-event-storage/http-receipt/e2e-result.json
+new file mode 100644
+index 0000000..5b377ec
+--- /dev/null
++++ b/docs/specs/telemetry-event-storage/http-receipt/e2e-result.json
+@@ -0,0 +1,59 @@
++{
++  "mixedBatch": {
++    "status": 200,
++    "body": {
++      "received": 5,
++      "stored": 3,
++      "rejected": 2
++    },
++    "validEventIds": [
++      "e1d29e76-d380-4359-8bb1-bed2edf18e4e",
++      "0c2e39c0-6d08-4e23-a3a6-b7a56408a321",
++      "7bc7c55a-0355-418f-be54-bd5bc6592d87"
++    ]
++  },
++  "itemId": "914e9398-effd-4596-9cfa-ae4579c0dc37",
++  "browser": "Chrome headless",
++  "frontend": "new validated current-source Next build;6 telemetry assets SHA256 identical",
++  "movementStatuses": [
++    201,
++    201
++  ],
++  "receipts": [
++    {
++      "status": 200,
++      "received": 2,
++      "stored": 2,
++      "rejected": 0,
++      "events": [
++        {
++          "eventId": "329ee0e5-5e0f-428c-8f39-253e13e750f1",
++          "event_type": "session_started"
++        },
++        {
++          "eventId": "10c40ff4-e622-4b8e-99f3-8fb06971f28e",
++          "event_type": "navigation_viewed"
++        }
++      ],
++      "headersPresent": true
++    }
++  ],
++  "storage": "VERIFIED via independent PostgreSQL connection",
++  "mixed_batch_sql_rows": 3,
++  "mixed_batch_body": {
++    "received": 5,
++    "stored": 3,
++    "rejected": 2
++  },
++  "inventory_events": [
++    "inbound_order_completed",
++    "outbound_order_completed"
++  ],
++  "technical_events": [
++    "session_started",
++    "navigation_viewed"
++  ],
++  "business_movements": 2,
++  "business_balance": 4,
++  "raw_user_or_session_persisted": false
++}
+diff --git a/docs/specs/telemetry-event-storage/http-receipt/plan.md b/docs/specs/telemetry-event-storage/http-receipt/plan.md
+new file mode 100644
+index 0000000..eccd82f
+--- /dev/null
++++ b/docs/specs/telemetry-event-storage/http-receipt/plan.md
+@@ -0,0 +1,21 @@
++# Incremento autorizado: respuesta HTTP de tres contadores
++
++Fecha2026-12-15; rama feature/telemetry-http-receipt; baseline de9457e24120e1fbc091c11383c3aa6526f53063. El propietario aprobó PostgreSQL yTypeAdapter, solicitó explicación del cambio HTTP yautorizó expresamente la propuesta completa con «autorizo este nueva propuesta, adelante».
++
++## Requisitos y aceptación vigentes
++
++Se conserva TEL-STO-002/ADR-001 yelmodelo original. Este incremento sustituye desdeahora la adaptación de TEL-STO-005/ADR-002 paraHTTP:200exactamente received/stored/rejected después delcommit,enteros no negativos,N=M+R. AC-STO-03 pasa a exigir bodies5/5/0,5/3/2,4/0/4 yfilas5/3/0. Losrecibos internos permanecen received para no alterar ServerQueue/sinks.
++
++Se autoriza la excepción frontend de TEL-STO-008/AC-STO-08: el móduloJS acepta los ACK deuna yde tres claves durante transición,validando claves exactas,invariante,enteros/tamaño. Un lotemixto reconocido sefinaliza sinretryaunque rejected>0. No se da albackend permiso para admitir eventos/productores inválidos ni se debilita seguridad.
++
++## Tareas
++
++1. ModeloHTTPseparado yrouter; clientecompatible sin tocarTelemetryEvent niinsert/commit/pool.
++2. TestsHTTPunit/SQLreal,errores503,sinksintactos yACKcliente válido/malformado/transición sinduplicación porretry.
++3. Actualizar exclusivamente el contratoOpenAPI de esta ruta ytiposgenerados; READMEsbilingües ytrazabilidadaditiva.
++4. ValidaciónaisladaPostgreSQLnuevo,tmpfs yfixtures; preservarreportes anteriores. SuitesNode/Next,tipo/build yE2E con fuentesactuales.
++5. Activaciónlocalsintética coordinada:clientecompatibleprimero,asegurarrecarga declientesantiguos,luegobackendtrescontadores. No migraciones niinfra nueva. VerificarJSONrealmixto/SQL sin tocarnegocio ni datosreales.
++
++## Límites
++
++El cambio está autorizado como implementación/validación del nuevo contrato yexcepciónfrontend. No autoriza nuevos commits/push/ediciónPRfuncional por la aprobación anterior de documentos. No altera evidenciahistórica ni declaraqueelfrontendpermaneceintacto enestenuevoincremento. ElJSONfinalsatisfaráelcriteriodelbody; PostgreSQL/TypeAdaptersiguenaprobadosporpropietario, sinfabricaraceptaciónevaluador.
+diff --git a/docs/specs/telemetry-event-storage/http-receipt/results.json b/docs/specs/telemetry-event-storage/http-receipt/results.json
+new file mode 100644
+index 0000000..28e551b
+--- /dev/null
++++ b/docs/specs/telemetry-event-storage/http-receipt/results.json
+@@ -0,0 +1,112 @@
++{
++  "date": "2026-12-15",
++  "branch": "feature/telemetry-http-receipt",
++  "authorization": "Owner explicitly approved new three-count HTTP/frontend proposal",
++  "baseline": "de9457e24120e1fbc091c11383c3aa6526f53063",
++  "backend": {
++    "tests": 849,
++    "failures": 0,
++    "errors": 0,
++    "skipped": 0,
++    "seconds": 22.99,
++    "first_attempt": {
++      "passed": 847,
++      "failed": 2,
++      "cause": "Two diagnostics HTTP expectations still used the old receipt; updated and rerun on a new database"
++    }
++  },
++  "node": {
++    "tests": 90,
++    "failures": 0,
++    "skipped": 0
++  },
++  "next": {
++    "tests": 78,
++    "files": 10,
++    "node_version": "24.21.0",
++    "types_check": "PASS",
++    "typecheck": "PASS",
++    "build": "PASS",
++    "first_build": "Type checking subprocess failed under768MiB; identical source passed with1200MiB/oneCPU, no checks disabled"
++  },
++  "contract": {
++    "public_receipt": [
++      "received",
++      "stored",
++      "rejected"
++    ],
++    "event_models_unchanged": true,
++    "internal_receipt_unchanged": true,
++    "client_accepts_legacy_and_accounted": true
++  },
++  "e2e": {
++    "mixed_http": {
++      "received": 5,
++      "stored": 3,
++      "rejected": 2
++    },
++    "mixed_sql_rows": 3,
++    "movements": [
++      201,
++      201
++    ],
++    "business_balance": 4,
++    "technical_receipts": [
++      {
++        "received": 2,
++        "stored": 2,
++        "rejected": 0
++      }
++    ]
++  },
++  "usual_activation": "PASS",
++  "cleanup": {
++    "qa": {
++      "containers_removed": [
++        "hc-tel-storage-api-62b2f9cd6d",
++        "hc-tel-storage-ui-62b2f9cd6d",
++        "hc-tel-storage-proxy-62b2f9cd6d",
++        "hc-telemetry-storage-27d7139657",
++        "hc-http-receipt-nextqa-fe3ec5e5"
++      ],
++      "network_removed": "hc-tel-storage-net-62b2f9cd6d",
++      "qa_image_removed": "localhost/hc-http-receipt-nextqa-fe3ec5e5:validated"
++    },
++    "private_directory": "REMOVED",
++    "active_and_recovery_images_retained": true,
++    "qa_resources_absent": true
++  },
++  "commit_push_pr": false,
++  "activation_result": "activation-results.json",
++  "changed_from_increment_baseline": [
++    "docs/specs/telemetry-event-storage/adrs.md",
++    "docs/specs/telemetry-event-storage/plan.md",
++    "docs/specs/telemetry-event-storage/spec.md",
++    "docs/specs/telemetry-event-storage/tasks.md",
++    "docs/specs/telemetry-event-storage/traceability-matrix.md",
++    "docs/telemetry/telemetry-plan.md",
++    "services/central-api/README.es.md",
++    "services/central-api/README.md",
++    "services/central-api/app/telemetry/router.py",
++    "services/central-api/app/telemetry/storage_schemas.py",
++    "services/central-api/tests/test_telemetry.py",
++    "services/central-api/tests/test_telemetry_frontend_diagnostics.py",
++    "services/central-api/tests/test_telemetry_storage.py",
++    "services/central-api/tests/test_telemetry_storage_integration.py",
++    "uis/backoffice/README.es.md",
++    "uis/backoffice/README.md",
++    "uis/backoffice/contracts/openapi.json",
++    "uis/backoffice/operational-incidents/telemetry/README.es.md",
++    "uis/backoffice/operational-incidents/telemetry/README.md",
++    "uis/backoffice/operational-incidents/telemetry/telemetry-service.js",
++    "uis/backoffice/operational-incidents/telemetry/tests/service.test.mjs",
++    "uis/backoffice/src/lib/api/generated.ts"
++  ],
++  "event_model_and_catalogs_unchanged": true,
++  "openapi_only_public_response_changed": true,
++  "artifact_sha256": {
++    "backend-tests.xml": "b20e2045702d982ae2c8fc8dadc625a6eab9250cf703d1f05cc787e9b78b77dd",
++    "e2e-result.json": "2765143ce711d4d8ac410e016d8deaaab43230d2a51ad53c545fcb57ca170d6f",
++    "activation-results.json": "5529531e2f525012bad18067209d388c77eed8e8d535ecf55c617dd6dc1eda9e"
++  }
++}
+diff --git a/docs/specs/telemetry-event-storage/http-receipt/review.md b/docs/specs/telemetry-event-storage/http-receipt/review.md
+new file mode 100644
+index 0000000..b371de9
+--- /dev/null
++++ b/docs/specs/telemetry-event-storage/http-receipt/review.md
+@@ -0,0 +1,45 @@
++# Resultado del incremento HTTP de tres contadores
++
++Fecha: 2026-12-15. Rama: `feature/telemetry-http-receipt`; baseline `de9457e24120e1fbc091c11383c3aa6526f53063`. Autorización del propietario: «autorizo este nueva propuesta, adelante», tras aprobar PostgreSQL y TypeAdapter y revisar los cambios de backend, cliente, contratos, pruebas y activación coordinada.
++
++**PASS para implementación, validación y activación local sintética autorizadas.** El endpoint devuelve exactamente received/stored/rejected después del commit; el cliente acepta ambos formatos durante transición y no reenvía un lote mixto correctamente reconocido. El modelo original de eventos, las tres copias del catálogo1.3.0, la tabla/migraciones, el pool y los recibos internos se conservan.
++
++## Cambios
++
++TelemetryStorageReceipt es un modelo HTTP separado, con enteros no negativos e invariante received=stored+rejected. El router devuelve StorageResult confirmado después de commit. TelemetryReceipt interno mantiene sólo received, por lo que ServerQueue y sinks no cambian. El cliente valida las claves exactas, tamaño del lote y cuentas; mantiene aceptación del ACK legacy para actualizar cliente antes que backend.
++
++OpenAPI cambia únicamente la referencia de respuesta de POST/telemetry/events y añade su componente; no se refrescan contratos ajenos. Los tipos generados, las pruebas y los seis README bilingües se actualizan. TEL-STO-005/008 y AC-STO-03/08 se modifican expresamente con trazabilidad aditiva; las decisiones anteriores siguen como historia. La excepción frontend de este incremento está autorizada y no se presenta como cero cambios frontend.
++
++## Validación
++
++| Comprobación | Resultado ejecutado |
++| --- | --- |
++| Python enfocado inicial | 148 passed |
++| Backend completo PostgreSQL16 nuevo/tmpfs | 849 passed, 0 failures/errors/skips,22.99s |
++| Cliente Node | 90 passed,0fail/skip; incluye12casos nuevos deACKcorrecto,parcial,totalrechazo,malformados ytransición |
++| NextNode24 | 78 tests en10archivos; types:check/typecheck ybuildPASS |
++| OpenAPI/tipos | Modelo nuevo exacto; diff limitado a respuesta/componente ytiposgenerados |
++| E2E aislado Chrome | Inventario in/out201/201, técnicoHTTP2/2/0, mixtoHTTP5/3/2; SQLindependiente3filasválidas/saldo4 |
++| Transición habitual | Primero cliente nuevo conACKlegacy2; después backendnuevo conACK2/2/0 ymixto5/3/2,0pageerrors |
++| SQL habitual independiente | Siete eventIds exactos de transición/mixto,una fila porId; tags sinuser/session/requestId |
++| Preservación local | Head0014,1incidencia,3artículos,6movimientos,1lote intactos; sóloNext/backend recreados;DB/Qdrant/web/proxy/db-init IDs/imágenes/montajes intactos; .envhashigual |
++
++El primer backend completo falló en dos expectativas de diagnóstico todavía received-only (847pass/2fail). Se corrigieron al contrato aprobado y se repitió la suite en una base nueva. El primer build QA terminó con fallo del subproceso TypeScript bajo768MiB; las mismas fuentes pasaron con1200MiB/CPUacotada, sin desactivar checks. La generación local de tipos usó Node22 con advertencia de engine; la validación final de tipos/build se ejecutó en Node24. No se anuncian esos intentos iniciales como PASS.
++
++## Activación y recuperación
++
++Se construyó Next runtime con su Dockerfile existente y contexto limitado, sin red ni dependencias nuevas. El backend se construyó sobre la imagen anterior copiando sólo router.py ystorage_schemas.py; Config(User/WorkingDir/Cmd/Entrypoint/Env/Ports) permanece igual. Una candidata preliminar obtenida mediante commit de contenedor añadía `container=podman`; fue sustituida por el build mínimo antes de activar.
++
++Las candidatas se comprobaron por hashes/modelos y dry-run. Se recreó únicamente backoffice-next, se recargó DNS de Nginx existente y Chrome confirmó compatibilidad con el backend antiguo. Después se recreó sólo backend y se repitieron navegador/mixto/SQL. No se ejecutaron migraciones o seeds contra la base habitual. Se conservan las imágenes activas y las etiquetas de recuperación registradas en activation-results.json.
++
++## Revisión de entrega
++
++Se consultaron contexto obligatorio, Rules relevantes y guías existentes. validate-delivery se aplica a este incremento autorizado: contexto/negocio/arquitectura/Rules, aprobación del contrato/frontend, seguridad sintética, pruebas, criterios, diff y evidencia verificados. Las fuentes protegidas ajenas al alcance y los informes históricos no cambian. El staging queda vacío y no hay commits, push o PR funcionales realizados.
++
++La evidencia satisface el requisito de body de tres campos. PostgreSQL/TypeAdapter y la excepción frontend permanecen autorizados por el propietario; no se atribuye aceptación formal del evaluador. El PR histórico publicado describe una fase anterior y no contiene estos cambios funcionales todavía.
++
++Límites conservados: clientes antiguos abiertos deben recargar la página; retries por respuesta perdida aún pueden duplicar eventos porque no hay dedup/outbox. Los permisos owner DB no equivalen a enforcement append-only. Datos exclusivamente sintéticos; sin autorización clínica/productiva o certificación normativa.
++
++Fuentes: [plan](plan.md), [resultados](results.json), [JUnit](backend-tests.xml), [E2E aislado](e2e-result.json), [activación/SQL](activation-results.json). Recursos QA propios retirados; la limpieza final del directorio privado y comprobaciones de preservación se registran en results.json.
++
++Comprobación final: 22 rutas modificadas dentro del alcance autorizado y738archivos previos restantes intactos; el parche Next preexistente se conserva, con sus README ampliados sin sobrescribir contenido. Enlaces locales, JSON, JUnit849sinfallos/skips, hashes de evidencia y `git diff --check` correctos; staging vacío y HEADsin nuevos commits. Recursos QA y directorio privado con credenciales temporales retirados; imágenes activas/de recuperación retenidas. No quedan tareas de implementación, validación o activación local de esta propuesta pendientes.
+diff --git a/docs/specs/telemetry-event-storage/plan.md b/docs/specs/telemetry-event-storage/plan.md
+index 4d6d65c..303ea5b 100644
+--- a/docs/specs/telemetry-event-storage/plan.md
++++ b/docs/specs/telemetry-event-storage/plan.md
+@@ -140,3 +140,8 @@ Orden: T00/T01 evidencia → aprobación SDD → T02 puro → T03 migración →
+ Alcance documental actual: registrar ratificación vigente deADR-001/002/005; completar telemetry-plan.md; concretarDOC-001/TEL-T10-01/AC-STO-11 sinrenumerar; preparar propuesta ypaquete real paraTEL-T10-02; revisar enlaces/fuentes/preservación. No reimplementar, alterar modelo/HTTP/frontend ni ejecutar nuevas operaciones de negocio/migraciones. Se conserva el reporte histórico.
+ 
+ Los pasos R-01/R-02/R-04/R-05 del plan de auditoría se atienden mediante registro actual y secciones aditivas; R-03 prepara material local, no edición remota. La aprobación histórica/evaluador y publicación son estados distintos. [Registro](delivery-reconciliation-2026-12-15.md),[propuesta](pr-update-proposal-2026-12-15.md),[revisión](delivery-review-2026-12-15.md).
++
++
++## Ejecución posterior: contrato HTTP de tres contadores
++
++Nuevaautorización delpropietario «autorizo este nueva propuesta, adelante». [Incremento específico](http-receipt/plan.md): modeloHTTPseparado,router,clientecompatible,testsreales,OpenAPI/tipos,READMEbilingües yvalidaciónaislada. TEL-STO-005/008 yAC-STO-03/08 actualizados expresamente. Lasdecisiones D02 yreconciliacionesanteriores permanecen como historia, no como prohibición delnuevoalcanceautorizado.
+diff --git a/docs/specs/telemetry-event-storage/spec.md b/docs/specs/telemetry-event-storage/spec.md
+index 797b1e9..0633a21 100644
+--- a/docs/specs/telemetry-event-storage/spec.md
++++ b/docs/specs/telemetry-event-storage/spec.md
+@@ -1,5 +1,7 @@
+ # SDD — Almacenamiento de eventos de telemetría
+ 
++**Contrato vigente del nuevo incremento:** [HTTP de tres contadores](http-receipt/plan.md), autorizado después de la reconciliación. TEL-STO-005/008 y AC-STO-03/08 se actualizan explícitamente; las descripciones inferiores de ACKreceived y frontendintacto conservan la historia previa y no describen el incremento nuevo.
++
+ Revisión iniciada el2026-12-14 y ejecutada el2026-12-15, Europe/Madrid. Rama vigente: `feature/telemetry-event-storage`; baseline `3208eaaaad5c9708436ba554fe6f1502b9f2992d`. Estado: **PASS_FOR_LOCAL_SYNTHETIC_SCOPE**, únicamente para el alcance sintético aprobado. [Informe actual](revalidation-report-2026-12-15.md), [resultados](revalidation-results-2026-12-15.json), [plan autorizado](revalidation-plan-2026-12-15.md).
+ 
+ La implementación integrada conserva la evidencia histórica del2026-12-09,baseline `5b7f17b90b9437cb40fa9ac2a5d1cc8f087952d1`; la auditoría del2026-12-14 aportó pruebas enfocadas en memoria/Node. El desarrollador autorizó el plan concreto con «adelante» el2026-12-15: PostgreSQL/migraciones/full849sin skips,Next73/tipos y Chrome/SQL independiente ahora tienen evidencia nueva. Recursos temporales retirados,producto intacto. AUD-01 y gates de uso real permanecen fuera de alcance.
+@@ -20,7 +22,7 @@ Ver [discovery](discovery.md): baseline con receptor autenticado200 sin persiste
+ 
+ | ID | Requisito |
+ |---|---|
+-| TEL-GIT-001 | WHEN se trabaje en esta ejecución, THE development agent SHALL mantener todos sus cambios en `feature/telemetry-event-storage`. |
++| TEL-GIT-001 | WHEN se trabaje en el incremento HTTP autorizado, THE development agent SHALL mantener sus cambios en `feature/telemetry-http-receipt`. |
+ | TEL-GIT-002 | WHEN se cree la rama, THE SYSTEM SHALL partir de main con diseño/captura anteriores efectivamente integrados. |
+ | TEL-GIT-003 | IF falta integración obligatoria, THEN THE SYSTEM SHALL registrar BLOCKED y cambios pendientes, sin merge automático. |
+ | TEL-GIT-004 | IF existen cambios/divergencias que arriesgan trabajo, THEN THE SYSTEM SHALL preservarlos y documentarlos antes de operaciones que los afecten. |
+@@ -53,10 +55,10 @@ TEL-STO-002 y 005 fueron revisados por autorización explícita del desarrollado
+ | TEL-STO-002 | WHEN se valide un elemento, THE SYSTEM SHALL usar un `TypeAdapter(TelemetryEvent).validate_python(raw)` reutilizable, sin modificar ni duplicar TelemetryEvent. |
+ | TEL-STO-003 | WHEN haya elementos inválidos en un lote válido, THE SYSTEM SHALL contabilizarlos individualmente como rejected y continuar con los válidos. |
+ | TEL-STO-004 | WHEN haya eventos válidos, THE SYSTEM SHALL insertar todos con una única operación lógica bulk insert dentro de una transacción PostgreSQL; sin INSERT por evento. |
+-| TEL-STO-005 | WHEN termine correctamente el lote, THE SYSTEM SHALL devolver HTTP 200 con exactamente `{"received":N}` y mantener un resultado interno received/stored/rejected con `received=stored+rejected`, stored confirmado tras commit. |
++| TEL-STO-005 | WHEN termine correctamente el lote, THE SYSTEM SHALL devolver HTTP 200 con exactamente received/stored/rejected, enteros no negativos con received=stored+rejected y stored confirmado tras commit. |
+ | TEL-STO-006 | IF JSON/envelope/events no es válido, THEN THE SYSTEM SHALL responder 4xx sin inserciones; un elemento inválido dentro del arreglo no invalida el envelope. |
+ | TEL-STO-007 | IF falla conexión/insert/commit, THEN THE SYSTEM SHALL rollback cuando proceda y responder error HTTP sin recibo de éxito ni stored confirmado. |
+-| TEL-STO-008 | WHILE el frontend use su contrato 1.3.0, THE SYSTEM SHALL conservar URL, POST, headers, entrada y ACK compatible sin modificar TelemetryService. |
++| TEL-STO-008 | WHILE el frontend use su contrato 1.3.0, THE SYSTEM SHALL conservar URL, POST, headers y entrada; el cliente autorizado SHALL admitir ACK legacy y de tres contadores con validación estricta durante transición. |
+ | TEL-STO-009 | ONCE se persista un evento, THE SYSTEM SHALL tratarlo como inmutable y no ofrecer actualización/eliminación mediante la aplicación. |
+ | TEL-STO-010 | WHEN se mapee un evento válido, THE SYSTEM SHALL conservar dimensiones autorizadas por catálogo mediante allowlist explícita, sin campos arbitrarios. |
+ 
+@@ -139,12 +141,12 @@ El plan histórico propone 30 días técnicos/7 días UX/13 meses agregados, sin
+ |---|---|
+ | AC-STO-01 | Baseline/rama trazables y todo diff en rama objetivo; TEST-GIT-001–004 |
+ | AC-STO-02 | Tabla, tipos, default UUID, CHECK y tres índices reales; TEST-009 |
+-| AC-STO-03 | Lotes 5 válidos /3+2 /4 inválidos: ACK recibido 5/5/4, resultados internos 5/5/0, 5/3/2, 4/0/4 y filas 5/3/0; TEST-001–003 |
++| AC-STO-03 | Lotes 5 válidos /3+2 /4 inválidos: bodies HTTP 5/5/0, 5/3/2, 4/0/4 y filas 5/3/0; TEST-001–003 |
+ | AC-STO-04 | Envelope inválido 4xx cero inserts, permisos/contexto conservados; TEST-004/013 |
+ | AC-STO-05 | Un bulk insert transaccional, rollback/error sin falsos éxitos; TEST-005/008/009 |
+ | AC-STO-06 | Mapping/allowlist, timezone/value/minimización/unknowns; TEST-006/014 |
+ | AC-STO-07 | Sin rutas update/delete, revisión permisos runtime versus migrator; TEST-007 |
+-| AC-STO-08 | Frontend/modelos/JSON intactos y ACK aceptado por módulo real; TEST-012 |
++| AC-STO-08 | Modelos de eventos/JSON intactos y adaptación ACK frontend explícitamente autorizada, compatible con ambos formatos y sin retries ante rechazo parcial; TEST-012 |
+ | AC-STO-09 | E2E sintético in/out y evento técnico persisten vía fuentes correctas; TEST-010 |
+ | AC-STO-10 | Regresión preexistente sin fallos ni skips obligatorios; TEST-011 |
+ | AC-STO-11 | Documentación y evidencia reflejan IMPLEMENTED/TESTED/VERIFIED/BLOCKED; revisión de entrega válida para alcance ejecutado |
+@@ -173,3 +175,10 @@ Después de la auditoría, el propietario respondió «continua» a conservar re
+ AC-STO-11/TEL-T10-01/DOC-001 se concretan documentalmente: la sección PostgreSQL1.3.0 debe existir en docs/telemetry/telemetry-plan.md y cubrir envelope→DB, properties→tags/allowlist/value, metadata,UTC,servicio/nivel,validación parcial,bulk/transacción yACKreal con desviaciones. El paquete debe distinguir fuente/fecha/base de capturas,E2E ysmokemixto. TEL-T10-02 prepara título/body exactos paraPR2 yconfirmación frontend histórica; no declara publicación ejecutada.
+ 
+ Este complemento conserva los IDs y el historial. A=FAILliteral mientras no se acepte formalmente la desviación; el SDD vigente se evalúa contra la ratificación actual y documentación completada, separado del diagnóstico histórico. [Propuesta PR](pr-update-proposal-2026-12-15.md),[evidencia](delivery-evidence-2026-12-15.json),[revisión actual](delivery-review-2026-12-15.md).
++
++
++## Incremento HTTP posterior aprobado por el propietario
++
++Autorización: «autorizo este nueva propuesta, adelante», después de aprobar PostgreSQL/TypeAdapter ysolicitar elbodyoriginal. La excepción frontend sustituye sólo elACK; eventos/modelo/BD/sinks no cambian. El cliente acepta una o tres claves durante transición; las nuevas cuentas deben ser enteros no negativos,N=M+R,N=tamaño. Rejected>0 conACKcorrecto no provoca reenvío del lote. El backend expone exactamente tres claves sólo despuésdecommit; erroresDBsiguen503.
++
++Este incremento satisface la formaHTTPoriginal yrequiere evidencia nueva; no reescribe losresultadosanteriores ni afirmaqueestenuevofrontendquedaintacto. [Plan/criterios](http-receipt/plan.md). La aprobación anterior depublicacióndocumental noautoriza commits/push/PRfuncionales porinferencia.
+diff --git a/docs/specs/telemetry-event-storage/tasks.md b/docs/specs/telemetry-event-storage/tasks.md
+index 5b9945e..e0799d2 100644
+--- a/docs/specs/telemetry-event-storage/tasks.md
++++ b/docs/specs/telemetry-event-storage/tasks.md
+@@ -284,3 +284,8 @@ Autorización: «continua» después de recomendar ACKreceived,documentación ym
+ | TEL-T10-02 | Título feat: telemetry event storage,body/capturas/E2E/JSONHTTPreal yconfirmación frontendhistórico | pr-update-proposal-2026-12-15.md ydelivery-evidence-2026-12-15.json; PREPARED_NOT_PUBLISHED paraestaactualización |
+ 
+ El PRhistórico#2síestáfusionado; PREPARED_NOT_PUBLISHED de latabla anterior describía su borrador previo. La propuesta actual no se ha publicado. Los cambios Next actuales son posteriores yautorizados, no cambios del ejerciciohistórico. R-06opcionalnoejecutado. [Cierre](delivery-review-2026-12-15.md).
++
++
++## Incremento HTTP de tres contadores autorizado
++
++TEL-T05-01 yTEL-T06-01 se amplían explícitamente para elmodeloHTTP/ACKtrescampos yclientecompatible; TEL-T07-01/T08-01/T09-01 exigenSQL/E2E/regresiónactuales; TEL-T10-01 actualizaOpenAPI/tipos/documentación. Se mantienenIDs yrecibosinternos. [Plan yaceptación](http-receipt/plan.md). No se reetiquetan pruebas anteriores como nuevas ni se autoriza publicaciónfuncional automáticamente.
+diff --git a/docs/specs/telemetry-event-storage/traceability-matrix.md b/docs/specs/telemetry-event-storage/traceability-matrix.md
+index f922425..55dc45c 100644
+--- a/docs/specs/telemetry-event-storage/traceability-matrix.md
++++ b/docs/specs/telemetry-event-storage/traceability-matrix.md
+@@ -91,3 +91,16 @@ La ratificación actual «continua» permite conservar el SDD adaptado desde aho
+ | Frontend / TEL-STO-008 | TEST-012 / Gitdiff | baseline5b7f17b→tip42b7344vacíoenuis | IncrementoNextposteriorseparado |
+ 
+ Losresultadoshistóricosnofueronreescritos. Documentaciónlocalpreparada,publicaciónyaceptaciónexternapendientes. [Revisiónactual](delivery-review-2026-12-15.md).
++
++
++## Incremento HTTP vigente de tres contadores
++
++| EARS / aceptación | Implementación / prueba requerida |
++| --- | --- |
++| TEL-STO-005 / AC-STO-03 | TelemetryStorageReceipt yrouter; HTTP5/5/0,5/3/2,4/0/4 ySQLfilas5/3/0; commitantesdeACK |
++| TEL-STO-008 / AC-STO-08 | Clientecompatible conlegacy/3campos; Nodevalid/invariant/negative/missing/extra/rollout ysinretrydelmixto |
++| TEL-STO-002 | TypeAdapteroriginal ymodeloTelemetryEventintacto |
++| TEL-STO-004/007 / AC-STO-05 | UnSQLporlote y503/rollback; sinks/recibosinternosintactos |
++| AC-STO-11 / TEL-T10-01 | OpenAPIrespuestaúnica ytiposgenerados;READMEbilingües; evidencia nueva separada |
++
++Propietario aprobó laexcepciónfrontend ycontratotrescampos después deaprobar1/2. [Plan](http-receipt/plan.md); losresultadosanterioresdeACKreceived sonhistoria. No se afirmaaceptaciónformalexterna ni commits/PRfuncionales realizados.
+diff --git a/docs/telemetry/telemetry-plan.md b/docs/telemetry/telemetry-plan.md
+index 1d82755..49ba9ec 100644
+--- a/docs/telemetry/telemetry-plan.md
++++ b/docs/telemetry/telemetry-plan.md
+@@ -594,3 +594,8 @@ Los válidos se convierten en filas antes de escritura y se insertan con una sol
+ Respuesta pública real: HTTP200 exactamente {"received":N}. El servicio mantiene received/stored/rejected internos con N=M+R después de commit; router/sinks registran conteos seguros y las pruebas/SQL verifican filas. El cliente existente exige una sola clave; añadir stored/rejected al body lo haría reintentar. Esta adaptación no cumple el body de tres claves del enunciado y requiere aceptación académica explícita. No se presentan contadores SQL/logs como JSONHTTP. TypeAdapter también es adaptación del método literal model_validate porque TelemetryEvent es una unión discriminada.
+ 
+ [JUnit849](../specs/telemetry-event-storage/revalidation-backend-tests-2026-12-15.xml), [E2E/SQL](../specs/telemetry-event-storage/revalidation-results-2026-12-15.json) y [paquete de entrega](../specs/telemetry-event-storage/delivery-evidence-2026-12-15.json) acreditan el alcance sintético. Las entradas/salidas E2E pertenecen a una base aislada; las capturas y el smoke mixto tienen su procedencia separada. No se añade dedup/outbox/purga ni autorización clínica/productiva, y se conserva la revisión pendiente de privacidad/retención.
++
++
++## Incremento HTTP autorizado: tres contadores
++
++Después de la reconciliación,el propietario aprobó PostgreSQL/TypeAdapter yautorizó expresamente devolver received/stored/rejected. Este contrato sustituye elACKdeunaclave descrito en la secciónhistóricaanterior; no cambia mapping/tags/modelo/tabla. TelemetryStorageReceipt expresaN/M/Renterosno negativos yN=M+R,trascommit; el errorDB sigue503sin falsoéxito. El cliente se adapta conautorización para aceptar ambosformatos durante transición yno reenviar unlotemixto correctamenteprocesado. Losrecibosinternosmantienenreceived. [Plan actual](../specs/telemetry-event-storage/http-receipt/plan.md). No se reescribe evidencia previa ni se afirmafrontendintacto paraesteincremento nuevo.
+diff --git a/services/central-api/README.es.md b/services/central-api/README.es.md
+index 87f9c2d..887e1ec 100644
+--- a/services/central-api/README.es.md
++++ b/services/central-api/README.es.md
+@@ -476,3 +476,10 @@ originales. Telemetría de39tipos sigue independiente; corrección autorizada de
+ test de integración preserva auditoría de producción. [Entrega](../../docs/specs/rag-knowledge-base/implementation-status.md)
+ registra verificaciones técnicas y sign-off humano pendiente. Sin uso clínico,
+ aprobación real de Cumplimiento,commit,PR ni despliegue implícitos.
++
++
++## Contadores de telemetría — incremento HTTP autorizado
++
++POST /telemetry/events devuelve HTTP200 exactamente con received, stored y rejected después delcommit. Son enteros no negativos yreceived=stored+rejected. Los inválidos se rechazan individualmente; fallo de persistencia sigue503. El contrato de eventos,tablaPostgreSQL yrecibos decolas internas no cambian.
++
++El cliente compartido acepta ACKlegacyreceived yeltrescampos durante transición, valida claves/cuentas yfinaliza ellotemixto procesado sinreintentar eventosalmacenados. Actualizar/recargarclientes antesdeactivar elbackend. OpenAPIrespuesta ytiposgeneradosactualizados;modelo original/schemaVersionintactos. Estaadaptaciónfrontendexpresamenteautorizada sustituye larestricciónanterior sólo para esteincremento.
+diff --git a/services/central-api/README.md b/services/central-api/README.md
+index 9ea3410..b310744 100644
+--- a/services/central-api/README.md
++++ b/services/central-api/README.md
+@@ -492,3 +492,10 @@ telemetry remains independent; the authorized two-line integration test fix
+ preserves production auditing. [Delivery evidence](../../docs/specs/rag-knowledge-base/implementation-status.md)
+ records final technical checks and remaining human sign-off. No clinical use,
+ real Compliance approval,commit,PR or deployment is implied.
++
++
++## Telemetry batch accounting — authorized HTTP increment
++
++POST /telemetry/events now returns HTTP200 with exactly received, stored and rejected after commit. Counts are nonnegative integers and received=stored+rejected. Invalid elements are rejected individually; storage failures remain503. The existing event contract, PostgreSQL table and internal queue receipts are unchanged.
++
++The shared browser client accepts the legacy received-only ACK and the new three-field ACK during rollout, checks exact keys/totals and finalizes a processed mixed batch without retrying stored events. Update/reload clients before activating the backend contract. The reviewed OpenAPI response and generated types are updated; the original event models/schemaVersion remain unchanged. This explicitly authorized frontend adaptation supersedes the earlier no-frontend-change restriction for this increment only.
+diff --git a/services/central-api/app/telemetry/router.py b/services/central-api/app/telemetry/router.py
+index 6a9f463..20a6fc7 100644
+--- a/services/central-api/app/telemetry/router.py
++++ b/services/central-api/app/telemetry/router.py
+@@ -15,9 +15,9 @@ from app.core.config import get_settings
+ from app.telemetry.context import issue_context, resolve_clinic
+ from app.telemetry.identity import ConfigurationError, ContextError, decode_context, keys, user_id, region_settings
+ from app.telemetry.diagnostic_producer import mark_contract_rejection
+-from app.telemetry.schemas import ContextRequest, ContextResponse, GENERAL_EVENTS, TelemetryReceipt
++from app.telemetry.schemas import ContextRequest, ContextResponse, GENERAL_EVENTS
+ from app.telemetry.storage import StorageUnavailable, store_batch
+-from app.telemetry.storage_schemas import EventIngress
++from app.telemetry.storage_schemas import EventIngress, TelemetryStorageReceipt
+ from app.telemetry.validation import validate_events
+ 
+ logger = logging.getLogger('healthcore.telemetry')
+@@ -81,7 +81,7 @@ async def context(payload: ContextRequest, request: Request, actor: Actor = Depe
+     return await issue_context(settings, actor, payload, expiry, previous)
+ 
+ 
+-@router.post('/events', response_model=TelemetryReceipt)
++@router.post('/events', response_model=TelemetryStorageReceipt)
+ async def events(payload: EventIngress, request: Request, actor: Actor = Depends(get_current_actor),
+                  credential: str = Header(alias='X-Telemetry-Context')):
+     settings = get_settings()
+@@ -112,4 +112,4 @@ async def events(payload: EventIngress, request: Request, actor: Actor = Depends
+     logger.info('Telemetry received count=%d stored=%d rejected=%d event_types=%s',
+                 result.received, result.stored, result.rejected,
+                 ','.join(sorted({event.event_type for event in batch.events})))
+-    return TelemetryReceipt(received=result.received)
++    return TelemetryStorageReceipt(received=result.received, stored=result.stored, rejected=result.rejected)
+diff --git a/services/central-api/app/telemetry/storage_schemas.py b/services/central-api/app/telemetry/storage_schemas.py
+index 39fba88..ffd73c2 100644
+--- a/services/central-api/app/telemetry/storage_schemas.py
++++ b/services/central-api/app/telemetry/storage_schemas.py
+@@ -1,8 +1,8 @@
+-"""Storage boundary types; the published event and receipt models stay unchanged."""
++"""Storage boundary types; published events and internal receipts stay unchanged."""
+ from dataclasses import dataclass
+ from typing import Any
+ 
+-from pydantic import BaseModel, ConfigDict, Field
++from pydantic import BaseModel, ConfigDict, Field, model_validator
+ 
+ 
+ class EventIngress(BaseModel):
+@@ -10,6 +10,21 @@ class EventIngress(BaseModel):
+     events: list[Any] = Field(min_length=1, max_length=20)
+ 
+ 
++class TelemetryStorageReceipt(BaseModel):
++    """Public batch accounting, returned only after storage has committed."""
++
++    model_config = ConfigDict(extra='forbid', strict=True)
++    received: int = Field(ge=0)
++    stored: int = Field(ge=0)
++    rejected: int = Field(ge=0)
++
++    @model_validator(mode='after')
++    def consistent_counts(self):
++        if self.received != self.stored + self.rejected:
++            raise ValueError('Invalid telemetry accounting')
++        return self
++
++
+ @dataclass(frozen=True)
+ class ValidatedBatch:
+     received: int
+diff --git a/services/central-api/tests/test_telemetry.py b/services/central-api/tests/test_telemetry.py
+index 835d565..45c3175 100644
+--- a/services/central-api/tests/test_telemetry.py
++++ b/services/central-api/tests/test_telemetry.py
+@@ -26,7 +26,7 @@ def test_batch_acknowledges_committed_count_with_safe_log(telemetry, caplog, mon
+     context = request('/telemetry/context', {'clinicId': None}).json()
+     with caplog.at_level(logging.INFO, logger='healthcore.telemetry'):
+         response = request('/telemetry/events', {'events': [event(context)]*20}, {'X-Telemetry-Context': context['contextToken']})
+-    assert response.status_code == 200 and response.json() == {'received': 20}
++    assert response.status_code == 200 and response.json() == {'received': 20, 'stored': 20, 'rejected': 0}
+     assert len(request.stored_rows) == 20
+     assert 'count=20' in caplog.text and 'navigation_viewed' in caplog.text
+     assert context['userId'] not in caplog.text and context['contextToken'] not in caplog.text
+@@ -48,7 +48,7 @@ def test_invalid_envelope_or_event_does_not_reflect_input(telemetry, mutation):
+     response = request('/telemetry/events', headers={'X-Telemetry-Context': ctx['contextToken'], 'Content-Type': 'application/json'}, content=json.dumps(batch))
+     assert response.status_code == (422 if mutation in {'empty', 'over-count', 'extra'} else 200)
+     if response.status_code == 200:
+-        assert response.json() == {'received': 1}
++        assert response.json() == {'received': 1, 'stored': 0, 'rejected': 1}
+     assert not request.stored_rows
+     assert 'synthetic-sensitive-value' not in response.text
+ 
+@@ -189,5 +189,5 @@ def test_previous_schema_version_is_not_silently_normalized(telemetry):
+     assert ctx['schemaVersion'] == '1.3.0'
+     value = event(ctx); value['schemaVersion'] = '1.1.0'
+     response = request('/telemetry/events', {'events': [value]}, {'X-Telemetry-Context': ctx['contextToken']})
+-    assert response.status_code == 200 and response.json() == {'received': 1}
++    assert response.status_code == 200 and response.json() == {'received': 1, 'stored': 0, 'rejected': 1}
+     assert not request.stored_rows
+diff --git a/services/central-api/tests/test_telemetry_frontend_diagnostics.py b/services/central-api/tests/test_telemetry_frontend_diagnostics.py
+index c7db620..f461a38 100644
+--- a/services/central-api/tests/test_telemetry_frontend_diagnostics.py
++++ b/services/central-api/tests/test_telemetry_frontend_diagnostics.py
+@@ -11,7 +11,7 @@ def test_frontend_diagnostics_only_general_authenticated_context(telemetry,name)
+     value['properties']=dict(jurisdiction=None,environment='test',producer='frontend',
+                              reasonCode='schema' if name=='telemetry_contract_rejected' else 'unavailable')
+     headers={'X-Telemetry-Context':context['contextToken']}
+-    assert request('/telemetry/events',{'events':[value]},headers).json()=={'received':1}
++    assert request('/telemetry/events',{'events':[value]},headers).json()=={'received':1,'stored':1,'rejected':0}
+     for producer in ['api','worker']:
+         value['properties']['producer']=producer
+         assert request('/telemetry/events',{'events':[value]},headers).status_code==403
+diff --git a/services/central-api/tests/test_telemetry_storage.py b/services/central-api/tests/test_telemetry_storage.py
+index d760463..2f1530c 100644
+--- a/services/central-api/tests/test_telemetry_storage.py
++++ b/services/central-api/tests/test_telemetry_storage.py
+@@ -23,7 +23,7 @@ def test_http_partial_batches_keep_exact_ack_and_store_only_valid_rows(telemetry
+     raw = [event(context) for _ in range(valid_count)] + [None] * invalid_count
+     response = request('/telemetry/events', {'events': raw}, {'X-Telemetry-Context': context['contextToken']})
+     assert response.status_code == 200
+-    assert response.json() == {'received': valid_count + invalid_count}
++    assert response.json() == {'received': valid_count + invalid_count, 'stored': valid_count, 'rejected': invalid_count}
+     assert len(request.stored_rows) == valid_count
+     assert response.headers['cache-control'] == 'no-store'
+ 
+@@ -144,8 +144,14 @@ def test_storage_success_waits_for_commit_before_result(monkeypatch):
+     assert lifecycle == ['insert', 'commit', 'close'] and result.stored == 5
+ 
+ 
+-def test_no_telemetry_update_delete_routes_and_receipt_is_unchanged():
++def test_no_telemetry_update_delete_routes_and_separate_public_receipt():
+     from app.main import app
+     paths = app.openapi()['paths']
+     assert set(paths['/telemetry/events']) == {'post'}
+     assert not any({'patch', 'put', 'delete'} & operations.keys() for path, operations in paths.items() if path.startswith('/telemetry'))
++
++    from app.telemetry.schemas import TelemetryReceipt
++    schema = app.openapi()['components']['schemas']['TelemetryStorageReceipt']
++    assert set(schema['required']) == {'received', 'stored', 'rejected'}
++    assert schema['additionalProperties'] is False
++    assert set(TelemetryReceipt.model_fields) == {'received'}
+diff --git a/services/central-api/tests/test_telemetry_storage_integration.py b/services/central-api/tests/test_telemetry_storage_integration.py
+index 9143ebc..e991b2d 100644
+--- a/services/central-api/tests/test_telemetry_storage_integration.py
++++ b/services/central-api/tests/test_telemetry_storage_integration.py
+@@ -109,7 +109,7 @@ def test_http_actual_rows_partial_validation_and_single_bulk(monkeypatch, valid_
+                 raw += [None] * invalid_count
+                 headers['X-Telemetry-Context'] = ctx['contextToken']
+                 response = await client.post('/telemetry/events', json={'events': raw}, headers=headers)
+-                assert response.status_code == 200 and response.json() == {'received': valid_count + invalid_count}
++                assert response.status_code == 200 and response.json() == {'received': valid_count + invalid_count, 'stored': valid_count, 'rejected': invalid_count}
+                 assert len(statements) == (1 if valid_count else 0)
+                 if valid_count > 1: assert '), (' in statements[0]
+                 rows = await rows_for(factory, [v['eventId'] for v in raw if isinstance(v, dict)])
+@@ -178,7 +178,7 @@ def test_real_envelope_security_and_unknown_properties_do_not_insert(monkeypatch
+                 raw = event(ctx); raw['eventId'] = str(uuid4())
+                 secret = copy.deepcopy(raw); secret['properties']['password'] = 'synthetic-private-marker'
+                 response = await client.post('/telemetry/events', json={'events': [secret]}, headers=headers)
+-                assert response.status_code == 200 and response.json() == {'received': 1}
++                assert response.status_code == 200 and response.json() == {'received': 1, 'stored': 0, 'rejected': 1}
+                 assert await rows_for(factory, [raw['eventId']]) == []
+                 wrong = copy.deepcopy(raw); wrong['userId'] = 'ps_' + 'a' * 64
+                 assert (await client.post('/telemetry/events', json={'events': [raw, wrong]}, headers=headers)).status_code == 403
+diff --git a/uis/backoffice/README.es.md b/uis/backoffice/README.es.md
+index 21be736..a143555 100644
+--- a/uis/backoffice/README.es.md
++++ b/uis/backoffice/README.es.md
+@@ -159,3 +159,10 @@ de navegación. El sign-off humano final sigue pendiente.
+ ## Receptor de telemetría general de Next
+ 
+ La configuración Next devuelve `/telemetry/events` relativo a la raíz. El runtime existente lo resuelve contra el origen del navegador antes de conectar, evitando anunciar hosts internos o puertos del proxy como origen de entrega. La configuración absoluta legacy sigue admitida. Contexto autenticado, contrato1.3.0, activación opt-in y ACK received permanecen iguales. Validar con pruebas Node de telemetría y `pnpm test`, `pnpm types:check`, `pnpm typecheck`; comprobar navegación general Next en E2E sintético aislado antes de activar.
++
++
++## Contadores de telemetría — incremento HTTP autorizado
++
++POST /telemetry/events devuelve HTTP200 exactamente con received, stored y rejected después delcommit. Son enteros no negativos yreceived=stored+rejected. Los inválidos se rechazan individualmente; fallo de persistencia sigue503. El contrato de eventos,tablaPostgreSQL yrecibos decolas internas no cambian.
++
++El cliente compartido acepta ACKlegacyreceived yeltrescampos durante transición, valida claves/cuentas yfinaliza ellotemixto procesado sinreintentar eventosalmacenados. Actualizar/recargarclientes antesdeactivar elbackend. OpenAPIrespuesta ytiposgeneradosactualizados;modelo original/schemaVersionintactos. Estaadaptaciónfrontendexpresamenteautorizada sustituye larestricciónanterior sólo para esteincremento.
+diff --git a/uis/backoffice/README.md b/uis/backoffice/README.md
+index 1c4beae..492fd5d 100644
+--- a/uis/backoffice/README.md
++++ b/uis/backoffice/README.md
+@@ -160,3 +160,10 @@ not enabled by a navigation link. Final human sign-off remains pending.
+ ## Next general telemetry receiver
+ 
+ The Next config returns the root-relative `/telemetry/events` receiver. The existing runtime resolves this path against the browser origin before connecting, so internal Next hostnames and reverse-proxy ports are not exposed as the delivery origin. Absolute legacy receiver configuration remains supported. The authenticated context, contract 1.3.0, opt-in gate and received-only ACK remain unchanged. Validate with the telemetry Node tests and `pnpm test`, `pnpm types:check`, `pnpm typecheck`; verify general Next navigation in an isolated synthetic E2E before activation.
++
++
++## Telemetry batch accounting — authorized HTTP increment
++
++POST /telemetry/events now returns HTTP200 with exactly received, stored and rejected after commit. Counts are nonnegative integers and received=stored+rejected. Invalid elements are rejected individually; storage failures remain503. The existing event contract, PostgreSQL table and internal queue receipts are unchanged.
++
++The shared browser client accepts the legacy received-only ACK and the new three-field ACK during rollout, checks exact keys/totals and finalizes a processed mixed batch without retrying stored events. Update/reload clients before activating the backend contract. The reviewed OpenAPI response and generated types are updated; the original event models/schemaVersion remain unchanged. This explicitly authorized frontend adaptation supersedes the earlier no-frontend-change restriction for this increment only.
+diff --git a/uis/backoffice/contracts/openapi.json b/uis/backoffice/contracts/openapi.json
+index df5503c..6ce2e29 100644
+--- a/uis/backoffice/contracts/openapi.json
++++ b/uis/backoffice/contracts/openapi.json
+@@ -8022,6 +8022,34 @@
+         ],
+         "title": "KnowledgeQueryResponse",
+         "type": "object"
++      },
++      "TelemetryStorageReceipt": {
++        "additionalProperties": false,
++        "description": "Public batch accounting, returned only after storage has committed.",
++        "properties": {
++          "received": {
++            "minimum": 0,
++            "title": "Received",
++            "type": "integer"
++          },
++          "stored": {
++            "minimum": 0,
++            "title": "Stored",
++            "type": "integer"
++          },
++          "rejected": {
++            "minimum": 0,
++            "title": "Rejected",
++            "type": "integer"
++          }
++        },
++        "required": [
++          "received",
++          "stored",
++          "rejected"
++        ],
++        "title": "TelemetryStorageReceipt",
++        "type": "object"
+       }
+     },
+     "securitySchemes": {
+@@ -12455,7 +12483,7 @@
+             "content": {
+               "application/json": {
+                 "schema": {
+-                  "$ref": "#/components/schemas/TelemetryReceipt"
++                  "$ref": "#/components/schemas/TelemetryStorageReceipt"
+                 }
+               }
+             },
+diff --git a/uis/backoffice/operational-incidents/telemetry/README.es.md b/uis/backoffice/operational-incidents/telemetry/README.es.md
+index cb71609..4aaf81a 100644
+--- a/uis/backoffice/operational-incidents/telemetry/README.es.md
++++ b/uis/backoffice/operational-incidents/telemetry/README.es.md
+@@ -63,3 +63,10 @@ Contrato vigente 1.3.0: 39 tipos, 14 nullable. Auditoría de inventario con clí
+ ## Receptor relativo a la raíz
+ 
+ Para la configuración Next, bootstrap resuelve el valor exacto `/telemetry/events` contra `window.location.origin` antes de crear el servicio. La configuración absoluta legacy conserva su validación. Ninguna ruta relativa arbitraria ni header de host reenviado determina el destino; el servicio sigue comprobando igualdad del origen API/receptor y obteniendo contexto firmado. Peticiones de contexto/eventos conservan rutas, headers y ACK. Se corrige la selección del origen sin cambiar modelos, esquema ni base de datos.
++
++
++## Contadores de telemetría — incremento HTTP autorizado
++
++POST /telemetry/events devuelve HTTP200 exactamente con received, stored y rejected después delcommit. Son enteros no negativos yreceived=stored+rejected. Los inválidos se rechazan individualmente; fallo de persistencia sigue503. El contrato de eventos,tablaPostgreSQL yrecibos decolas internas no cambian.
++
++El cliente compartido acepta ACKlegacyreceived yeltrescampos durante transición, valida claves/cuentas yfinaliza ellotemixto procesado sinreintentar eventosalmacenados. Actualizar/recargarclientes antesdeactivar elbackend. OpenAPIrespuesta ytiposgeneradosactualizados;modelo original/schemaVersionintactos. Estaadaptaciónfrontendexpresamenteautorizada sustituye larestricciónanterior sólo para esteincremento.
+diff --git a/uis/backoffice/operational-incidents/telemetry/README.md b/uis/backoffice/operational-incidents/telemetry/README.md
+index 9c5006c..c557ccc 100644
+--- a/uis/backoffice/operational-incidents/telemetry/README.md
++++ b/uis/backoffice/operational-incidents/telemetry/README.md
+@@ -63,3 +63,10 @@ The current contract is 1.3.0 (39 types, 14 nullable). Clinic-explicit inventory
+ ## Root-relative receiver support
+ 
+ For Next config, the exact `/telemetry/events` value is resolved against `window.location.origin` by bootstrap before creating the service. Absolute legacy configuration keeps its existing validation. No arbitrary relative path or forwarded-host header determines the destination; the service still checks API/receiver origin equality and obtains signed context. Context and event requests keep their existing paths, headers and ACK. This fixes origin selection without changing event models, schema or database behavior.
++
++
++## Telemetry batch accounting — authorized HTTP increment
++
++POST /telemetry/events now returns HTTP200 with exactly received, stored and rejected after commit. Counts are nonnegative integers and received=stored+rejected. Invalid elements are rejected individually; storage failures remain503. The existing event contract, PostgreSQL table and internal queue receipts are unchanged.
++
++The shared browser client accepts the legacy received-only ACK and the new three-field ACK during rollout, checks exact keys/totals and finalizes a processed mixed batch without retrying stored events. Update/reload clients before activating the backend contract. The reviewed OpenAPI response and generated types are updated; the original event models/schemaVersion remain unchanged. This explicitly authorized frontend adaptation supersedes the earlier no-frontend-change restriction for this increment only.
+diff --git a/uis/backoffice/operational-incidents/telemetry/telemetry-service.js b/uis/backoffice/operational-incidents/telemetry/telemetry-service.js
+index c076b95..4eab4e7 100644
+--- a/uis/backoffice/operational-incidents/telemetry/telemetry-service.js
++++ b/uis/backoffice/operational-incidents/telemetry/telemetry-service.js
+@@ -48,7 +48,13 @@ export function createTelemetryService({ contract, config, fetcher = globalThis.
+       if (batch.generation !== generation || destroyed) return;
+       if (response.status === 200) {
+         const receipt = await response.json();
+-        if (receipt && Object.keys(receipt).length === 1 && receipt.received === batch.entries.length && Number.isInteger(receipt.received)) {
++        const keys = receipt && Object.keys(receipt).sort().join(',');
++        const legacy = keys === 'received';
++        const accounted = keys === 'received,rejected,stored'
++          && Number.isSafeInteger(receipt.stored) && receipt.stored >= 0
++          && Number.isSafeInteger(receipt.rejected) && receipt.rejected >= 0
++          && receipt.stored + receipt.rejected === receipt.received;
++        if ((legacy || accounted) && receipt.received === batch.entries.length && Number.isSafeInteger(receipt.received)) {
+           finish(batch, true); return;
+         }
+       } else canRetry = recoverable(response.status);
+diff --git a/uis/backoffice/operational-incidents/telemetry/tests/service.test.mjs b/uis/backoffice/operational-incidents/telemetry/tests/service.test.mjs
+index f361b1a..a77b59c 100644
+--- a/uis/backoffice/operational-incidents/telemetry/tests/service.test.mjs
++++ b/uis/backoffice/operational-incidents/telemetry/tests/service.test.mjs
+@@ -303,3 +303,49 @@ test('inventory audit requires 1.3.0 and remains server-only', () => {
+   event.schemaVersion='1.2.0';
+   assert.equal(validate(contract.definitions.audit_accessed,event,contract),false);
+ });
++
++
++for (const [stored, rejected] of [[5, 0], [3, 2], [0, 5]]) {
++  test(`accounted ACK ${stored}/${rejected} finalizes a batch without retry`, async () => {
++    const { service, track, clock, calls } = await setup({
++      behaviour: () => response(200, { received: 5, stored, rejected }),
++    });
++    for (let i = 0; i < 5; i++) track();
++    await service.flush(); await clock.advance(7000);
++    assert.equal(calls.length, 1);
++    assert.equal(service.diagnostics().retries, 0);
++    assert.equal(service.diagnostics().pending, 0);
++    assert.equal(service.diagnostics().received, 6); // Setup plus the processed batch, not stored rows.
++    service.destroy();
++  });
++}
++
++for (const [name, receipt] of [
++  ['wrong total', { received: 2, stored: 1, rejected: 1 }],
++  ['inconsistent counts', { received: 1, stored: 1, rejected: 1 }],
++  ['negative stored', { received: 1, stored: -1, rejected: 2 }],
++  ['negative rejected', { received: 1, stored: 2, rejected: -1 }],
++  ['fractional counts', { received: 1, stored: 0.5, rejected: 0.5 }],
++  ['string count', { received: 1, stored: '1', rejected: 0 }],
++  ['missing rejected', { received: 1, stored: 1 }],
++  ['extra field', { received: 1, stored: 1, rejected: 0, extra: true }],
++]) {
++  test(`invalid accounted ACK ${name} retains retry behavior`, async () => {
++    const { service, track, clock, calls } = await setup({ behaviour: () => response(200, receipt) });
++    track(); await service.flush();
++    assert.equal(service.diagnostics().retries, 1);
++    assert.equal(calls.length, 1);
++    service.destroy(); await clock.advance(7000);
++  });
++}
++
++test('a compatible client accepts legacy then accounted ACK during rollout', async () => {
++  const { service, track, calls, setBehaviour } = await setup();
++  track(); await service.flush();
++  setBehaviour(() => response(200, { received: 1, stored: 1, rejected: 0 }));
++  track(); await service.flush();
++  assert.equal(calls.length, 2);
++  assert.equal(service.diagnostics().retries, 0);
++  assert.equal(service.diagnostics().pending, 0);
++  service.destroy();
++});
+diff --git a/uis/backoffice/src/lib/api/generated.ts b/uis/backoffice/src/lib/api/generated.ts
+index 19b37f3..6de30b3 100644
+--- a/uis/backoffice/src/lib/api/generated.ts
++++ b/uis/backoffice/src/lib/api/generated.ts
+@@ -3761,6 +3761,18 @@ export interface components {
+             /** Answer */
+             answer: string;
+         };
++        /**
++         * TelemetryStorageReceipt
++         * @description Public batch accounting, returned only after storage has committed.
++         */
++        TelemetryStorageReceipt: {
++            /** Received */
++            received: number;
++            /** Stored */
++            stored: number;
++            /** Rejected */
++            rejected: number;
++        };
+     };
+     responses: never;
+     parameters: never;
+@@ -6761,7 +6773,7 @@ export interface operations {
+                     [name: string]: unknown;
+                 };
+                 content: {
+-                    "application/json": components["schemas"]["TelemetryReceipt"];
++                    "application/json": components["schemas"]["TelemetryStorageReceipt"];
+                 };
+             };
+             /** @description Unauthorized */

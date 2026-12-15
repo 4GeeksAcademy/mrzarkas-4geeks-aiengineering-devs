@@ -1,5 +1,7 @@
 # SDD — Almacenamiento de eventos de telemetría
 
+**Contrato vigente del nuevo incremento:** [HTTP de tres contadores](http-receipt/plan.md), autorizado después de la reconciliación. TEL-STO-005/008 y AC-STO-03/08 se actualizan explícitamente; las descripciones inferiores de ACKreceived y frontendintacto conservan la historia previa y no describen el incremento nuevo.
+
 Revisión iniciada el2026-12-14 y ejecutada el2026-12-15, Europe/Madrid. Rama vigente: `feature/telemetry-event-storage`; baseline `3208eaaaad5c9708436ba554fe6f1502b9f2992d`. Estado: **PASS_FOR_LOCAL_SYNTHETIC_SCOPE**, únicamente para el alcance sintético aprobado. [Informe actual](revalidation-report-2026-12-15.md), [resultados](revalidation-results-2026-12-15.json), [plan autorizado](revalidation-plan-2026-12-15.md).
 
 La implementación integrada conserva la evidencia histórica del2026-12-09,baseline `5b7f17b90b9437cb40fa9ac2a5d1cc8f087952d1`; la auditoría del2026-12-14 aportó pruebas enfocadas en memoria/Node. El desarrollador autorizó el plan concreto con «adelante» el2026-12-15: PostgreSQL/migraciones/full849sin skips,Next73/tipos y Chrome/SQL independiente ahora tienen evidencia nueva. Recursos temporales retirados,producto intacto. AUD-01 y gates de uso real permanecen fuera de alcance.
@@ -20,7 +22,7 @@ Ver [discovery](discovery.md): baseline con receptor autenticado200 sin persiste
 
 | ID | Requisito |
 |---|---|
-| TEL-GIT-001 | WHEN se trabaje en esta ejecución, THE development agent SHALL mantener todos sus cambios en `feature/telemetry-event-storage`. |
+| TEL-GIT-001 | WHEN se trabaje en el incremento HTTP autorizado, THE development agent SHALL mantener sus cambios en `feature/telemetry-http-receipt`. |
 | TEL-GIT-002 | WHEN se cree la rama, THE SYSTEM SHALL partir de main con diseño/captura anteriores efectivamente integrados. |
 | TEL-GIT-003 | IF falta integración obligatoria, THEN THE SYSTEM SHALL registrar BLOCKED y cambios pendientes, sin merge automático. |
 | TEL-GIT-004 | IF existen cambios/divergencias que arriesgan trabajo, THEN THE SYSTEM SHALL preservarlos y documentarlos antes de operaciones que los afecten. |
@@ -53,10 +55,10 @@ TEL-STO-002 y 005 fueron revisados por autorización explícita del desarrollado
 | TEL-STO-002 | WHEN se valide un elemento, THE SYSTEM SHALL usar un `TypeAdapter(TelemetryEvent).validate_python(raw)` reutilizable, sin modificar ni duplicar TelemetryEvent. |
 | TEL-STO-003 | WHEN haya elementos inválidos en un lote válido, THE SYSTEM SHALL contabilizarlos individualmente como rejected y continuar con los válidos. |
 | TEL-STO-004 | WHEN haya eventos válidos, THE SYSTEM SHALL insertar todos con una única operación lógica bulk insert dentro de una transacción PostgreSQL; sin INSERT por evento. |
-| TEL-STO-005 | WHEN termine correctamente el lote, THE SYSTEM SHALL devolver HTTP 200 con exactamente `{"received":N}` y mantener un resultado interno received/stored/rejected con `received=stored+rejected`, stored confirmado tras commit. |
+| TEL-STO-005 | WHEN termine correctamente el lote, THE SYSTEM SHALL devolver HTTP 200 con exactamente received/stored/rejected, enteros no negativos con received=stored+rejected y stored confirmado tras commit. |
 | TEL-STO-006 | IF JSON/envelope/events no es válido, THEN THE SYSTEM SHALL responder 4xx sin inserciones; un elemento inválido dentro del arreglo no invalida el envelope. |
 | TEL-STO-007 | IF falla conexión/insert/commit, THEN THE SYSTEM SHALL rollback cuando proceda y responder error HTTP sin recibo de éxito ni stored confirmado. |
-| TEL-STO-008 | WHILE el frontend use su contrato 1.3.0, THE SYSTEM SHALL conservar URL, POST, headers, entrada y ACK compatible sin modificar TelemetryService. |
+| TEL-STO-008 | WHILE el frontend use su contrato 1.3.0, THE SYSTEM SHALL conservar URL, POST, headers y entrada; el cliente autorizado SHALL admitir ACK legacy y de tres contadores con validación estricta durante transición. |
 | TEL-STO-009 | ONCE se persista un evento, THE SYSTEM SHALL tratarlo como inmutable y no ofrecer actualización/eliminación mediante la aplicación. |
 | TEL-STO-010 | WHEN se mapee un evento válido, THE SYSTEM SHALL conservar dimensiones autorizadas por catálogo mediante allowlist explícita, sin campos arbitrarios. |
 
@@ -139,12 +141,12 @@ El plan histórico propone 30 días técnicos/7 días UX/13 meses agregados, sin
 |---|---|
 | AC-STO-01 | Baseline/rama trazables y todo diff en rama objetivo; TEST-GIT-001–004 |
 | AC-STO-02 | Tabla, tipos, default UUID, CHECK y tres índices reales; TEST-009 |
-| AC-STO-03 | Lotes 5 válidos /3+2 /4 inválidos: ACK recibido 5/5/4, resultados internos 5/5/0, 5/3/2, 4/0/4 y filas 5/3/0; TEST-001–003 |
+| AC-STO-03 | Lotes 5 válidos /3+2 /4 inválidos: bodies HTTP 5/5/0, 5/3/2, 4/0/4 y filas 5/3/0; TEST-001–003 |
 | AC-STO-04 | Envelope inválido 4xx cero inserts, permisos/contexto conservados; TEST-004/013 |
 | AC-STO-05 | Un bulk insert transaccional, rollback/error sin falsos éxitos; TEST-005/008/009 |
 | AC-STO-06 | Mapping/allowlist, timezone/value/minimización/unknowns; TEST-006/014 |
 | AC-STO-07 | Sin rutas update/delete, revisión permisos runtime versus migrator; TEST-007 |
-| AC-STO-08 | Frontend/modelos/JSON intactos y ACK aceptado por módulo real; TEST-012 |
+| AC-STO-08 | Modelos de eventos/JSON intactos y adaptación ACK frontend explícitamente autorizada, compatible con ambos formatos y sin retries ante rechazo parcial; TEST-012 |
 | AC-STO-09 | E2E sintético in/out y evento técnico persisten vía fuentes correctas; TEST-010 |
 | AC-STO-10 | Regresión preexistente sin fallos ni skips obligatorios; TEST-011 |
 | AC-STO-11 | Documentación y evidencia reflejan IMPLEMENTED/TESTED/VERIFIED/BLOCKED; revisión de entrega válida para alcance ejecutado |
@@ -173,3 +175,10 @@ Después de la auditoría, el propietario respondió «continua» a conservar re
 AC-STO-11/TEL-T10-01/DOC-001 se concretan documentalmente: la sección PostgreSQL1.3.0 debe existir en docs/telemetry/telemetry-plan.md y cubrir envelope→DB, properties→tags/allowlist/value, metadata,UTC,servicio/nivel,validación parcial,bulk/transacción yACKreal con desviaciones. El paquete debe distinguir fuente/fecha/base de capturas,E2E ysmokemixto. TEL-T10-02 prepara título/body exactos paraPR2 yconfirmación frontend histórica; no declara publicación ejecutada.
 
 Este complemento conserva los IDs y el historial. A=FAILliteral mientras no se acepte formalmente la desviación; el SDD vigente se evalúa contra la ratificación actual y documentación completada, separado del diagnóstico histórico. [Propuesta PR](pr-update-proposal-2026-12-15.md),[evidencia](delivery-evidence-2026-12-15.json),[revisión actual](delivery-review-2026-12-15.md).
+
+
+## Incremento HTTP posterior aprobado por el propietario
+
+Autorización: «autorizo este nueva propuesta, adelante», después de aprobar PostgreSQL/TypeAdapter ysolicitar elbodyoriginal. La excepción frontend sustituye sólo elACK; eventos/modelo/BD/sinks no cambian. El cliente acepta una o tres claves durante transición; las nuevas cuentas deben ser enteros no negativos,N=M+R,N=tamaño. Rejected>0 conACKcorrecto no provoca reenvío del lote. El backend expone exactamente tres claves sólo despuésdecommit; erroresDBsiguen503.
+
+Este incremento satisface la formaHTTPoriginal yrequiere evidencia nueva; no reescribe losresultadosanteriores ni afirmaqueestenuevofrontendquedaintacto. [Plan/criterios](http-receipt/plan.md). La aprobación anterior depublicacióndocumental noautoriza commits/push/PRfuncionales porinferencia.

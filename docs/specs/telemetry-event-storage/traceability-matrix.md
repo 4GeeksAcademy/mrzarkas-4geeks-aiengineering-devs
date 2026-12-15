@@ -91,3 +91,16 @@ La ratificación actual «continua» permite conservar el SDD adaptado desde aho
 | Frontend / TEL-STO-008 | TEST-012 / Gitdiff | baseline5b7f17b→tip42b7344vacíoenuis | IncrementoNextposteriorseparado |
 
 Losresultadoshistóricosnofueronreescritos. Documentaciónlocalpreparada,publicaciónyaceptaciónexternapendientes. [Revisiónactual](delivery-review-2026-12-15.md).
+
+
+## Incremento HTTP vigente de tres contadores
+
+| EARS / aceptación | Implementación / prueba requerida |
+| --- | --- |
+| TEL-STO-005 / AC-STO-03 | TelemetryStorageReceipt yrouter; HTTP5/5/0,5/3/2,4/0/4 ySQLfilas5/3/0; commitantesdeACK |
+| TEL-STO-008 / AC-STO-08 | Clientecompatible conlegacy/3campos; Nodevalid/invariant/negative/missing/extra/rollout ysinretrydelmixto |
+| TEL-STO-002 | TypeAdapteroriginal ymodeloTelemetryEventintacto |
+| TEL-STO-004/007 / AC-STO-05 | UnSQLporlote y503/rollback; sinks/recibosinternosintactos |
+| AC-STO-11 / TEL-T10-01 | OpenAPIrespuestaúnica ytiposgenerados;READMEbilingües; evidencia nueva separada |
+
+Propietario aprobó laexcepciónfrontend ycontratotrescampos después deaprobar1/2. [Plan](http-receipt/plan.md); losresultadosanterioresdeACKreceived sonhistoria. No se afirmaaceptaciónformalexterna ni commits/PRfuncionales realizados.

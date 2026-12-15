@@ -140,3 +140,8 @@ Orden: T00/T01 evidencia → aprobación SDD → T02 puro → T03 migración →
 Alcance documental actual: registrar ratificación vigente deADR-001/002/005; completar telemetry-plan.md; concretarDOC-001/TEL-T10-01/AC-STO-11 sinrenumerar; preparar propuesta ypaquete real paraTEL-T10-02; revisar enlaces/fuentes/preservación. No reimplementar, alterar modelo/HTTP/frontend ni ejecutar nuevas operaciones de negocio/migraciones. Se conserva el reporte histórico.
 
 Los pasos R-01/R-02/R-04/R-05 del plan de auditoría se atienden mediante registro actual y secciones aditivas; R-03 prepara material local, no edición remota. La aprobación histórica/evaluador y publicación son estados distintos. [Registro](delivery-reconciliation-2026-12-15.md),[propuesta](pr-update-proposal-2026-12-15.md),[revisión](delivery-review-2026-12-15.md).
+
+
+## Ejecución posterior: contrato HTTP de tres contadores
+
+Nuevaautorización delpropietario «autorizo este nueva propuesta, adelante». [Incremento específico](http-receipt/plan.md): modeloHTTPseparado,router,clientecompatible,testsreales,OpenAPI/tipos,READMEbilingües yvalidaciónaislada. TEL-STO-005/008 yAC-STO-03/08 actualizados expresamente. Lasdecisiones D02 yreconciliacionesanteriores permanecen como historia, no como prohibición delnuevoalcanceautorizado.

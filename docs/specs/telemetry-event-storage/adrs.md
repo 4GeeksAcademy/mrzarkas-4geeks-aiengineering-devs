@@ -60,3 +60,8 @@ Consecuencias: seudónimos de recurso todavía pueden ser sensibles y no son pru
 El propietario autorizó PostgreSQL explícitamente y respondió «continua» a la recomendación de conservar el ACK received y completar documentación/evidencias. Se registra la ratificación actual de la solución adaptada: TypeAdapter sobre la unión original, ACK público de una clave y contadores internos tras commit, proyección value separada y metadata mínima. No cambia el texto histórico ni los IDs TEL-STO-002/005/008; no se modifica código o contrato.
 
 La evidencia independiente de la aprobación preimplementación del9dediciembre no ha sido recuperada. Esta ratificación no se retrofecha ni se presenta como aprobación formal de4Geeks. El cumplimiento literal de proveedor/método/body permanece diferenciado. Alcance y referencias de sesión: [reconciliación actual](delivery-reconciliation-2026-12-15.md). Publicación/commits/PR no autorizados por esta continuación.
+
+
+## Sustitución posterior de la adaptación HTTP de ADR-002
+
+El propietario aprobó1(PostgreSQL) y2(TypeAdapter),yposteriormenteautorizó elnuevo incremento de tres contadores. La decisiónTypeAdapter se mantiene; ACKreceived ya noeselcontratopúblicovigente deHTTP. TelemetryStorageReceipt nuevo devuelve received/stored/rejected después delcommit, sin editar TelemetryEvent niTelemetryReceiptinterno. El cliente se adapta explícitamente para aceptar ambosformatos durante transición. Se conserva lahistoria yla falta deactaprevia; no seafirma aprobación académica ni se cambia infraestructura. [Nuevo plan](http-receipt/plan.md).

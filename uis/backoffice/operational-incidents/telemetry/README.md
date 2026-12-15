@@ -63,3 +63,10 @@ The current contract is 1.3.0 (39 types, 14 nullable). Clinic-explicit inventory
 ## Root-relative receiver support
 
 For Next config, the exact `/telemetry/events` value is resolved against `window.location.origin` by bootstrap before creating the service. Absolute legacy configuration keeps its existing validation. No arbitrary relative path or forwarded-host header determines the destination; the service still checks API/receiver origin equality and obtains signed context. Context and event requests keep their existing paths, headers and ACK. This fixes origin selection without changing event models, schema or database behavior.
+
+
+## Telemetry batch accounting — authorized HTTP increment
+
+POST /telemetry/events now returns HTTP200 with exactly received, stored and rejected after commit. Counts are nonnegative integers and received=stored+rejected. Invalid elements are rejected individually; storage failures remain503. The existing event contract, PostgreSQL table and internal queue receipts are unchanged.
+
+The shared browser client accepts the legacy received-only ACK and the new three-field ACK during rollout, checks exact keys/totals and finalizes a processed mixed batch without retrying stored events. Update/reload clients before activating the backend contract. The reviewed OpenAPI response and generated types are updated; the original event models/schemaVersion remain unchanged. This explicitly authorized frontend adaptation supersedes the earlier no-frontend-change restriction for this increment only.

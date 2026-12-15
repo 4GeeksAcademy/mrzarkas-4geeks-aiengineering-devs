@@ -284,3 +284,8 @@ Autorización: «continua» después de recomendar ACKreceived,documentación ym
 | TEL-T10-02 | Título feat: telemetry event storage,body/capturas/E2E/JSONHTTPreal yconfirmación frontendhistórico | pr-update-proposal-2026-12-15.md ydelivery-evidence-2026-12-15.json; PREPARED_NOT_PUBLISHED paraestaactualización |
 
 El PRhistórico#2síestáfusionado; PREPARED_NOT_PUBLISHED de latabla anterior describía su borrador previo. La propuesta actual no se ha publicado. Los cambios Next actuales son posteriores yautorizados, no cambios del ejerciciohistórico. R-06opcionalnoejecutado. [Cierre](delivery-review-2026-12-15.md).
+
+
+## Incremento HTTP de tres contadores autorizado
+
+TEL-T05-01 yTEL-T06-01 se amplían explícitamente para elmodeloHTTP/ACKtrescampos yclientecompatible; TEL-T07-01/T08-01/T09-01 exigenSQL/E2E/regresiónactuales; TEL-T10-01 actualizaOpenAPI/tipos/documentación. Se mantienenIDs yrecibosinternos. [Plan yaceptación](http-receipt/plan.md). No se reetiquetan pruebas anteriores como nuevas ni se autoriza publicaciónfuncional automáticamente.

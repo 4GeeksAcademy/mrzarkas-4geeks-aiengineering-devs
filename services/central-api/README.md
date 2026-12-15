@@ -492,3 +492,10 @@ telemetry remains independent; the authorized two-line integration test fix
 preserves production auditing. [Delivery evidence](../../docs/specs/rag-knowledge-base/implementation-status.md)
 records final technical checks and remaining human sign-off. No clinical use,
 real Compliance approval,commit,PR or deployment is implied.
+
+
+## Telemetry batch accounting — authorized HTTP increment
+
+POST /telemetry/events now returns HTTP200 with exactly received, stored and rejected after commit. Counts are nonnegative integers and received=stored+rejected. Invalid elements are rejected individually; storage failures remain503. The existing event contract, PostgreSQL table and internal queue receipts are unchanged.
+
+The shared browser client accepts the legacy received-only ACK and the new three-field ACK during rollout, checks exact keys/totals and finalizes a processed mixed batch without retrying stored events. Update/reload clients before activating the backend contract. The reviewed OpenAPI response and generated types are updated; the original event models/schemaVersion remain unchanged. This explicitly authorized frontend adaptation supersedes the earlier no-frontend-change restriction for this increment only.

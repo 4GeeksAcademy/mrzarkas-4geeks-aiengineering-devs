@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-15",
+  "branch": "feature/telemetry-http-receipt",
+  "authorization": "Owner explicitly approved new three-count HTTP/frontend proposal",
+  "baseline": "de9457e24120e1fbc091c11383c3aa6526f53063",
+  "backend": {
+    "tests": 849,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 22.99,
+    "first_attempt": {
+      "passed": 847,
+      "failed": 2,
+      "cause": "Two diagnostics HTTP expectations still used the old receipt; updated and rerun on a new database"
+    }
+  },
+  "node": {
+    "tests": 90,
+    "failures": 0,
+    "skipped": 0
+  },
+  "next": {
+    "tests": 78,
+    "files": 10,
+    "node_version": "24.21.0",
+    "types_check": "PASS",
+    "typecheck": "PASS",
+    "build": "PASS",
+    "first_build": "Type checking subprocess failed under768MiB; identical source passed with1200MiB/oneCPU, no checks disabled"
+  },
+  "contract": {
+    "public_receipt": [
+      "received",
+      "stored",
+      "rejected"
+    ],
+    "event_models_unchanged": true,
+    "internal_receipt_unchanged": true,
+    "client_accepts_legacy_and_accounted": true
+  },
+  "e2e": {
+    "mixed_http": {
+      "received": 5,
+      "stored": 3,
+      "rejected": 2
+    },
+    "mixed_sql_rows": 3,
+    "movements": [
+      201,
+      201
+    ],
+    "business_balance": 4,
+    "technical_receipts": [
+      {
+        "received": 2,
+        "stored": 2,
+        "rejected": 0
+      }
+    ]
+  },
+  "usual_activation": "PASS",
+  "cleanup": {
+    "qa": {
+      "containers_removed": [
+        "hc-tel-storage-api-62b2f9cd6d",
+        "hc-tel-storage-ui-62b2f9cd6d",
+        "hc-tel-storage-proxy-62b2f9cd6d",
+        "hc-telemetry-storage-27d7139657",
+        "hc-http-receipt-nextqa-fe3ec5e5"
+      ],
+      "network_removed": "hc-tel-storage-net-62b2f9cd6d",
+      "qa_image_removed": "localhost/hc-http-receipt-nextqa-fe3ec5e5:validated"
+    },
+    "private_directory": "REMOVED",
+    "active_and_recovery_images_retained": true,
+    "qa_resources_absent": true
+  },
+  "commit_push_pr": false,
+  "activation_result": "activation-results.json",
+  "changed_from_increment_baseline": [
+    "docs/specs/telemetry-event-storage/adrs.md",
+    "docs/specs/telemetry-event-storage/plan.md",
+    "docs/specs/telemetry-event-storage/spec.md",
+    "docs/specs/telemetry-event-storage/tasks.md",
+    "docs/specs/telemetry-event-storage/traceability-matrix.md",
+    "docs/telemetry/telemetry-plan.md",
+    "services/central-api/README.es.md",
+    "services/central-api/README.md",
+    "services/central-api/app/telemetry/router.py",
+    "services/central-api/app/telemetry/storage_schemas.py",
+    "services/central-api/tests/test_telemetry.py",
+    "services/central-api/tests/test_telemetry_frontend_diagnostics.py",
+    "services/central-api/tests/test_telemetry_storage.py",
+    "services/central-api/tests/test_telemetry_storage_integration.py",
+    "uis/backoffice/README.es.md",
+    "uis/backoffice/README.md",
+    "uis/backoffice/contracts/openapi.json",
+    "uis/backoffice/operational-incidents/telemetry/README.es.md",
+    "uis/backoffice/operational-incidents/telemetry/README.md",
+    "uis/backoffice/operational-incidents/telemetry/telemetry-service.js",
+    "uis/backoffice/operational-incidents/telemetry/tests/service.test.mjs",
+    "uis/backoffice/src/lib/api/generated.ts"
+  ],
+  "event_model_and_catalogs_unchanged": true,
+  "openapi_only_public_response_changed": true,
+  "artifact_sha256": {
+    "backend-tests.xml": "b20e2045702d982ae2c8fc8dadc625a6eab9250cf703d1f05cc787e9b78b77dd",
+    "e2e-result.json": "2765143ce711d4d8ac410e016d8deaaab43230d2a51ad53c545fcb57ca170d6f",
+    "activation-results.json": "5529531e2f525012bad18067209d388c77eed8e8d535ecf55c617dd6dc1eda9e"
+  }
+}
