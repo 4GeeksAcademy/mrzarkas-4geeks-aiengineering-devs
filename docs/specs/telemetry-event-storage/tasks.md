@@ -1,5 +1,32 @@
 # Tasks — Telemetry Event Storage
 
+## Ejecución vigente — revisión 2026-12-14/15
+
+Rama `feature/telemetry-event-storage`, baseline `3208eaaaad5c9708436ba554fe6f1502b9f2992d`. El núcleo está integrado; no se programan de nuevo las tareas de implementación TEL-T02–05. [Plan actual](revalidation-plan-2026-12-15.md), [auditoría](functional-audit-2026-12-14.md) y [spec](spec.md) distinguen evidencia histórica y revalidación pendiente.
+
+| Tarea | Dependencia / alcance | Criterio y evidencia | Estado de esta revisión |
+| --- | --- | --- | --- |
+| TEL-R00 | G0, discovery; sólo documentos | RV-AC-01/02, baseline y auditoría | VERIFIED_FOR_DOCUMENTARY_SCOPE |
+| TEL-R01 | R00; revisión SDD/plan/matriz | RV-AC-03/04/05/06, diff y checks documentales | VERIFIED_FOR_DOCUMENTARY_SCOPE |
+| TEL-R02 | R01; autorización concreta para recursos QA | «adelante» al plan concreto,guards/IDs/labels/tmpfs/puertos | VERIFIED |
+| TEL-R03 | R02; DB temporal nueva, migraciones/seeds/test full | PostgreSQL16/full849,0skips,90storage incluidos,migraciones/roles/pool | TESTED / VERIFIED |
+| TEL-R04 | R03; contenedor QA Next sin red y fuentes ro | Node24.21.0,73Vitest,types:check/typecheck PASS,hashes intactos | TESTED / VERIFIED |
+| TEL-R05 | R03/04; DB E2E fresca/red propia/API/Next/proxy/Chrome | Chrome in/out201,técnicolegacy200,SQLindependiente saldo4 | VERIFIED_FOR_EXISTING_SURFACES |
+| TEL-R06 | R03–05; sólo limpieza de recursos propios autorizados | 4containers/red retirados,QAauto-retirado,run_dir eliminado;previos intactos | VERIFIED |
+| TEL-R07 | R03–06; evidencia y revisión de entrega actual | Informe/JSON/JUnit nuevos,saneados;validate-delivery final | VERIFIED_FOR_LOCAL_SYNTHETIC_SCOPE |
+
+R02–06 fueron autorizadas mediante «adelante» y ejecutadas el2026-12-15 sin cambios de producto. [Informe actual](revalidation-report-2026-12-15.md),[resultados](revalidation-results-2026-12-15.json),[JUnit nuevo](revalidation-backend-tests-2026-12-15.xml). Una prueba fallida no activaría automáticamente reparaciones; no hubo fallos. AUD-01 queda fuera: E2E cubre inventario Next y técnico legacy,sin afirmar captura general Next corregida. Commits/push/PR/activación compartida no forman parte de la secuencia.
+
+## Incremento Next autorizado — 2026-12-15
+
+Incremento posterior Next autorizado el2026-12-15,con evidencia propia en [next-origin-fix-2026-12-15.md](next-origin-fix-2026-12-15.md): TEL-R08 aplica elparche ocho rutas;TEL-R09 valida Node78/Next78/tipos/build/Chromegeneral/SQL ylegacy;TEL-R10 limpia cincocontainers/red/imagen/run_dir yrevisa entrega. R08/09 ejecutadas yverificadas,R10limpieza yrevisión final PASS. La activación habitual yGitcommit/push/PR no están autorizados.
+
+Autorización posterior «ejecuta1y2»: TEL-R11 prepara/revisa candidata/recovery/dry-run;TEL-R12 activa sóloNext,compruebaHTTP/Chrome/SQL/negocio/preservaciónylimpeza. R11/12ejecutadas,verificadas yrevisiónfinalPASS según [activación](next-activation-2026-12-15.md),[evidencia](next-activation-results-2026-12-15.json);revisión finaldelincremento completada. Elproxyse recargó porIPnueva,sinrecreación nicambio deconfig. Commit/push/PR siguen fuera delalcance.
+
+## Registro histórico — diseño y entrega del 2026-12-09
+
+Las tareas/estados siguientes conservan la historia; expresiones «primera ejecución», «actual» o «primer trabajo de código» dentro de este registro se refieren a aquella entrega, no a la revisión del 2026-12-14.
+
 Registro inicial de primera ejecución: sólo discovery/SDD. Los estados iniciales siguientes describen esta entrega; no confundir evidencia del stub con persistencia implementada. Antes de cualquier implementación están TEL-T00-01–04. La aprobación de TypeAdapter/ACK no autoriza el SDD completo.
 
 Convención de rutas de implementación: relativas a `services/central-api/`. VERIFIED exige evidencia actual; DOCUMENTED no es IMPLEMENTED. Las dependencias con aprobación o entorno aislado son gates, no autorizaciones por aparecer en el plan. Ninguna tarea exige código nuevo por defecto si el repositorio ya resuelve la capacidad.
@@ -244,3 +271,16 @@ No dedup ni retención real aprobadas. La revisión del almacenamiento no habili
 - Tests: Smoke local de lote mixto,envelope422,auth401,health/status/web/backoffice200; comparación de conteos y contenedores; no suite destructiva sobre la base existente.
 - Evidencia esperada: local-activation.md/json,hash/manifest del backup privado e imagen de recuperación retenida.
 - Estado inicial: **VERIFIED_FOR_LOCAL_SYNTHETIC_SCOPE**. No autorización de uso real,commit,push o PR.
+
+
+## Cierre documental posterior a la auditoría — 2026-12-15
+
+Autorización: «continua» después de recomendar ACKreceived,documentación ymaterial revisable antesdepublicar. No modifica estados históricos ni autoriza código/PRremoto.
+
+| Tarea existente | Criterio adicional explícito | Evidencia actual / estado |
+| --- | --- | --- |
+| TEL-T01-01 | Ratificación actual separada deaprobaciónhistórica | delivery-reconciliation-2026-12-15.md; registradoactualmente,procedenciahistóricanorecuperada |
+| TEL-T10-01 / DOC-001 / AC-STO-11 | Sección mapping en docs/telemetry/telemetry-plan.md ytrazabilidad deniveles/fuentes | Secciónaditiva;SDD/ADR/matriz; revisiónfinaldocumental |
+| TEL-T10-02 | Título feat: telemetry event storage,body/capturas/E2E/JSONHTTPreal yconfirmación frontendhistórico | pr-update-proposal-2026-12-15.md ydelivery-evidence-2026-12-15.json; PREPARED_NOT_PUBLISHED paraestaactualización |
+
+El PRhistórico#2síestáfusionado; PREPARED_NOT_PUBLISHED de latabla anterior describía su borrador previo. La propuesta actual no se ha publicado. Los cambios Next actuales son posteriores yautorizados, no cambios del ejerciciohistórico. R-06opcionalnoejecutado. [Cierre](delivery-review-2026-12-15.md).

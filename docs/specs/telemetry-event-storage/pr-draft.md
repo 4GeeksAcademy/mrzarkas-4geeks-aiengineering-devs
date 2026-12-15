@@ -1,3 +1,9 @@
+# Estado del borrador histórico — actualización2026-12-15
+
+El contenido inferior conserva el borrador anterior a publicación. El PR#2 correspondiente sí fue creado yfusionado el14dediciembre. La [propuesta actual](pr-update-proposal-2026-12-15.md) prepara su título/material sinmodificarlo; la [reconciliación](delivery-reconciliation-2026-12-15.md) distingue ratificaciónactual,frontendposterior ydesviaciones. Lasreferenciasinferiores aorigengeneralNextpendiente correspondenalafaseanterioralparcheautorizado.
+
+---
+
 # PR draft — persist telemetry batches in local PostgreSQL
 
 Target: `main`. Source: `feature/telemetryEventStorage`.

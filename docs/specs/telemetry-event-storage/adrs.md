@@ -53,3 +53,10 @@ Estado: **ACCEPTED_FOR_SYNTHETIC_IMPLEMENTATION**; revisión de privacidad para 
 Decisión propuesta: allowlists de 39 tipos por evento; service=backoffice, level=info, message=NULL; value sólo timing; eventId/schemaVersion permitidos, requestId sólo interno correlacionable, sin userId/sessionId. Mantener propiedades aprobadas de dominio, sin nuevas identidades. No UNIQUE/UPSERT/dedup: reenvíos cuentan como filas nuevas y el invariante de contadores es simple.
 
 Consecuencias: seudónimos de recurso todavía pueden ser sensibles y no son prueba de anonimato. Se pierde deliberadamente correlación por usuario/sesión; no era necesidad explícita del almacenamiento. La duplicación y pérdida de eventos anteriores al commit siguen posibles. Retención histórica es propuesta no aprobada; cero purgas. Privacidad/jurisdicción/retención deben revisarse antes de activar datos reales; no atribuir revisión a Claire. Validación: TEST-006/014/016 y revisión de entrega.
+
+
+## Ratificación actual de ADR-001/002/005 — 2026-12-15
+
+El propietario autorizó PostgreSQL explícitamente y respondió «continua» a la recomendación de conservar el ACK received y completar documentación/evidencias. Se registra la ratificación actual de la solución adaptada: TypeAdapter sobre la unión original, ACK público de una clave y contadores internos tras commit, proyección value separada y metadata mínima. No cambia el texto histórico ni los IDs TEL-STO-002/005/008; no se modifica código o contrato.
+
+La evidencia independiente de la aprobación preimplementación del9dediciembre no ha sido recuperada. Esta ratificación no se retrofecha ni se presenta como aprobación formal de4Geeks. El cumplimiento literal de proveedor/método/body permanece diferenciado. Alcance y referencias de sesión: [reconciliación actual](delivery-reconciliation-2026-12-15.md). Publicación/commits/PR no autorizados por esta continuación.

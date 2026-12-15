@@ -566,3 +566,31 @@ Tecnología validó un frontend y un backend; el desarrollador pidió «reajusta
 ## Contrato vigente1.2.0 — ámbito técnico general
 
 Esta revisión sustituye1.1.0 en los modelos actuales; las evidencias anteriores son históricas. jurisdiction requerida admite null también en authentication_succeeded, authentication_failed, authorization_denied, api_request_completed, catalog_cache_observed, service_health_checked, data_integrity_checked, telemetry_contract_rejected y telemetry_delivery_failed. Total14 tipos nullable,25 US/UK obligatorio. Ausencia genuina de clínica, nunca fallback de resolución fallida. Los cinco tipos browser son los únicos que puede enviar el frontend; nulabilidad no es autorización de productor. Identidad no verificada mantiene userId=null. Regla y límites en docs/specs/telemetry-event-capture/general-technical-scope.md. Sin nuevos productores ni despliegue; actualizar frontend/API coordinadamente.
+
+
+## Almacenamiento PostgreSQL — contrato1.3.0, reconciliación2026-12-15
+
+Esta sección describe el almacenamiento implementado y ratificado actualmente por el propietario, y complementa las revisiones históricas anteriores. PostgreSQL sustituye Supabase por autorización expresa; no se introducen SDK, proveedor ni infraestructura nuevos. La ratificación actual conserva TypeAdapter y el ACK received, sin atribuir aceptación formal al evaluador ni retrofechar aprobaciones. Véanse [reconciliación](../specs/telemetry-event-storage/delivery-reconciliation-2026-12-15.md) y [ADR-001/002/005](../specs/telemetry-event-storage/adrs.md).
+
+| Columna PostgreSQL | Origen y política vigente |
+| --- | --- |
+| id | UUID PK generado mediante gen_random_uuid(); eventId no es PK ni clave de deduplicación |
+| timestamp | event.timestamp validado con zona horaria; normalización UTC conservando el instante |
+| service | Constante backoffice para HTTP y hechos de sus productores internos |
+| event_type | event.event_type sin renombrar |
+| level | info; CHECK permite info/warn/error. El envelope vigente no contiene severidad; no inferirla del nombre |
+| value | Decimal de frontend_timing_measured.properties.value; NULL en otros eventos. Otras magnitudes mantienen sus nombres contractuales en tags |
+| message | NULL; no hay resumen de texto libre autorizado en este contrato |
+| tags | Proyección del modelo validado mediante allowlist explícita por tipo; JSONB, no envelope completo ni properties arbitrarias |
+
+La [allowlist de mapping1.3.0](../specs/telemetry-event-storage/mapping-allowlist.md) define las39proyecciones y conserva las dimensiones específicas de HealthCore del catálogo, incluidas jurisdiction/environment y las propiedades de inventario, incidencias y agregados que corresponden a cada tipo. No se inventan almacenes u oficinas ajenos al briefing. Null requerido se conserva; no se imputa una jurisdicción cuando se desconoce. timing.value se almacena en la columna value y no se duplica en tags; metric y view se conservan. Esta proyección se distingue expresamente del literal tags=properties completo.
+
+Metadata permitida: eventId y schemaVersion en todos los tags; requestId no-null sólo de sink interno confiable. userId y sessionId se validan/contextualizan, pero no se persisten. El HTTP excluye requestId. No se admiten claves adicionales ni identidad/credenciales/texto personal. Tipos, rangos, enums y versión siguen siendo los del [catálogo vigente](event-schemas.json); no se modifica el modelo original.
+
+El POST /telemetry/events recibe EventIngress con events:list[Any] y valida cada elemento mediante TypeAdapter(TelemetryEvent).validate_python. Un evento estructuralmente inválido se rechaza individualmente; los válidos del mismo lote se persisten. La seguridad de request/contexto sigue siendo atómica: un productor no autorizado o mismatch no se convierte en aceptación parcial. Se mantienen límites1–20eventos,48KiBporrequest y2KiBporraw/tags, sin truncar ni sanitizar una entrada inválida para aceptarla.
+
+Los válidos se convierten en filas antes de escritura y se insertan con una sola sentencia VALUES multirow, una sesión del lote y una transacción del pool existente. Sin válidos no hay INSERT. stored se confirma sólo después de commit; conexión/insert/commit fallidos causan rollback cuando procede y503saneado, nunca recibo de éxito. No hay lógica UPDATE/DELETE de aplicación; el owner DB conserva privilegios y no se declara enforcement append-only productivo. Hay B-tree(timestamp),B-tree(event_type) y GIN(tags), además de la PK.
+
+Respuesta pública real: HTTP200 exactamente {"received":N}. El servicio mantiene received/stored/rejected internos con N=M+R después de commit; router/sinks registran conteos seguros y las pruebas/SQL verifican filas. El cliente existente exige una sola clave; añadir stored/rejected al body lo haría reintentar. Esta adaptación no cumple el body de tres claves del enunciado y requiere aceptación académica explícita. No se presentan contadores SQL/logs como JSONHTTP. TypeAdapter también es adaptación del método literal model_validate porque TelemetryEvent es una unión discriminada.
+
+[JUnit849](../specs/telemetry-event-storage/revalidation-backend-tests-2026-12-15.xml), [E2E/SQL](../specs/telemetry-event-storage/revalidation-results-2026-12-15.json) y [paquete de entrega](../specs/telemetry-event-storage/delivery-evidence-2026-12-15.json) acreditan el alcance sintético. Las entradas/salidas E2E pertenecen a una base aislada; las capturas y el smoke mixto tienen su procedencia separada. No se añade dedup/outbox/purga ni autorización clínica/productiva, y se conserva la revisión pendiente de privacidad/retención.
