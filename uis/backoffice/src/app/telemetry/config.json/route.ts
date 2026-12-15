@@ -1,6 +1,6 @@
 export const dynamic = "force-dynamic";
-export function GET(request: Request) {
-  const endpoint = new URL("/telemetry/events", request.url).href;
+export function GET() {
+  const endpoint = "/telemetry/events";
   return Response.json(
     {
       enabled:

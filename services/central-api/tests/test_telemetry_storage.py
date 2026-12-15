@@ -23,7 +23,7 @@ def test_http_partial_batches_keep_exact_ack_and_store_only_valid_rows(telemetry
     raw = [event(context) for _ in range(valid_count)] + [None] * invalid_count
     response = request('/telemetry/events', {'events': raw}, {'X-Telemetry-Context': context['contextToken']})
     assert response.status_code == 200
-    assert response.json() == {'received': valid_count + invalid_count}
+    assert response.json() == {'received': valid_count + invalid_count, 'stored': valid_count, 'rejected': invalid_count}
     assert len(request.stored_rows) == valid_count
     assert response.headers['cache-control'] == 'no-store'
 
@@ -144,8 +144,14 @@ def test_storage_success_waits_for_commit_before_result(monkeypatch):
     assert lifecycle == ['insert', 'commit', 'close'] and result.stored == 5
 
 
-def test_no_telemetry_update_delete_routes_and_receipt_is_unchanged():
+def test_no_telemetry_update_delete_routes_and_separate_public_receipt():
     from app.main import app
     paths = app.openapi()['paths']
     assert set(paths['/telemetry/events']) == {'post'}
     assert not any({'patch', 'put', 'delete'} & operations.keys() for path, operations in paths.items() if path.startswith('/telemetry'))
+
+    from app.telemetry.schemas import TelemetryReceipt
+    schema = app.openapi()['components']['schemas']['TelemetryStorageReceipt']
+    assert set(schema['required']) == {'received', 'stored', 'rejected'}
+    assert schema['additionalProperties'] is False
+    assert set(TelemetryReceipt.model_fields) == {'received'}

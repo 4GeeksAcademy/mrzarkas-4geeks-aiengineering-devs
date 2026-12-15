@@ -109,7 +109,7 @@ def test_http_actual_rows_partial_validation_and_single_bulk(monkeypatch, valid_
                 raw += [None] * invalid_count
                 headers['X-Telemetry-Context'] = ctx['contextToken']
                 response = await client.post('/telemetry/events', json={'events': raw}, headers=headers)
-                assert response.status_code == 200 and response.json() == {'received': valid_count + invalid_count}
+                assert response.status_code == 200 and response.json() == {'received': valid_count + invalid_count, 'stored': valid_count, 'rejected': invalid_count}
                 assert len(statements) == (1 if valid_count else 0)
                 if valid_count > 1: assert '), (' in statements[0]
                 rows = await rows_for(factory, [v['eventId'] for v in raw if isinstance(v, dict)])
@@ -178,7 +178,7 @@ def test_real_envelope_security_and_unknown_properties_do_not_insert(monkeypatch
                 raw = event(ctx); raw['eventId'] = str(uuid4())
                 secret = copy.deepcopy(raw); secret['properties']['password'] = 'synthetic-private-marker'
                 response = await client.post('/telemetry/events', json={'events': [secret]}, headers=headers)
-                assert response.status_code == 200 and response.json() == {'received': 1}
+                assert response.status_code == 200 and response.json() == {'received': 1, 'stored': 0, 'rejected': 1}
                 assert await rows_for(factory, [raw['eventId']]) == []
                 wrong = copy.deepcopy(raw); wrong['userId'] = 'ps_' + 'a' * 64
                 assert (await client.post('/telemetry/events', json={'events': [raw, wrong]}, headers=headers)).status_code == 403

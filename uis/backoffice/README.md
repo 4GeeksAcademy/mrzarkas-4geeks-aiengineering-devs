@@ -156,3 +156,14 @@ never invent charges or a document identity. Questions are512characters max;
 provider configuration and vector keys remain server-only. Server budget9s,
 proxy10s,browser15s; no automatic retry. RAG is opt-in educational configuration,
 not enabled by a navigation link. Final human sign-off remains pending.
+
+## Next general telemetry receiver
+
+The Next config returns the root-relative `/telemetry/events` receiver. The existing runtime resolves this path against the browser origin before connecting, so internal Next hostnames and reverse-proxy ports are not exposed as the delivery origin. Absolute legacy receiver configuration remains supported. The authenticated context, contract 1.3.0, opt-in gate and received-only ACK remain unchanged. Validate with the telemetry Node tests and `pnpm test`, `pnpm types:check`, `pnpm typecheck`; verify general Next navigation in an isolated synthetic E2E before activation.
+
+
+## Telemetry batch accounting — authorized HTTP increment
+
+POST /telemetry/events now returns HTTP200 with exactly received, stored and rejected after commit. Counts are nonnegative integers and received=stored+rejected. Invalid elements are rejected individually; storage failures remain503. The existing event contract, PostgreSQL table and internal queue receipts are unchanged.
+
+The shared browser client accepts the legacy received-only ACK and the new three-field ACK during rollout, checks exact keys/totals and finalizes a processed mixed batch without retrying stored events. Update/reload clients before activating the backend contract. The reviewed OpenAPI response and generated types are updated; the original event models/schemaVersion remain unchanged. This explicitly authorized frontend adaptation supersedes the earlier no-frontend-change restriction for this increment only.

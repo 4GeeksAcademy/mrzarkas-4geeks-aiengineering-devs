@@ -1,0 +1,177 @@
+{
+  "date": "2026-12-15",
+  "scope": "authorized coordinated local synthetic rollout",
+  "client_first": {
+    "phase": "legacy",
+    "browser": "Chrome headless",
+    "receipts": [
+      {
+        "status": 200,
+        "body": {
+          "received": 2
+        },
+        "eventIds": [
+          "af80ec4f-3faf-461a-9fbb-d492699f6958",
+          "09c0a0f9-036a-408a-869d-6c81052d5951"
+        ],
+        "types": [
+          "session_started",
+          "navigation_viewed"
+        ],
+        "sameOrigin": true,
+        "headersPresent": true
+      }
+    ],
+    "mixed": null,
+    "pageErrors": []
+  },
+  "backend_after_client": {
+    "phase": "accounted",
+    "browser": "Chrome headless",
+    "receipts": [
+      {
+        "status": 200,
+        "body": {
+          "received": 2,
+          "stored": 2,
+          "rejected": 0
+        },
+        "eventIds": [
+          "cf947017-178f-475d-bc1b-6cb06dd7bbf8",
+          "0da93940-a795-4678-a9eb-e8990e1f2864"
+        ],
+        "types": [
+          "session_started",
+          "navigation_viewed"
+        ],
+        "sameOrigin": true,
+        "headersPresent": true
+      }
+    ],
+    "mixed": {
+      "status": 200,
+      "body": {
+        "received": 5,
+        "stored": 3,
+        "rejected": 2
+      },
+      "eventIds": [
+        "0a5a2f73-67f3-49b4-871b-300c15f1c84b",
+        "b6e345ac-e15b-44f1-9350-7c4aee7859d2",
+        "88e4361a-eba5-4876-9961-2e64a824ec15"
+      ]
+    },
+    "pageErrors": []
+  },
+  "sql": {
+    "business": {
+      "head": "0014_telemetry_events",
+      "incidents": 1,
+      "items": 3,
+      "movements": 6,
+      "lots": 1
+    },
+    "rows": [
+      {
+        "eventId": "cf947017-178f-475d-bc1b-6cb06dd7bbf8",
+        "event_type": "session_started",
+        "timestamp": "2026-12-15T00:54:19.585+00:00",
+        "tags": {
+          "eventId": "cf947017-178f-475d-bc1b-6cb06dd7bbf8",
+          "application": "incidents",
+          "environment": "development",
+          "jurisdiction": null,
+          "schemaVersion": "1.3.0"
+        }
+      },
+      {
+        "eventId": "0da93940-a795-4678-a9eb-e8990e1f2864",
+        "event_type": "navigation_viewed",
+        "timestamp": "2026-12-15T00:54:19.586+00:00",
+        "tags": {
+          "view": "incident_queue",
+          "eventId": "0da93940-a795-4678-a9eb-e8990e1f2864",
+          "environment": "development",
+          "jurisdiction": null,
+          "schemaVersion": "1.3.0"
+        }
+      },
+      {
+        "eventId": "af80ec4f-3faf-461a-9fbb-d492699f6958",
+        "event_type": "session_started",
+        "timestamp": "2026-12-15T00:53:24.156+00:00",
+        "tags": {
+          "eventId": "af80ec4f-3faf-461a-9fbb-d492699f6958",
+          "application": "incidents",
+          "environment": "development",
+          "jurisdiction": null,
+          "schemaVersion": "1.3.0"
+        }
+      },
+      {
+        "eventId": "09c0a0f9-036a-408a-869d-6c81052d5951",
+        "event_type": "navigation_viewed",
+        "timestamp": "2026-12-15T00:53:24.157+00:00",
+        "tags": {
+          "view": "incident_queue",
+          "eventId": "09c0a0f9-036a-408a-869d-6c81052d5951",
+          "environment": "development",
+          "jurisdiction": null,
+          "schemaVersion": "1.3.0"
+        }
+      },
+      {
+        "eventId": "0a5a2f73-67f3-49b4-871b-300c15f1c84b",
+        "event_type": "session_started",
+        "timestamp": "2026-12-15T00:54:19.585+00:00",
+        "tags": {
+          "eventId": "0a5a2f73-67f3-49b4-871b-300c15f1c84b",
+          "application": "incidents",
+          "environment": "development",
+          "jurisdiction": null,
+          "schemaVersion": "1.3.0"
+        }
+      },
+      {
+        "eventId": "b6e345ac-e15b-44f1-9350-7c4aee7859d2",
+        "event_type": "session_started",
+        "timestamp": "2026-12-15T00:54:19.585+00:00",
+        "tags": {
+          "eventId": "b6e345ac-e15b-44f1-9350-7c4aee7859d2",
+          "application": "incidents",
+          "environment": "development",
+          "jurisdiction": null,
+          "schemaVersion": "1.3.0"
+        }
+      },
+      {
+        "eventId": "88e4361a-eba5-4876-9961-2e64a824ec15",
+        "event_type": "session_started",
+        "timestamp": "2026-12-15T00:54:19.585+00:00",
+        "tags": {
+          "eventId": "88e4361a-eba5-4876-9961-2e64a824ec15",
+          "application": "incidents",
+          "environment": "development",
+          "jurisdiction": null,
+          "schemaVersion": "1.3.0"
+        }
+      }
+    ]
+  },
+  "business_counts_preserved": true,
+  "only_recreated": [
+    "healthcore-inventory-validation-backend-1",
+    "healthcore-inventory-validation-backoffice-next-1"
+  ],
+  "other_services_preserved": true,
+  "private_env_unchanged": true,
+  "recovery_tags": {
+    "next": "localhost/healthcore-next-receipt-recovery:2695a7eb",
+    "backend": "localhost/healthcore-api-receipt-recovery:2695a7eb"
+  },
+  "images": {
+    "next": "localhost/healthcore-next-http-receipt:2695a7eb",
+    "backend": "localhost/healthcore-api-http-receipt:2695a7eb"
+  },
+  "status": "PASS"
+}

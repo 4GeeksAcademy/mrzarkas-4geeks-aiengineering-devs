@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-15",
+  "branch": "feature/telemetry-event-storage",
+  "baseline": "3208eaaaad5c9708436ba554fe6f1502b9f2992d",
+  "authorization": "autorizo \u2014 proposed Next patch and isolated validation",
+  "scope": "Two behaviour files,focused tests,bilingual docs; no backend/schema/auth/infra/env/shared-stack changes",
+  "status": "PASS_FOR_ISOLATED_SYNTHETIC_SCOPE",
+  "validation": {
+    "node_tests": {
+      "passed": 78,
+      "failed": 0,
+      "skipped": 0
+    },
+    "next_tests": {
+      "passed": 78,
+      "files": 10
+    },
+    "types_check": "PASS",
+    "typecheck": "PASS",
+    "build": "PASS",
+    "build_marker": true,
+    "runtime_changed_tracked_files": []
+  },
+  "next_e2e": {
+    "surface": "Next incidents",
+    "browser": "Chrome headless",
+    "config": {
+      "enabled": true,
+      "endpoint": "/telemetry/events",
+      "environment": "test"
+    },
+    "browser_origin": "http://127.0.0.1:64515",
+    "receipts": [
+      {
+        "status": 200,
+        "received": 2,
+        "same_origin": true,
+        "event_types": [
+          "session_started",
+          "navigation_viewed"
+        ],
+        "headers_present": true
+      }
+    ],
+    "uncaught_errors": 0,
+    "sql": {
+      "status": "PASS",
+      "independent_sql": true,
+      "confirmed_events": [
+        "session_started",
+        "navigation_viewed"
+      ],
+      "count": 2,
+      "minimal_tags": true,
+      "raw_identity_stored": false
+    }
+  },
+  "legacy_e2e": {
+    "movement_statuses": [
+      201,
+      201
+    ],
+    "inventory_events": [
+      "inbound_order_completed",
+      "outbound_order_completed"
+    ],
+    "technical_events": [
+      "session_started",
+      "navigation_viewed"
+    ],
+    "business_movements": 2,
+    "business_balance": 4,
+    "raw_user_or_session_persisted": false,
+    "independent_sql": "PASS",
+    "served_asset_hashes_matching": 6
+  },
+  "temporary_image": {
+    "name": "localhost/hc-next-origin-pebol_us",
+    "id": "cee8f2a9388526dc49e5a22ce19e7c472a59372b5548ac8d2f0b3be4c9a9e4e9"
+  },
+  "resources": {
+    "build_container": {
+      "name": "hc-tel-storage-nextbuild-pebol_us",
+      "id": "4f3fcec5ab89e8a345d6aea30fcb18a63cec313157cfe68d3a94165f3cd0dec2"
+    },
+    "database": {
+      "name": "hc-telemetry-storage-5c7170a3a6",
+      "id": "ce2768e5b11c723800ce8bb66002eb887b69d102cd0c21d4da551b7725908321",
+      "tmpfs": {
+        "/var/lib/postgresql/data": "rw,size=256m,rprivate,nosuid,nodev,tmpcopyup"
+      },
+      "persistent_mounts": [],
+      "loopback_only": true
+    },
+    "e2e": {
+      "api": {
+        "name": "hc-tel-storage-api-8f60726cb0",
+        "id": "0566df4039e1f25bb4fa6e4a1ed2fd240750f9a8c28c05731388303eee385107",
+        "image": "a894b6c95dab2b9fe7a6e51e77cd0a25151638005703355ddb1b5bba9a972e7b"
+      },
+      "ui": {
+        "name": "hc-tel-storage-ui-8f60726cb0",
+        "id": "03cbb95291a03f034e574c52338b726629708d5dc4aa8259cc0a7eda99d1a622",
+        "image": "cee8f2a9388526dc49e5a22ce19e7c472a59372b5548ac8d2f0b3be4c9a9e4e9"
+      },
+      "proxy": {
+        "name": "hc-tel-storage-proxy-8f60726cb0",
+        "id": "acaa85d496293a283c944a6560e9016d5700a98cfc19aa79c98081e6d0c08a9c",
+        "image": "96868d9fa38f469a86d2f25787e43ee9ad330339d30be260aa9f5a338bb03751"
+      },
+      "network": {
+        "name": "hc-tel-storage-net-8f60726cb0",
+        "id": "cc74a4aa9a5bba0e610d5c0ffcfa866ad807d08d2c5392de6d4ba6612ffbca72"
+      }
+    }
+  },
+  "cleanup": {
+    "status": "PASS",
+    "containers_removed": [
+      {
+        "name": "hc-tel-storage-api-8f60726cb0",
+        "id": "0566df4039e1f25bb4fa6e4a1ed2fd240750f9a8c28c05731388303eee385107",
+        "removed": true
+      },
+      {
+        "name": "hc-tel-storage-ui-8f60726cb0",
+        "id": "03cbb95291a03f034e574c52338b726629708d5dc4aa8259cc0a7eda99d1a622",
+        "removed": true
+      },
+      {
+        "name": "hc-tel-storage-proxy-8f60726cb0",
+        "id": "acaa85d496293a283c944a6560e9016d5700a98cfc19aa79c98081e6d0c08a9c",
+        "removed": true
+      },
+      {
+        "name": "hc-telemetry-storage-5c7170a3a6",
+        "id": "ce2768e5b11c723800ce8bb66002eb887b69d102cd0c21d4da551b7725908321",
+        "removed": true
+      },
+      {
+        "name": "hc-tel-storage-nextbuild-pebol_us",
+        "id": "4f3fcec5ab89e8a345d6aea30fcb18a63cec313157cfe68d3a94165f3cd0dec2",
+        "removed": true
+      }
+    ],
+    "network_removed": {
+      "name": "hc-tel-storage-net-8f60726cb0",
+      "id": "cc74a4aa9a5bba0e610d5c0ffcfa866ad807d08d2c5392de6d4ba6612ffbca72"
+    },
+    "image_removed": {
+      "name": "localhost/hc-next-origin-pebol_us",
+      "id": "cee8f2a9388526dc49e5a22ce19e7c472a59372b5548ac8d2f0b3be4c9a9e4e9"
+    },
+    "previous_running_containers_preserved": true,
+    "private_directory": "PASS: own run directory removed after safe export"
+  },
+  "shared_stack_updated": false,
+  "git_commit_push_pr": false,
+  "backend_full_suite": "849/0skip previously revalidated; not repeated for frontend-only changes",
+  "limitations": [
+    "Shared stack still runs previous Next image; rollout needs separate approval",
+    "Synthetic local validation only; not real Compliance or production approval"
+  ],
+  "source_sha256": {
+    "uis/backoffice/src/app/telemetry/config.json/route.ts": "d59e160dc342b46a355c5ec51232267c2b9d47d7ce2dde25339672d68b01d7bb",
+    "uis/backoffice/operational-incidents/telemetry/runtime.js": "4efce6315e8cbc90fb35b638677e6276a979b00c377725bd47e8b0682e4f9d1e"
+  },
+  "delivery_review": {
+    "skill": "validate-delivery",
+    "status": "PASS",
+    "criteria": "NEXT-AC-01\u201307 and AC-01\u201310 verified for approved patch/isolated QA",
+    "remaining_in_scope_work": false,
+    "shared_rollout": "NOT_AUTHORIZED_NOT_EXECUTED",
+    "git_commit_push_pr": false
+  },
+  "subsequent_usual_activation": {
+    "authorization": "ejecuta1y2",
+    "status": "ACTIVATED",
+    "results": "next-activation-results-2026-12-15.json",
+    "only_next_recreated": true,
+    "api_db_config_preserved": true
+  }
+}

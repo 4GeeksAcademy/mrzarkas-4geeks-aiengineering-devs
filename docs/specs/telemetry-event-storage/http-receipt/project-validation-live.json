@@ -1,0 +1,31 @@
+{
+  "live_http_schema": "#/components/schemas/TelemetryStorageReceipt",
+  "live_client_matches_source": true,
+  "health": {
+    "http://localhost:8080/health": 200,
+    "http://localhost:3001/next": 200
+  },
+  "schema": {
+    "columns": 8,
+    "indexes": [
+      {
+        "name": "telemetry_events_pkey",
+        "definition": "CREATE UNIQUE INDEX telemetry_events_pkey ON public.telemetry_events USING btree (id)"
+      },
+      {
+        "name": "ix_telemetry_events_timestamp",
+        "definition": "CREATE INDEX ix_telemetry_events_timestamp ON public.telemetry_events USING btree (\"timestamp\")"
+      },
+      {
+        "name": "ix_telemetry_events_event_type",
+        "definition": "CREATE INDEX ix_telemetry_events_event_type ON public.telemetry_events USING btree (event_type)"
+      },
+      {
+        "name": "ix_telemetry_events_tags",
+        "definition": "CREATE INDEX ix_telemetry_events_tags ON public.telemetry_events USING gin (tags)"
+      }
+    ],
+    "head": "0014_telemetry_events"
+  },
+  "database_changed": false
+}

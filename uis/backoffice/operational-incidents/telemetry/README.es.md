@@ -59,3 +59,14 @@ Next Inventory dispone de canal dedicado de gestos autenticados product_selected
 ## Cierre acotado de telemetría — 2026-11-03
 
 Contrato vigente 1.3.0: 39 tipos, 14 nullable. Auditoría de inventario con clínica explícita emite `audit_accessed`, `surface=inventory`, sólo servidor y después de respuesta 2xx completa. Revalida clínica/país activos, scope auditor e historia comparable; descarta historia desconocida/mixta sin alterar respuestas. API y consumidores requieren actualización conjunta: 1.2.0 se rechaza. Alcance sintético autorizado validado técnicamente: 31 tipos instrumentados parcialmente y 8 sin productores. Cobertura integral, entrega durable/retención y Cumplimiento pendientes. Véase `docs/specs/telemetry-event-capture/inventory-audit-and-close.md`; las versiones/matrices anteriores son históricas.
+
+## Receptor relativo a la raíz
+
+Para la configuración Next, bootstrap resuelve el valor exacto `/telemetry/events` contra `window.location.origin` antes de crear el servicio. La configuración absoluta legacy conserva su validación. Ninguna ruta relativa arbitraria ni header de host reenviado determina el destino; el servicio sigue comprobando igualdad del origen API/receptor y obteniendo contexto firmado. Peticiones de contexto/eventos conservan rutas, headers y ACK. Se corrige la selección del origen sin cambiar modelos, esquema ni base de datos.
+
+
+## Contadores de telemetría — incremento HTTP autorizado
+
+POST /telemetry/events devuelve HTTP200 exactamente con received, stored y rejected después delcommit. Son enteros no negativos yreceived=stored+rejected. Los inválidos se rechazan individualmente; fallo de persistencia sigue503. El contrato de eventos,tablaPostgreSQL yrecibos decolas internas no cambian.
+
+El cliente compartido acepta ACKlegacyreceived yeltrescampos durante transición, valida claves/cuentas yfinaliza ellotemixto procesado sinreintentar eventosalmacenados. Actualizar/recargarclientes antesdeactivar elbackend. OpenAPIrespuesta ytiposgeneradosactualizados;modelo original/schemaVersionintactos. Estaadaptaciónfrontendexpresamenteautorizada sustituye larestricciónanterior sólo para esteincremento.

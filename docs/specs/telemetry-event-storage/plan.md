@@ -1,12 +1,14 @@
 # Plan de implementación — Telemetry Event Storage
 
-Estado: SDD autorizado e implementado para desarrollo sintético aislado. La sección de diseño conserva sus decisiones; resultado ejecutado en [implementation-status.md](implementation-status.md). Baseline y gates: [discovery](discovery.md). Requisitos vigentes: [spec](spec.md). Decisiones: [ADRs](adrs.md). Ejecución incremental: [tasks](tasks.md).
+Revisión iniciada el2026-12-14 y ejecutada el2026-12-15: **revalidación del módulo integrado**, sin implementación nueva. Rama `feature/telemetry-event-storage`,baseline `3208eaaaad5c9708436ba554fe6f1502b9f2992d`. Estado: **PASS_FOR_LOCAL_SYNTHETIC_SCOPE** para alcance sintético aprobado mediante «adelante». [Plan autorizado](revalidation-plan-2026-12-15.md),[informe nuevo](revalidation-report-2026-12-15.md),[resultados](revalidation-results-2026-12-15.json). Hallazgos: [auditoría](functional-audit-2026-12-14.md). Requisitos: [spec](spec.md). Tareas actuales e historia: [tasks](tasks.md).
+
+Las secciones D01–D08 conservan el diseño de la implementación histórica autorizada del 2026-12-09 y sus decisiones; resultado ejecutado en [implementation-status.md](implementation-status.md). No autorizan crear otra tabla, migración, servicio o frontend en la ejecución actual. Baseline y gates: [discovery](discovery.md); [ADRs](adrs.md) sin nuevas decisiones de producto.
 
 ## Arquitectura actual y propuesta
 
-Actual: TelemetryService → HTTP ingress autenticado → TelemetryBatch validado completo → log + ACK. Productores de inventario/incidencias/técnicos → ServerQueue → stub_sink; diagnósticos internos → diagnostic_sink. PostgreSQL sólo persiste negocio/auditoría/estados de flujos y umbrales. No hay tabla final de eventos.
+Actual verificado en código: TelemetryService → HTTP ingress autenticado → EventIngress crudo → TypeAdapter/controles de admisión → mapping → store_batch → un INSERT/commit PostgreSQL → ACK received. Productores internos → ServerQueue/stub_sink o diagnostic_sink → receive_internal → el mismo almacenamiento. Existe telemetry_events en modelo/migración0014. La arquitectura anterior sin persistencia pertenece al baseline histórico, no al checkout actual.
 
-Propuesta sin nuevas aplicaciones, transportes ni workers:
+Arquitectura implementada que se propone revalidar, sin nuevas aplicaciones, transportes ni workers:
 
 ```mermaid
 flowchart TD
@@ -131,3 +133,15 @@ Ante fallo funcional, detener activación de almacenamiento y restaurar comporta
 SchemaVersion 1.3.0 permanece inmutable. Mapper versionado explícitamente; una futura revisión de catálogo debe aprobar nuevas claves y actualizar tests, sin aceptar desconocidos automáticamente. Compatibilidad SQLAlchemy/asyncpg se comprueba en integración sin actualizar dependencias.
 
 Orden: T00/T01 evidencia → aprobación SDD → T02 puro → T03 migración → T04 servicio/sinks → T05 HTTP → T06/T07 → T08/T09 → T10. No marcar IMPLEMENTED hasta código, TESTED hasta ejecución, VERIFIED hasta criterio con evidencia. BLOCKED no es terminado. Commit/push/PR remoto son operaciones distintas con aprobación expresa; preparar sólo borrador revisable hacia main tras pruebas y revisión PASS. Merge siempre aprobación humana. Esta ejecución no crea PR ni draft de una implementación inexistente.
+
+
+## Plan de reconciliación ejecutado tras «continua» — 2026-12-15
+
+Alcance documental actual: registrar ratificación vigente deADR-001/002/005; completar telemetry-plan.md; concretarDOC-001/TEL-T10-01/AC-STO-11 sinrenumerar; preparar propuesta ypaquete real paraTEL-T10-02; revisar enlaces/fuentes/preservación. No reimplementar, alterar modelo/HTTP/frontend ni ejecutar nuevas operaciones de negocio/migraciones. Se conserva el reporte histórico.
+
+Los pasos R-01/R-02/R-04/R-05 del plan de auditoría se atienden mediante registro actual y secciones aditivas; R-03 prepara material local, no edición remota. La aprobación histórica/evaluador y publicación son estados distintos. [Registro](delivery-reconciliation-2026-12-15.md),[propuesta](pr-update-proposal-2026-12-15.md),[revisión](delivery-review-2026-12-15.md).
+
+
+## Ejecución posterior: contrato HTTP de tres contadores
+
+Nuevaautorización delpropietario «autorizo este nueva propuesta, adelante». [Incremento específico](http-receipt/plan.md): modeloHTTPseparado,router,clientecompatible,testsreales,OpenAPI/tipos,READMEbilingües yvalidaciónaislada. TEL-STO-005/008 yAC-STO-03/08 actualizados expresamente. Lasdecisiones D02 yreconciliacionesanteriores permanecen como historia, no como prohibición delnuevoalcanceautorizado.

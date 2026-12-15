@@ -1,0 +1,188 @@
+{
+  "date": "2026-12-15",
+  "timezone": "Europe/Madrid",
+  "authorization": "User approved revalidation-plan-2026-12-15.md with adelante",
+  "branch": "feature/telemetry-event-storage",
+  "baseline": "3208eaaaad5c9708436ba554fe6f1502b9f2992d",
+  "scope": "Existing storage; isolated synthetic validation; no product changes",
+  "backend": {
+    "command": "Temporary adapter executing qa/run_backend.py STATE --full; original __file__; only JUnit destination redirected; TMPDIR per run; dotenv disabled",
+    "exit_code": 0,
+    "tests": 849,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "time": 21.851,
+    "storage_cases_included": 90,
+    "junit": "revalidation-backend-tests-2026-12-15.xml",
+    "junit_sanitization": "Removed stdout/stderr/properties only; testcase outcomes retained",
+    "migration_checks": [
+      "fresh0001->0014",
+      "0013->0014",
+      "repeat head",
+      "empty isolated0014->0013->0014"
+    ],
+    "database": "new PostgreSQL16,tmpfs,no persistent mounts,loopback-only"
+  },
+  "next": {
+    "command": "Existing QA image with network=none,read-only current src/tests/contracts/scripts/config; node --version && pnpm test && pnpm types:check && pnpm typecheck",
+    "exit_code": 0,
+    "node_version": "24.21.0",
+    "files_passed": 9,
+    "tests_passed": 73,
+    "duration_seconds": 3.13,
+    "types_check": "PASS",
+    "typecheck": "PASS"
+  },
+  "e2e": {
+    "commands": [
+      "qa/start_e2e_stack.py STATE",
+      "Node22.23.4 qa/browser_e2e.mjs STATE",
+      "qa/observe_database.py STATE"
+    ],
+    "exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "browser": "Chrome headless",
+    "movement_statuses": [
+      201,
+      201
+    ],
+    "technical_receipts": [
+      {
+        "status": 200,
+        "received": 2,
+        "types": [
+          "session_started",
+          "navigation_viewed"
+        ],
+        "headers_present": true
+      }
+    ],
+    "served_telemetry_assets_matching_sha256": 6,
+    "inventory_events": [
+      "inbound_order_completed",
+      "outbound_order_completed"
+    ],
+    "technical_events": [
+      "session_started",
+      "navigation_viewed"
+    ],
+    "business_movements": 2,
+    "business_balance": 4,
+    "raw_user_or_session_persisted": false,
+    "independent_sql_observation": "PASS",
+    "scope_limit": "Next inventory and legacy technical capture; no Next general capture fix; six asset hashes do not certify all React bundles"
+  },
+  "images": {
+    "docker.io/library/postgres:16-alpine": {
+      "id": "ef738a34a8651d11b2bace81c55c7e2187f786b484add6c83070884340074368",
+      "created": "2026-09-17T21:33:33.594772508Z"
+    },
+    "docker.io/library/healthcore-inventory-validation-backend:latest": {
+      "id": "a894b6c95dab2b9fe7a6e51e77cd0a25151638005703355ddb1b5bba9a972e7b",
+      "created": "2026-12-09T21:35:29.469952629Z"
+    },
+    "docker.io/library/healthcore-inventory-validation-backoffice-next:latest": {
+      "id": "b4b8dd601da7f03d1113c845b42e62336bbe923cb7b120aab03a649f4865706a",
+      "created": "2026-11-29T11:59:40.141920705Z"
+    },
+    "docker.io/library/nginx:1.27-alpine": {
+      "id": "96868d9fa38f469a86d2f25787e43ee9ad330339d30be260aa9f5a338bb03751",
+      "created": "2025-04-16T14:50:31Z"
+    },
+    "localhost/healthcore-rag-backoffice-test:local": {
+      "id": "f9a38d23da298822b2e084c20f1240e338842ae6b83a80c76c9798b5ce524061",
+      "created": "2026-11-28T20:51:37.634084882Z"
+    }
+  },
+  "resources": {
+    "database": {
+      "name": "hc-telemetry-storage-8490d10910",
+      "id": "4e1f4e20d4ec4a031da9eef307fbf2792b4b05dab84eae6e4ce7b09a9bf20d03",
+      "tmpfs": {
+        "/var/lib/postgresql/data": "rw,size=256m,rprivate,nosuid,nodev,tmpcopyup"
+      },
+      "persistent_mounts": []
+    },
+    "e2e": {
+      "api": {
+        "name": "hc-tel-storage-api-7183fab31d",
+        "id": "ec1a55cf900dd204f5a79899c51ae2a9f736aa84709349fe5e25a60b5419d5da",
+        "image": "a894b6c95dab2b9fe7a6e51e77cd0a25151638005703355ddb1b5bba9a972e7b",
+        "source_mounts_read_only": true
+      },
+      "ui": {
+        "name": "hc-tel-storage-ui-7183fab31d",
+        "id": "ecd6d9ec28910743e2f809767015f36c22f7af7fe9f0513804dc0d85153ae0f5",
+        "image": "b4b8dd601da7f03d1113c845b42e62336bbe923cb7b120aab03a649f4865706a",
+        "source_mounts_read_only": true
+      },
+      "proxy": {
+        "name": "hc-tel-storage-proxy-7183fab31d",
+        "id": "cdd65002db0be71106554f4fb9446afb8389875d17a53389e32e9f7fc190fd05",
+        "image": "96868d9fa38f469a86d2f25787e43ee9ad330339d30be260aa9f5a338bb03751",
+        "source_mounts_read_only": true
+      }
+    },
+    "network": "hc-tel-storage-net-7183fab31d",
+    "qa_container_auto_removed": true
+  },
+  "cleanup": {
+    "status": "PASS",
+    "removed_containers": [
+      {
+        "name": "hc-tel-storage-api-7183fab31d",
+        "id": "ec1a55cf900dd204f5a79899c51ae2a9f736aa84709349fe5e25a60b5419d5da",
+        "removed": true
+      },
+      {
+        "name": "hc-tel-storage-ui-7183fab31d",
+        "id": "ecd6d9ec28910743e2f809767015f36c22f7af7fe9f0513804dc0d85153ae0f5",
+        "removed": true
+      },
+      {
+        "name": "hc-tel-storage-proxy-7183fab31d",
+        "id": "cdd65002db0be71106554f4fb9446afb8389875d17a53389e32e9f7fc190fd05",
+        "removed": true
+      },
+      {
+        "name": "hc-telemetry-storage-8490d10910",
+        "id": "4e1f4e20d4ec4a031da9eef307fbf2792b4b05dab84eae6e4ce7b09a9bf20d03",
+        "removed": true
+      }
+    ],
+    "removed_network": {
+      "name": "hc-tel-storage-net-7183fab31d",
+      "id": "cf11d29491262ba3ba150057648f51c55c3cd1ccf72e24f2a87595a1fa3e0302"
+    },
+    "qa_container_auto_removed": true,
+    "previous_running_containers_preserved": true,
+    "private_directory_removal": "PASS: removed own private run directory after safe export"
+  },
+  "limitations": [
+    "Next general origin issue AUD-01 remains outside scope",
+    "No dedup/outbox or complete39producer coverage",
+    "No real Compliance/retention/runtime-role/production approval"
+  ],
+  "preservation": {
+    "runtime_changed_tracked_files": [],
+    "tracked_files_checked": 733,
+    "previous_git_refs_unchanged": true,
+    "frontend_models_contracts_protected_files_unchanged": true,
+    "historical_junit_logs_unchanged": true
+  },
+  "status": "PASS_FOR_LOCAL_SYNTHETIC_SCOPE",
+  "delivery_review": {
+    "skill": "validate-delivery",
+    "status": "PASS",
+    "scope": "Approved isolated synthetic revalidation only",
+    "mandatory_checks_passed": true,
+    "pending_in_scope_work": false,
+    "product_changes": false,
+    "commits_push_pr": false,
+    "limitations_retained": true
+  }
+}

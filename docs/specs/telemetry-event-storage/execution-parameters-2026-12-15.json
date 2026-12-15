@@ -1,0 +1,382 @@
+{
+  "environment_file_exists": true,
+  "public_parameters": {
+    "APP_ENVIRONMENT": "development",
+    "API_PORT": "8080",
+    "FRONTEND_PORT": "3000",
+    "BACKOFFICE_PORT": "3001",
+    "BACKEND_URL": "http://backend:8000",
+    "BACKOFFICE_URL": "http://localhost:3001/next",
+    "TELEMETRY_ENABLED": "true",
+    "TELEMETRY_PROCESSING_REGION": "",
+    "TELEMETRY_CONTEXT_TTL_SECONDS": "300",
+    "TELEMETRY_KEY_VERSION": "v1",
+    "RAG_ENABLED": "true",
+    "RAG_QDRANT_PORT": "16333"
+  },
+  "secret_checks": {
+    "JWT_SECRET_KEY": {
+      "present": true
+    },
+    "POSTGRES_PASSWORD": {
+      "present": true
+    },
+    "LLM_API_KEY": {
+      "present": true
+    },
+    "RAG_QDRANT_INDEX_API_KEY": {
+      "present": true
+    },
+    "RAG_QDRANT_QUERY_API_KEY": {
+      "present": true
+    },
+    "telemetry": {
+      "configured_keys": 14,
+      "all_at_least_32_bytes": true,
+      "all_distinct": true,
+      "distinct_from_jwt": true
+    }
+  },
+  "tooling": {
+    "podman": "/opt/homebrew/bin/podman",
+    "uv": null,
+    "pnpm": "/Users/arkaitz.bregel/.nvm/versions/node/v18.20.3/bin/pnpm",
+    "node": "/Users/arkaitz.bregel/.nvm/versions/node/v18.20.3/bin/node",
+    "/opt/homebrew/opt/node@22/bin/node": "v22.23.4"
+  },
+  "database_url_checks": {
+    "asyncpg_dialect": true,
+    "host_is_compose_db": true,
+    "database_matches": true,
+    "user_matches": true,
+    "password_matches": true
+  },
+  "containers": [
+    {
+      "service": "qdrant",
+      "name": "healthcore-inventory-validation-qdrant-1",
+      "id": "9673694efc476840aecf16bb49ad92c1374fe145c55ac227cb2336e99172784e",
+      "running": true,
+      "status": "running",
+      "health": "healthy",
+      "image": "cc45a127ebb7113d2ffeb7e2e012e8029f8b0af31f7ea8d139f6ac89a5ac81a7",
+      "public_environment": {
+        "HOSTNAME": "9673694efc47"
+      },
+      "ports": {
+        "6333/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "16333"
+          }
+        ],
+        "6334/tcp": null
+      },
+      "index_read_keys_distinct": true
+    },
+    {
+      "service": "db",
+      "name": "healthcore-inventory-validation-db-1",
+      "id": "3e33d99d79f617b332ff965e49301283c30160dedb84cc0a2142ccbe7ebd65b8",
+      "running": true,
+      "status": "running",
+      "health": "healthy",
+      "image": "ef738a34a8651d11b2bace81c55c7e2187f786b484add6c83070884340074368",
+      "public_environment": {
+        "HOSTNAME": "3e33d99d79f6"
+      },
+      "ports": {
+        "5432/tcp": null
+      }
+    },
+    {
+      "service": "db-init",
+      "name": "healthcore-inventory-validation-db-init-1",
+      "id": "04fa7b101c22dbc22fd78b8dda4f4fb6b565057f527b64ab67827481e7998deb",
+      "running": false,
+      "status": "exited",
+      "health": null,
+      "image": "42a85b0ef2885202b267481024c6f1e4650f5ae68cc65e0f187f4760a48b49b8",
+      "public_environment": {
+        "APP_ENVIRONMENT": "development",
+        "HOSTNAME": "04fa7b101c22"
+      },
+      "ports": {
+        "8000/tcp": null
+      },
+      "environment_matches_private_source": {
+        "APP_ENVIRONMENT": true,
+        "DATABASE_URL": true,
+        "JWT_SECRET_KEY": true
+      },
+      "keyring_checks": {
+        "configured_keys": 0,
+        "all_distinct": true,
+        "minimum_32_bytes": true,
+        "keys_match_private_source": true
+      }
+    },
+    {
+      "service": "frontend",
+      "name": "healthcore-inventory-validation-frontend-1",
+      "id": "3d58af23360fedd3f29cc96ff914a9167d7c6b7f615cf63b29b08bd57597866c",
+      "running": true,
+      "status": "running",
+      "health": "healthy",
+      "image": "d3bd9baaceac1236a7d8623f2915b2d1b32229e9944bae5e6be8e22f604a5fed",
+      "public_environment": {
+        "PORT": "3000",
+        "HOSTNAME": "0.0.0.0",
+        "BACKEND_URL": "http://backend:8000",
+        "BACKOFFICE_URL": "http://localhost:3001/next"
+      },
+      "ports": {
+        "3000/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "3000"
+          }
+        ]
+      }
+    },
+    {
+      "service": "backoffice-next",
+      "name": "healthcore-inventory-validation-backoffice-next-1",
+      "id": "2aa0ee3ab9ef645289f561097cd30c19affdecdf7da691d7c6b1b9972dd667a1",
+      "running": true,
+      "status": "running",
+      "health": "healthy",
+      "image": "b4b8dd601da7f03d1113c845b42e62336bbe923cb7b120aab03a649f4865706a",
+      "public_environment": {
+        "APP_ENVIRONMENT": "development",
+        "PORT": "3100",
+        "HOSTNAME": "0.0.0.0",
+        "BACKEND_URL": "http://backend:8000",
+        "TELEMETRY_ENABLED": "true"
+      },
+      "ports": {
+        "3100/tcp": null
+      }
+    },
+    {
+      "service": "backoffice",
+      "name": "healthcore-inventory-validation-backoffice-1",
+      "id": "03b8ac5a75279957d14e842e330d8d88bc281ab902e464110318c2beea461454",
+      "running": true,
+      "status": "running",
+      "health": null,
+      "image": "96868d9fa38f469a86d2f25787e43ee9ad330339d30be260aa9f5a338bb03751",
+      "public_environment": {
+        "APP_ENVIRONMENT": "development",
+        "HOSTNAME": "03b8ac5a7527",
+        "TELEMETRY_ENABLED": "true",
+        "BACKOFFICE_TELEMETRY_ENDPOINT": "http://localhost:8080/telemetry/events"
+      },
+      "ports": {
+        "80/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "3001"
+          }
+        ]
+      }
+    },
+    {
+      "service": "backend",
+      "name": "healthcore-inventory-validation-backend-1",
+      "id": "510486bc4bfb4f8220c8a7b29fba31e6aefcc9f23c471e51c9db8cbc7f94dc59",
+      "running": true,
+      "status": "running",
+      "health": "healthy",
+      "image": "a894b6c95dab2b9fe7a6e51e77cd0a25151638005703355ddb1b5bba9a972e7b",
+      "public_environment": {
+        "APP_ENVIRONMENT": "development",
+        "HOSTNAME": "510486bc4bfb",
+        "TELEMETRY_ENABLED": "true",
+        "TELEMETRY_PROCESSING_REGION": "",
+        "TELEMETRY_CONTEXT_TTL_SECONDS": "300",
+        "TELEMETRY_KEY_VERSION": "v1",
+        "RAG_ENABLED": "true"
+      },
+      "ports": {
+        "8000/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8080"
+          }
+        ]
+      },
+      "environment_matches_private_source": {
+        "APP_ENVIRONMENT": true,
+        "DATABASE_URL": true,
+        "JWT_SECRET_KEY": true
+      },
+      "keyring_checks": {
+        "configured_keys": 14,
+        "all_distinct": true,
+        "minimum_32_bytes": true,
+        "keys_match_private_source": true
+      }
+    }
+  ],
+  "read_only_http": [
+    {
+      "service": "api",
+      "path": "/health",
+      "status": 200,
+      "cache_control": null,
+      "result": {
+        "status": "ok"
+      }
+    },
+    {
+      "service": "api",
+      "path": "/status",
+      "status": 200,
+      "cache_control": null,
+      "result": {
+        "status": "ok",
+        "database": "connected"
+      }
+    },
+    {
+      "service": "api",
+      "path": "/openapi.json",
+      "status": 200,
+      "cache_control": null,
+      "telemetry_methods": [
+        "post"
+      ],
+      "receipt_fields": [
+        "received"
+      ]
+    },
+    {
+      "service": "website",
+      "path": "/",
+      "status": 200,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate"
+    },
+    {
+      "service": "backoffice",
+      "path": "/next",
+      "status": 200,
+      "cache_control": "private, no-store"
+    },
+    {
+      "service": "backoffice",
+      "path": "/next/inventory/stock",
+      "status": 200,
+      "cache_control": "private, no-store"
+    },
+    {
+      "service": "backoffice",
+      "path": "/next/knowledge",
+      "status": 200,
+      "cache_control": "private, no-store"
+    },
+    {
+      "service": "backoffice",
+      "path": "/telemetry/config.json",
+      "status": 200,
+      "cache_control": "no-store",
+      "config": {
+        "enabled": true,
+        "endpoint": "http://localhost:8080/telemetry/events",
+        "environment": "development"
+      }
+    },
+    {
+      "service": "backoffice",
+      "path": "/next/telemetry/config.json",
+      "status": 200,
+      "cache_control": "private, no-store",
+      "config": {
+        "enabled": true,
+        "endpoint": "http://0.0.0.0:3100/telemetry/events",
+        "environment": "development"
+      }
+    }
+  ],
+  "compose_configuration": {
+    "exit_code": 0,
+    "project_name": "healthcore-inventory-validation",
+    "services": [
+      "backend",
+      "backoffice",
+      "backoffice-next",
+      "db",
+      "db-init",
+      "frontend",
+      "qdrant",
+      "test"
+    ],
+    "test_profile": [
+      "test"
+    ],
+    "test_uses_same_database_as_backend": true,
+    "test_environment": "test",
+    "test_declares_telemetry_enabled": false,
+    "db_volume_targets": [
+      "/var/lib/postgresql/data"
+    ],
+    "db_init_is_mutating": true
+  },
+  "read_only_runtime_metadata": {
+    "backend:/workspace/services/central-api/.venv/bin/python": {
+      "exit_code": 0,
+      "version": "Python 3.12.16"
+    },
+    "backend:uv": {
+      "exit_code": 0,
+      "version": "uv 0.8.22"
+    },
+    "backoffice-next:node": {
+      "exit_code": 0,
+      "version": "v24.21.0"
+    },
+    "database_metadata": {
+      "server_version": "16.15",
+      "alembic_head": "0014_telemetry_events",
+      "columns": 8,
+      "indexes": 4
+    },
+    "db_init_exit_code": 0
+  },
+  "parameter_checks": {
+    "ports_valid_and_distinct": true,
+    "telemetry_ttl_valid": true,
+    "backoffice_base_path": true,
+    "app_environment_development": true,
+    "shared_region_mode": true
+  },
+  "date": "2026-12-15",
+  "scope": "Read-only effective configuration/runtime verification; no product or environment changes",
+  "status": "VERIFIED_WITH_NEXT_ORIGIN_LIMITATION",
+  "proposal": {
+    "patch": "next-origin-proposal-2026-12-15.patch",
+    "sha256": "664185b6f4de3aa8e21556d1965428f23ad1dc26b7fdd04bfbe6e1ca2d5736d0",
+    "application_files_modified": false,
+    "behaviour_files": 2,
+    "target_paths_total": 8,
+    "source_only_runtime_tests_passed": 4,
+    "source_only_config_cases_passed": 8,
+    "git_apply_check": "PASS",
+    "deployed_next_fix": "NOT_APPLIED",
+    "next_build_e2e": "NOT_RUN_FOR_PROPOSAL"
+  },
+  "authorized_next_increment": {
+    "approval": "autorizo",
+    "application_patch": "APPLIED",
+    "isolated_validation": "PASS",
+    "results": "next-origin-fix-results-2026-12-15.json",
+    "shared_stack_updated": false
+  },
+  "subsequent_usual_activation": {
+    "authorization": "ejecuta1y2",
+    "status": "ACTIVATED",
+    "results": "next-activation-results-2026-12-15.json",
+    "only_next_recreated": true,
+    "api_db_config_preserved": true
+  }
+}

@@ -11,7 +11,7 @@ def test_frontend_diagnostics_only_general_authenticated_context(telemetry,name)
     value['properties']=dict(jurisdiction=None,environment='test',producer='frontend',
                              reasonCode='schema' if name=='telemetry_contract_rejected' else 'unavailable')
     headers={'X-Telemetry-Context':context['contextToken']}
-    assert request('/telemetry/events',{'events':[value]},headers).json()=={'received':1}
+    assert request('/telemetry/events',{'events':[value]},headers).json()=={'received':1,'stored':1,'rejected':0}
     for producer in ['api','worker']:
         value['properties']['producer']=producer
         assert request('/telemetry/events',{'events':[value]},headers).status_code==403

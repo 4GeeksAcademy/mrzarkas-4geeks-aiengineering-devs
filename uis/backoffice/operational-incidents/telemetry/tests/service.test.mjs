@@ -303,3 +303,49 @@ test('inventory audit requires 1.3.0 and remains server-only', () => {
   event.schemaVersion='1.2.0';
   assert.equal(validate(contract.definitions.audit_accessed,event,contract),false);
 });
+
+
+for (const [stored, rejected] of [[5, 0], [3, 2], [0, 5]]) {
+  test(`accounted ACK ${stored}/${rejected} finalizes a batch without retry`, async () => {
+    const { service, track, clock, calls } = await setup({
+      behaviour: () => response(200, { received: 5, stored, rejected }),
+    });
+    for (let i = 0; i < 5; i++) track();
+    await service.flush(); await clock.advance(7000);
+    assert.equal(calls.length, 1);
+    assert.equal(service.diagnostics().retries, 0);
+    assert.equal(service.diagnostics().pending, 0);
+    assert.equal(service.diagnostics().received, 6); // Setup plus the processed batch, not stored rows.
+    service.destroy();
+  });
+}
+
+for (const [name, receipt] of [
+  ['wrong total', { received: 2, stored: 1, rejected: 1 }],
+  ['inconsistent counts', { received: 1, stored: 1, rejected: 1 }],
+  ['negative stored', { received: 1, stored: -1, rejected: 2 }],
+  ['negative rejected', { received: 1, stored: 2, rejected: -1 }],
+  ['fractional counts', { received: 1, stored: 0.5, rejected: 0.5 }],
+  ['string count', { received: 1, stored: '1', rejected: 0 }],
+  ['missing rejected', { received: 1, stored: 1 }],
+  ['extra field', { received: 1, stored: 1, rejected: 0, extra: true }],
+]) {
+  test(`invalid accounted ACK ${name} retains retry behavior`, async () => {
+    const { service, track, clock, calls } = await setup({ behaviour: () => response(200, receipt) });
+    track(); await service.flush();
+    assert.equal(service.diagnostics().retries, 1);
+    assert.equal(calls.length, 1);
+    service.destroy(); await clock.advance(7000);
+  });
+}
+
+test('a compatible client accepts legacy then accounted ACK during rollout', async () => {
+  const { service, track, calls, setBehaviour } = await setup();
+  track(); await service.flush();
+  setBehaviour(() => response(200, { received: 1, stored: 1, rejected: 0 }));
+  track(); await service.flush();
+  assert.equal(calls.length, 2);
+  assert.equal(service.diagnostics().retries, 0);
+  assert.equal(service.diagnostics().pending, 0);
+  service.destroy();
+});

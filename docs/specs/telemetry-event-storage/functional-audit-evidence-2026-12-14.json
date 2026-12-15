@@ -1,0 +1,63 @@
+{
+  "catalogue_count": 39,
+  "mapping_count": 39,
+  "normal_server_count": 24,
+  "diagnostic_count": 2,
+  "public_browser_count": 5,
+  "types_without_current_channel": [
+    "alert_triggered",
+    "appointment_period_aggregated",
+    "billing_period_aggregated",
+    "clinical_workload_aggregated",
+    "experience_period_aggregated",
+    "job_run_completed",
+    "notification_delivery_completed",
+    "workforce_period_aggregated"
+  ],
+  "date": "2026-12-14",
+  "timezone": "Europe/Madrid",
+  "branch": "feature/telemetry-event-storage",
+  "baseline_commit": "3208eaaaad5c9708436ba554fe6f1502b9f2992d",
+  "scope": "functional discovery; no product changes",
+  "python": {
+    "passed": 207,
+    "skipped": 2,
+    "failed": 0,
+    "duration_seconds": 1.22,
+    "reason_skipped": "Two @pytest.mark.integration checks require dedicated telemetry_validation PostgreSQL; DATABASE_URL intentionally empty.",
+    "test_files": [
+      "test_telemetry.py",
+      "test_telemetry_context.py",
+      "test_telemetry_identity.py",
+      "test_telemetry_shared.py",
+      "test_telemetry_storage.py",
+      "test_telemetry_storage_mapping.py",
+      "test_telemetry_server.py",
+      "test_telemetry_diagnostics.py",
+      "test_telemetry_frontend_diagnostics.py"
+    ],
+    "isolation": "Clean child environment, cwd /private/tmp, no dotenv, no DB URL, cache disabled, no bytecode."
+  },
+  "node": {
+    "passed": 75,
+    "skipped": 0,
+    "failed": 0,
+    "duration_ms": 819.358416,
+    "version": "18.20.3",
+    "scope": "Existing telemetry Node tests; simulated fetch only, no browser."
+  },
+  "next_config_simulation": {
+    "method": "Import original config route after removing only TypeScript Request annotation; invoke GET with synthetic internal Request; real createTelemetryService.connect with fetch spy. No repository edits or live network.",
+    "request_url": "http://0.0.0.0:3100/next/telemetry/config.json",
+    "endpoint": "http://0.0.0.0:3100/telemetry/events",
+    "browser_origin": "http://localhost:3001",
+    "connected": false,
+    "network_calls": 0
+  },
+  "not_run": [
+    "New PostgreSQL integration",
+    "Full backend regression",
+    "Real Next/proxy/browser E2E",
+    "Migrations or shared stack changes"
+  ]
+}

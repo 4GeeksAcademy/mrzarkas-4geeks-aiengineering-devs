@@ -1,0 +1,127 @@
+--- a/uis/backoffice/src/app/telemetry/config.json/route.ts
++++ b/uis/backoffice/src/app/telemetry/config.json/route.ts
+@@ -1,6 +1,6 @@
+ export const dynamic = "force-dynamic";
+-export function GET(request: Request) {
+-  const endpoint = new URL("/telemetry/events", request.url).href;
++export function GET() {
++  const endpoint = "/telemetry/events";
+   return Response.json(
+     {
+       enabled:
+--- a/uis/backoffice/operational-incidents/telemetry/runtime.js
++++ b/uis/backoffice/operational-incidents/telemetry/runtime.js
+@@ -12,7 +12,9 @@
+     if (responses.some(response => !response.ok)) return disabled;
+     const [config, contract] = await Promise.all(responses.map(response => response.json()));
+     if (Object.keys(config).sort().join(',') !== 'enabled,endpoint,environment' || config.enabled !== true) return disabled;
+-    const service = createTelemetryService({ contract, config: { ...config, application } });
++    const endpoint = config.endpoint === '/telemetry/events'
++      ? new URL(config.endpoint, window.location.origin).href : config.endpoint;
++    const service = createTelemetryService({ contract, config: { ...config, endpoint, application } });
+     const onError = () => service.error('unexpected'); // Never inspect message/stack/reason/URL.
+     window.addEventListener('error', onError);
+     window.addEventListener('unhandledrejection', onError);
+--- a/uis/backoffice/operational-incidents/telemetry/tests/runtime.test.mjs
++++ b/uis/backoffice/operational-incidents/telemetry/tests/runtime.test.mjs
+@@ -36,3 +36,40 @@
+   delete originals.crypto;
+   for (const [key,value] of Object.entries(originals)) { if(value===undefined) delete globalThis[key]; else globalThis[key]=value; }
+ });
++
++for (const origin of ['http://localhost:3001', 'http://127.0.0.1:18081', 'https://backoffice.example.test']) {
++  test(`root-relative receiver uses browser origin ${origin} and keeps exact ACK`, async () => {
++    const originals = {fetch:globalThis.fetch,document:globalThis.document,window:globalThis.window};
++    const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'crypto');
++    let service;
++    const sent = [];
++    try {
++      globalThis.document = new EventTarget();
++      globalThis.window = Object.assign(new EventTarget(), {location:{origin}});
++      Object.defineProperty(globalThis, 'crypto', {value:{randomUUID:()=>uuid},configurable:true,writable:true});
++      globalThis.fetch = async (url, init) => {
++        const address = String(url);
++        const json = data => ({ok:true,status:200,json:async()=>data});
++        if (address.endsWith('/config.json')) return json({enabled:true,endpoint:'/telemetry/events',environment:'test'});
++        if (address.endsWith('/event-contract.json')) return json(contract);
++        if (address.endsWith('/context')) {
++          assert.equal(address, origin+'/telemetry/context');
++          return json({contextToken:'synthetic',sessionId:uuid,userId:'ps_'+'a'.repeat(64),
++            jurisdiction:null,schemaVersion:'1.3.0',expiresAt:new Date(Date.now()+300000).toISOString()});
++        }
++        assert.equal(address, origin+'/telemetry/events');
++        const body = JSON.parse(init.body); sent.push(body);
++        return json({received:body.events.length});
++      };
++      service = await bootstrapTelemetry('incidents');
++      assert.equal(await service.connect(origin,'synthetic'),true);
++      service.navigate('incident_queue'); await service.flush();
++      assert.deepEqual(sent[0].events.map(event=>event.event_type),['session_started','navigation_viewed']);
++      assert.equal(service.diagnostics().retries,0);
++    } finally {
++      service?.destroy();
++      if (descriptor) Object.defineProperty(globalThis,'crypto',descriptor); else delete globalThis.crypto;
++      for (const [key,value] of Object.entries(originals)) { if(value===undefined)delete globalThis[key]; else globalThis[key]=value; }
++    }
++  });
++}
+--- /dev/null
++++ b/uis/backoffice/tests/telemetry-config.test.ts
+@@ -0,0 +1,17 @@
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { GET } from "../src/app/telemetry/config.json/route";
++
++afterEach(() => vi.unstubAllEnvs());
++describe("telemetry config receiver", () => {
++  it("returns a root-relative receiver and unchanged public fields", async () => {
++    vi.stubEnv("APP_ENVIRONMENT", "test"); vi.stubEnv("TELEMETRY_ENABLED", "true");
++    const response = GET();
++    expect(await response.json()).toEqual({enabled:true,endpoint:"/telemetry/events",environment:"test"});
++    expect(response.headers.get("Cache-Control")).toBe("no-store");
++  });
++  it.each(["development", "test", "staging", "production"])("preserves the opt-in gate for %s", async (environment) => {
++    vi.stubEnv("APP_ENVIRONMENT", environment); vi.stubEnv("TELEMETRY_ENABLED", "true");
++    expect((await GET().json()).enabled).toBe(["development","test"].includes(environment));
++    vi.stubEnv("TELEMETRY_ENABLED", "false"); expect((await GET().json()).enabled).toBe(false);
++  });
++});
+--- a/uis/backoffice/README.md
++++ b/uis/backoffice/README.md
+@@ -156,3 +156,7 @@
+ provider configuration and vector keys remain server-only. Server budget9s,
+ proxy10s,browser15s; no automatic retry. RAG is opt-in educational configuration,
+ not enabled by a navigation link. Final human sign-off remains pending.
++
++## Next general telemetry receiver
++
++The Next config returns the root-relative `/telemetry/events` receiver. The existing runtime resolves this path against the browser origin before connecting, so internal Next hostnames and reverse-proxy ports are not exposed as the delivery origin. Absolute legacy receiver configuration remains supported. The authenticated context, contract 1.3.0, opt-in gate and received-only ACK remain unchanged. Validate with the telemetry Node tests and `pnpm test`, `pnpm types:check`, `pnpm typecheck`; verify general Next navigation in an isolated synthetic E2E before activation.
+--- a/uis/backoffice/README.es.md
++++ b/uis/backoffice/README.es.md
+@@ -155,3 +155,7 @@
+ del proveedor/claves vectoriales sólo en servidor. Budgets9s API/10s proxy/15s
+ navegador,sin retry automático. RAG educativo opt-in,no habilitado por el enlace
+ de navegación. El sign-off humano final sigue pendiente.
++
++## Receptor de telemetría general de Next
++
++La configuración Next devuelve `/telemetry/events` relativo a la raíz. El runtime existente lo resuelve contra el origen del navegador antes de conectar, evitando anunciar hosts internos o puertos del proxy como origen de entrega. La configuración absoluta legacy sigue admitida. Contexto autenticado, contrato1.3.0, activación opt-in y ACK received permanecen iguales. Validar con pruebas Node de telemetría y `pnpm test`, `pnpm types:check`, `pnpm typecheck`; comprobar navegación general Next en E2E sintético aislado antes de activar.
+--- a/uis/backoffice/operational-incidents/telemetry/README.md
++++ b/uis/backoffice/operational-incidents/telemetry/README.md
+@@ -59,3 +59,7 @@
+ ## Bounded telemetry closure — 2026-11-03
+ 
+ The current contract is 1.3.0 (39 types, 14 nullable). Clinic-explicit inventory audit reads now emit server-only `audit_accessed` with `surface=inventory` after a completed 2xx response. Active clinic/country, auditor scope and comparable historical country are independently revalidated; unknown/mixed history is discarded without changing the business response. API and consumers must use 1.3.0 together; 1.2.0 is rejected. The approved synthetic scope is technically validated, with 31 types partially instrumented and 8 without producers. Full coverage, durable delivery/retention and Compliance review remain pending. See `docs/specs/telemetry-event-capture/inventory-audit-and-close.md`; earlier version/coverage notes are historical.
++
++## Root-relative receiver support
++
++For Next config, the exact `/telemetry/events` value is resolved against `window.location.origin` by bootstrap before creating the service. Absolute legacy configuration keeps its existing validation. No arbitrary relative path or forwarded-host header determines the destination; the service still checks API/receiver origin equality and obtains signed context. Context and event requests keep their existing paths, headers and ACK. This fixes origin selection without changing event models, schema or database behavior.
+--- a/uis/backoffice/operational-incidents/telemetry/README.es.md
++++ b/uis/backoffice/operational-incidents/telemetry/README.es.md
+@@ -59,3 +59,7 @@
+ ## Cierre acotado de telemetría — 2026-11-03
+ 
+ Contrato vigente 1.3.0: 39 tipos, 14 nullable. Auditoría de inventario con clínica explícita emite `audit_accessed`, `surface=inventory`, sólo servidor y después de respuesta 2xx completa. Revalida clínica/país activos, scope auditor e historia comparable; descarta historia desconocida/mixta sin alterar respuestas. API y consumidores requieren actualización conjunta: 1.2.0 se rechaza. Alcance sintético autorizado validado técnicamente: 31 tipos instrumentados parcialmente y 8 sin productores. Cobertura integral, entrega durable/retención y Cumplimiento pendientes. Véase `docs/specs/telemetry-event-capture/inventory-audit-and-close.md`; las versiones/matrices anteriores son históricas.
++
++## Receptor relativo a la raíz
++
++Para la configuración Next, bootstrap resuelve el valor exacto `/telemetry/events` contra `window.location.origin` antes de crear el servicio. La configuración absoluta legacy conserva su validación. Ninguna ruta relativa arbitraria ni header de host reenviado determina el destino; el servicio sigue comprobando igualdad del origen API/receptor y obteniendo contexto firmado. Peticiones de contexto/eventos conservan rutas, headers y ACK. Se corrige la selección del origen sin cambiar modelos, esquema ni base de datos.

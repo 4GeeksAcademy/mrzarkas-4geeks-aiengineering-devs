@@ -1,0 +1,66 @@
+{
+  "baseline_commit": "de9457e24120e1fbc091c11383c3aa6526f53063",
+  "preexisting_next": {
+    "patch": "../next-origin-proposal-2026-12-15.patch",
+    "paths": [
+      "uis/backoffice/src/app/telemetry/config.json/route.ts",
+      "uis/backoffice/operational-incidents/telemetry/runtime.js",
+      "uis/backoffice/operational-incidents/telemetry/tests/runtime.test.mjs",
+      "uis/backoffice/tests/telemetry-config.test.ts",
+      "uis/backoffice/README.md",
+      "uis/backoffice/README.es.md",
+      "uis/backoffice/operational-incidents/telemetry/README.md",
+      "uis/backoffice/operational-incidents/telemetry/README.es.md"
+    ],
+    "classification": "UNRELATED_SUBSEQUENT_CHANGE relative to historical storage, preexisting for this increment"
+  },
+  "new_http_increment": {
+    "patch": "http-receipt-only.patch",
+    "modified_paths": [
+      "docs/specs/telemetry-event-storage/adrs.md",
+      "docs/specs/telemetry-event-storage/plan.md",
+      "docs/specs/telemetry-event-storage/spec.md",
+      "docs/specs/telemetry-event-storage/tasks.md",
+      "docs/specs/telemetry-event-storage/traceability-matrix.md",
+      "docs/telemetry/telemetry-plan.md",
+      "services/central-api/README.es.md",
+      "services/central-api/README.md",
+      "services/central-api/app/telemetry/router.py",
+      "services/central-api/app/telemetry/storage_schemas.py",
+      "services/central-api/tests/test_telemetry.py",
+      "services/central-api/tests/test_telemetry_frontend_diagnostics.py",
+      "services/central-api/tests/test_telemetry_storage.py",
+      "services/central-api/tests/test_telemetry_storage_integration.py",
+      "uis/backoffice/README.es.md",
+      "uis/backoffice/README.md",
+      "uis/backoffice/contracts/openapi.json",
+      "uis/backoffice/operational-incidents/telemetry/README.es.md",
+      "uis/backoffice/operational-incidents/telemetry/README.md",
+      "uis/backoffice/operational-incidents/telemetry/telemetry-service.js",
+      "uis/backoffice/operational-incidents/telemetry/tests/service.test.mjs",
+      "uis/backoffice/src/lib/api/generated.ts"
+    ],
+    "new_evidence_paths": [
+      "docs/specs/telemetry-event-storage/http-receipt/e2e-result.json",
+      "docs/specs/telemetry-event-storage/http-receipt/results.json",
+      "docs/specs/telemetry-event-storage/http-receipt/backend-tests.xml",
+      "docs/specs/telemetry-event-storage/http-receipt/plan.md",
+      "docs/specs/telemetry-event-storage/http-receipt/activation-results.json",
+      "docs/specs/telemetry-event-storage/http-receipt/review.md"
+    ],
+    "patch_paths": 28,
+    "baseline_reconstructed_and_hash_verified": true,
+    "reverse_and_forward_patch_checks": "PASS"
+  },
+  "overlap": {
+    "readme_paths": [
+      "uis/backoffice/README.es.md",
+      "uis/backoffice/README.md",
+      "uis/backoffice/operational-incidents/telemetry/README.es.md",
+      "uis/backoffice/operational-incidents/telemetry/README.md"
+    ],
+    "explanation": "Four README files have two chronological changes; new patch contains only the new accounting appendices"
+  },
+  "git_index_of_project_modified": false,
+  "new_git_commits": false
+}

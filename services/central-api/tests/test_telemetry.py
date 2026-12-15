@@ -26,7 +26,7 @@ def test_batch_acknowledges_committed_count_with_safe_log(telemetry, caplog, mon
     context = request('/telemetry/context', {'clinicId': None}).json()
     with caplog.at_level(logging.INFO, logger='healthcore.telemetry'):
         response = request('/telemetry/events', {'events': [event(context)]*20}, {'X-Telemetry-Context': context['contextToken']})
-    assert response.status_code == 200 and response.json() == {'received': 20}
+    assert response.status_code == 200 and response.json() == {'received': 20, 'stored': 20, 'rejected': 0}
     assert len(request.stored_rows) == 20
     assert 'count=20' in caplog.text and 'navigation_viewed' in caplog.text
     assert context['userId'] not in caplog.text and context['contextToken'] not in caplog.text
@@ -48,7 +48,7 @@ def test_invalid_envelope_or_event_does_not_reflect_input(telemetry, mutation):
     response = request('/telemetry/events', headers={'X-Telemetry-Context': ctx['contextToken'], 'Content-Type': 'application/json'}, content=json.dumps(batch))
     assert response.status_code == (422 if mutation in {'empty', 'over-count', 'extra'} else 200)
     if response.status_code == 200:
-        assert response.json() == {'received': 1}
+        assert response.json() == {'received': 1, 'stored': 0, 'rejected': 1}
     assert not request.stored_rows
     assert 'synthetic-sensitive-value' not in response.text
 
@@ -189,5 +189,5 @@ def test_previous_schema_version_is_not_silently_normalized(telemetry):
     assert ctx['schemaVersion'] == '1.3.0'
     value = event(ctx); value['schemaVersion'] = '1.1.0'
     response = request('/telemetry/events', {'events': [value]}, {'X-Telemetry-Context': ctx['contextToken']})
-    assert response.status_code == 200 and response.json() == {'received': 1}
+    assert response.status_code == 200 and response.json() == {'received': 1, 'stored': 0, 'rejected': 1}
     assert not request.stored_rows

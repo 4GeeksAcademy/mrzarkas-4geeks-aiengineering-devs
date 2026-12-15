@@ -12,7 +12,9 @@ export async function bootstrapTelemetry(application) {
     if (responses.some(response => !response.ok)) return disabled;
     const [config, contract] = await Promise.all(responses.map(response => response.json()));
     if (Object.keys(config).sort().join(',') !== 'enabled,endpoint,environment' || config.enabled !== true) return disabled;
-    const service = createTelemetryService({ contract, config: { ...config, application } });
+    const endpoint = config.endpoint === '/telemetry/events'
+      ? new URL(config.endpoint, window.location.origin).href : config.endpoint;
+    const service = createTelemetryService({ contract, config: { ...config, endpoint, application } });
     const onError = () => service.error('unexpected'); // Never inspect message/stack/reason/URL.
     window.addEventListener('error', onError);
     window.addEventListener('unhandledrejection', onError);

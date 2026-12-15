@@ -1,0 +1,59 @@
+{
+  "mixedBatch": {
+    "status": 200,
+    "body": {
+      "received": 5,
+      "stored": 3,
+      "rejected": 2
+    },
+    "validEventIds": [
+      "e1d29e76-d380-4359-8bb1-bed2edf18e4e",
+      "0c2e39c0-6d08-4e23-a3a6-b7a56408a321",
+      "7bc7c55a-0355-418f-be54-bd5bc6592d87"
+    ]
+  },
+  "itemId": "914e9398-effd-4596-9cfa-ae4579c0dc37",
+  "browser": "Chrome headless",
+  "frontend": "new validated current-source Next build;6 telemetry assets SHA256 identical",
+  "movementStatuses": [
+    201,
+    201
+  ],
+  "receipts": [
+    {
+      "status": 200,
+      "received": 2,
+      "stored": 2,
+      "rejected": 0,
+      "events": [
+        {
+          "eventId": "329ee0e5-5e0f-428c-8f39-253e13e750f1",
+          "event_type": "session_started"
+        },
+        {
+          "eventId": "10c40ff4-e622-4b8e-99f3-8fb06971f28e",
+          "event_type": "navigation_viewed"
+        }
+      ],
+      "headersPresent": true
+    }
+  ],
+  "storage": "VERIFIED via independent PostgreSQL connection",
+  "mixed_batch_sql_rows": 3,
+  "mixed_batch_body": {
+    "received": 5,
+    "stored": 3,
+    "rejected": 2
+  },
+  "inventory_events": [
+    "inbound_order_completed",
+    "outbound_order_completed"
+  ],
+  "technical_events": [
+    "session_started",
+    "navigation_viewed"
+  ],
+  "business_movements": 2,
+  "business_balance": 4,
+  "raw_user_or_session_persisted": false
+}

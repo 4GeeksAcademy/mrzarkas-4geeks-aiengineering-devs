@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-15",
+  "timezone": "Europe/Madrid",
+  "scope": "Prepared local documentation/evidence for historical PR2; remote not modified",
+  "approval": {
+    "postgresql": "Express owner decision in audit attachment",
+    "current_ack": "Owner continua after recommendation to retain received and prepare documentation/material; current ratification, not historical proof",
+    "historical_adr002_independent_evidence": "NOT_RECOVERED",
+    "evaluator_acceptance": "NOT_EVIDENCED",
+    "commit_push_remote_pr_edit": false
+  },
+  "git": {
+    "branch": "audit/telemetry-storage-sdd-compliance",
+    "head": "3208eaaaad5c9708436ba554fe6f1502b9f2992d",
+    "main": "3208eaaaad5c9708436ba554fe6f1502b9f2992d",
+    "original_baseline": "5b7f17b90b9437cb40fa9ac2a5d1cc8f087952d1",
+    "historical_storage_tip": "42b73444711f6728a19df8a3ef9469aa3df196a6",
+    "frontend_historical_diff_empty": true,
+    "model_and_contracts_historical_diff_empty": true,
+    "subsequent_next_increment": "Separate previously authorized change, not in PR2 storage commits"
+  },
+  "postgresql_read_only": {
+    "command_source": "delivery-verification-2026-12-15.sql",
+    "result": "delivery-postgresql-2026-12-15.json",
+    "exit_code": 0,
+    "observed_at_utc": "2026-12-15T00:17:50.580045+00:00",
+    "columns": 8,
+    "indexes_including_pk": 4,
+    "sample_rows": 5,
+    "technical_and_business_rows": true,
+    "application_immutable": true,
+    "runtime_owner_can_update": true,
+    "runtime_owner_can_delete": true,
+    "no_new_events_generated": true
+  },
+  "mixed_batch": {
+    "source": "local-activation.json:activation_smoke",
+    "provenance": "Recorded historical actual HTTP smoke; not resent during documentation continuation",
+    "actual_http_status": 200,
+    "actual_http_body": {
+      "received": 7
+    },
+    "separate_verification": {
+      "stored": 5,
+      "rejected": 2,
+      "not_http_body": true
+    },
+    "valid_event_ids": [
+      "acaea4a9-6c96-41d5-9ac4-51f7ccb003dd",
+      "bb491c19-d181-4758-8d49-7e0c9ba9850e",
+      "69d86a8a-94c3-408f-b967-e51cf4621f2b",
+      "30e26358-6b9c-465a-b40a-c3c3c9239d60",
+      "f85067f7-521b-4931-943c-b4c16909f991"
+    ],
+    "current_read_only_matching_rows": 5
+  },
+  "inventory_e2e": {
+    "source": "revalidation-results-2026-12-15.json:e2e",
+    "provenance": "Isolated synthetic E2E database, already cleaned; not habitual database rows",
+    "movement_statuses": [
+      201,
+      201
+    ],
+    "inventory_events": [
+      "inbound_order_completed",
+      "outbound_order_completed"
+    ],
+    "technical_events": [
+      "session_started",
+      "navigation_viewed"
+    ],
+    "business_movements": 2,
+    "business_balance": 4,
+    "independent_sql_observation": "PASS"
+  },
+  "validation_provenance": {
+    "backend": {
+      "source": "revalidation-backend-tests-2026-12-15.xml",
+      "tests": 849,
+      "storage_cases_included": 90,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "rerun_during_documentation_continuation": false
+    },
+    "historical_pr_tests": {
+      "node": 75,
+      "next": 73
+    },
+    "subsequent_next_fix": {
+      "source": "next-origin-fix-results-2026-12-15.json",
+      "validation": {
+        "node_tests": {
+          "passed": 78,
+          "failed": 0,
+          "skipped": 0
+        },
+        "next_tests": {
+          "passed": 78,
+          "files": 10
+        },
+        "types_check": "PASS",
+        "typecheck": "PASS",
+        "build": "PASS",
+        "build_marker": true,
+        "runtime_changed_tracked_files": []
+      },
+      "not_attributed_to_historical_pr": true
+    }
+  },
+  "screenshots": {
+    "source": "Existing historical actual PostgreSQL captures, visually inspected in audit",
+    "paths": [
+      "evidencias/telemetry_events.png",
+      "evidencias/telemetry_table.png"
+    ],
+    "at_least_five_rows": true,
+    "technical_events_visible": true,
+    "business_event_visible": "incident_transitioned",
+    "fresh_capture_this_continuation": false
+  },
+  "proposed_pr": {
+    "number": 2,
+    "state": "MERGED",
+    "target": "main",
+    "proposed_title": "feat: telemetry event storage",
+    "body_file": "pr-update-proposal-2026-12-15.md",
+    "remote_modified": false,
+    "local_documents_not_yet_published": true
+  },
+  "artifact_sha256": {
+    "evidencias/telemetry_events.png": "aa50f56f449050832325b569177d5b2aeb7d0168d36ceb16fb16e9d7d5fc8f8b",
+    "evidencias/telemetry_table.png": "edccdbfd600e9c93f378c6ef8f9d22fb277224341ca5d2eadb2a0c1813c6699a",
+    "docs/specs/telemetry-event-storage/local-activation.json": "d20f5bce0c9434a64e28c77413498150612667936c807589571ace4408d4f978",
+    "docs/specs/telemetry-event-storage/e2e-result.json": "6e9dd1f786b64a264e67b41da87886f5e43eda302a445d28a8a63e1ea0b5a79b",
+    "docs/specs/telemetry-event-storage/revalidation-results-2026-12-15.json": "87eb6b5b0d1e213c7a118785730f78300e72f766725944708f3e8ca518b87953",
+    "docs/specs/telemetry-event-storage/revalidation-backend-tests-2026-12-15.xml": "28a8a1aff033c42a40a1354fca818e15c1fea811049e6b160a089ea222201c0c",
+    "docs/specs/telemetry-event-storage/next-origin-fix-results-2026-12-15.json": "9dc8977f9f11f566d426109f0fb2fd236b7b5d791d1e43d6ff0a682f9f192d3e",
+    "docs/specs/telemetry-event-storage/delivery-verification-2026-12-15.sql": "5f7bb3ea766c6b31e67da4b529a5729b94c109af88f2b45592c109a04532f123",
+    "docs/specs/telemetry-event-storage/delivery-postgresql-2026-12-15.json": "d76342518a16a7028445564f269c1fec241ef1efa37a3c628985adffc6278904"
+  },
+  "remaining": [
+    "Evaluator acceptance of explicit provider/method/body deviations",
+    "Explicit publication/commit/push/PR edit authorization",
+    "Independent evidence of historical ADR002 approval remains unavailable"
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "date": "2026-12-15",
+  "authorization": "ejecuta1y2 \u2014 prepare/review and activate only Next in usual development",
+  "branch": "feature/telemetry-event-storage",
+  "baseline": "3208eaaaad5c9708436ba554fe6f1502b9f2992d",
+  "status": "PASS_ACTIVATED_FOR_SYNTHETIC_DEVELOPMENT",
+  "environment": "development synthetic",
+  "project": "healthcore-inventory-validation",
+  "preparation": {
+    "candidate": {
+      "config": {
+        "enabled": true,
+        "endpoint": "/telemetry/events",
+        "environment": "development"
+      },
+      "status": 200,
+      "runtime_sha256": "4efce6315e8cbc90fb35b638677e6276a979b00c377725bd47e8b0682e4f9d1e",
+      "cache_control": "no-store",
+      "image_id": "b610dc49a2a3967ce9de0f3be4886a72189cb8ef8c0c61a09ab7c7fad2bd0083",
+      "image_name": "localhost/healthcore-next-activation-x814yyz",
+      "runtime_config_preserved": true,
+      "tests_and_e2e_previous": "78Node/78Next/types/build/ChromeSQL PASS;unchanged sources"
+    },
+    "recovery_image": "localhost/healthcore-next-recovery-x814yyz",
+    "recovery_id": "b4b8dd601da7f03d1113c845b42e62336bbe923cb7b120aab03a649f4865706a",
+    "dry_run_exit_code": 0,
+    "build": {
+      "exit_code": 0,
+      "compiled_seconds": 6.1,
+      "unchanged_dockerfile": true,
+      "whitelisted_context": true,
+      "network": "none",
+      "first_attempt": "Unsupported --cpus flag; corrected CPU period/quota; no deployment before candidate passed"
+    },
+    "probe_removed": true
+  },
+  "activation": {
+    "command": "podman compose -f docker-compose.yaml up -d --no-deps --no-build --pull never --force-recreate backoffice-next",
+    "exit_code": 0,
+    "previous_next": {
+      "id": "2aa0ee3ab9ef645289f561097cd30c19affdecdf7da691d7c6b1b9972dd667a1",
+      "image": "b4b8dd601da7f03d1113c845b42e62336bbe923cb7b120aab03a649f4865706a"
+    },
+    "current_next": {
+      "name": "healthcore-inventory-validation-backoffice-next-1",
+      "id": "fbbae9d00fb549b44cf97a4426f892b640004a464e6233b3dc95b4ba20e2bdd9",
+      "image": "b610dc49a2a3967ce9de0f3be4886a72189cb8ef8c0c61a09ab7c7fad2bd0083",
+      "status": "running",
+      "health": "healthy",
+      "networks": {
+        "healthcore-inventory-validation_default": "10.89.22.10"
+      }
+    },
+    "canonical_image": "docker.io/library/healthcore-inventory-validation-backoffice-next:latest",
+    "only_next_recreated": true,
+    "proxy_reload": {
+      "reason": "Next recreated at new IP;Nginx returned502 with old resolved address",
+      "container_id_preserved": "03b8ac5a75279957d14e842e330d8d88bc281ab902e464110318c2beea461454",
+      "configuration_test": 0,
+      "reload_exit": 0,
+      "configuration_files_changed": false
+    },
+    "http": [
+      {
+        "service": "api",
+        "path": "/health",
+        "status": 200
+      },
+      {
+        "service": "api",
+        "path": "/status",
+        "status": 200,
+        "database": "connected"
+      },
+      {
+        "service": "website",
+        "path": "/",
+        "status": 200
+      },
+      {
+        "service": "backoffice",
+        "path": "/next",
+        "status": 200
+      },
+      {
+        "service": "backoffice",
+        "path": "/next/telemetry/config.json",
+        "status": 200,
+        "config": {
+          "enabled": true,
+          "endpoint": "/telemetry/events",
+          "environment": "development"
+        }
+      }
+    ],
+    "runtime_sha256": "4efce6315e8cbc90fb35b638677e6276a979b00c377725bd47e8b0682e4f9d1e"
+  },
+  "browser": {
+    "browser": "Chrome headless",
+    "origin": "http://localhost:3001",
+    "configuration": {
+      "enabled": true,
+      "endpoint": "/telemetry/events",
+      "environment": "development"
+    },
+    "navigation": [
+      "incidents",
+      "management/catalogs"
+    ],
+    "receipts": [
+      {
+        "status": 200,
+        "received": 2,
+        "headers_present": true,
+        "same_origin": true,
+        "event_types": [
+          "session_started",
+          "navigation_viewed"
+        ],
+        "views": [
+          "incident_queue"
+        ]
+      },
+      {
+        "status": 200,
+        "received": 2,
+        "headers_present": true,
+        "same_origin": true,
+        "event_types": [
+          "session_started",
+          "navigation_viewed"
+        ],
+        "views": [
+          "management"
+        ]
+      }
+    ],
+    "uncaught_errors": 0,
+    "synthetic_actor": true
+  },
+  "sql_preservation": {
+    "independent_sql": "PASS",
+    "confirmed_events": [
+      {
+        "event_type": "session_started",
+        "view": null,
+        "application": "incidents",
+        "environment": "development",
+        "jurisdiction": null,
+        "tag_keys": [
+          "eventId",
+          "application",
+          "environment",
+          "jurisdiction",
+          "schemaVersion"
+        ]
+      },
+      {
+        "event_type": "navigation_viewed",
+        "view": "incident_queue",
+        "application": null,
+        "environment": "development",
+        "jurisdiction": null,
+        "tag_keys": [
+          "view",
+          "eventId",
+          "environment",
+          "jurisdiction",
+          "schemaVersion"
+        ]
+      },
+      {
+        "event_type": "session_started",
+        "view": null,
+        "application": "management",
+        "environment": "development",
+        "jurisdiction": null,
+        "tag_keys": [
+          "eventId",
+          "application",
+          "environment",
+          "jurisdiction",
+          "schemaVersion"
+        ]
+      },
+      {
+        "event_type": "navigation_viewed",
+        "view": "management",
+        "application": null,
+        "environment": "development",
+        "jurisdiction": null,
+        "tag_keys": [
+          "view",
+          "eventId",
+          "environment",
+          "jurisdiction",
+          "schemaVersion"
+        ]
+      }
+    ],
+    "event_count": 4,
+    "business_counts_unchanged": {
+      "head": "0014_telemetry_events",
+      "incidents": 1,
+      "items": 3,
+      "movements": 6,
+      "lots": 1
+    },
+    "non_next_services_preserved": {
+      "qdrant": {
+        "id": "9673694efc476840aecf16bb49ad92c1374fe145c55ac227cb2336e99172784e",
+        "image": "cc45a127ebb7113d2ffeb7e2e012e8029f8b0af31f7ea8d139f6ac89a5ac81a7",
+        "mounts_preserved": true
+      },
+      "db": {
+        "id": "3e33d99d79f617b332ff965e49301283c30160dedb84cc0a2142ccbe7ebd65b8",
+        "image": "ef738a34a8651d11b2bace81c55c7e2187f786b484add6c83070884340074368",
+        "mounts_preserved": true
+      },
+      "db-init": {
+        "id": "04fa7b101c22dbc22fd78b8dda4f4fb6b565057f527b64ab67827481e7998deb",
+        "image": "42a85b0ef2885202b267481024c6f1e4650f5ae68cc65e0f187f4760a48b49b8",
+        "mounts_preserved": true
+      },
+      "frontend": {
+        "id": "3d58af23360fedd3f29cc96ff914a9167d7c6b7f615cf63b29b08bd57597866c",
+        "image": "d3bd9baaceac1236a7d8623f2915b2d1b32229e9944bae5e6be8e22f604a5fed",
+        "mounts_preserved": true
+      },
+      "backoffice": {
+        "id": "03b8ac5a75279957d14e842e330d8d88bc281ab902e464110318c2beea461454",
+        "image": "96868d9fa38f469a86d2f25787e43ee9ad330339d30be260aa9f5a338bb03751",
+        "mounts_preserved": true
+      },
+      "backend": {
+        "id": "510486bc4bfb4f8220c8a7b29fba31e6aefcc9f23c471e51c9db8cbc7f94dc59",
+        "image": "a894b6c95dab2b9fe7a6e51e77cd0a25151638005703355ddb1b5bba9a972e7b",
+        "mounts_preserved": true
+      }
+    },
+    "raw_identity_stored": false
+  },
+  "preservation": {
+    "tracked_files_changed_by_runtime": [],
+    "env_unchanged": true,
+    "api_db_qdrant_website_proxy_ids_images_mounts_preserved": true,
+    "business_counts_preserved": true,
+    "migrations_not_run": true,
+    "tracked_sources_unchanged": true
+  },
+  "cleanup": {
+    "candidate_probe_removed": true,
+    "private_directory": "PASS:own activation run removed after safe export",
+    "active_image_retained": "localhost/healthcore-next-activation-x814yyz",
+    "recovery_image_retained": "localhost/healthcore-next-recovery-x814yyz"
+  },
+  "git_commit_push_pr": false,
+  "limits": [
+    "Development activation only; no production/real-data/Compliance approval",
+    "Only synthetic technical validation events added; no business writes"
+  ],
+  "delivery_review": {
+    "skill": "validate-delivery",
+    "status": "PASS",
+    "scope": "Authorized prepare/review and activate only Next in usual synthetic development",
+    "steps_1_2_complete": true,
+    "remaining_in_scope_work": false,
+    "commit_push_pr": false
+  }
+}
