@@ -155,3 +155,7 @@ nunca inventar cargo ni documento. Preguntas de512caracteres máximo; configurac
 del proveedor/claves vectoriales sólo en servidor. Budgets9s API/10s proxy/15s
 navegador,sin retry automático. RAG educativo opt-in,no habilitado por el enlace
 de navegación. El sign-off humano final sigue pendiente.
+
+## Receptor de telemetría general de Next
+
+La configuración Next devuelve `/telemetry/events` relativo a la raíz. El runtime existente lo resuelve contra el origen del navegador antes de conectar, evitando anunciar hosts internos o puertos del proxy como origen de entrega. La configuración absoluta legacy sigue admitida. Contexto autenticado, contrato1.3.0, activación opt-in y ACK received permanecen iguales. Validar con pruebas Node de telemetría y `pnpm test`, `pnpm types:check`, `pnpm typecheck`; comprobar navegación general Next en E2E sintético aislado antes de activar.
