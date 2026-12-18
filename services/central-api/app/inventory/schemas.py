@@ -1,4 +1,5 @@
-from datetime import datetime
+from datetime import date, datetime
+from decimal import Decimal
 from typing import Annotated, Literal
 from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, model_validator, computed_field
@@ -11,6 +12,9 @@ Unit = Annotated[str, Field(min_length=1, max_length=80)]
 Positive = Annotated[int, Field(strict=True, gt=0, le=1_000_000_000)]
 Count = Annotated[int, Field(strict=True, ge=0, le=1_000_000_000)]
 Reason = Annotated[str, Field(min_length=1, max_length=500)]
+Category = Literal['medication', 'ppe', 'consumable', 'equipment']
+Department = Literal['general_consultation', 'chronic_care']
+Cost = Annotated[Decimal, Field(ge=0, max_digits=18, decimal_places=6, allow_inf_nan=False)]
 
 
 class Schema(BaseModel):
@@ -22,6 +26,8 @@ class ItemCreate(Schema):
     product_code: Code
     unit: Unit
     uses_lots: bool = False
+    product_category: Category | None = None
+    expiry_date: date | None = None
     pack_label: Unit | None = None
     pack_size: Positive = 1
 
@@ -36,10 +42,12 @@ class ItemUpdate(Schema):
     title: Text | None = None
     pack_label: Unit | None = None
     pack_size: Positive | None = None
+    product_category: Category | None = None
+    expiry_date: date | None = None
 
     @model_validator(mode="after")
     def nonnull(self):
-        if any(getattr(self, name) is None for name in self.model_fields_set - {"pack_label"}):
+        if any(getattr(self, name) is None for name in self.model_fields_set - {"pack_label", "product_category", "expiry_date"}):
             raise ValueError("Editable attributes cannot be null")
         if not self.model_fields_set:
             raise ValueError("At least one attribute is required")
@@ -68,6 +76,7 @@ class ClinicConfigRead(ClinicConfig):
 
 class LotCreate(Schema):
     code: Code
+    expiry_date: date | None = None
 
 
 class LotRead(LotCreate):
@@ -84,9 +93,19 @@ class MovementCreate(Schema):
     counted_quantity: Count | None = None
     unit: Literal["base", "pack"] = "base"
     reason: Reason | None = None
+    unit_cost: Cost | None = None
+    currency: Literal['USD', 'GBP'] | None = None
+    department: Department | None = None
+    vendor_id: UUID | None = None
 
     @model_validator(mode="after")
     def semantics(self):
+        if (self.unit_cost is None) != (self.currency is None):
+            raise ValueError('Cost and currency must be supplied together')
+        if self.kind != 'in' and any(value is not None for value in (self.unit_cost, self.currency, self.vendor_id)):
+            raise ValueError('Purchase fields belong only to inbound movements')
+        if self.kind != 'out' and self.department is not None:
+            raise ValueError('Department belongs only to consumption')
         if self.kind == "adjust":
             if self.counted_quantity is None or self.quantity is not None or self.reason is None:
                 raise ValueError("Adjustments require counted_quantity and reason, without quantity")
@@ -131,6 +150,13 @@ class MovementRead(EvidenceRead):
     result: Literal["accepted"]
     actor_id: UUID
     occurred_at: datetime
+    product_category: Category | None = None
+    expiry_date: date | None = None
+    unit_cost: Decimal | None = None
+    total_cost: Decimal | None = None
+    currency: Literal['USD', 'GBP'] | None = None
+    department: Department | None = None
+    vendor_id: UUID | None = None
 
 
 class StockRead(Schema):

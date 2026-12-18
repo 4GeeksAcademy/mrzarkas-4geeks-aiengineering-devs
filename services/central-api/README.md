@@ -1,3 +1,10 @@
+## Academic stage2: capture remediation
+
+The existing storage API is preserved and strengthened by identity/outbox prerequisites.
+Five canonical supply facts originate in authorized inventory operations. Source
+metadata and UI fields support them; no patient data. Technical report is delivered
+in the following report stage. Academic evidence and deviations are in the dossier.
+
 ## Local default start with RAG — 2026-11-29
 
 From the repository root,with the existing private .env:

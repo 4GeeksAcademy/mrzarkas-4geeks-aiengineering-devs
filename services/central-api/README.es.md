@@ -1,3 +1,11 @@
+## Etapa académica2: remediación de captura
+
+Se conserva el almacenamiento real existente y se refuerza mediante identidad y
+outbox como prerrequisitos de captura. Cinco hechos canónicos proceden de operaciones
+de inventario autorizadas, con campos y UI adecuados y sin datos de pacientes.
+El reporte técnico se entrega en una etapa posterior; equivalencias/evidencia en
+el expediente académico. No hay reporting de negocio ni Prefect.
+
 ## Arranque local por defecto con RAG — 2026-11-29
 
 Desde la raíz del repositorio,con el .env privado existente:
