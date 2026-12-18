@@ -1,0 +1,460 @@
+TAP version 13
+# Subtest: bootstrap failure returns a no-op and global errors never export message/stack/URL
+ok 1 - bootstrap failure returns a no-op and global errors never export message/stack/URL
+  ---
+  duration_ms: 4.959
+  ...
+# Subtest: root-relative receiver uses browser origin http://localhost:3001 and keeps exact ACK
+ok 2 - root-relative receiver uses browser origin http://localhost:3001 and keeps exact ACK
+  ---
+  duration_ms: 1.177292
+  ...
+# Subtest: root-relative receiver uses browser origin http://127.0.0.1:18081 and keeps exact ACK
+ok 3 - root-relative receiver uses browser origin http://127.0.0.1:18081 and keeps exact ACK
+  ---
+  duration_ms: 0.459958
+  ...
+# Subtest: root-relative receiver uses browser origin https://backoffice.example.test and keeps exact ACK
+ok 4 - root-relative receiver uses browser origin https://backoffice.example.test and keeps exact ACK
+  ---
+  duration_ms: 0.491916
+  ...
+# Subtest: track captures immutable envelope synchronously; unknown fields, NaN, secrets and cyclic objects fail closed
+ok 5 - track captures immutable envelope synchronously; unknown fields, NaN, secrets and cyclic objects fail closed
+  ---
+  duration_ms: 5.386292
+  ...
+# Subtest: 20 events send one batch; one event waits 10 seconds; later captures do not debounce deadline
+ok 6 - 20 events send one batch; one event waits 10 seconds; later captures do not debounce deadline
+  ---
+  duration_ms: 2.290417
+  ...
+# Subtest: events captured during HTTP flight survive without concurrent transport
+ok 7 - events captured during HTTP flight survive without concurrent transport
+  ---
+  duration_ms: 2.538125
+  ...
+# Subtest: recoverable failure has 3 additional retries at 1/2/4 seconds and discards only flight
+ok 8 - recoverable failure has 3 additional retries at 1/2/4 seconds and discards only flight
+  ---
+  duration_ms: 1.635917
+  ...
+# Subtest: permanent 400 does not retry
+ok 9 - permanent 400 does not retry
+  ---
+  duration_ms: 0.585959
+  ...
+# Subtest: permanent 401 does not retry
+ok 10 - permanent 401 does not retry
+  ---
+  duration_ms: 0.496167
+  ...
+# Subtest: permanent 403 does not retry
+ok 11 - permanent 403 does not retry
+  ---
+  duration_ms: 0.32425
+  ...
+# Subtest: permanent 404 does not retry
+ok 12 - permanent 404 does not retry
+  ---
+  duration_ms: 0.442834
+  ...
+# Subtest: permanent 405 does not retry
+ok 13 - permanent 405 does not retry
+  ---
+  duration_ms: 0.573958
+  ...
+# Subtest: permanent 413 does not retry
+ok 14 - permanent 413 does not retry
+  ---
+  duration_ms: 0.572792
+  ...
+# Subtest: permanent 415 does not retry
+ok 15 - permanent 415 does not retry
+  ---
+  duration_ms: 0.790375
+  ...
+# Subtest: permanent 422 does not retry
+ok 16 - permanent 422 does not retry
+  ---
+  duration_ms: 0.333083
+  ...
+# Subtest: permanent 501 does not retry
+ok 17 - permanent 501 does not retry
+  ---
+  duration_ms: 0.383166
+  ...
+# Subtest: permanent 505 does not retry
+ok 18 - permanent 505 does not retry
+  ---
+  duration_ms: 0.379125
+  ...
+# Subtest: network failure and malformed ACK retry with managed promises
+ok 19 - network failure and malformed ACK retry with managed promises
+  ---
+  duration_ms: 1.014458
+  ...
+# Subtest: hidden flush uses fetch keepalive with Bearer and context; no duplicate flight
+ok 20 - hidden flush uses fetch keepalive with Bearer and context; no duplicate flight
+  ---
+  duration_ms: 1.047292
+  ...
+# Subtest: global queue cap includes in-flight; invalid config or mismatched API origin does not export
+ok 21 - global queue cap includes in-flight; invalid config or mismatched API origin does not export
+  ---
+  duration_ms: 10.439708
+  ...
+# Subtest: clinic changes partition queued batches; general and clinic never mix
+ok 22 - clinic changes partition queued batches; general and clinic never mix
+  ---
+  duration_ms: 0.912666
+  ...
+# Subtest: disconnect clears old queue and stale HTTP callbacks cannot alter new session
+ok 23 - disconnect clears old queue and stale HTTP callbacks cannot alter new session
+  ---
+  duration_ms: 1.148333
+  ...
+# Subtest: context renews before expiry without changing event metadata
+ok 24 - context renews before expiry without changing event metadata
+  ---
+  duration_ms: 0.779583
+  ...
+# Subtest: receiver config and Retry-After are explicit and bounded
+ok 25 - receiver config and Retry-After are explicit and bounded
+  ---
+  duration_ms: 0.200583
+  ...
+# Subtest: packaged frontend contract equals the source
+ok 26 - packaged frontend contract equals the source
+  ---
+  duration_ms: 1.743583
+  ...
+# Subtest: schema parity: inbound_order_completed positive/required/extra/nullable/date
+ok 27 - schema parity: inbound_order_completed positive/required/extra/nullable/date
+  ---
+  duration_ms: 1.191291
+  ...
+# Subtest: schema parity: outbound_order_completed positive/required/extra/nullable/date
+ok 28 - schema parity: outbound_order_completed positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.514958
+  ...
+# Subtest: schema parity: inventory_validation_failed positive/required/extra/nullable/date
+ok 29 - schema parity: inventory_validation_failed positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.35675
+  ...
+# Subtest: schema parity: stock_direct_update_rejected positive/required/extra/nullable/date
+ok 30 - schema parity: stock_direct_update_rejected positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.276167
+  ...
+# Subtest: schema parity: inventory_threshold_activated positive/required/extra/nullable/date
+ok 31 - schema parity: inventory_threshold_activated positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.680875
+  ...
+# Subtest: schema parity: inventory_viewed positive/required/extra/nullable/date
+ok 32 - schema parity: inventory_viewed positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.191083
+  ...
+# Subtest: schema parity: product_selected positive/required/extra/nullable/date
+ok 33 - schema parity: product_selected positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.183583
+  ...
+# Subtest: schema parity: order_started positive/required/extra/nullable/date
+ok 34 - schema parity: order_started positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.213458
+  ...
+# Subtest: schema parity: order_abandoned positive/required/extra/nullable/date
+ok 35 - schema parity: order_abandoned positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.227916
+  ...
+# Subtest: schema parity: inventory_adjustment_completed positive/required/extra/nullable/date
+ok 36 - schema parity: inventory_adjustment_completed positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.216042
+  ...
+# Subtest: schema parity: inventory_threshold_cleared positive/required/extra/nullable/date
+ok 37 - schema parity: inventory_threshold_cleared positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.264
+  ...
+# Subtest: schema parity: inventory_reconciliation_failed positive/required/extra/nullable/date
+ok 38 - schema parity: inventory_reconciliation_failed positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.365834
+  ...
+# Subtest: schema parity: authentication_failed positive/required/extra/nullable/date
+ok 39 - schema parity: authentication_failed positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.196875
+  ...
+# Subtest: schema parity: authentication_succeeded positive/required/extra/nullable/date
+ok 40 - schema parity: authentication_succeeded positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.171209
+  ...
+# Subtest: schema parity: session_started positive/required/extra/nullable/date
+ok 41 - schema parity: session_started positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.213
+  ...
+# Subtest: schema parity: session_ended positive/required/extra/nullable/date
+ok 42 - schema parity: session_ended positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.162792
+  ...
+# Subtest: schema parity: authorization_denied positive/required/extra/nullable/date
+ok 43 - schema parity: authorization_denied positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.196625
+  ...
+# Subtest: schema parity: navigation_viewed positive/required/extra/nullable/date
+ok 44 - schema parity: navigation_viewed positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.250791
+  ...
+# Subtest: schema parity: frontend_timing_measured positive/required/extra/nullable/date
+ok 45 - schema parity: frontend_timing_measured positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.547666
+  ...
+# Subtest: schema parity: api_request_completed positive/required/extra/nullable/date
+ok 46 - schema parity: api_request_completed positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.26725
+  ...
+# Subtest: schema parity: application_error_observed positive/required/extra/nullable/date
+ok 47 - schema parity: application_error_observed positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.21575
+  ...
+# Subtest: schema parity: catalog_cache_observed positive/required/extra/nullable/date
+ok 48 - schema parity: catalog_cache_observed positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.323625
+  ...
+# Subtest: schema parity: service_health_checked positive/required/extra/nullable/date
+ok 49 - schema parity: service_health_checked positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.221834
+  ...
+# Subtest: schema parity: alert_triggered positive/required/extra/nullable/date
+ok 50 - schema parity: alert_triggered positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.188417
+  ...
+# Subtest: schema parity: notification_delivery_completed positive/required/extra/nullable/date
+ok 51 - schema parity: notification_delivery_completed positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.209625
+  ...
+# Subtest: schema parity: job_run_completed positive/required/extra/nullable/date
+ok 52 - schema parity: job_run_completed positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.545625
+  ...
+# Subtest: schema parity: data_integrity_checked positive/required/extra/nullable/date
+ok 53 - schema parity: data_integrity_checked positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.206417
+  ...
+# Subtest: schema parity: incident_created positive/required/extra/nullable/date
+ok 54 - schema parity: incident_created positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.189833
+  ...
+# Subtest: schema parity: incident_transitioned positive/required/extra/nullable/date
+ok 55 - schema parity: incident_transitioned positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.182833
+  ...
+# Subtest: schema parity: incident_assigned positive/required/extra/nullable/date
+ok 56 - schema parity: incident_assigned positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.182042
+  ...
+# Subtest: schema parity: management_mutation_completed positive/required/extra/nullable/date
+ok 57 - schema parity: management_mutation_completed positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.21075
+  ...
+# Subtest: schema parity: audit_accessed positive/required/extra/nullable/date
+ok 58 - schema parity: audit_accessed positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.336416
+  ...
+# Subtest: schema parity: telemetry_contract_rejected positive/required/extra/nullable/date
+ok 59 - schema parity: telemetry_contract_rejected positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.221958
+  ...
+# Subtest: schema parity: telemetry_delivery_failed positive/required/extra/nullable/date
+ok 60 - schema parity: telemetry_delivery_failed positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.19125
+  ...
+# Subtest: schema parity: appointment_period_aggregated positive/required/extra/nullable/date
+ok 61 - schema parity: appointment_period_aggregated positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.328708
+  ...
+# Subtest: schema parity: billing_period_aggregated positive/required/extra/nullable/date
+ok 62 - schema parity: billing_period_aggregated positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.450458
+  ...
+# Subtest: schema parity: experience_period_aggregated positive/required/extra/nullable/date
+ok 63 - schema parity: experience_period_aggregated positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.273583
+  ...
+# Subtest: schema parity: workforce_period_aggregated positive/required/extra/nullable/date
+ok 64 - schema parity: workforce_period_aggregated positive/required/extra/nullable/date
+  ---
+  duration_ms: 1.00425
+  ...
+# Subtest: schema parity: clinical_workload_aggregated positive/required/extra/nullable/date
+ok 65 - schema parity: clinical_workload_aggregated positive/required/extra/nullable/date
+  ---
+  duration_ms: 0.2795
+  ...
+# Subtest: nullable server types do not grant browser producer admission
+ok 66 - nullable server types do not grant browser producer admission
+  ---
+  duration_ms: 0.39775
+  ...
+# Subtest: diagnostic schema rejection is reduced, authenticated general and internal only
+ok 67 - diagnostic schema rejection is reduced, authenticated general and internal only
+  ---
+  duration_ms: 0.4905
+  ...
+# Subtest: diagnostic invalid/full/failure never recurses and has no retries
+ok 68 - diagnostic invalid/full/failure never recurses and has no retries
+  ---
+  duration_ms: 1.169958
+  ...
+# Subtest: terminal normal failures produce one unavailable diagnostic after three retries
+ok 69 - terminal normal failures produce one unavailable diagnostic after three retries
+  ---
+  duration_ms: 0.636167
+  ...
+# Subtest: typed timeout yields timeout diagnostic while explicit disconnect does not
+ok 70 - typed timeout yields timeout diagnostic while explicit disconnect does not
+  ---
+  duration_ms: 1.855458
+  ...
+# Subtest: reserved diagnostics wait behind normal flight without concurrent send and clear on identity change
+ok 71 - reserved diagnostics wait behind normal flight without concurrent send and clear on identity change
+  ---
+  duration_ms: 2.544292
+  ...
+# Subtest: missing general context does not send or acquire context for diagnostics
+ok 72 - missing general context does not send or acquire context for diagnostics
+  ---
+  duration_ms: 0.100458
+  ...
+# Subtest: inventory audit requires 1.3.0 and remains server-only
+ok 73 - inventory audit requires 1.3.0 and remains server-only
+  ---
+  duration_ms: 0.104958
+  ...
+# Subtest: accounted ACK 5/0 finalizes a batch without retry
+ok 74 - accounted ACK 5/0 finalizes a batch without retry
+  ---
+  duration_ms: 0.403584
+  ...
+# Subtest: accounted ACK 3/2 finalizes a batch without retry
+ok 75 - accounted ACK 3/2 finalizes a batch without retry
+  ---
+  duration_ms: 0.542625
+  ...
+# Subtest: accounted ACK 0/5 finalizes a batch without retry
+ok 76 - accounted ACK 0/5 finalizes a batch without retry
+  ---
+  duration_ms: 0.353208
+  ...
+# Subtest: invalid accounted ACK wrong total retains retry behavior
+ok 77 - invalid accounted ACK wrong total retains retry behavior
+  ---
+  duration_ms: 0.232375
+  ...
+# Subtest: invalid accounted ACK inconsistent counts retains retry behavior
+ok 78 - invalid accounted ACK inconsistent counts retains retry behavior
+  ---
+  duration_ms: 0.201292
+  ...
+# Subtest: invalid accounted ACK negative stored retains retry behavior
+ok 79 - invalid accounted ACK negative stored retains retry behavior
+  ---
+  duration_ms: 0.190208
+  ...
+# Subtest: invalid accounted ACK negative rejected retains retry behavior
+ok 80 - invalid accounted ACK negative rejected retains retry behavior
+  ---
+  duration_ms: 0.188709
+  ...
+# Subtest: invalid accounted ACK fractional counts retains retry behavior
+ok 81 - invalid accounted ACK fractional counts retains retry behavior
+  ---
+  duration_ms: 0.1935
+  ...
+# Subtest: invalid accounted ACK string count retains retry behavior
+ok 82 - invalid accounted ACK string count retains retry behavior
+  ---
+  duration_ms: 0.559583
+  ...
+# Subtest: invalid accounted ACK missing rejected retains retry behavior
+ok 83 - invalid accounted ACK missing rejected retains retry behavior
+  ---
+  duration_ms: 0.197125
+  ...
+# Subtest: invalid accounted ACK extra field retains retry behavior
+ok 84 - invalid accounted ACK extra field retains retry behavior
+  ---
+  duration_ms: 0.895458
+  ...
+# Subtest: a compatible client accepts legacy then accounted ACK during rollout
+ok 85 - a compatible client accepts legacy then accounted ACK during rollout
+  ---
+  duration_ms: 0.224625
+  ...
+# Subtest: LCP and CLS use numeric fields only, CLS session windows exclude recent input and prior connection
+ok 86 - LCP and CLS use numeric fields only, CLS session windows exclude recent input and prior connection
+  ---
+  duration_ms: 1.38875
+  ...
+# Subtest: INP groups interaction entries and selects one outlier per 50 interactions
+ok 87 - INP groups interaction entries and selects one outlier per 50 interactions
+  ---
+  duration_ms: 0.220041
+  ...
+# Subtest: missing observers or interactionCount does not fabricate measurements
+ok 88 - missing observers or interactionCount does not fabricate measurements
+  ---
+  duration_ms: 0.752209
+  ...
+# Subtest: invalid clinic activation never leaves a general fallback and stale context results cannot activate
+ok 89 - invalid clinic activation never leaves a general fallback and stale context results cannot activate
+  ---
+  duration_ms: 0.480417
+  ...
+# Subtest: bounded transport links cancellation and clears timeout without leaking rejected promises
+ok 90 - bounded transport links cancellation and clears timeout without leaking rejected promises
+  ---
+  duration_ms: 0.321042
+  ...
+1..90
+# tests 90
+# suites 0
+# pass 90
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 908.2555
