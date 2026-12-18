@@ -5,6 +5,7 @@ import {
   useContext,
   useEffect,
   useRef,
+  useMemo,
   useState,
   type ReactNode,
 } from "react";
@@ -23,7 +24,8 @@ const Binding = createContext<(clinic: string | null) => void>(() => {});
 const InventoryBinding = createContext<InventoryFlows | null>(null);
 export function TelemetryProvider({ children }: { children: ReactNode }) {
   const { session } = useSession();
-  const pathname = usePathname();
+  const rawPathname = usePathname();
+  const pathname = rawPathname === '/next' ? '/' : rawPathname.startsWith('/next/') ? rawPathname.slice(5) : rawPathname;
   const [clinic, setClinic] = useState<{
     path: string;
     clinic: string | null;
@@ -37,9 +39,9 @@ export function TelemetryProvider({ children }: { children: ReactNode }) {
     setFlows(own);
     return () => own.stop();
   }, [session]);
-  const application = pathname.startsWith("/management/")
-    ? "management"
-    : "incidents";
+  // Application records where the session started. Changing areas in this
+  // unified Next frontend must not destroy its pending telemetry queue.
+  const application = useMemo(() => pathname.startsWith('/management/') ? 'management' : 'incidents', [session]);
   useEffect(() => {
     if (!session || isInventory(session.claims)) return;
     let active = true;

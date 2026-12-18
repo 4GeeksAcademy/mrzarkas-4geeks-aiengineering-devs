@@ -171,6 +171,8 @@ it("confirms pack conversion and clinic, then submits one exact payload", async 
   fireEvent.change(screen.getByLabelText("Unidad del movimiento"), {
     target: { value: "pack" },
   });
+  fireEvent.change(screen.getByLabelText('Coste por unidad base'), { target: { value: '2.125' } });
+  fireEvent.change(screen.getByLabelText('Moneda de la clínica'), { target: { value: 'USD' } });
   fireEvent.click(
     screen.getByRole("button", { name: "Registrar entrada o salida" }),
   );
@@ -188,6 +190,7 @@ it("confirms pack conversion and clinic, then submits one exact payload", async 
     quantity: 3,
     unit: "pack",
     reason: null,
+    unit_cost: '2.125', currency: 'USD', vendor_id: null,
   });
   await screen.findByText(/Saldo resultante 50/);
 });
