@@ -1,7 +1,7 @@
 {
   "base": "6919c36661181a04c5cd7055b59877e6670f5106",
   "scope": "Academic telemetry only",
-  "status": "TECHNICAL_SUBMISSION_VALIDATED_ACADEMIC_REVIEW_PENDING",
+  "status": "SUBMITTED_FOR_ACADEMIC_REVIEW",
   "academic_acceptance": "PENDING_REVIEWER",
   "automatic_merge": false,
   "stages": [
@@ -9,13 +9,17 @@
       "exercise": 1,
       "branch": "academic/telemetry-design-plan",
       "title": "docs: telemetry design plan",
-      "commit": "05f2207bd5d5f4dd911c3526b6f197cccfe6cec7"
+      "commit": "05f2207bd5d5f4dd911c3526b6f197cccfe6cec7",
+      "url": "https://github.com/4GeeksAcademy/mrzarkas-4geeks-aiengineering-devs/pull/4",
+      "implementation_commit": "05f2207bd5d5f4dd911c3526b6f197cccfe6cec7"
     },
     {
       "exercise": 2,
       "branch": "academic/telemetry-event-capture",
       "title": "feat: telemetry event capture",
-      "commit": "4172a393d8a43268e3387d30852c57b52590a222"
+      "commit": "4172a393d8a43268e3387d30852c57b52590a222",
+      "url": "https://github.com/4GeeksAcademy/mrzarkas-4geeks-aiengineering-devs/pull/5",
+      "implementation_commit": "4172a393d8a43268e3387d30852c57b52590a222"
     },
     {
       "exercise": 3,
@@ -27,7 +31,9 @@
         "docs/specs/telemetry-academic-delivery/evidence/mixed-batch.json",
         "docs/specs/telemetry-academic-delivery/evidence/verify-storage.sql"
       ],
-      "commit": "1a0d14901928bb9cfede557b08b171eabc37b2c0"
+      "commit": "1a0d14901928bb9cfede557b08b171eabc37b2c0",
+      "url": "https://github.com/4GeeksAcademy/mrzarkas-4geeks-aiengineering-devs/pull/6",
+      "implementation_commit": "1a0d14901928bb9cfede557b08b171eabc37b2c0"
     },
     {
       "exercise": 4,
@@ -76,7 +82,9 @@
         "uis/backoffice/contracts/openapi.json",
         "uis/backoffice/src/lib/api/generated.ts",
         "uis/backoffice/tests/e2e/supply-telemetry.spec.ts"
-      ]
+      ],
+      "url": "https://github.com/4GeeksAcademy/mrzarkas-4geeks-aiengineering-devs/pull/7",
+      "implementation_commit": "1e2fec9affee33b2770bd9837ba4e481e8c16c83"
     }
   ],
   "storage_stage_frontend_changes": false,
@@ -113,5 +121,40 @@
     "automated_network_equivalence": "DISCLOSED_FOR_ACADEMIC_REVIEW",
     "automatic_merge": false
   },
-  "native_visual_equivalence": "Explicitly disclosed; reviewer acceptance pending"
+  "native_visual_equivalence": "Explicitly disclosed; reviewer acceptance pending",
+  "pull_requests": [
+    {
+      "exercise": 1,
+      "branch": "academic/telemetry-design-plan",
+      "title": "docs: telemetry design plan",
+      "url": "https://github.com/4GeeksAcademy/mrzarkas-4geeks-aiengineering-devs/pull/4",
+      "commit": "05f2207bd5d5f4dd911c3526b6f197cccfe6cec7",
+      "parent": "6919c36661181a04c5cd7055b59877e6670f5106"
+    },
+    {
+      "exercise": 2,
+      "branch": "academic/telemetry-event-capture",
+      "title": "feat: telemetry event capture",
+      "url": "https://github.com/4GeeksAcademy/mrzarkas-4geeks-aiengineering-devs/pull/5",
+      "commit": "4172a393d8a43268e3387d30852c57b52590a222",
+      "parent": "05f2207bd5d5f4dd911c3526b6f197cccfe6cec7"
+    },
+    {
+      "exercise": 3,
+      "branch": "academic/telemetry-event-storage",
+      "title": "feat: telemetry event storage",
+      "url": "https://github.com/4GeeksAcademy/mrzarkas-4geeks-aiengineering-devs/pull/6",
+      "commit": "1a0d14901928bb9cfede557b08b171eabc37b2c0",
+      "parent": "4172a393d8a43268e3387d30852c57b52590a222"
+    },
+    {
+      "exercise": 4,
+      "branch": "academic/telemetry-report-endpoint",
+      "title": "feat: telemetry report endpoint",
+      "url": "https://github.com/4GeeksAcademy/mrzarkas-4geeks-aiengineering-devs/pull/7",
+      "commit": "1e2fec9affee33b2770bd9837ba4e481e8c16c83",
+      "parent": "1a0d14901928bb9cfede557b08b171eabc37b2c0"
+    }
+  ],
+  "implementation_validation_commit": "1e2fec9affee33b2770bd9837ba4e481e8c16c83"
 }
