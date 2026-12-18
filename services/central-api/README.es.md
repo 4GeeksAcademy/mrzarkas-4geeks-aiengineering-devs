@@ -1,3 +1,13 @@
+## Entrega académica de telemetría — 2026-12-18
+
+Cuatro ejercicios: plan, captura, almacenamiento PostgreSQL y reporte técnico.
+Evidencias/descripciones: docs/specs/telemetry-academic-delivery. No se incluye
+reporting de negocio ni Prefect. API central existente, datos de suministros
+sintéticos, Alembic hasta0018 y seeds de catálogos/referencia. Pruebas en bases QA
+etiquetadas/tmpfs. GET /telemetry/report ofrece volumen, errores y latencia, ventana
+UTC de7días por defecto y caché60s. Extras de métrica de login/dashboard no entregados.
+Equivalencias de PostgreSQL, empaquetado, eventos servidor y transporte documentadas.
+
 ## Arranque local por defecto con RAG — 2026-11-29
 
 Desde la raíz del repositorio,con el .env privado existente:

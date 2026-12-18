@@ -1,0 +1,70 @@
+{
+  "period": {
+    "from": "2026-12-11T10:25:31.359741Z",
+    "to": "2026-12-18T10:25:31.359741Z"
+  },
+  "metrics": {
+    "events_per_day": [
+      {
+        "date": "2026-12-18",
+        "event_type": "api_request_completed",
+        "count": 136
+      },
+      {
+        "date": "2026-12-18",
+        "event_type": "authentication_succeeded",
+        "count": 12
+      },
+      {
+        "date": "2026-12-18",
+        "event_type": "navigation_viewed",
+        "count": 66
+      },
+      {
+        "date": "2026-12-18",
+        "event_type": "service_health_checked",
+        "count": 40
+      },
+      {
+        "date": "2026-12-18",
+        "event_type": "session_ended",
+        "count": 2
+      },
+      {
+        "date": "2026-12-18",
+        "event_type": "session_started",
+        "count": 2
+      }
+    ],
+    "error_rate_by_type": [
+      {
+        "date": "2026-12-18",
+        "event_type": "api_request_completed",
+        "errors": 0,
+        "total": 136,
+        "error_rate": 0.0
+      },
+      {
+        "date": "2026-12-18",
+        "event_type": "service_health_checked",
+        "errors": 0,
+        "total": 40,
+        "error_rate": 0.0
+      }
+    ],
+    "api_latency_per_day": [
+      {
+        "date": "2026-12-18",
+        "route": "catalogs",
+        "mean_duration_ms": 12.659957383827228,
+        "count": 96
+      },
+      {
+        "date": "2026-12-18",
+        "route": "health",
+        "mean_duration_ms": 0.7966124918311834,
+        "count": 40
+      }
+    ]
+  }
+}

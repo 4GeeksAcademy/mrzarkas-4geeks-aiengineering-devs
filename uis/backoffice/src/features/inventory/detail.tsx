@@ -60,6 +60,8 @@ function ItemDetail({ item, refresh }: { item: Item; refresh: () => void }) {
             Activo: item.is_active ? "Sí" : "No",
             Presentación: item.pack_label ?? "Sin presentación",
             Equivalencia: item.pack_size,
+            Categoría: item.product_category ?? 'Sin clasificar',
+            Caducidad: item.expiry_date ?? 'Sin fecha',
           }).map(([k, v]) => (
             <div key={k}>
               <dt>{k}</dt>
@@ -81,10 +83,18 @@ function ItemDetail({ item, refresh }: { item: Item; refresh: () => void }) {
             refresh={refresh}
             body={(fd) => ({
               title: text(fd, "title"),
+              product_category: (text(fd, 'product_category') || null) as Schema<'ItemUpdate'>['product_category'],
+              expiry_date: text(fd, 'expiry_date') || null,
               ...presentation(fd),
             })}
           >
             <div className="form-grid">
+              <Select label="Categoría del suministro" name="product_category" defaultValue={item.product_category ?? ''}>
+                <option value="">Sin clasificar</option>
+                <option value="medication">Medicación</option><option value="ppe">Protección personal</option>
+                <option value="consumable">Consumible</option><option value="equipment">Equipo</option>
+              </Select>
+              <Input label="Fecha de caducidad (opcional)" name="expiry_date" type="date" defaultValue={item.expiry_date ?? ''} />
               <Input
                 label="Título"
                 name="title"
@@ -162,6 +172,7 @@ function Lots({ item, admin }: { item: Item; admin: boolean }) {
             columns={[
               { label: "UUID", cell: (r) => r.id },
               { label: "Código", cell: (r) => r.code },
+              { label: "Caducidad", cell: (r) => r.expiry_date ?? item.expiry_date ?? 'Sin fecha' },
             ]}
           />
           <Pagination offset={offset} size={50} onChange={setOffset} />
@@ -172,7 +183,7 @@ function Lots({ item, admin }: { item: Item; admin: boolean }) {
           title="Crear lote"
           path={`/inventory/items/${item.id}/lots`}
           refresh={q.refresh}
-          body={(fd) => ({ code: text(fd, "code") })}
+          body={(fd) => ({ code: text(fd, "code"), expiry_date: text(fd, 'expiry_date') || null })}
         >
           <Input
             label="Código de lote"
@@ -181,6 +192,7 @@ function Lots({ item, admin }: { item: Item; admin: boolean }) {
             maxLength={100}
             pattern="[A-Za-z0-9][A-Za-z0-9_.-]*"
           />
+          <Input label="Caducidad del lote (opcional)" name="expiry_date" type="date" />
         </OperationForm>
       )}
     </section>
@@ -344,6 +356,8 @@ function ClinicalDetail({
                   cell: (r) => <EventTime value={r.occurred_at} />,
                 },
                 { label: "Tipo", cell: (r) => r.kind },
+                { label: "Coste histórico", cell: (r) => r.total_cost == null ? 'Sin coste' : `${r.total_cost} ${r.currency ?? ''}` },
+                { label: "Departamento", cell: (r) => r.department ?? '—' },
                 { label: "Lote", cell: (r) => r.lot_id ?? "—" },
                 { label: "Delta", cell: (r) => `${r.delta} ${r.unit}` },
                 {
