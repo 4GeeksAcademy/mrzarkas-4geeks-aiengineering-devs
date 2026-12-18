@@ -20,6 +20,8 @@ from app.telemetry.inventory_audit_producer import mark_inventory_audit
 from .flow_lifecycle import complete as complete_flow
 from .thresholds import observe as observe_threshold
 from app.telemetry.inventory_threshold_producer import capture_threshold
+from app.telemetry.supply_producer import capture as capture_supply
+from app.telemetry import supply_outbox
 
 router = APIRouter(prefix="/inventory", tags=["inventory"], route_class=InventoryRoute, responses=error_responses(401, 403, 404, 409, 422, 503))
 ActorDep = Depends(inventory_actor)
@@ -47,7 +49,13 @@ async def read_item(item_id: UUID, actor: Actor = ActorDep, session: AsyncSessio
 @router.patch("/items/{item_id}", response_model=ItemRead)
 async def update_item(item_id: UUID, payload: ItemUpdate, actor: Actor = ActorDep, session: AsyncSession = SessionDep):
     async with session.begin():
-        return await svc.update_item(session, actor, item_id, payload)
+        value=await svc.update_item(session, actor, item_id, payload)
+        if 'expiry_date' in payload.model_fields_set:
+            from app.telemetry.supply_observations import record_catalog_expiry
+            await record_catalog_expiry(session,supply_outbox.settings_now(),item_id)
+    if 'expiry_date' in payload.model_fields_set:
+        supply_outbox.kick()
+    return value
 
 
 @router.post("/items/{item_id}/deactivation", response_model=ItemRead)
@@ -80,7 +88,10 @@ async def movement(payload: MovementCreate, actor: Actor = ActorDep, session: As
     try:
         async with session.begin():
             created = await svc.movement(session, actor, payload)
-            transition = await observe_threshold(session, created)
+            settings = supply_outbox.settings_now()
+            durable = supply_outbox.enabled(settings, created.jurisdiction_key)
+            transition = await observe_threshold(session, created, required=durable)
+            await supply_outbox.enqueue(session, created, transition, settings)
             if not await complete_flow(session, created, request.headers.get('x-inventory-flow-id') if request else None):
                 from app.telemetry import incident_producer
                 if incident_producer._producer is not None:
@@ -94,6 +105,10 @@ async def movement(payload: MovementCreate, actor: Actor = ActorDep, session: As
     try:
         capture_inventory(actor, created.id)
         capture_threshold(actor, transition)
+        if durable:
+            supply_outbox.kick()
+        if created.kind in {'in', 'out'}:
+            capture_supply('expiry', actor, created.item_id, created.clinic_id)
     except Exception:
         pass  # A capture failure must not change a committed movement response.
     return created
@@ -103,9 +118,14 @@ async def movement(payload: MovementCreate, actor: Actor = ActorDep, session: As
 async def correction(movement_id: UUID, payload: ReasonRequest, actor: Actor = ActorDep, session: AsyncSession = SessionDep):
     async with session.begin():
         created = await svc.correct(session, actor, movement_id, payload.reason)
-        transition = await observe_threshold(session, created)
+        settings = supply_outbox.settings_now()
+        durable = supply_outbox.enabled(settings, created.jurisdiction_key)
+        transition = await observe_threshold(session, created, required=durable)
+        await supply_outbox.enqueue(session, created, transition, settings)
     try:
         capture_threshold(actor, transition)
+        if durable:
+            supply_outbox.kick()
     except Exception:
         pass
     return created
@@ -115,6 +135,9 @@ async def correction(movement_id: UUID, payload: ReasonRequest, actor: Actor = A
 async def stock(item_id: UUID, clinic_id: UUID, lot_id: UUID | None = None, actor: Actor = ActorDep, session: AsyncSession = SessionDep, request: Request = None):
     value = await svc.stock(session, actor, item_id, clinic_id, lot_id)
     mark_view(request, actor, clinic_id, 'stock')
+    from app.telemetry.supply_observations import record_expiry
+    await record_expiry(supply_outbox.settings_now(), actor, item_id, clinic_id)
+    supply_outbox.kick()
     return value
 
 

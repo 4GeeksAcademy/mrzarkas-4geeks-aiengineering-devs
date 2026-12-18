@@ -130,7 +130,7 @@ def test_hook_only_after_successful_commit(monkeypatch, failure):
     from app.inventory import router
     calls = []
     actor = Actor(uuid4(), 'inventoryManager')
-    created = SimpleNamespace(id=uuid4())
+    created = SimpleNamespace(id=uuid4(), jurisdiction_key='US')
     class Session:
         committed = False
         @asynccontextmanager
@@ -151,6 +151,7 @@ def test_hook_only_after_successful_commit(monkeypatch, failure):
             raise RuntimeError('Synthetic telemetry failure')
     monkeypatch.setattr(router.svc, 'movement', movement)
     monkeypatch.setattr(router, 'capture_inventory', capture)
+    monkeypatch.setattr(router.supply_outbox, 'settings_now', lambda: SimpleNamespace(telemetry_enabled=False))
     if failure in {'business', 'commit'}:
         with pytest.raises(RuntimeError):
             asyncio.run(router.movement(None, actor, session))

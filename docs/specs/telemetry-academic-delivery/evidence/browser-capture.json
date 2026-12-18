@@ -1,0 +1,14 @@
+{
+  "status": "PASS_BROWSER",
+  "item_id": "875063f5-7305-4ccf-bdf3-b94556341ae9",
+  "lot_id": "6ce6e066-b481-42e0-afa8-51de53cafea8",
+  "clinic_id": "00000000-0000-0000-0000-000000000101",
+  "receipts": [
+    {
+      "received": 20,
+      "stored": 20,
+      "rejected": 0
+    }
+  ],
+  "navigation_count": 22
+}

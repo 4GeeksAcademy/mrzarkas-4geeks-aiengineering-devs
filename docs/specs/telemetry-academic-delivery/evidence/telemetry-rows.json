@@ -1,0 +1,177 @@
+{
+  "table": "telemetry_events",
+  "columns": [
+    {
+      "name": "id",
+      "type": "uuid"
+    },
+    {
+      "name": "timestamp",
+      "type": "timestamp with time zone"
+    },
+    {
+      "name": "service",
+      "type": "text"
+    },
+    {
+      "name": "event_type",
+      "type": "text"
+    },
+    {
+      "name": "level",
+      "type": "text"
+    },
+    {
+      "name": "value",
+      "type": "numeric"
+    },
+    {
+      "name": "message",
+      "type": "text"
+    },
+    {
+      "name": "tags",
+      "type": "jsonb"
+    }
+  ],
+  "rows": [
+    {
+      "id": "f8445ae9-7085-4811-b22e-e2bd152d1a68",
+      "timestamp": "2026-12-18 10:02:45.317609+00:00",
+      "service": "api",
+      "event_type": "stock_threshold_triggered",
+      "level": "info",
+      "value": null,
+      "message": null,
+      "tags": {
+        "unit": "piece",
+        "lot_id": null,
+        "country": "US",
+        "eventId": "71695cc7-12d6-5738-b691-12d42eceda1f",
+        "quantity": 1,
+        "clinic_id": "00000000-0000-0000-0000-000000000101",
+        "episode_id": "56726b04-d24c-46d1-80a9-d37d89a529c0",
+        "product_id": "f6714b2a-41d1-4573-9046-1abb437f66d0",
+        "environment": "test",
+        "expiry_date": null,
+        "jurisdiction": "US",
+        "reorder_point": 3,
+        "schemaVersion": "1.4.0",
+        "product_category": "ppe"
+      }
+    },
+    {
+      "id": "7c77cbb9-cfd4-4c19-8f75-9c09fa2988b8",
+      "timestamp": "2026-12-18 10:02:45.304886+00:00",
+      "service": "api",
+      "event_type": "outbound_order_created",
+      "level": "info",
+      "value": null,
+      "message": null,
+      "tags": {
+        "unit": "piece",
+        "lot_id": "92468b34-554d-46d4-9632-c934ea02f4f7",
+        "country": "US",
+        "eventId": "82cc9408-4c39-55a3-959d-d1f1f0cfb23c",
+        "quantity": 9,
+        "clinic_id": "00000000-0000-0000-0000-000000000101",
+        "department": "general_consultation",
+        "product_id": "f6714b2a-41d1-4573-9046-1abb437f66d0",
+        "environment": "test",
+        "expiry_date": "2026-12-28",
+        "movement_id": "f111374d-a882-4acb-98e0-e62200c6a3bc",
+        "jurisdiction": "US",
+        "schemaVersion": "1.4.0",
+        "product_category": "ppe"
+      }
+    },
+    {
+      "id": "e12648cb-7884-4e12-832a-9cee5e8b4f23",
+      "timestamp": "2026-12-18 10:02:45.027014+00:00",
+      "service": "api",
+      "event_type": "supply_expiry_flagged",
+      "level": "info",
+      "value": null,
+      "message": null,
+      "tags": {
+        "unit": "piece",
+        "lot_id": "92468b34-554d-46d4-9632-c934ea02f4f7",
+        "country": "US",
+        "eventId": "8df75de8-4709-5583-a24f-bc92d710131b",
+        "quantity": 10,
+        "clinic_id": "00000000-0000-0000-0000-000000000101",
+        "product_id": "f6714b2a-41d1-4573-9046-1abb437f66d0",
+        "environment": "test",
+        "expiry_date": "2026-12-28",
+        "window_days": 30,
+        "jurisdiction": "US",
+        "schemaVersion": "1.4.0",
+        "product_category": "ppe"
+      }
+    },
+    {
+      "id": "5b9f6e19-ba8b-4454-a8e9-faa8b9f2fd13",
+      "timestamp": "2026-12-18 10:02:45.016010+00:00",
+      "service": "api",
+      "event_type": "inbound_order_created",
+      "level": "info",
+      "value": null,
+      "message": null,
+      "tags": {
+        "unit": "piece",
+        "lot_id": "92468b34-554d-46d4-9632-c934ea02f4f7",
+        "country": "US",
+        "eventId": "d2229bcc-f874-5cd3-abc7-ef5be94b61d1",
+        "currency": "USD",
+        "quantity": 10,
+        "clinic_id": "00000000-0000-0000-0000-000000000101",
+        "unit_cost": "2.125000",
+        "vendor_id": null,
+        "product_id": "f6714b2a-41d1-4573-9046-1abb437f66d0",
+        "total_cost": "21.250000",
+        "environment": "test",
+        "expiry_date": "2026-12-28",
+        "movement_id": "09a8933a-34bf-4b16-b0b8-c5a52113cf6a",
+        "jurisdiction": "US",
+        "schemaVersion": "1.4.0",
+        "product_category": "ppe"
+      }
+    },
+    {
+      "id": "641655d7-9fdc-4ba4-8f36-9ae4e7e02650",
+      "timestamp": "2026-12-18 10:02:50.349000+00:00",
+      "service": "backoffice",
+      "event_type": "navigation_viewed",
+      "level": "info",
+      "value": null,
+      "message": null,
+      "tags": {
+        "view": "incident_queue",
+        "eventId": "e0cb8ac3-a765-4359-9863-390772b91459",
+        "environment": "test",
+        "jurisdiction": null,
+        "schemaVersion": "1.3.0"
+      }
+    }
+  ],
+  "total_rows": 211,
+  "indices": [
+    {
+      "name": "telemetry_events_pkey",
+      "sql": "CREATE UNIQUE INDEX telemetry_events_pkey ON public.telemetry_events USING btree (id)"
+    },
+    {
+      "name": "ix_telemetry_events_timestamp",
+      "sql": "CREATE INDEX ix_telemetry_events_timestamp ON public.telemetry_events USING btree (\"timestamp\")"
+    },
+    {
+      "name": "ix_telemetry_events_event_type",
+      "sql": "CREATE INDEX ix_telemetry_events_event_type ON public.telemetry_events USING btree (event_type)"
+    },
+    {
+      "name": "ix_telemetry_events_tags",
+      "sql": "CREATE INDEX ix_telemetry_events_tags ON public.telemetry_events USING gin (tags)"
+    }
+  ],
+  "source": "Actual PostgreSQL SQL query; synthetic backoffice operations"
+}

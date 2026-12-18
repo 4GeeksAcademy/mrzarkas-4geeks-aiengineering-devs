@@ -32,3 +32,4 @@ class InventoryThresholdTransition(Base):
     jurisdiction_id: Mapped[UUID] = mapped_column(ForeignKey('reference_jurisdiction.id'))
     jurisdiction_key: Mapped[str] = mapped_column(String(100))
     occurred_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    stock_quantity: Mapped[int | None] = mapped_column(BigInteger)

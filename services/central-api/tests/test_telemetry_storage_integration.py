@@ -132,7 +132,7 @@ def test_real_internal_counts_decimal_mapping_and_duplicate_policy(monkeypatch):
             result = await storage.store_batch(batch)
             assert result == StorageResult(3, 2, 1)
             rows = await rows_for(factory, [raw['eventId']])
-            assert len(rows) == 2 and rows[0].id != rows[1].id
+            assert len(rows) == 1
             assert all(row.value == Decimal('0.125') and row.message is None and row.level == 'info' for row in rows)
             assert all(row.timestamp.isoformat().startswith('2026-12-09T10:30:00') for row in rows)
             assert all(row.tags['metric'] == 'cls' and 'value' not in row.tags and 'requestId' not in row.tags for row in rows)
@@ -144,11 +144,11 @@ def test_real_internal_counts_decimal_mapping_and_duplicate_policy(monkeypatch):
 def test_real_postgresql_error_rolls_back_entire_http_batch(monkeypatch):
     async def run():
         engine, factory, _ = connection(monkeypatch)
-        real_insert = storage.insert_rows
-        async def failing_insert(session, rows):
-            await real_insert(session, rows)
+        real_insert = storage.persist_idempotent
+        async def failing_insert(session, rows, received_at):
+            await real_insert(session, rows, received_at)
             await session.execute(text('SELECT 1 / 0'))
-        monkeypatch.setattr(storage, 'insert_rows', failing_insert)
+        monkeypatch.setattr(storage, 'persist_idempotent', failing_insert)
         try:
             async with AsyncClient(transport=ASGITransport(app=app), base_url='http://test') as client:
                 headers = {'Authorization': 'Bearer ' + create_access_token(uuid4(), 'technology')}
@@ -173,8 +173,10 @@ def test_real_envelope_security_and_unknown_properties_do_not_insert(monkeypatch
                 headers = {'Authorization': 'Bearer ' + create_access_token(uuid4(), 'technology')}
                 ctx = (await client.post('/telemetry/context', json={'clinicId': None}, headers=headers)).json()
                 headers['X-Telemetry-Context'] = ctx['contextToken']
-                for payload in [{}, {'events': None}, {'events': []}, {'events': [None] * 21}]:
+                for payload in [{}, {'events': None}, {'events': [None] * 21}]:
                     assert (await client.post('/telemetry/events', json=payload, headers=headers)).status_code == 422
+                empty = await client.post('/telemetry/events', json={'events': []}, headers=headers)
+                assert empty.status_code == 200 and empty.json() == {'received': 0, 'stored': 0, 'rejected': 0}
                 raw = event(ctx); raw['eventId'] = str(uuid4())
                 secret = copy.deepcopy(raw); secret['properties']['password'] = 'synthetic-private-marker'
                 response = await client.post('/telemetry/events', json={'events': [secret]}, headers=headers)

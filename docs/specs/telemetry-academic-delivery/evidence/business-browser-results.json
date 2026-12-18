@@ -1,0 +1,98 @@
+{
+  "status": "PASS_BROWSER",
+  "item_id": "f6714b2a-41d1-4573-9046-1abb437f66d0",
+  "lot_id": "92468b34-554d-46d4-9632-c934ea02f4f7",
+  "clinic_id": "00000000-0000-0000-0000-000000000101",
+  "receipts": [
+    {
+      "received": 20,
+      "stored": 20,
+      "rejected": 0
+    }
+  ],
+  "navigation_count": 22,
+  "canonical_events": {
+    "inbound_order_created": {
+      "unit": "piece",
+      "lot_id": "92468b34-554d-46d4-9632-c934ea02f4f7",
+      "country": "US",
+      "eventId": "d2229bcc-f874-5cd3-abc7-ef5be94b61d1",
+      "currency": "USD",
+      "quantity": 10,
+      "clinic_id": "00000000-0000-0000-0000-000000000101",
+      "unit_cost": "2.125000",
+      "vendor_id": null,
+      "product_id": "f6714b2a-41d1-4573-9046-1abb437f66d0",
+      "total_cost": "21.250000",
+      "environment": "test",
+      "expiry_date": "2026-12-28",
+      "movement_id": "09a8933a-34bf-4b16-b0b8-c5a52113cf6a",
+      "jurisdiction": "US",
+      "schemaVersion": "1.4.0",
+      "product_category": "ppe"
+    },
+    "supply_expiry_flagged": {
+      "unit": "piece",
+      "lot_id": "92468b34-554d-46d4-9632-c934ea02f4f7",
+      "country": "US",
+      "eventId": "8df75de8-4709-5583-a24f-bc92d710131b",
+      "quantity": 10,
+      "clinic_id": "00000000-0000-0000-0000-000000000101",
+      "product_id": "f6714b2a-41d1-4573-9046-1abb437f66d0",
+      "environment": "test",
+      "expiry_date": "2026-12-28",
+      "window_days": 30,
+      "jurisdiction": "US",
+      "schemaVersion": "1.4.0",
+      "product_category": "ppe"
+    },
+    "stock_threshold_triggered": {
+      "unit": "piece",
+      "lot_id": null,
+      "country": "US",
+      "eventId": "71695cc7-12d6-5738-b691-12d42eceda1f",
+      "quantity": 1,
+      "clinic_id": "00000000-0000-0000-0000-000000000101",
+      "episode_id": "56726b04-d24c-46d1-80a9-d37d89a529c0",
+      "product_id": "f6714b2a-41d1-4573-9046-1abb437f66d0",
+      "environment": "test",
+      "expiry_date": null,
+      "jurisdiction": "US",
+      "reorder_point": 3,
+      "schemaVersion": "1.4.0",
+      "product_category": "ppe"
+    },
+    "outbound_order_created": {
+      "unit": "piece",
+      "lot_id": "92468b34-554d-46d4-9632-c934ea02f4f7",
+      "country": "US",
+      "eventId": "82cc9408-4c39-55a3-959d-d1f1f0cfb23c",
+      "quantity": 9,
+      "clinic_id": "00000000-0000-0000-0000-000000000101",
+      "department": "general_consultation",
+      "product_id": "f6714b2a-41d1-4573-9046-1abb437f66d0",
+      "environment": "test",
+      "expiry_date": "2026-12-28",
+      "movement_id": "f111374d-a882-4acb-98e0-e62200c6a3bc",
+      "jurisdiction": "US",
+      "schemaVersion": "1.4.0",
+      "product_category": "ppe"
+    },
+    "direct_stock_edit_rejected": {
+      "unit": "piece",
+      "lot_id": null,
+      "channel": "api",
+      "country": "US",
+      "eventId": "c1f5e9a4-51ad-553d-8e61-fa47c4f084fd",
+      "quantity": 0,
+      "clinic_id": "00000000-0000-0000-0000-000000000101",
+      "product_id": "f6714b2a-41d1-4573-9046-1abb437f66d0",
+      "environment": "test",
+      "expiry_date": null,
+      "jurisdiction": "US",
+      "schemaVersion": "1.4.0",
+      "product_category": "ppe"
+    }
+  },
+  "sql_verified": true
+}

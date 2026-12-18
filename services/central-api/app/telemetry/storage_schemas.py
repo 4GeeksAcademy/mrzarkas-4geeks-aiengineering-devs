@@ -7,7 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 class EventIngress(BaseModel):
     model_config = ConfigDict(extra='forbid', strict=True)
-    events: list[Any] = Field(min_length=1, max_length=20)
+    events: list[Any] = Field(min_length=0, max_length=20)
 
 
 class TelemetryStorageReceipt(BaseModel):

@@ -76,12 +76,19 @@ class InventoryRoute(APIRoute):
             try:
                 return await handler(request)
             except RequestValidationError as error:
+                detected = attempt(request, error, self.path)
+                actor = getattr(request.state, "inventory_actor", None)
+                if detected is not None and actor is not None:
+                    item_id, clinic_id, kind = detected
+                    operation_id = uuid4()
+                    from app.telemetry import supply_observations, supply_outbox
+                    from datetime import UTC, datetime
+                    await supply_observations.record_rejected(supply_outbox.settings_now(), actor,
+                        item_id, clinic_id, kind, operation_id, datetime.now(UTC))
+                    supply_outbox.kick()
                 try:
-                    detected = attempt(request, error, self.path)
-                    actor = getattr(request.state, "inventory_actor", None)
                     if detected is not None and actor is not None:
-                        item_id, clinic_id, kind = detected
-                        capture_direct_stock(actor, item_id, clinic_id, kind, uuid4())
+                        capture_direct_stock(actor, item_id, clinic_id, kind, operation_id)
                 except Exception:
                     pass
                 raise

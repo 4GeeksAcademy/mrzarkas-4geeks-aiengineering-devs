@@ -258,3 +258,64 @@ POST /inventory/items/{item_id}/clinics/{clinic_id}/reconciliation (lot_id opcio
 ## Cierre acotado de telemetría — 2026-11-03
 
 Contrato vigente 1.3.0: 39 tipos, 14 nullable. Auditoría de inventario con clínica explícita emite `audit_accessed`, `surface=inventory`, sólo servidor y después de respuesta 2xx completa. Revalida clínica/país activos, scope auditor e historia comparable; descarta historia desconocida/mixta sin alterar respuestas. API y consumidores requieren actualización conjunta: 1.2.0 se rechaza. Alcance sintético autorizado validado técnicamente: 31 tipos instrumentados parcialmente y 8 sin productores. Cobertura integral, entrega durable/retención y Cumplimiento pendientes. Véase `docs/specs/telemetry-event-capture/inventory-audit-and-close.md`; las versiones/matrices anteriores son históricas.
+
+## Extensión aprobada de telemetría de suministros
+
+Migración0016 añade categoría/caducidad nullable en artículos, caducidad en
+lotes y snapshots inmutables del movimiento: categoría/fecha,coste unitario/
+total,moneda,departamento y proveedorUUID. Sin backfill del legado. CosteDecimal
+exacto por unidad base; total=abs(delta)*coste en entradas y moneda USDUS/GBPUK.
+Coste/moneda van juntos; compra sólo entrada, departamento sólo salida.
+Departamentos general_consultation/chronic_care del briefing, sin texto libre.
+La caducidad del lote prevalece sobre la del artículo; el Product/InventoryItem
+conserva su fecha como exige el ejercicio.
+
+Cinco eventos canónicos servidor1.4.0 coexisten con legacy1.3.0. Se conservan
+roles,ámbito regional e inmutabilidad. Trabajos de suministro tienen cuota16
+propia y un workerDB, cediendo a productores legacy admitidos; sus fallos no
+cambian escrituras confirmadas, pero la entrega opcional puede perder eventos.
+Caducidad observada tras movimientos/lecturas autorizadas de stock positivo,
+0..30dUTC, una vez por producto/lote/clínica/mes. Sin escáner periódico ni falso
+riesgo próximo para ya caducados; jurisdicciones históricas desconocidas no
+acreditan banderas regionales. Se conserva la primera observación. Banderas sin
+lote no acreditan cobertura del KPI por lote. Sin autorización real/producción.
+El backoffice permite enviar los nuevos campos.
+
+## Outbox transaccional — incremento sintético aprobado
+
+Con telemetría habilitada para el país de la clínica en development/test, movimientos
+y activaciones de umbral guardan su evento en telemetry_supply_outbox dentro de la
+misma transacción. Un fallo de captura devuelve503 saneado y revierte la transacción.
+Observar umbrales es obligatorio en ese ámbito; las llamadas legacy opcionales
+conservan su savepoint aislado. Sin telemetría o fuera del país configurado, no se
+reclama esa garantía de captura.
+
+El lifecycle de la API retoma pendientes cada segundo, hasta20 registros vencidos por
+país con SKIP LOCKED. Marca entrega sólo tras ACK durable del ledger; fallos de storage
+o conflicto conservan payload y backoff limitado. Un reinicio no necesita el actor
+original ni una cola en memoria. Perder la señal postcommit no pierde el hecho.
+Las proyecciones monetarias se normalizan a seis decimales como los snapshotsNUMERIC.
+
+Cubre entradas/salidas/stock-threshold; caducidades e intentos rechazados siguen
+best-effort y no prueban completitudglobal. Sin backfill, endpoint nuevo, ETL ni
+aprobación clínica real. Deduplicar capturas no convierte POST de negocio en idempotente.
+Plan y evidencia en docs/specs/telemetry-remediation/outbox-plan.md desde la raíz.
+
+## Caducidades e intentos rechazados durables
+
+Los cinco tipos canónicos usan outbox en la captura regional sintética habilitada.
+El intento reconocido de stock de primer nivel en POSTmovements/configuration se
+reautoriza con catálogo/clínica/país activos antes de registrarlo; sin autorización
+no crea hecho. Se guarda antes de422; si falla la captura devuelve503 saneado.
+No conserva valorstock, cuerpo, motivo ni actor en elpayload.
+
+Flag0..30dUTC, stockpositivo, fecha de lote sobreartículo y primer flag porproducto
+/lote/clínica/mes. Se captura con movimientos, lecturas autorizadas, cambios de fecha
+en transacción de catálogo y escaneo periódico. Se adoptan primeras observaciones
+históricas reales sin alterarlas; historial desconocido/otro país o loteausente se excluye.
+
+El lifecycle procesa100 candidatos porpágina regional, confirma cursor con susflags
+y espera60s al completar una pasada. Publicación20/ledgerACK/reintentos permanece.
+Checkpoint no certifica completitud mensual. Sin flagsretrospectivos, endpoint/dependencia,
+modificación de stock, activación compartida ni firmareal deCumplimiento. Calendario y
+gobernanza pendientes; plan en docs/specs/telemetry-remediation/observations-plan.md.
