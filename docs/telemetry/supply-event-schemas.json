@@ -1,0 +1,925 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:healthcore:telemetry:supply:1.4.0",
+  "schemaVersion": "1.4.0",
+  "producer": "server-only",
+  "schemas": {
+    "inbound_order_created": {
+      "additionalProperties": false,
+      "properties": {
+        "eventId": {
+          "format": "uuid",
+          "title": "Eventid",
+          "type": "string"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "sessionId": {
+          "default": null,
+          "title": "Sessionid",
+          "type": "null"
+        },
+        "userId": {
+          "default": null,
+          "title": "Userid",
+          "type": "null"
+        },
+        "requestId": {
+          "default": null,
+          "title": "Requestid",
+          "type": "null"
+        },
+        "schemaVersion": {
+          "const": "1.4.0",
+          "default": "1.4.0",
+          "title": "Schemaversion",
+          "type": "string"
+        },
+        "event_type": {
+          "const": "inbound_order_created",
+          "title": "Event Type",
+          "type": "string"
+        },
+        "properties": {
+          "$ref": "#/$defs/InboundProperties"
+        }
+      },
+      "required": [
+        "eventId",
+        "timestamp",
+        "event_type",
+        "properties"
+      ],
+      "title": "SupplyInboundOrderCreated",
+      "type": "object"
+    },
+    "outbound_order_created": {
+      "additionalProperties": false,
+      "properties": {
+        "eventId": {
+          "format": "uuid",
+          "title": "Eventid",
+          "type": "string"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "sessionId": {
+          "default": null,
+          "title": "Sessionid",
+          "type": "null"
+        },
+        "userId": {
+          "default": null,
+          "title": "Userid",
+          "type": "null"
+        },
+        "requestId": {
+          "default": null,
+          "title": "Requestid",
+          "type": "null"
+        },
+        "schemaVersion": {
+          "const": "1.4.0",
+          "default": "1.4.0",
+          "title": "Schemaversion",
+          "type": "string"
+        },
+        "event_type": {
+          "const": "outbound_order_created",
+          "title": "Event Type",
+          "type": "string"
+        },
+        "properties": {
+          "$ref": "#/$defs/OutboundProperties"
+        }
+      },
+      "required": [
+        "eventId",
+        "timestamp",
+        "event_type",
+        "properties"
+      ],
+      "title": "SupplyOutboundOrderCreated",
+      "type": "object"
+    },
+    "stock_threshold_triggered": {
+      "additionalProperties": false,
+      "properties": {
+        "eventId": {
+          "format": "uuid",
+          "title": "Eventid",
+          "type": "string"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "sessionId": {
+          "default": null,
+          "title": "Sessionid",
+          "type": "null"
+        },
+        "userId": {
+          "default": null,
+          "title": "Userid",
+          "type": "null"
+        },
+        "requestId": {
+          "default": null,
+          "title": "Requestid",
+          "type": "null"
+        },
+        "schemaVersion": {
+          "const": "1.4.0",
+          "default": "1.4.0",
+          "title": "Schemaversion",
+          "type": "string"
+        },
+        "event_type": {
+          "const": "stock_threshold_triggered",
+          "title": "Event Type",
+          "type": "string"
+        },
+        "properties": {
+          "$ref": "#/$defs/ThresholdProperties"
+        }
+      },
+      "required": [
+        "eventId",
+        "timestamp",
+        "event_type",
+        "properties"
+      ],
+      "title": "SupplyStockThresholdTriggered",
+      "type": "object"
+    },
+    "direct_stock_edit_rejected": {
+      "additionalProperties": false,
+      "properties": {
+        "eventId": {
+          "format": "uuid",
+          "title": "Eventid",
+          "type": "string"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "sessionId": {
+          "default": null,
+          "title": "Sessionid",
+          "type": "null"
+        },
+        "userId": {
+          "default": null,
+          "title": "Userid",
+          "type": "null"
+        },
+        "requestId": {
+          "default": null,
+          "title": "Requestid",
+          "type": "null"
+        },
+        "schemaVersion": {
+          "const": "1.4.0",
+          "default": "1.4.0",
+          "title": "Schemaversion",
+          "type": "string"
+        },
+        "event_type": {
+          "const": "direct_stock_edit_rejected",
+          "title": "Event Type",
+          "type": "string"
+        },
+        "properties": {
+          "$ref": "#/$defs/RejectedProperties"
+        }
+      },
+      "required": [
+        "eventId",
+        "timestamp",
+        "event_type",
+        "properties"
+      ],
+      "title": "SupplyDirectStockEditRejected",
+      "type": "object"
+    },
+    "supply_expiry_flagged": {
+      "additionalProperties": false,
+      "properties": {
+        "eventId": {
+          "format": "uuid",
+          "title": "Eventid",
+          "type": "string"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "sessionId": {
+          "default": null,
+          "title": "Sessionid",
+          "type": "null"
+        },
+        "userId": {
+          "default": null,
+          "title": "Userid",
+          "type": "null"
+        },
+        "requestId": {
+          "default": null,
+          "title": "Requestid",
+          "type": "null"
+        },
+        "schemaVersion": {
+          "const": "1.4.0",
+          "default": "1.4.0",
+          "title": "Schemaversion",
+          "type": "string"
+        },
+        "event_type": {
+          "const": "supply_expiry_flagged",
+          "title": "Event Type",
+          "type": "string"
+        },
+        "properties": {
+          "$ref": "#/$defs/ExpiryProperties"
+        }
+      },
+      "required": [
+        "eventId",
+        "timestamp",
+        "event_type",
+        "properties"
+      ],
+      "title": "SupplySupplyExpiryFlagged",
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "InboundProperties": {
+      "additionalProperties": false,
+      "properties": {
+        "jurisdiction": {
+          "enum": [
+            "US",
+            "UK"
+          ],
+          "title": "Jurisdiction",
+          "type": "string"
+        },
+        "environment": {
+          "enum": [
+            "development",
+            "test"
+          ],
+          "title": "Environment",
+          "type": "string"
+        },
+        "clinic_id": {
+          "format": "uuid",
+          "title": "Clinic Id",
+          "type": "string"
+        },
+        "country": {
+          "enum": [
+            "US",
+            "UK"
+          ],
+          "title": "Country",
+          "type": "string"
+        },
+        "product_id": {
+          "format": "uuid",
+          "title": "Product Id",
+          "type": "string"
+        },
+        "product_category": {
+          "anyOf": [
+            {
+              "enum": [
+                "medication",
+                "ppe",
+                "consumable",
+                "equipment"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Product Category"
+        },
+        "quantity": {
+          "minimum": 0,
+          "title": "Quantity",
+          "type": "integer"
+        },
+        "unit": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "lot_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lot Id"
+        },
+        "expiry_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expiry Date"
+        },
+        "movement_id": {
+          "format": "uuid",
+          "title": "Movement Id",
+          "type": "string"
+        },
+        "unit_cost": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unit Cost"
+        },
+        "total_cost": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Total Cost"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "enum": [
+                "USD",
+                "GBP"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Currency"
+        },
+        "vendor_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Vendor Id"
+        }
+      },
+      "required": [
+        "jurisdiction",
+        "environment",
+        "clinic_id",
+        "country",
+        "product_id",
+        "product_category",
+        "quantity",
+        "unit",
+        "movement_id",
+        "unit_cost",
+        "total_cost",
+        "currency",
+        "vendor_id"
+      ],
+      "title": "InboundProperties",
+      "type": "object"
+    },
+    "OutboundProperties": {
+      "additionalProperties": false,
+      "properties": {
+        "jurisdiction": {
+          "enum": [
+            "US",
+            "UK"
+          ],
+          "title": "Jurisdiction",
+          "type": "string"
+        },
+        "environment": {
+          "enum": [
+            "development",
+            "test"
+          ],
+          "title": "Environment",
+          "type": "string"
+        },
+        "clinic_id": {
+          "format": "uuid",
+          "title": "Clinic Id",
+          "type": "string"
+        },
+        "country": {
+          "enum": [
+            "US",
+            "UK"
+          ],
+          "title": "Country",
+          "type": "string"
+        },
+        "product_id": {
+          "format": "uuid",
+          "title": "Product Id",
+          "type": "string"
+        },
+        "product_category": {
+          "anyOf": [
+            {
+              "enum": [
+                "medication",
+                "ppe",
+                "consumable",
+                "equipment"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Product Category"
+        },
+        "quantity": {
+          "minimum": 0,
+          "title": "Quantity",
+          "type": "integer"
+        },
+        "unit": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "lot_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lot Id"
+        },
+        "expiry_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expiry Date"
+        },
+        "movement_id": {
+          "format": "uuid",
+          "title": "Movement Id",
+          "type": "string"
+        },
+        "department": {
+          "anyOf": [
+            {
+              "enum": [
+                "general_consultation",
+                "chronic_care"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Department"
+        }
+      },
+      "required": [
+        "jurisdiction",
+        "environment",
+        "clinic_id",
+        "country",
+        "product_id",
+        "product_category",
+        "quantity",
+        "unit",
+        "movement_id",
+        "department"
+      ],
+      "title": "OutboundProperties",
+      "type": "object"
+    },
+    "ThresholdProperties": {
+      "additionalProperties": false,
+      "properties": {
+        "jurisdiction": {
+          "enum": [
+            "US",
+            "UK"
+          ],
+          "title": "Jurisdiction",
+          "type": "string"
+        },
+        "environment": {
+          "enum": [
+            "development",
+            "test"
+          ],
+          "title": "Environment",
+          "type": "string"
+        },
+        "clinic_id": {
+          "format": "uuid",
+          "title": "Clinic Id",
+          "type": "string"
+        },
+        "country": {
+          "enum": [
+            "US",
+            "UK"
+          ],
+          "title": "Country",
+          "type": "string"
+        },
+        "product_id": {
+          "format": "uuid",
+          "title": "Product Id",
+          "type": "string"
+        },
+        "product_category": {
+          "anyOf": [
+            {
+              "enum": [
+                "medication",
+                "ppe",
+                "consumable",
+                "equipment"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Product Category"
+        },
+        "quantity": {
+          "minimum": 0,
+          "title": "Quantity",
+          "type": "integer"
+        },
+        "unit": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "lot_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lot Id"
+        },
+        "expiry_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expiry Date"
+        },
+        "episode_id": {
+          "format": "uuid",
+          "title": "Episode Id",
+          "type": "string"
+        },
+        "reorder_point": {
+          "exclusiveMinimum": 0,
+          "title": "Reorder Point",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "jurisdiction",
+        "environment",
+        "clinic_id",
+        "country",
+        "product_id",
+        "product_category",
+        "quantity",
+        "unit",
+        "episode_id",
+        "reorder_point"
+      ],
+      "title": "ThresholdProperties",
+      "type": "object"
+    },
+    "RejectedProperties": {
+      "additionalProperties": false,
+      "properties": {
+        "jurisdiction": {
+          "enum": [
+            "US",
+            "UK"
+          ],
+          "title": "Jurisdiction",
+          "type": "string"
+        },
+        "environment": {
+          "enum": [
+            "development",
+            "test"
+          ],
+          "title": "Environment",
+          "type": "string"
+        },
+        "clinic_id": {
+          "format": "uuid",
+          "title": "Clinic Id",
+          "type": "string"
+        },
+        "country": {
+          "enum": [
+            "US",
+            "UK"
+          ],
+          "title": "Country",
+          "type": "string"
+        },
+        "product_id": {
+          "format": "uuid",
+          "title": "Product Id",
+          "type": "string"
+        },
+        "product_category": {
+          "anyOf": [
+            {
+              "enum": [
+                "medication",
+                "ppe",
+                "consumable",
+                "equipment"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Product Category"
+        },
+        "quantity": {
+          "minimum": 0,
+          "title": "Quantity",
+          "type": "integer"
+        },
+        "unit": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "lot_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lot Id"
+        },
+        "expiry_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expiry Date"
+        },
+        "channel": {
+          "const": "api",
+          "default": "api",
+          "title": "Channel",
+          "type": "string"
+        }
+      },
+      "required": [
+        "jurisdiction",
+        "environment",
+        "clinic_id",
+        "country",
+        "product_id",
+        "product_category",
+        "quantity",
+        "unit"
+      ],
+      "title": "RejectedProperties",
+      "type": "object"
+    },
+    "ExpiryProperties": {
+      "additionalProperties": false,
+      "properties": {
+        "jurisdiction": {
+          "enum": [
+            "US",
+            "UK"
+          ],
+          "title": "Jurisdiction",
+          "type": "string"
+        },
+        "environment": {
+          "enum": [
+            "development",
+            "test"
+          ],
+          "title": "Environment",
+          "type": "string"
+        },
+        "clinic_id": {
+          "format": "uuid",
+          "title": "Clinic Id",
+          "type": "string"
+        },
+        "country": {
+          "enum": [
+            "US",
+            "UK"
+          ],
+          "title": "Country",
+          "type": "string"
+        },
+        "product_id": {
+          "format": "uuid",
+          "title": "Product Id",
+          "type": "string"
+        },
+        "product_category": {
+          "anyOf": [
+            {
+              "enum": [
+                "medication",
+                "ppe",
+                "consumable",
+                "equipment"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Product Category"
+        },
+        "quantity": {
+          "minimum": 0,
+          "title": "Quantity",
+          "type": "integer"
+        },
+        "unit": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "lot_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lot Id"
+        },
+        "expiry_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expiry Date"
+        },
+        "window_days": {
+          "const": 30,
+          "default": 30,
+          "title": "Window Days",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "jurisdiction",
+        "environment",
+        "clinic_id",
+        "country",
+        "product_id",
+        "product_category",
+        "quantity",
+        "unit"
+      ],
+      "title": "ExpiryProperties",
+      "type": "object"
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/schemas/inbound_order_created"
+    },
+    {
+      "$ref": "#/schemas/outbound_order_created"
+    },
+    {
+      "$ref": "#/schemas/stock_threshold_triggered"
+    },
+    {
+      "$ref": "#/schemas/direct_stock_edit_rejected"
+    },
+    {
+      "$ref": "#/schemas/supply_expiry_flagged"
+    }
+  ]
+}
