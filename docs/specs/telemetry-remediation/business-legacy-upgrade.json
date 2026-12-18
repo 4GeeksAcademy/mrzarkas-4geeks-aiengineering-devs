@@ -1,0 +1,1 @@
+{"status": "PASS_POPULATED_LEGACY_UPGRADE", "migration": "0015->0018 repeated", "preserved_movements": 1, "preserved_quantity": 5, "invented_category_cost_department_expiry": false, "telemetry_columns": 8, "invented_outbox_facts": 0, "invented_scan_progress": 0}

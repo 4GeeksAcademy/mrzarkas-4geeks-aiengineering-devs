@@ -1,0 +1,27 @@
+{
+  "originals": [
+    {
+      "path": "docs/telemetry/ejercicio01.md",
+      "sha256": "5f6735d55579f2020a1dbfe69b961092ad102106687741272d0b5abada5c8244",
+      "unchanged": true
+    },
+    {
+      "path": "docs/telemetry/ejercicio02.md",
+      "sha256": "6018c503ee532a1d66ebbe3c6d19e2f5cdad8014d7de84cbeb80ea650052fa04",
+      "unchanged": true
+    },
+    {
+      "path": "docs/telemetry/ejercicio03.md",
+      "sha256": "ea33442c92338766e4f7bd69599ee969c706ae86e55267eb1638cb9c9739ac03",
+      "unchanged": true
+    },
+    {
+      "path": "docs/telemetry/ejercicio04.md",
+      "sha256": "b86e6a54ef36699fb99789cef392caa59ff931a84602f52ff142f59968c39ca1",
+      "unchanged": true
+    }
+  ],
+  "protected_paths_changed": false,
+  "schema_version": "1.3.0 unchanged",
+  "historical_migrations_unchanged": true
+}

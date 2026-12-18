@@ -1,0 +1,18 @@
+{
+  "status": "PASS_REAL_PROCESS_RESTART",
+  "before": {
+    "pending": 5,
+    "delivered": 0,
+    "captured": 0,
+    "movements": 2,
+    "balance": 1
+  },
+  "after": {
+    "pending": 0,
+    "delivered": 5,
+    "captured": 5,
+    "movements": 2,
+    "balance": 1
+  },
+  "scope": "isolated synthetic PostgreSQL; new API process; no repeated movements"
+}

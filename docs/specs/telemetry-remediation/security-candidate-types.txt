@@ -1,0 +1,4 @@
+
+> healthcore-backoffice@0.1.0 typecheck /private/var/folders/gk/8kswhhq94555gy57xn_y2z680000gp/T/hc-security-candidate-kwg91nzk/backoffice
+> tsc --noEmit
+

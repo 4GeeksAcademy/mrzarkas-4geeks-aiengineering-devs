@@ -1,0 +1,29 @@
+{
+  "syntax": "PASS",
+  "original_sources": "UNCHANGED",
+  "protected_paths": "UNCHANGED_EXCEPT_APPROVED_TELEMETRY_STORAGE_AND_DEPENDENCIES",
+  "legacy_definitions": "UNCHANGED",
+  "secret_pattern_review": "PASS",
+  "tests": {
+    "business-final-tests.xml": {
+      "tests": 877,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "business-focused-tests.xml": {
+      "tests": 118,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    }
+  },
+  "restart": "PASS_REAL_PROCESS_RESTART",
+  "browser_sql": "PASS",
+  "scope": "3 sources; enabled synthetic regional capture; no historical backfill",
+  "global_completeness": "UNPROVEN",
+  "changed_paths": 126,
+  "staged": [],
+  "temporary_database": "STOPPED_NO_EXISTING_VOLUMES",
+  "delivery_review": "PASS_APPROVED_SYNTHETIC_OUTBOX"
+}

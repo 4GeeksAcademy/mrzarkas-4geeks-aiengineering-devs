@@ -1,0 +1,28 @@
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +169
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 169, reused 169, downloaded 0, added 168
+Progress: resolved 169, reused 169, downloaded 0, added 169
+Progress: resolved 169, reused 169, downloaded 0, added 169, done
+
+dependencies:
++ next 16.4.5
++ react 19.3.1
++ react-dom 19.3.1
+
+devDependencies:
++ @axe-core/playwright 4.14.0
++ @playwright/test 1.63.0
++ @testing-library/jest-dom 6.9.1
++ @testing-library/react 16.3.3
++ @types/node 24.19.2
++ @types/react 19.3.0
++ @types/react-dom 19.3.0
++ jsdom 27.4.0
++ openapi-typescript 7.13.0
++ typescript 5.9.3
++ vite 8.3.7
++ vitest 4.1.12
+
+Done in 2.3s using pnpm v10.18.3

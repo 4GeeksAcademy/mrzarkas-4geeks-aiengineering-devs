@@ -1,0 +1,11 @@
+{
+  "syntax_json_markdown": "PASS",
+  "source_ref_integrity": "PASS",
+  "legacy_definitions": "UNCHANGED",
+  "original_exercises": "UNCHANGED",
+  "protected_files": "UNCHANGED",
+  "bpp24_requirements18_tasks": "PENDING_IMPLEMENTATION",
+  "secret_pattern_review": "PASS",
+  "reviewed_text_files": 89,
+  "browser_sql": true
+}

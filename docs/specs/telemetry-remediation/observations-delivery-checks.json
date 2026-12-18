@@ -1,0 +1,29 @@
+{
+  "syntax": "PASS",
+  "originals": "UNCHANGED",
+  "legacy_definitions": "UNCHANGED",
+  "protected_context_rules_env": "UNCHANGED",
+  "secret_patterns": "PASS",
+  "tests": {
+    "business-final-tests.xml": {
+      "tests": 898,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "business-focused-tests.xml": {
+      "tests": 139,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    }
+  },
+  "process_restart": "PASS_FIVE_TYPES",
+  "browser_sql": "PASS",
+  "historical_backfill": "NONE",
+  "global_completeness": "UNPROVEN",
+  "staged": [],
+  "changed_paths": 133,
+  "temporary_databases": "STOPPED_NO_EXISTING_VOLUMES",
+  "delivery_review": "PASS_APPROVED_SYNTHETIC_OBSERVATIONS"
+}

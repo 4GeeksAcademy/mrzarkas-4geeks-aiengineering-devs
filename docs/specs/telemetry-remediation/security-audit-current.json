@@ -1,0 +1,513 @@
+{
+  "actions": [
+    {
+      "action": "update",
+      "resolves": [
+        {
+          "id": 1251030,
+          "path": ".>jsdom>ws",
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "module": "ws",
+      "target": "8.23.3",
+      "depth": 3
+    },
+    {
+      "action": "update",
+      "resolves": [
+        {
+          "id": 1253088,
+          "path": ".>next>sharp>semver",
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "module": "semver",
+      "target": "7.8.6",
+      "depth": 4
+    },
+    {
+      "action": "update",
+      "resolves": [
+        {
+          "id": 1253290,
+          "path": ".>vitest>vite",
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "module": "vite",
+      "target": "8.4.4",
+      "depth": 3
+    },
+    {
+      "action": "review",
+      "module": "next",
+      "resolves": [
+        {
+          "id": 1247486,
+          "path": ".>next",
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "id": 1247712,
+          "path": ".>next",
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "id": 1248078,
+          "path": ".>next",
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "id": 1248080,
+          "path": ".>next",
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "id": 1248083,
+          "path": ".>next",
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "id": 1248084,
+          "path": ".>next",
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "id": 1248085,
+          "path": ".>next",
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ]
+    }
+  ],
+  "advisories": {
+    "1247486": {
+      "findings": [
+        {
+          "version": "16.4.3",
+          "paths": [
+            ".>next"
+          ]
+        }
+      ],
+      "found_by": null,
+      "deleted": null,
+      "references": "- https://github.com/vercel/next.js/security/advisories/GHSA-mfr8-8qww-v76h\n- https://github.com/vercel/next.js/commit/d605874e5a4b8b6b7dca1b6e07bcabb44d0e2e5b\n- https://github.com/vercel/next.js/releases/tag/v16.4.5\n- https://nextjs.org/blog/november-2026-security-release\n- https://github.com/advisories/GHSA-mfr8-8qww-v76h",
+      "created": "2026-11-16T18:51:22.000Z",
+      "id": 1247486,
+      "npm_advisory_id": null,
+      "overview": "Next.js applications with `'use cache'` can disclose cached data across root params when the same `'use cache'` function is called both directly during rendering and through `unstable_cache()`, and that function reads a root param. Root params are route parameters of the root layout, and applications commonly use them to scope data, for example per locale.\n\nDuring a cold process start, a cross-request deduplication race allowed an `unstable_cache()` call to join the in-flight fill of a concurrent direct call and receive its result, bypassing the root param check that would normally reject it. `unstable_cache()` then stored that result under a cache key without root params, so subsequent requests for other root param values received the same entry until it is revalidated or evicted. Cached data produced for one root param value is returned to requests for other values.\n\nExploitation requires the `unstable_cache()` request to arrive while the function's first fill after a process start is still in flight. Outside this race, the nesting already throws an error: `'use cache' inside unstable_cache() is unsupported`, and avoiding it is a complete workaround.",
+      "reported_by": null,
+      "title": "Next.js: Information disclosure across root params when a 'use cache' function is called through unstable_cache()",
+      "metadata": null,
+      "cves": [
+        "CVE-2026-119790"
+      ],
+      "access": "public",
+      "severity": "moderate",
+      "module_name": "next",
+      "vulnerable_versions": ">=16.3.0 <=16.4.4",
+      "github_advisory_id": "GHSA-mfr8-8qww-v76h",
+      "recommendation": "Upgrade to version 16.4.5 or later",
+      "patched_versions": ">=16.4.5",
+      "updated": "2026-11-16T18:51:23.000Z",
+      "cvss": {
+        "score": 0,
+        "vectorString": null
+      },
+      "cwe": [
+        "CWE-362"
+      ],
+      "url": "https://github.com/advisories/GHSA-mfr8-8qww-v76h"
+    },
+    "1247712": {
+      "findings": [
+        {
+          "version": "16.4.3",
+          "paths": [
+            ".>next"
+          ]
+        }
+      ],
+      "found_by": null,
+      "deleted": null,
+      "references": "- https://github.com/vercel/next.js/security/advisories/GHSA-vc7v-qv4w-wrv8\n- https://nvd.nist.gov/vuln/detail/CVE-2026-119351\n- https://github.com/vercel/next.js/commit/80c96ede21798d4ad54da12fe50d5b00a09b06e3\n- https://github.com/vercel/next.js/releases/tag/v16.4.5\n- https://nextjs.org/blog/november-2026-security-release\n- https://github.com/advisories/GHSA-vc7v-qv4w-wrv8",
+      "created": "2026-11-17T16:13:26.000Z",
+      "id": 1247712,
+      "npm_advisory_id": null,
+      "overview": "With Cache Components enabled, an outer `'use cache'` function can be keyed incorrectly even when its inner `'use cache'` call generates a fresh entry. If the inner function reads a root param (via `next/root-params`) and returns a value that still contains pending promises — for example an object with data that is ready immediately alongside slower data — React Flight delivers the ready portion to the outer function before the inner entry has finished publishing its root param dependencies. The outer function can then finish, and its cache entry is persisted under a key that omits that root param. The entry is written once and reused for all root param values, so a response for one root param value can serve content produced for a different value. Entries written this way can also ignore tag invalidation and cache lifetimes of the nested caches they consumed.\n\nWhat values are leaked cannot be attacker controlled. Which value's content is served depends only on which invocation wrote the entry first.\n\nThis is a variant of https://github.com/advisories/GHSA-h694-7cp9-m8p3 that the fix for that advisory does not cover: it does not require the inner call to be served from an existing entry, and it does not depend on a slow cache handler.",
+      "reported_by": null,
+      "title": "Next.js: Cache leak across root param values in nested 'use cache' functions via delayed inner stream metadata",
+      "metadata": null,
+      "cves": [
+        "CVE-2026-119351"
+      ],
+      "access": "public",
+      "severity": "moderate",
+      "module_name": "next",
+      "vulnerable_versions": ">=16.2.0 <=16.4.4",
+      "github_advisory_id": "GHSA-vc7v-qv4w-wrv8",
+      "recommendation": "Upgrade to version 16.4.5 or later",
+      "patched_versions": ">=16.4.5",
+      "updated": "2026-11-17T16:13:27.000Z",
+      "cvss": {
+        "score": 0,
+        "vectorString": null
+      },
+      "cwe": [
+        "CWE-362"
+      ],
+      "url": "https://github.com/advisories/GHSA-vc7v-qv4w-wrv8"
+    },
+    "1248078": {
+      "findings": [
+        {
+          "version": "16.4.3",
+          "paths": [
+            ".>next"
+          ]
+        }
+      ],
+      "found_by": null,
+      "deleted": null,
+      "references": "- https://github.com/vercel/next.js/security/advisories/GHSA-7qx7-33qx-rqx2\n- https://nvd.nist.gov/vuln/detail/CVE-2026-119347\n- https://github.com/vercel/next.js/commit/4f133352e639589ad9872b9b55307b89b258e41b\n- https://github.com/vercel/next.js/commit/e66e656e7d423a828bdca5f87e82cef7038c57a6\n- https://github.com/vercel/next.js/releases/tag/v15.5.29\n- https://github.com/vercel/next.js/releases/tag/v16.4.5\n- https://nextjs.org/blog/november-2026-security-release\n- https://github.com/advisories/GHSA-7qx7-33qx-rqx2",
+      "created": "2026-11-19T22:23:06.000Z",
+      "id": 1248078,
+      "npm_advisory_id": null,
+      "overview": "On self-hosted deployments, the Next.js image optimizer (`/_next/image`) can be made to process an attacker-supplied SVG even when SVG support is disabled with `dangerouslyAllowSVG: false` (the default). This reaches an SVG parser the application intended to keep disabled, increasing exposure to denial of service and SVG decoder vulnerabilities.",
+      "reported_by": null,
+      "title": "Next.js: SVG rejection bypass in the image optimization",
+      "metadata": null,
+      "cves": [
+        "CVE-2026-119347"
+      ],
+      "access": "public",
+      "severity": "moderate",
+      "module_name": "next",
+      "vulnerable_versions": ">=16.0.0 <=16.4.4",
+      "github_advisory_id": "GHSA-7qx7-33qx-rqx2",
+      "recommendation": "Upgrade to version 16.4.5 or later",
+      "patched_versions": ">=16.4.5",
+      "updated": "2026-11-19T22:23:37.000Z",
+      "cvss": {
+        "score": 0,
+        "vectorString": null
+      },
+      "cwe": [
+        "CWE-1287"
+      ],
+      "url": "https://github.com/advisories/GHSA-7qx7-33qx-rqx2"
+    },
+    "1248080": {
+      "findings": [
+        {
+          "version": "16.4.3",
+          "paths": [
+            ".>next"
+          ]
+        }
+      ],
+      "found_by": null,
+      "deleted": null,
+      "references": "- https://github.com/vercel/next.js/security/advisories/GHSA-f3mh-rxg3-f5g2\n- https://nvd.nist.gov/vuln/detail/CVE-2026-119346\n- https://github.com/vercel/next.js/commit/809be725f033ec7aa4c658ba2b7a084cb039d1f2\n- https://github.com/vercel/next.js/commit/9fc04bd869ded4900bed7d069832aa2c5f56fa29\n- https://github.com/vercel/next.js/releases/tag/v15.5.29\n- https://github.com/vercel/next.js/releases/tag/v16.4.5\n- https://nextjs.org/blog/november-2026-security-release\n- https://github.com/advisories/GHSA-f3mh-rxg3-f5g2",
+      "created": "2026-11-19T22:23:21.000Z",
+      "id": 1248080,
+      "npm_advisory_id": null,
+      "overview": "Next.js applications that set cookies through `NextResponse` on Edge runtime routes — App Router route handlers and Pages Router Edge API routes — send an internal `x-middleware-set-cookie` header in the public response, duplicating the cookie value and its attributes. This makes HttpOnly cookies, such as session tokens, readable by JavaScript running on the same origin when an application sets a sensitive cookie on an affected response.",
+      "reported_by": null,
+      "title": "Next.js: HttpOnly cookie exposure through internal response header on Next.js Edge runtime routes",
+      "metadata": null,
+      "cves": [
+        "CVE-2026-119346"
+      ],
+      "access": "public",
+      "severity": "moderate",
+      "module_name": "next",
+      "vulnerable_versions": ">=16.0.0 <=16.4.4",
+      "github_advisory_id": "GHSA-f3mh-rxg3-f5g2",
+      "recommendation": "Upgrade to version 16.4.5 or later",
+      "patched_versions": ">=16.4.5",
+      "updated": "2026-11-19T22:23:37.000Z",
+      "cvss": {
+        "score": 0,
+        "vectorString": null
+      },
+      "cwe": [
+        "CWE-200",
+        "CWE-201"
+      ],
+      "url": "https://github.com/advisories/GHSA-f3mh-rxg3-f5g2"
+    },
+    "1248083": {
+      "findings": [
+        {
+          "version": "16.4.3",
+          "paths": [
+            ".>next"
+          ]
+        }
+      ],
+      "found_by": null,
+      "deleted": null,
+      "references": "- https://github.com/vercel/next.js/security/advisories/GHSA-pc58-hwjq-p385\n- https://nvd.nist.gov/vuln/detail/CVE-2026-119348\n- https://github.com/vercel/next.js/commit/2842833be3a5a1e5fef0c5fb8c96df74742eef2a\n- https://github.com/vercel/next.js/commit/848ec29a3fbe68c02edb022efe19b04356997c32\n- https://github.com/vercel/next.js/releases/tag/v15.5.29\n- https://github.com/vercel/next.js/releases/tag/v16.4.5\n- https://nextjs.org/blog/november-2026-security-release\n- https://github.com/advisories/GHSA-pc58-hwjq-p385",
+      "created": "2026-11-19T22:20:34.000Z",
+      "id": 1248083,
+      "npm_advisory_id": null,
+      "overview": "Self-hosted Next.js applications (App Router route handlers and the fetch cache) that return a fetched upstream response unchanged can emit a response whose declared framing does not match the body actually sent. When such an application sits behind an HTTP/1.1 reverse proxy that permits pipelined response queueing, a crafted upstream response can desynchronize responses between clients, enabling response injection and disclosure of other clients' responses.",
+      "reported_by": null,
+      "title": "Next.js: Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses",
+      "metadata": null,
+      "cves": [
+        "CVE-2026-119348"
+      ],
+      "access": "public",
+      "severity": "moderate",
+      "module_name": "next",
+      "vulnerable_versions": ">=16.0.0 <=16.4.4",
+      "github_advisory_id": "GHSA-pc58-hwjq-p385",
+      "recommendation": "Upgrade to version 16.4.5 or later",
+      "patched_versions": ">=16.4.5",
+      "updated": "2026-11-19T22:20:35.000Z",
+      "cvss": {
+        "score": 0,
+        "vectorString": null
+      },
+      "cwe": [
+        "CWE-444"
+      ],
+      "url": "https://github.com/advisories/GHSA-pc58-hwjq-p385"
+    },
+    "1248084": {
+      "findings": [
+        {
+          "version": "16.4.3",
+          "paths": [
+            ".>next"
+          ]
+        }
+      ],
+      "found_by": null,
+      "deleted": null,
+      "references": "- https://github.com/vercel/next.js/security/advisories/GHSA-rhh4-g77r-r9qj\n- https://nvd.nist.gov/vuln/detail/CVE-2026-119349\n- https://github.com/vercel/next.js/commit/6596840a0fa3c2633735b05e41ca3d9ab01ece41\n- https://github.com/vercel/next.js/releases/tag/v16.4.5\n- https://nextjs.org/blog/november-2026-security-release\n- https://github.com/advisories/GHSA-rhh4-g77r-r9qj",
+      "created": "2026-11-19T22:20:11.000Z",
+      "id": 1248084,
+      "npm_advisory_id": null,
+      "overview": "Next.js App Router applications that pass binary arguments (such as Uint8Array or Blob values) to functions using the `use cache` directive can produce identical cache keys for distinct arguments, allowing cached results to be shared across users — cross-user disclosure of cached data or cache poisoning. This affects applications using `use cache` with binary arguments.",
+      "reported_by": null,
+      "title": "Next.js: Cross-user cache disclosure and poisoning in Next.js use cache with binary arguments",
+      "metadata": null,
+      "cves": [
+        "CVE-2026-119349"
+      ],
+      "access": "public",
+      "severity": "moderate",
+      "module_name": "next",
+      "vulnerable_versions": ">=16.0.0 <=16.4.4",
+      "github_advisory_id": "GHSA-rhh4-g77r-r9qj",
+      "recommendation": "Upgrade to version 16.4.5 or later",
+      "patched_versions": ">=16.4.5",
+      "updated": "2026-11-19T22:20:14.000Z",
+      "cvss": {
+        "score": 0,
+        "vectorString": null
+      },
+      "cwe": [
+        "CWE-694"
+      ],
+      "url": "https://github.com/advisories/GHSA-rhh4-g77r-r9qj"
+    },
+    "1248085": {
+      "findings": [
+        {
+          "version": "16.4.3",
+          "paths": [
+            ".>next"
+          ]
+        }
+      ],
+      "found_by": null,
+      "deleted": null,
+      "references": "- https://github.com/vercel/next.js/security/advisories/GHSA-vvgp-ww4w-46vf\n- https://nvd.nist.gov/vuln/detail/CVE-2026-119350\n- https://github.com/vercel/next.js/commit/18eeffb5fabd91911852d44cf56948b3f2cbee04\n- https://github.com/vercel/next.js/releases/tag/v16.4.5\n- https://nextjs.org/blog/november-2026-security-release\n- https://github.com/advisories/GHSA-vvgp-ww4w-46vf",
+      "created": "2026-11-19T22:18:08.000Z",
+      "id": 1248085,
+      "npm_advisory_id": null,
+      "overview": "Self-hosted Next.js applications served with `next start` and built with `cacheComponents: true` but without Partial Prefetching accept a request-supplied route param value as a prerender placeholder. One unauthenticated GET request can poison the fallback shell cache entry that a family of routes shares.\n\nSuch a route is served from a shell that keeps its never-prerenderable params as placeholders, so every value of those params shares one cache entry. A path segment equal to the percent-encoded, bracketed name of its own route param is treated as an unresolved placeholder, and only that param is deferred. A layout above it then renders its concrete value into the shell during the blocking render, and the result, including its HTTP status, is stored under the shared key.\n\nDepending on the application, the stored entry is one of the following:\n\n- A persistent 404, when the layout rejects the value with `notFound()`: served to every URL under the shell key with `\"revalidate\": false`, across server restarts, with no error logged.\n- A substituted param value, when the layout renders the value: the server-rendered HTML renders the attacker's value for that param in place of the visitor's own. A JavaScript client corrects it on hydration. No markup or script injection is possible, and no data is disclosed.\n\n### Preconditions\n\n1. `cacheComponents: true` with `partialPrefetching` unset or `false`.\n2. Self-hosted serving with `next start`.\n3. A dynamic route with a prerenderable param (`generateStaticParams`) whose requested value was not generated at build time.\n4. At least two never-prerenderable params below it: a layout reading the shallower one inside a Suspense boundary, and a deeper one the request supplies as the placeholder.\n5. A blocking fallback shell.\n\n### Workarounds\n\nSet `partialPrefetching: true` in `next.config`. Otherwise, apps should upgrade to the patched version as soon as possible.",
+      "reported_by": null,
+      "title": "Next.js: Cache poisoning of shared fallback shells in Cache Components via request-supplied placeholder route params",
+      "metadata": null,
+      "cves": [
+        "CVE-2026-119350"
+      ],
+      "access": "public",
+      "severity": "moderate",
+      "module_name": "next",
+      "vulnerable_versions": ">=16.4.0 <=16.4.4",
+      "github_advisory_id": "GHSA-vvgp-ww4w-46vf",
+      "recommendation": "Upgrade to version 16.4.5 or later",
+      "patched_versions": ">=16.4.5",
+      "updated": "2026-11-19T22:18:08.000Z",
+      "cvss": {
+        "score": 0,
+        "vectorString": null
+      },
+      "cwe": [
+        "CWE-349"
+      ],
+      "url": "https://github.com/advisories/GHSA-vvgp-ww4w-46vf"
+    },
+    "1251030": {
+      "findings": [
+        {
+          "version": "8.22.1",
+          "paths": [
+            ".>jsdom>ws"
+          ]
+        }
+      ],
+      "found_by": null,
+      "deleted": null,
+      "references": "- https://github.com/websockets/ws/security/advisories/GHSA-37g9-w4hg-h9qr\n- https://nvd.nist.gov/vuln/detail/CVE-2026-140009\n- https://github.com/websockets/ws/commit/560e071478550f1227271b09993caff97753f1a1\n- https://github.com/websockets/ws/commit/718c33c8e1ca09a01403eaddea9119b02a63ccfe\n- https://github.com/websockets/ws/commit/8a10a6ad25b04b6a02c56d7237792b7e4ade12b7\n- https://github.com/websockets/ws/commit/ace7248f685b10a87eff882e66c5b37fbee03d63\n- https://github.com/websockets/ws/releases/tag/5.2.8\n- https://github.com/websockets/ws/releases/tag/6.2.7\n- https://github.com/websockets/ws/releases/tag/7.5.14\n- https://github.com/websockets/ws/releases/tag/8.23.0\n- https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+      "created": "2026-12-01T18:12:48.000Z",
+      "id": 1251030,
+      "npm_advisory_id": null,
+      "overview": "### Impact\n\nA malicious peer can flood the other peer with Ping frames while stopping reads, forcing it to buffer Pong frames that are automatically sent in response until memory is exhausted, leading to process termination due to OOM.\n\n### Proof of concept\n\n```js\nimport { WebSocket, WebSocketServer } from 'ws';\n\nconst wss = new WebSocketServer({ port: 0 }, function () {\n  const data = Buffer.alloc(125);\n  const { port } = wss.address();\n  const ws = new WebSocket(`ws://localhost:${port}`);\n\n  ws.on('open', function () {\n    ws.pause();\n\n    (function ping() {\n      ws.ping(data, function (err) {\n        if (err) return;\n        ping();\n      });\n    })();\n  });\n\n  ws.on('error', console.error);\n  ws.on('close', function (code, reason) {\n    console.log(`client close - code: ${code} reason: ${reason.toString()}`);\n  });\n});\n\nwss.on('connection', function (ws) {\n  ws.on('error', console.error);\n  ws.on('close', function (code, reason) {\n    console.log(`server close - code: ${code} reason: ${reason.toString()}`);\n  });\n});\n```\n\n### Patches\n\nThe vulnerability was fixed in ws@8.23.0 (https://github.com/websockets/ws/commit/ace7248f685b10a87eff882e66c5b37fbee03d63) and backported to ws@7.5.14 (https://github.com/websockets/ws/commit/718c33c8e1ca09a01403eaddea9119b02a63ccfe), ws@6.2.7 (https://github.com/websockets/ws/commit/8a10a6ad25b04b6a02c56d7237792b7e4ade12b7), and ws@5.2.8 (https://github.com/websockets/ws/commit/560e071478550f1227271b09993caff97753f1a1).\n\n### Workarounds\n\nIn vulnerable versions, the issue can be mitigated by enforcing rate-limiting combined with heartbeats, or by setting the `autoPong` option to `false`, if available.\n\n### Credits\n\nThe vulnerability was responsibly disclosed by multiple reporters:\n\n- [Younghun Ko](https://github.com/koyokr)\n- [G0r4ni8](https://github.com/kigma00)\n- [fizzbeom](https://github.com/fizzbeom)\n- [Huynh Cong Hieu](https://github.com/Drakie14)\n- [Joseph Devasia](https://github.com/josephdevasia1)\n- [elba.code](https://github.com/apflffhtm)\n- [Eshan Singh](https://github.com/R0X4R)\n- [Zachariah Mithani](https://github.com/zachariah-mithani)",
+      "reported_by": null,
+      "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+      "metadata": null,
+      "cves": [
+        "CVE-2026-140009"
+      ],
+      "access": "public",
+      "severity": "high",
+      "module_name": "ws",
+      "vulnerable_versions": ">=8.0.0 <8.23.0",
+      "github_advisory_id": "GHSA-37g9-w4hg-h9qr",
+      "recommendation": "Upgrade to version 8.23.0 or later",
+      "patched_versions": ">=8.23.0",
+      "updated": "2026-12-01T18:12:49.000Z",
+      "cvss": {
+        "score": 7.5,
+        "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+      },
+      "cwe": [
+        "CWE-400",
+        "CWE-770"
+      ],
+      "url": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr"
+    },
+    "1253088": {
+      "findings": [
+        {
+          "version": "7.8.5",
+          "paths": [
+            ".>next>sharp>semver"
+          ]
+        }
+      ],
+      "found_by": null,
+      "deleted": null,
+      "references": "- https://github.com/npm/node-semver/security/advisories/GHSA-rfgr-cjwv-66j6\n- https://nvd.nist.gov/vuln/detail/CVE-2026-137201\n- https://github.com/npm/node-semver/pull/918\n- https://github.com/npm/node-semver/pull/925\n- https://github.com/npm/node-semver/pull/927\n- https://github.com/npm/node-semver/commit/69b305d8a243c1ae9e0982dbe67217ab2bb9474b\n- https://github.com/npm/node-semver/commit/722700169ff904de775fb1b2b09dce700ff050b8\n- https://github.com/npm/node-semver/commit/f4ed953b48d187cf373b14541f4ced5710dc7fc6\n- https://github.com/npm/node-semver/releases/tag/v5.7.3\n- https://github.com/npm/node-semver/releases/tag/v6.3.2\n- https://github.com/npm/node-semver/releases/tag/v7.8.6\n- https://github.com/advisories/GHSA-rfgr-cjwv-66j6",
+      "created": "2026-12-15T21:16:58.000Z",
+      "id": 1253088,
+      "npm_advisory_id": null,
+      "overview": "### Summary\n\nParsing a crafted version range containing a long sequence of `v` or `=` characters can cause excessive CPU use in `semver`. Processing time grows quadratically with input length: doubling the input length takes approximately four times as long to process.\n\n### Impact\n\nThe impact is denial of service only. Range parsing is synchronous, so a slow parse can block the Node.js event loop and delay other work in the same process.\n\n### Who is affected?\n\nApplications are affected if they pass untrusted range strings to a range-parsing API, such as `new Range()`, `validRange()`, `satisfies()`, `maxSatisfying()`, or `minSatisfying()`, without an appropriate input-length limit. This issue concerns range parsing, not APIs that only parse or compare individual versions.\n\nThe reported tests showed substantial delays for crafted strings longer than approximately 16,000 characters, including about 1.3 seconds for 32,000 characters and 5 seconds for 64,000 characters. These measurements depend on the runtime and hardware; 16,000 characters is not a guaranteed safe cutoff.\n\nApplications that only process trusted ranges, or enforce a sufficiently small range-length limit before parsing, are not exposed to this attack.\n\n### Workaround\n\nReject untrusted range strings that exceed an application-appropriate length limit before calling any range-parsing API. For applications that only need short ranges, a limit of 256 characters is one option. Choose a limit that accommodates legitimate inputs; do not truncate ranges, because truncation can change their meaning.\n\n### Fixed versions\n\nUpgrade to a patched release in your major-version line:\n\n| Major version | Fixed version | Fix |\n| --- | --- | --- |\n| 7 | 7.8.6 | [#918](https://github.com/npm/node-semver/pull/918) |\n| 6 | 6.3.2 | [#925](https://github.com/npm/node-semver/pull/925) |\n| 5 | 5.7.3 | [#927](https://github.com/npm/node-semver/pull/927) |\n\nThe fixes replace the affected regex-based comparator whitespace normalization with a scanner. The existing exported regular expressions are unchanged.",
+      "reported_by": null,
+      "title": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+      "metadata": null,
+      "cves": [
+        "CVE-2026-137201"
+      ],
+      "access": "public",
+      "severity": "moderate",
+      "module_name": "semver",
+      "vulnerable_versions": ">=7.0.0 <7.8.6",
+      "github_advisory_id": "GHSA-rfgr-cjwv-66j6",
+      "recommendation": "Upgrade to version 7.8.6 or later",
+      "patched_versions": ">=7.8.6",
+      "updated": "2026-12-15T21:17:04.000Z",
+      "cvss": {
+        "score": 6.2,
+        "vectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+      },
+      "cwe": [
+        "CWE-400",
+        "CWE-770"
+      ],
+      "url": "https://github.com/advisories/GHSA-rfgr-cjwv-66j6"
+    },
+    "1253290": {
+      "findings": [
+        {
+          "version": "8.3.5",
+          "paths": [
+            ".>vitest>vite"
+          ]
+        }
+      ],
+      "found_by": null,
+      "deleted": null,
+      "references": "- https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7\n- https://nvd.nist.gov/vuln/detail/CVE-2026-140097\n- https://github.com/vitejs/vite/pull/24043\n- https://github.com/vitejs/vite/pull/24044\n- https://github.com/vitejs/vite/commit/4b4291018a34d1591a6a18ab5c406d5b6a7a4ea1\n- https://github.com/vitejs/vite/commit/517affb174632db347a6a2426f12eab020277946\n- https://github.com/vitejs/vite/commit/8ef8a1b27bcd0e8e7693569f98b52b1b111025ca\n- https://github.com/vitejs/vite/commit/e5f23b60f0c46a906a60986faad88a5bd7611a15\n- https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-140097\n- https://github.com/vitejs/vite/releases/tag/v8.3.7\n- https://github.com/vitejs/vite/releases/tag/v8.2.5\n- https://github.com/vitejs/vite/releases/tag/v8.1.7\n- https://github.com/vitejs/vite/releases/tag/v7.3.8\n- https://github.com/vitejs/vite/releases/tag/v6.4.6\n- https://github.com/vitejs/vite/blob/v8.2.5/packages/vite/CHANGELOG.md\n- https://github.com/vitejs/vite/blob/v8.1.7/packages/vite/CHANGELOG.md\n- https://github.com/vitejs/vite/blob/v7.3.8/packages/vite/CHANGELOG.md\n- https://github.com/vitejs/vite/blob/v6.4.6/packages/vite/CHANGELOG.md\n- https://github.com/advisories/GHSA-p4f5-76q4-ffq7",
+      "created": "2026-12-16T17:26:37.000Z",
+      "id": 1253290,
+      "npm_advisory_id": null,
+      "overview": "### Summary\n\nBy sending an HTTP request to the dev server, a arbitrary code execution was possible.\n\n### Impact\n\nOnly apps that match the following condition are affected:\n\n- explicitly exposes the Vite dev server to the network (using `--host` or [`server.host` config option](https://vitejs.dev/config/server-options.html#server-host))\n\n### Details\n\nVite's resolver plugin has `__vite-browser-external:<suffix>` virtual module and `__vite-optional-peer-dep:<suffix>` virtual module. These modules embedded the module ID, which is derived from the URL, without escaping. The `<suffix>` can be any value, so any code was able to be injected in those modules.\n\nSince Vite trusts the module code, there was two problems with this injection.\n\nFirst, the modules referenced by a module are allowed for the `server.fs` check. For example, if the attacker injects `import '/path/to/some-secret-file.txt'`, `/path/to/some-secret-file.txt` can be fetched.\n\nSecond, Vite uses `eval` to extract the value in the module code for `new Worker` and `import.meta.glob`. By using that functionality, the attacker can make Vite evaluate the injected code on the server. Vite prevents some module / global variables like `exports`, `require` to avoid bugs, but because this is not a security boundary, there's a bypass like `globalThis.process.getBuiltinModule`.\n\n### PoC\n\n```sh\nprintf 'CANARY-SECRET-not-valid-js\\n' > /tmp/decoy-secret.txt   # outside the project\nvite\n```\n`/tmp/decoy-secret.txt` stands in for any sensitive file outside the allow list.\n\n1. Check that the target is correctly blocked. `GET /@fs/tmp/decoy-secret.txt` returns 403 Restricted (\"outside of Vite serving allow list\").\n2. Perform the injection. Send a request carrying the crafted id (it is shown decoded. \\n are real newlines in the sent URL, percent-encoded on the wire):\n   ```\n   GET /@id/__vite-browser-external:`);}});\n   import '/@fs/tmp/decoy-secret.txt';\n   var z=new Proxy({}, {get(_, key) {throw new Error(`?import\n   ```\n   This pulls `/tmp/decoy-secret.txt` into the module graph.\n3. Extract the file. `GET /@fs/tmp/decoy-secret.txt` returns the content in the body (`CANARY-SECRET-not-valid-js`).\n\n### Notes on the fixes\n\nThe vulnerable code in v8 lives in the Rolldown binary. The code is only meant to be used by Vite and thus the report is not linked to Rolldown. Vite 8.3.7 and Vite 8.2.5 relies on the fix in Rolldown 1.2.17. Vite 8.1.7 relies on the fix in Rolldown 1.1.7.",
+      "reported_by": null,
+      "title": "Vite: Network-exposed development server permits remote code execution",
+      "metadata": null,
+      "cves": [
+        "CVE-2026-140097"
+      ],
+      "access": "public",
+      "severity": "critical",
+      "module_name": "vite",
+      "vulnerable_versions": ">=8.3.0 <8.3.7",
+      "github_advisory_id": "GHSA-p4f5-76q4-ffq7",
+      "recommendation": "Upgrade to version 8.3.7 or later",
+      "patched_versions": ">=8.3.7",
+      "updated": "2026-12-16T17:26:42.000Z",
+      "cvss": {
+        "score": 0,
+        "vectorString": null
+      },
+      "cwe": [
+        "CWE-116"
+      ],
+      "url": "https://github.com/advisories/GHSA-p4f5-76q4-ffq7"
+    }
+  },
+  "muted": [],
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 8,
+      "high": 1,
+      "critical": 1
+    },
+    "dependencies": 222,
+    "devDependencies": 0,
+    "optionalDependencies": 0,
+    "totalDependencies": 222
+  }
+}
