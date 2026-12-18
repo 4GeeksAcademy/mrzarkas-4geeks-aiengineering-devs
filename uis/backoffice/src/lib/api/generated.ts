@@ -657,6 +657,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/telemetry/report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Technical Report */
+        get: operations["technical_report_telemetry_report_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/telemetry/inventory-flow": {
         parameters: {
             query?: never;
@@ -1970,6 +1987,29 @@ export interface components {
         SystemJurisdictionsUpdate: {
             /** Jurisdiction Ids */
             jurisdiction_ids: string[];
+        };
+        /** TechnicalMetrics */
+        TechnicalMetrics: {
+            /** Events Per Day */
+            events_per_day: {
+                [key: string]: unknown;
+            }[];
+            /** Error Rate By Type */
+            error_rate_by_type: {
+                [key: string]: unknown;
+            }[];
+            /** Api Latency Per Day */
+            api_latency_per_day: {
+                [key: string]: unknown;
+            }[];
+        };
+        /** TechnicalReport */
+        TechnicalReport: {
+            /** Period */
+            period: {
+                [key: string]: string;
+            };
+            metrics: components["schemas"]["TechnicalMetrics"];
         };
         /** TelemetryError */
         TelemetryError: {
@@ -5064,6 +5104,83 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TelemetryStorageReceipt"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TelemetryError"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TelemetryError"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TelemetryError"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TelemetryError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TelemetryError"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TelemetryError"];
+                };
+            };
+        };
+    };
+    technical_report_telemetry_report_get: {
+        parameters: {
+            query?: {
+                start_date?: string | null;
+                end_date?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TechnicalReport"];
                 };
             };
             /** @description Unauthorized */

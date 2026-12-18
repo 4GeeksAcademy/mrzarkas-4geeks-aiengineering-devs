@@ -1,9 +1,14 @@
-## Academic stage2: capture remediation
+## Telemetry academic delivery — 2026-12-18
 
-The existing storage API is preserved and strengthened by identity/outbox prerequisites.
-Five canonical supply facts originate in authorized inventory operations. Source
-metadata and UI fields support them; no patient data. Technical report is delivered
-in the following report stage. Academic evidence and deviations are in the dossier.
+Four exercises: plan, capture, PostgreSQL storage and technical report. Evidence and
+exercise-specific PR descriptions: docs/specs/telemetry-academic-delivery/README.md.
+This delivery excludes business reporting and Prefect. The source remains in the
+existing central API, using synthetic supplies only. Apply Alembic through0018,
+then seed_catalogs/seed_reference_data. Run tests using the isolated QA instructions.
+Technical GET /telemetry/report accepts a UTC interval, defaults to7days and caches
+60seconds. Three metrics: volume/day/type, error ratio/day/type and latency/day/route.
+Optional auth-failure aggregation/dashboard not implemented. PostgreSQL, packaging,
+server-origin supply events and transport/validation deviations are documented.
 
 ## Local default start with RAG — 2026-11-29
 

@@ -1,7 +1,7 @@
 {
   "base": "6919c36661181a04c5cd7055b59877e6670f5106",
   "scope": "Academic telemetry only",
-  "status": "PREPARED_FOR_REVIEW",
+  "status": "TECHNICAL_SUBMISSION_VALIDATED_ACADEMIC_REVIEW_PENDING",
   "academic_acceptance": "PENDING_REVIEWER",
   "automatic_merge": false,
   "stages": [
@@ -26,13 +26,92 @@
         "docs/specs/telemetry-academic-delivery/evidence/telemetry-rows.png",
         "docs/specs/telemetry-academic-delivery/evidence/mixed-batch.json",
         "docs/specs/telemetry-academic-delivery/evidence/verify-storage.sql"
-      ]
+      ],
+      "commit": "1a0d14901928bb9cfede557b08b171eabc37b2c0"
     },
     {
       "exercise": 4,
       "branch": "academic/telemetry-report-endpoint",
-      "title": "feat: telemetry report endpoint"
+      "title": "feat: telemetry report endpoint",
+      "files": [
+        "docs/specs/telemetry-academic-delivery/README.es.md",
+        "docs/specs/telemetry-academic-delivery/README.md",
+        "docs/specs/telemetry-academic-delivery/catalogue.json",
+        "docs/specs/telemetry-academic-delivery/deviations.md",
+        "docs/specs/telemetry-academic-delivery/evidence/backend-tests.xml",
+        "docs/specs/telemetry-academic-delivery/evidence/backoffice-after-capture.png",
+        "docs/specs/telemetry-academic-delivery/evidence/browser-capture.json",
+        "docs/specs/telemetry-academic-delivery/evidence/browser-network.json",
+        "docs/specs/telemetry-academic-delivery/evidence/browser-tests.txt",
+        "docs/specs/telemetry-academic-delivery/evidence/business-browser-results.json",
+        "docs/specs/telemetry-academic-delivery/evidence/business-browser-tests.txt",
+        "docs/specs/telemetry-academic-delivery/evidence/capture-stage-tests.xml",
+        "docs/specs/telemetry-academic-delivery/evidence/checks.json",
+        "docs/specs/telemetry-academic-delivery/evidence/live-results.json",
+        "docs/specs/telemetry-academic-delivery/evidence/mixed-batch.json",
+        "docs/specs/telemetry-academic-delivery/evidence/network-evidence.png",
+        "docs/specs/telemetry-academic-delivery/evidence/technical-report.json",
+        "docs/specs/telemetry-academic-delivery/evidence/telemetry-rows.json",
+        "docs/specs/telemetry-academic-delivery/evidence/telemetry-rows.png",
+        "docs/specs/telemetry-academic-delivery/evidence/verify-storage.sql",
+        "docs/specs/telemetry-academic-delivery/pull-requests/01-plan.md",
+        "docs/specs/telemetry-academic-delivery/pull-requests/02-capture.md",
+        "docs/specs/telemetry-academic-delivery/pull-requests/03-storage.md",
+        "docs/specs/telemetry-academic-delivery/pull-requests/04-report.md",
+        "docs/specs/telemetry-academic-delivery/qa/live_validation.py",
+        "docs/specs/telemetry-academic-delivery/qa/run_validation.py",
+        "docs/specs/telemetry-academic-delivery/qa/start_database.py",
+        "docs/specs/telemetry-academic-delivery/submission-review.md",
+        "services/central-api/README.es.md",
+        "services/central-api/README.md",
+        "services/central-api/app/telemetry/analysis.py",
+        "services/central-api/app/telemetry/report.py",
+        "services/central-api/app/telemetry/router.py",
+        "services/central-api/pyproject.toml",
+        "services/central-api/requirements.txt",
+        "services/central-api/tests/test_auth.py",
+        "services/central-api/tests/test_telemetry_remediation_integration.py",
+        "services/central-api/tests/test_telemetry_report.py",
+        "services/central-api/uv.lock",
+        "uis/backoffice/contracts/openapi.json",
+        "uis/backoffice/src/lib/api/generated.ts",
+        "uis/backoffice/tests/e2e/supply-telemetry.spec.ts"
+      ]
     }
   ],
-  "storage_stage_frontend_changes": false
+  "storage_stage_frontend_changes": false,
+  "checks": {
+    "date": "2026-12-18",
+    "scope": "Four telemetry exercises, technical submission with disclosed academic equivalences",
+    "base": "6919c36661181a04c5cd7055b59877e6670f5106",
+    "backend_tests": 898,
+    "backend_time_seconds": 33.79,
+    "capture_stage_tests": 98,
+    "frontend_tests": 78,
+    "frontend_types": "PASS",
+    "contracts_49_capture_50_report": "PASS",
+    "native_default_build": "PASS",
+    "real_browser_tests": 2,
+    "browser_batch": {
+      "received": 20,
+      "stored": 20,
+      "rejected": 0
+    },
+    "stored_sample_rows": 5,
+    "stored_total_at_query": 211,
+    "columns": 8,
+    "secondary_indices": 3,
+    "technical_report_metrics": [
+      "events_per_day",
+      "error_rate_by_type",
+      "api_latency_per_day"
+    ],
+    "business_reporting": false,
+    "prefect": false,
+    "patient_data": false,
+    "native_devtools_capture": "NOT_OBTAINED_TOOL_UNAVAILABLE",
+    "automated_network_equivalence": "DISCLOSED_FOR_ACADEMIC_REVIEW",
+    "automatic_merge": false
+  },
+  "native_visual_equivalence": "Explicitly disclosed; reviewer acceptance pending"
 }
