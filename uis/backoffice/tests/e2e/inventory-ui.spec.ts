@@ -94,6 +94,7 @@ test("Lost catalog response remains blocked after navigation and needs explicit 
     .getByLabel("Código de producto")
     .fill(`SYN-UNCERTAIN-${Date.now()}`);
   await page.getByLabel("Unidad base", { exact: true }).fill("piece");
+  await page.getByLabel('Categoría del suministro').selectOption('ppe');
   await page
     .getByRole("button", { name: "Crear artículo", exact: true })
     .click();

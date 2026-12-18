@@ -63,7 +63,7 @@ Internal pre-MVP prototype for isolated synthetic development. The native applic
 
 ## Runtime and routes
 
-Next.js 16.4.3, React 19.3.1, TypeScript strict, Node 24 and pnpm 10.18.3. Run commands from this directory:
+Next.js 16.4.5, React 19.3.1, TypeScript strict, Node 24 and pnpm 10.18.3. Run commands from this directory:
 
 ```sh
 pnpm install --frozen-lockfile
@@ -167,3 +167,17 @@ The Next config returns the root-relative `/telemetry/events` receiver. The exis
 POST /telemetry/events now returns HTTP200 with exactly received, stored and rejected after commit. Counts are nonnegative integers and received=stored+rejected. Invalid elements are rejected individually; storage failures remain503. The existing event contract, PostgreSQL table and internal queue receipts are unchanged.
 
 The shared browser client accepts the legacy received-only ACK and the new three-field ACK during rollout, checks exact keys/totals and finalizes a processed mixed batch without retrying stored events. Update/reload clients before activating the backend contract. The reviewed OpenAPI response and generated types are updated; the original event models/schemaVersion remain unchanged. This explicitly authorized frontend adaptation supersedes the earlier no-frontend-change restriction for this increment only.
+
+## Supply telemetry fields
+
+Inventory forms include product category/expiry, lot expiry, inbound exact cost
+per base unit/currency/vendor UUID, and outbound department. New UI purchases
+require cost and currency; new consumptions require general_consultation or
+chronic_care. API still accepts legacy omissions, which remain explicit NULL and
+cannot prove complete business reporting. The backend owns historical snapshots,
+regional authorization and five canonical server events1.4.0; browser service1.3.0
+remains unchanged. No editable stock or patient fields are introduced. Report
+GET /telemetry/report is authorized through the current API proxy for technical
+roles in synthetic environments; no business dashboard or ETL is implemented.
+
+Security dependency update approved on 2026-12-17: Next16.4.5, explicit Vite8.3.7 development peer, ws8.23.3 and semver7.8.6 in the frozen lockfile. Validation uses clean temporary installations; existing workspace modules may remain older until reinstalled. See ../../docs/specs/telemetry-remediation/security-review.md.

@@ -1,0 +1,38 @@
+{
+  "base": "6919c36661181a04c5cd7055b59877e6670f5106",
+  "scope": "Academic telemetry only",
+  "status": "PREPARED_FOR_REVIEW",
+  "academic_acceptance": "PENDING_REVIEWER",
+  "automatic_merge": false,
+  "stages": [
+    {
+      "exercise": 1,
+      "branch": "academic/telemetry-design-plan",
+      "title": "docs: telemetry design plan",
+      "commit": "05f2207bd5d5f4dd911c3526b6f197cccfe6cec7"
+    },
+    {
+      "exercise": 2,
+      "branch": "academic/telemetry-event-capture",
+      "title": "feat: telemetry event capture",
+      "commit": "4172a393d8a43268e3387d30852c57b52590a222"
+    },
+    {
+      "exercise": 3,
+      "branch": "academic/telemetry-event-storage",
+      "title": "feat: telemetry event storage",
+      "files": [
+        "docs/specs/telemetry-academic-delivery/evidence/telemetry-rows.json",
+        "docs/specs/telemetry-academic-delivery/evidence/telemetry-rows.png",
+        "docs/specs/telemetry-academic-delivery/evidence/mixed-batch.json",
+        "docs/specs/telemetry-academic-delivery/evidence/verify-storage.sql"
+      ]
+    },
+    {
+      "exercise": 4,
+      "branch": "academic/telemetry-report-endpoint",
+      "title": "feat: telemetry report endpoint"
+    }
+  ],
+  "storage_stage_frontend_changes": false
+}
