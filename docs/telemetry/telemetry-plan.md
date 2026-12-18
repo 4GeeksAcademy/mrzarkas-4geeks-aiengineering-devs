@@ -1,3 +1,9 @@
+> Entrega vigente2026-12-18: catálogo de44tipos distintos (39legacy1.3 y5canónicos
+> de suministros servidor1.4). Plan, captura, almacenamiento y reporte técnico
+> verificados en el expediente telemetry-academic-delivery. Se conservan abajo las
+> revisiones históricas sin convertirlas en estado actual. Sólo datos sintéticos;
+> equivalencias frente al enunciado explícitas, aceptación docente no atribuida.
+
 # HealthCore Telemetry Design — contrato vigente1.2.0 y registro de revisiones
 
 **Estado vigente2026-11-01, rama feature/telemetryEventCapture:** contrato1.2.0 con39 tipos (14 admiten null,25 sóloUS/UK), copias JSON backend/frontend idénticas. Captura local implementada con19 tipos al menos parciales y20 productores DEFERRED_NO_SOURCE aprobado. Evidencia y brechas: [delivery-status.md](../specs/telemetry-event-capture/delivery-status.md). No cobertura integral original ni producción.
@@ -599,3 +605,38 @@ Respuesta pública real: HTTP200 exactamente {"received":N}. El servicio mantien
 ## Incremento HTTP autorizado: tres contadores
 
 Después de la reconciliación,el propietario aprobó PostgreSQL/TypeAdapter yautorizó expresamente devolver received/stored/rejected. Este contrato sustituye elACKdeunaclave descrito en la secciónhistóricaanterior; no cambia mapping/tags/modelo/tabla. TelemetryStorageReceipt expresaN/M/Renterosno negativos yN=M+R,trascommit; el errorDB sigue503sin falsoéxito. El cliente se adapta conautorización para aceptar ambosformatos durante transición yno reenviar unlotemixto correctamenteprocesado. Losrecibosinternosmantienenreceived. [Plan actual](../specs/telemetry-event-storage/http-receipt/plan.md). No se reescribe evidencia previa ni se afirmafrontendintacto paraesteincremento nuevo.
+
+## Catálogo canónico de suministros — continuación aprobada
+
+El briefing específico embebido en ejercicio01 fija cinco eventos obligatorios,
+que complementan los39 tipos legacy sin renombrarlos ni alterar el modelo1.3.0.
+El catálogo servidor1.4.0 es [supply-event-schemas.json](supply-event-schemas.json).
+Los clientes browser conservan su contrato; sólo el servidor acredita hechos de dominio.
+
+| Evento obligatorio | Fuente real | Hipótesis y decisión | Entrega | Propiedades específicas |
+|---|---|---|---|---|
+| inbound_order_created | Movimiento in confirmado | Conocer compras por clínica/proveedor para consolidar compras | Batch/best-effort post-commit | movement_id,unit_cost,total_cost,currency,vendor_id |
+| outbound_order_created | Movimiento out confirmado | Conocer consumo por departamento para ajustar reposición | Batch/best-effort post-commit | movement_id,department |
+| stock_threshold_triggered | Cruce activated persistido con cantidad histórica | Conocer riesgo de falta para priorizar reposición | Inmediata post-commit | episode_id,reorder_point |
+| direct_stock_edit_rejected | Rechazo explícito del campo stock con actor/ámbito revalidados | Detectar intentos de saltar trazabilidad para formación/permisos | Inmediata tras rechazo | channel=api;quantity=0 indica ninguna mutación |
+| supply_expiry_flagged | Consulta/movimiento autorizado observa stock positivo con caducidad0..30dUTC | Detectar lotes en riesgo para uso/disposición controlada | Inmediata por observación | lot_id,expiry_date,window_days=30 |
+
+Allowlist común: jurisdiction,environment,clinic_id,country,product_id,
+product_category,quantity,unit,lot_id,expiry_date. Cada evento añade únicamente
+sus campos específicos; esquemas cerrados y sin datos de pacientes/actor libre.
+UUIDs son referencias de suministros/clínicas/proveedor, no pacientes. Sin texto
+libre, credenciales ni PHI. userId/sessionId/requestIdNULL en este canal.
+Los registros nuevos conservan costeDecimal y categoría/caducidad históricos del
+movimiento; cambios posteriores de artículo no reclasifican el pasado.
+NULL de campos antiguos se conserva; no completar compras desconocidas con cero.
+
+eventId es UUIDv5 por entorno/tipo/hecho: movement/transition/attempt; caducidad
+por producto-lote/clínica/mes. Persistencia comparte ledger y mapper allowlisted,
+service=api. Duplicados no añaden filas; conflictos no sobrescriben datos.
+Una bandera mensual conserva la primera observación. Sin sonda periódica:
+ninguna actividad observada no demuestra cero riesgo. Esta limitación y la
+entrega best-effort deben reconciliarse antes de publicar un pack completo.
+Departamentos admitidos: general_consultation/chronic_care, ejemplos del briefing.
+Otros departamentos requieren catálogo aprobado; no texto libre ni identidades clínicas.
+Supabase es opcional; PostgreSQL es referencia autorizada. Desarrollo sintético,
+sin aprobación de uso real, retención nueva ni transferencias internacionales.
