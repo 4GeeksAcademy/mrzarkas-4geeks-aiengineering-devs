@@ -77,4 +77,3 @@ class SupplyExpiryScan(Base):
     scan_day: Mapped[date] = mapped_column(Date)
     next_scan_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     last_complete_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
-
