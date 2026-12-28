@@ -21,12 +21,12 @@ else:
             '-p', '127.0.0.1::5432', '--pull=never', 'docker.io/library/postgres:16-alpine',
             'postgres', '-c', 'max_connections=40', '-c', 'shared_buffers=32MB', env=env)
 for _ in range(50):
-    ready = subprocess.run(['podman', 'exec', name, 'pg_isready', '-U', 'postgres'], capture_output=True)
+    ready = subprocess.run(['podman', 'exec', name, 'pg_isready', '-h', '127.0.0.1', '-U', 'postgres'], capture_output=True)
     if ready.returncode == 0: break
     time.sleep(.2)
 else:
     raise RuntimeError('Isolated PostgreSQL did not become ready')
-for database in ('inventory_validation_storage', 'telemetry_storage_upgrade'):
+for database in ('inventory_validation_storage', 'telemetry_storage_upgrade', 'orchestration_validation'):
     command('exec', name, 'psql', '-U', 'postgres', '-d', 'telemetry_validation', '-v', 'ON_ERROR_STOP=1',
             '-c', 'CREATE DATABASE ' + database)
 port = int(command('port', name, '5432/tcp').rsplit(':', 1)[1])

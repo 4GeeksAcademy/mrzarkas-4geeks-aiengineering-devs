@@ -65,10 +65,14 @@ def test_all_operations_have_explicit_contracts_and_documented_errors() -> None:
     expected["/inventory/items/{item_id}/clinics/{clinic_id}/reconciliation"] = {"post"}
     expected["/knowledge/query"] = {"post"}
     expected.update({
+        "/reporting/monthly-clinic-supply-performance":{"get"},
+        "/reporting/pipeline-runs/latest":{"get"},
+        "/reporting/pipeline-runs":{"post"},
+        "/reporting/pipeline-runs/{run_id}":{"get"},
     })
     observed = {path: set(operations) for path, operations in openapi["paths"].items()}
     assert observed == expected
-    assert sum(map(len, observed.values())) == 50
+    assert sum(map(len, observed.values())) == 54
     routes = [route for route in app.routes if isinstance(route, APIRoute)]
     assert all(route.response_model is not None for route in routes)
     for route in routes:
