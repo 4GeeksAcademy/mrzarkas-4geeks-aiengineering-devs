@@ -1,0 +1,133 @@
+{
+  "scope": "isolated synthetic QA only",
+  "reports": [
+    {
+      "period": {
+        "from": "2020-01-01T00:00:00+00:00",
+        "to": "2026-12-17T06:33:52.251787+00:00"
+      },
+      "environment": "test",
+      "country": "US",
+      "sources": {
+        "inbound_order_created": {
+          "expected": 2,
+          "captured": 2,
+          "missing": 0,
+          "duplicates": 0,
+          "mismatched": 0,
+          "incomplete_source": 0,
+          "missing_receipt": 0,
+          "unmatched_captures": 0,
+          "status": "RECONCILED_IN_WINDOW"
+        },
+        "outbound_order_created": {
+          "expected": 2,
+          "captured": 2,
+          "missing": 0,
+          "duplicates": 0,
+          "mismatched": 0,
+          "incomplete_source": 0,
+          "missing_receipt": 0,
+          "unmatched_captures": 0,
+          "status": "RECONCILED_IN_WINDOW"
+        },
+        "stock_threshold_triggered": {
+          "expected": 2,
+          "captured": 2,
+          "missing": 0,
+          "duplicates": 0,
+          "mismatched": 0,
+          "incomplete_source": 0,
+          "missing_receipt": 0,
+          "unmatched_captures": 0,
+          "status": "RECONCILED_IN_WINDOW"
+        }
+      },
+      "completeness": "UNPROVEN",
+      "durable_observations": {
+        "direct_stock_edit_rejected": {
+          "expected": 2,
+          "pending": 0,
+          "delivered": 2,
+          "captured": 2,
+          "mismatched": 0
+        },
+        "supply_expiry_flagged": {
+          "expected": 2,
+          "pending": 0,
+          "delivered": 2,
+          "captured": 2,
+          "mismatched": 0
+        }
+      },
+      "unmeasurable_sources": [
+        "direct_stock_edit_rejected",
+        "supply_expiry_flagged"
+      ]
+    },
+    {
+      "period": {
+        "from": "2020-01-01T00:00:00+00:00",
+        "to": "2026-12-17T06:33:52.298318+00:00"
+      },
+      "environment": "test",
+      "country": "UK",
+      "sources": {
+        "inbound_order_created": {
+          "expected": 0,
+          "captured": 0,
+          "missing": 0,
+          "duplicates": 0,
+          "mismatched": 0,
+          "incomplete_source": 0,
+          "missing_receipt": 0,
+          "unmatched_captures": 0,
+          "status": "NO_SOURCE_FACTS"
+        },
+        "outbound_order_created": {
+          "expected": 0,
+          "captured": 0,
+          "missing": 0,
+          "duplicates": 0,
+          "mismatched": 0,
+          "incomplete_source": 0,
+          "missing_receipt": 0,
+          "unmatched_captures": 0,
+          "status": "NO_SOURCE_FACTS"
+        },
+        "stock_threshold_triggered": {
+          "expected": 0,
+          "captured": 0,
+          "missing": 0,
+          "duplicates": 0,
+          "mismatched": 0,
+          "incomplete_source": 0,
+          "missing_receipt": 0,
+          "unmatched_captures": 0,
+          "status": "NO_SOURCE_FACTS"
+        }
+      },
+      "completeness": "UNPROVEN",
+      "durable_observations": {
+        "direct_stock_edit_rejected": {
+          "expected": 0,
+          "pending": 0,
+          "delivered": 0,
+          "captured": 0,
+          "mismatched": 0
+        },
+        "supply_expiry_flagged": {
+          "expected": 0,
+          "pending": 0,
+          "delivered": 0,
+          "captured": 0,
+          "mismatched": 0
+        }
+      },
+      "unmeasurable_sources": [
+        "direct_stock_edit_rejected",
+        "supply_expiry_flagged"
+      ]
+    }
+  ]
+}

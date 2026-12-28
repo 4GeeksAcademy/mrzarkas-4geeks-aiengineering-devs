@@ -1,0 +1,13 @@
+
+> healthcore-backoffice@0.1.0 test /private/var/folders/gk/8kswhhq94555gy57xn_y2z680000gp/T/hc-security-candidate-kwg91nzk/backoffice
+> vitest run
+
+
+ RUN  v4.1.12 /private/var/folders/gk/8kswhhq94555gy57xn_y2z680000gp/T/hc-security-candidate-kwg91nzk/backoffice
+
+
+ Test Files  10 passed (10)
+      Tests  78 passed (78)
+   Start at  23:57:01
+   Duration  2.09s (transform 961ms, setup 3.07s, import 1.19s, tests 1.41s, environment 8.09s)
+

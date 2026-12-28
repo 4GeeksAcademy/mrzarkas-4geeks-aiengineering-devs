@@ -1,0 +1,10 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 tests/e2e/supply-telemetry.spec.ts:5:1 › Supply fields and five canonical events originate from real backoffice operations (10.0s)
+
+  1 passed (13.9s)
+(node:50364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+{"status": "PASS_REAL_POSTGRESQL_AND_HTTP", "populated_upgrade": "0014->0015 preserved1 historical row and8 columns; no fabricated receipt", "receipt": {"received": 20, "stored": 20, "rejected": 0}, "replay": {"received": 20, "stored": 20, "rejected": 0}, "partial": {"received": 3, "stored": 1, "rejected": 2}, "observed": {"technical_events": 104, "movements": 2, "balance": 1, "inbound_events": 1, "outbound_events": 1}, "scope": "synthetic general technical; inventory actual HTTP operations; browser not run"}
