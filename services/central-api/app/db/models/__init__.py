@@ -8,6 +8,7 @@ from app.inventory.models import InventoryItem, InventoryClinicItem, InventoryLo
 from app.inventory.flow_models import InventoryTelemetryFlow
 from app.inventory.threshold_models import InventoryThresholdState, InventoryThresholdTransition
 from app.telemetry.models import TelemetryRecord
+from app.reporting.models import PipelineRun, PipelineRunInput
 
 __all__ = [
     "TelemetryRecord",

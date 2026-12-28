@@ -77,3 +77,23 @@ class SupplyExpiryScan(Base):
     scan_day: Mapped[date] = mapped_column(Date)
     next_scan_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     last_complete_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class SourceClosureManifest(Base):
+    """Immutable synthetic snapshot result; not a business publication."""
+    __tablename__ = 'telemetry_source_closure'
+    __table_args__ = (
+        CheckConstraint("country IN ('US','UK') AND environment IN ('development','test')", name='source_closure_scope'),
+        CheckConstraint("status IN ('Complete','Incomplete')", name='source_closure_status'),
+        CheckConstraint('period_start < period_end', name='source_closure_period'),
+        Index('ix_source_closure_period', 'environment', 'country', 'period_start', 'snapshot_at'),
+    )
+    id: Mapped[UUID] = mapped_column(PGUUID(as_uuid=True), primary_key=True)
+    environment: Mapped[str] = mapped_column(Text)
+    country: Mapped[str] = mapped_column(Text)
+    period_start: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    period_end: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    snapshot_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    input_hash: Mapped[str] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(Text)
+    result: Mapped[dict] = mapped_column(JSONB)
