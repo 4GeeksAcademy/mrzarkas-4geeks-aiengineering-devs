@@ -1,0 +1,29 @@
+{
+  "base": "6919c36661181a04c5cd7055b59877e6670f5106",
+  "scope": "Academic telemetry only",
+  "status": "PREPARED_FOR_REVIEW",
+  "academic_acceptance": "PENDING_REVIEWER",
+  "automatic_merge": false,
+  "stages": [
+    {
+      "exercise": 1,
+      "branch": "academic/telemetry-design-plan",
+      "title": "docs: telemetry design plan"
+    },
+    {
+      "exercise": 2,
+      "branch": "academic/telemetry-event-capture",
+      "title": "feat: telemetry event capture"
+    },
+    {
+      "exercise": 3,
+      "branch": "academic/telemetry-event-storage",
+      "title": "feat: telemetry event storage"
+    },
+    {
+      "exercise": 4,
+      "branch": "academic/telemetry-report-endpoint",
+      "title": "feat: telemetry report endpoint"
+    }
+  ]
+}
