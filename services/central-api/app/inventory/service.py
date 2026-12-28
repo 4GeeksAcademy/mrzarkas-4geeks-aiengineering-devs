@@ -1,4 +1,5 @@
 from sqlalchemy import func, select
+from decimal import localcontext
 from sqlalchemy.exc import IntegrityError
 from fastapi import HTTPException
 from app.reference_data.models import Clinic, Jurisdiction
@@ -143,12 +144,21 @@ async def create_lot(session, actor, item_id, payload):
     active(value)
     if not value.uses_lots:
         raise HTTPException(422, "Item does not use lots")
-    created = InventoryLot(item_id=item_id, code=payload.code)
+    created = InventoryLot(item_id=item_id, code=payload.code, expiry_date=payload.expiry_date)
     session.add(created)
     await flush(session)
     audit(session, actor, value, "lot_created", after={"lot_id": str(created.id), "code": created.code})
     await flush(session)
     return created
+
+
+def purchase_total(unit_cost, units):
+    if unit_cost is None:
+        return None
+    # Legal unit/pack limits can exceed Decimal's default28-digit precision.
+    with localcontext() as arithmetic:
+        arithmetic.prec = 50
+        return unit_cost * abs(units)
 
 
 async def movement(session, actor, payload):
@@ -169,10 +179,16 @@ async def movement(session, actor, payload):
         delta = payload.quantity * factor * (1 if payload.kind == "in" else -1)
     if previous + delta < 0:
         raise InventoryValidationError(409, "Insufficient stock", "insufficient_stock")
+    if payload.currency is not None and payload.currency != {'US': 'USD', 'UK': 'GBP'}.get(country.key):
+        raise InventoryValidationError(422, 'Currency must match the clinic country', 'reference')
+    batch = await session.get(InventoryLot, payload.lot_id) if payload.lot_id else None
     created = InventoryMovement(item_id=value.id, clinic_id=payload.clinic_id, lot_id=payload.lot_id,
         kind=payload.kind, delta=delta, previous_quantity=previous, counted_quantity=payload.counted_quantity,
         unit=value.unit, pack_size=value.pack_size, pack_label=value.pack_label, reason=payload.reason,
-        actor_id=actor.id, jurisdiction_id=country.id, jurisdiction_key=country.key, result="accepted")
+        actor_id=actor.id, jurisdiction_id=country.id, jurisdiction_key=country.key, result="accepted",
+        product_category=value.product_category, expiry_date=(batch.expiry_date if batch and batch.expiry_date else value.expiry_date),
+        unit_cost=payload.unit_cost, total_cost=purchase_total(payload.unit_cost, delta),
+        currency=payload.currency, department=payload.department, vendor_id=payload.vendor_id)
     session.add(created)
     await flush(session)
     return created
@@ -196,7 +212,8 @@ async def correct(session, actor, movement_id, reason):
         kind="correction", delta=-original.delta, previous_quantity=previous, counted_quantity=None,
         correction_of=original.id, unit=original.unit, pack_size=original.pack_size,
         pack_label=original.pack_label, reason=reason, actor_id=actor.id,
-        jurisdiction_id=country.id, jurisdiction_key=country.key, result="accepted")
+        jurisdiction_id=country.id, jurisdiction_key=country.key, result="accepted",
+        product_category=original.product_category, expiry_date=original.expiry_date)
     session.add(created)
     await flush(session)
     return created

@@ -251,3 +251,68 @@ POST /inventory/items/{item_id}/clinics/{clinic_id}/reconciliation (optional lot
 ## Bounded telemetry closure — 2026-11-03
 
 The current contract is 1.3.0 (39 types, 14 nullable). Clinic-explicit inventory audit reads now emit server-only `audit_accessed` with `surface=inventory` after a completed 2xx response. Active clinic/country, auditor scope and comparable historical country are independently revalidated; unknown/mixed history is discarded without changing the business response. API and consumers must use 1.3.0 together; 1.2.0 is rejected. The approved synthetic scope is technically validated, with 31 types partially instrumented and 8 without producers. Full coverage, durable delivery/retention and Compliance review remain pending. See `docs/specs/telemetry-event-capture/inventory-audit-and-close.md`; earlier version/coverage notes are historical.
+
+## Approved supply telemetry extension
+
+Migration0016 adds nullable product_category/expiry_date to items, expiry_date
+to lots and immutable movement snapshots: category/date, unit_cost/total_cost,
+currency, department and vendor_id. Legacy data is not backfilled. Cost is exact
+Decimal per base unit; total=abs(delta)*unit_cost for inbound, currency USDUS/
+GBPUK. Cost/currency must be supplied together; purchase fields are inbound-only,
+department is outbound-only. Departments general_consultation/chronic_care are
+briefing examples, not arbitrary text. Lot expiry overrides item expiry; item
+expiry remains available on Product/InventoryItem as required.
+
+Five canonical server-only events1.4.0 coexist with legacy1.3.0. Existing roles,
+regional authorization and movement immutability remain. Supply jobs have their
+own quota16 and one DB worker, yielding to admitted legacy producers; failures
+do not fail confirmed business writes. Optional telemetry may still be lost.
+Expiry is observed on committed movements and authorized stock reads for positive
+stock0..30days before expiry, once per product/lot/clinic/UTCmonth. No scheduled
+scanner is implemented, expired stock is not described as approaching expiry,
+and old unknown jurisdictions cannot establish a regional flag. First flags are
+immutable; lot-less flags cannot prove distinct-batch KPI coverage. No production
+or governance approval is implied. Backoffice can now submit these fields.
+
+## Transactional supply outbox — approved synthetic increment
+
+With telemetry enabled for the clinic country in development/test, movements and
+activated threshold facts are captured in telemetry_supply_outbox inside the same
+business transaction. A capture failure returns sanitized503 and rolls back that
+transaction. Threshold observation is required in this scope; optional legacy calls
+retain their isolated savepoint behavior. No capture guarantee is claimed when
+telemetry is disabled or the configured country excludes that clinic.
+
+The API lifespan resumes pending facts every second. It selects up to20 due records
+per country with SKIP LOCKED, acknowledges durable storage through the existing ledger,
+and only then marks delivery. Storage/conflict failures retain the immutable payload
+with a bounded backoff; a process restart needs no original actor or queue in memory.
+The postcommit signal is optional and may be dropped without losing the pending fact.
+Money projections use six decimal places consistently with NUMERIC snapshots.
+
+Only inbound/outbound/stock-threshold events are covered. Expiry observations and
+rejected attempts remain best-effort and globally unproven. No historical outbox
+backfill, new HTTP endpoint, ETL or clinical production approval. The outbox prevents
+capture duplication for the same fact; it does not make business POST requests
+idempotent. See docs/specs/telemetry-remediation/outbox-plan.md at the repository root.
+
+## Durable expiry and rejected attempts
+
+All five canonical supply types use the outbox in enabled synthetic regional capture.
+A recognized top-level stock attempt on POST movements/configuration is reauthorized
+against active catalog/clinic/country before recording; unauthorized/unrecognized
+attempts create no fact. A valid observation is durable before422; capture failure
+returns sanitized503. Its payload contains no submittedstock value, body, reason oractor.
+
+Expiry flags use0..30dUTC and positive accepted movement quantity, lot date beforeitem
+fallback and one first flag per product/lot/clinic/month. Capture occurs with movements,
+authorized stock reads, expiry-date edits in the catalog transaction and the periodic
+scanner. Historic first flags are adopted without changing their time orquantity;
+unknown/foreign country histories and absent lot identities are excluded.
+
+The existing API lifecycle scans up to100 candidates per regional page, commits cursor
+with flags and waits60s after a completed pass. Publication retains the existing20-row
+limit and ledger ACK/retries. A checkpoint is progress, not a monthly completeness
+certificate. No retrospective flags, new endpoint, dependency, stock mutation, shared
+activation or real production/Compliance approval. Calendar/governance remainpending.
+See observations-plan.md in docs/specs/telemetry-remediation at the repository root.

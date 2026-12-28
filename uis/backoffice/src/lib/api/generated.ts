@@ -4,6 +4,247 @@
  */
 
 export interface paths {
+    "/inventory/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Items */
+        get: operations["list_items_inventory_items_get"];
+        put?: never;
+        /** Create Item */
+        post: operations["create_item_inventory_items_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/inventory/items/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Item */
+        get: operations["read_item_inventory_items__item_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Item */
+        patch: operations["update_item_inventory_items__item_id__patch"];
+        trace?: never;
+    };
+    "/inventory/items/{item_id}/deactivation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Deactivate */
+        post: operations["deactivate_inventory_items__item_id__deactivation_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/inventory/items/{item_id}/clinics/{clinic_id}/configuration": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Configure */
+        post: operations["configure_inventory_items__item_id__clinics__clinic_id__configuration_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/inventory/items/{item_id}/lots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lots */
+        get: operations["lots_inventory_items__item_id__lots_get"];
+        put?: never;
+        /** Create Lot */
+        post: operations["create_lot_inventory_items__item_id__lots_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/inventory/movements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Movement */
+        post: operations["movement_inventory_movements_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/inventory/movements/{movement_id}/correction": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Correction */
+        post: operations["correction_inventory_movements__movement_id__correction_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/inventory/items/{item_id}/stock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Stock */
+        get: operations["stock_inventory_items__item_id__stock_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/inventory/items/{item_id}/movements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** History */
+        get: operations["history_inventory_items__item_id__movements_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/inventory/stock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Regional Stock */
+        get: operations["regional_stock_inventory_stock_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/inventory/reorder": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Reorder */
+        get: operations["reorder_inventory_reorder_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/inventory/items/{item_id}/audit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Audit */
+        get: operations["audit_inventory_items__item_id__audit_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/inventory/access-denials": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Access Denials */
+        get: operations["access_denials_inventory_access_denials_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/inventory/items/{item_id}/clinics/{clinic_id}/reconciliation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reconcile */
+        post: operations["reconcile_inventory_items__item_id__clinics__clinic_id__reconciliation_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/auth/tokens": {
         parameters: {
             query?: never;
@@ -89,23 +330,6 @@ export interface paths {
         patch: operations["update_review_status_compliance_reviews__review_id__status_patch"];
         trace?: never;
     };
-    "/health": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Health */
-        get: operations["health_health_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/incidents": {
         parameters: {
             query?: never;
@@ -159,17 +383,17 @@ export interface paths {
         patch: operations["update_incident_incidents__incident_id__patch"];
         trace?: never;
     };
-    "/incidents/{incident_id}/assignment-history": {
+    "/incidents/{incident_id}/transitions": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Incident Assignment History */
-        get: operations["incident_assignment_history_incidents__incident_id__assignment_history_get"];
+        get?: never;
         put?: never;
-        post?: never;
+        /** Transition Incident */
+        post: operations["transition_incident_incidents__incident_id__transitions_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -193,23 +417,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/incidents/{incident_id}/audit": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Incident Audit */
-        get: operations["incident_audit_incidents__incident_id__audit_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/incidents/{incident_id}/history": {
         parameters: {
             query?: never;
@@ -227,32 +434,15 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/incidents/{incident_id}/transitions": {
+    "/incidents/{incident_id}/assignment-history": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get?: never;
-        put?: never;
-        /** Transition Incident */
-        post: operations["transition_incident_incidents__incident_id__transitions_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/inventory/access-denials": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Access Denials */
-        get: operations["access_denials_inventory_access_denials_get"];
+        /** Incident Assignment History */
+        get: operations["incident_assignment_history_incidents__incident_id__assignment_history_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -261,239 +451,15 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/inventory/items": {
+    "/incidents/{incident_id}/audit": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** List Items */
-        get: operations["list_items_inventory_items_get"];
-        put?: never;
-        /** Create Item */
-        post: operations["create_item_inventory_items_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/inventory/items/{item_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Read Item */
-        get: operations["read_item_inventory_items__item_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /** Update Item */
-        patch: operations["update_item_inventory_items__item_id__patch"];
-        trace?: never;
-    };
-    "/inventory/items/{item_id}/audit": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Audit */
-        get: operations["audit_inventory_items__item_id__audit_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/inventory/items/{item_id}/clinics/{clinic_id}/configuration": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Configure */
-        post: operations["configure_inventory_items__item_id__clinics__clinic_id__configuration_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/inventory/items/{item_id}/deactivation": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Deactivate */
-        post: operations["deactivate_inventory_items__item_id__deactivation_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/inventory/items/{item_id}/lots": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Lots */
-        get: operations["lots_inventory_items__item_id__lots_get"];
-        put?: never;
-        /** Create Lot */
-        post: operations["create_lot_inventory_items__item_id__lots_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/inventory/items/{item_id}/movements": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** History */
-        get: operations["history_inventory_items__item_id__movements_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/inventory/items/{item_id}/stock": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Stock */
-        get: operations["stock_inventory_items__item_id__stock_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/inventory/movements": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Movement */
-        post: operations["movement_inventory_movements_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/inventory/movements/{movement_id}/correction": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Correction */
-        post: operations["correction_inventory_movements__movement_id__correction_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/inventory/reorder": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Reorder */
-        get: operations["reorder_inventory_reorder_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/inventory/stock": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Regional Stock */
-        get: operations["regional_stock_inventory_stock_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/management/affected-systems/{system_id}/jurisdictions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        /** Set System Jurisdictions */
-        put: operations["set_system_jurisdictions_management_affected_systems__system_id__jurisdictions_put"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/management/audit-events": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List Management Audit Events */
-        get: operations["list_management_audit_events_management_audit_events_get"];
+        /** Incident Audit */
+        get: operations["incident_audit_incidents__incident_id__audit_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -623,18 +589,32 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/status": {
+    "/management/affected-systems/{system_id}/jurisdictions": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /**
-         * Status
-         * @description Check connectivity without reading or creating application data.
-         */
-        get: operations["status_status_get"];
+        get?: never;
+        /** Set System Jurisdictions */
+        put: operations["set_system_jurisdictions_management_affected_systems__system_id__jurisdictions_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/management/audit-events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Management Audit Events */
+        get: operations["list_management_audit_events_management_audit_events_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -694,23 +674,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/inventory/items/{item_id}/clinics/{clinic_id}/reconciliation": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Reconcile */
-        post: operations["reconcile_inventory_items__item_id__clinics__clinic_id__reconciliation_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/knowledge/query": {
         parameters: {
             query?: never;
@@ -728,6 +691,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Health */
+        get: operations["health_health_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Status
+         * @description Check connectivity without reading or creating application data.
+         */
+        get: operations["status_status_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -735,28 +735,20 @@ export interface components {
         /** AccessDenialRead */
         AccessDenialRead: {
             /**
-             * Actor Id
-             * Format: uuid
+             * Occurred At
+             * Format: date-time
              */
-            actor_id: string;
-            /** Clinic Id */
-            clinic_id: string | null;
+            occurred_at: string;
             /**
              * Id
              * Format: uuid
              */
             id: string;
-            /** Item Id */
-            item_id: string | null;
-            /** Jurisdiction Id */
-            jurisdiction_id: string | null;
-            /** Jurisdiction Key */
-            jurisdiction_key: string | null;
             /**
-             * Occurred At
-             * Format: date-time
+             * Actor Id
+             * Format: uuid
              */
-            occurred_at: string;
+            actor_id: string;
             /** Operation */
             operation: string;
             /**
@@ -769,6 +761,14 @@ export interface components {
              * @constant
              */
             result: "denied";
+            /** Clinic Id */
+            clinic_id: string | null;
+            /** Item Id */
+            item_id: string | null;
+            /** Jurisdiction Id */
+            jurisdiction_id: string | null;
+            /** Jurisdiction Key */
+            jurisdiction_key: string | null;
             /**
              * Retention Until
              * Format: date-time
@@ -782,155 +782,47 @@ export interface components {
             /** Reason */
             reason?: string | null;
         };
-        /** AlertTriggeredEvent */
-        AlertTriggeredEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "alert_triggered";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__24"];
-        };
-        /** ApiRequestCompletedEvent */
-        ApiRequestCompletedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "api_request_completed";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__20"];
-        };
-        /** ApplicationErrorObservedEvent */
-        ApplicationErrorObservedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "application_error_observed";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__21"];
-        };
-        /** AppointmentPeriodAggregatedEvent */
-        AppointmentPeriodAggregatedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "appointment_period_aggregated";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__35"];
-        };
         /** AssignmentHistoryResponse */
         AssignmentHistoryResponse: {
-            /**
-             * Changed At
-             * Format: date-time
-             */
-            changed_at: string;
-            /**
-             * Changed By
-             * Format: uuid
-             */
-            changed_by: string;
-            /** From Responsible Area Id */
-            from_responsible_area_id: string | null;
             /**
              * Id
              * Format: uuid
              */
             id: string;
-            /** Reason */
-            reason: string | null;
+            /** From Responsible Area Id */
+            from_responsible_area_id: string | null;
             /**
              * To Responsible Area Id
              * Format: uuid
              */
             to_responsible_area_id: string;
-        };
-        /** AuditAccessedEvent */
-        AuditAccessedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
             /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
+             * Changed By
+             * Format: uuid
              */
-            event_type: "audit_accessed";
+            changed_by: string;
+            /** Reason */
+            reason: string | null;
             /**
-             * Schemaversion
-             * @constant
+             * Changed At
+             * Format: date-time
              */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__32"];
+            changed_at: string;
         };
         /** AuditEventResponse */
         AuditEventResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Entity Type */
+            entity_type: string;
+            /**
+             * Entity Id
+             * Format: uuid
+             */
+            entity_id: string;
             /** Action */
             action: string;
             /**
@@ -938,26 +830,14 @@ export interface components {
              * Format: uuid
              */
             actor_id: string;
-            /** After Data */
-            after_data: {
-                [key: string]: unknown;
-            } | null;
             /** Before Data */
             before_data: {
                 [key: string]: unknown;
             } | null;
-            /**
-             * Entity Id
-             * Format: uuid
-             */
-            entity_id: string;
-            /** Entity Type */
-            entity_type: string;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
+            /** After Data */
+            after_data: {
+                [key: string]: unknown;
+            } | null;
             /**
              * Occurred At
              * Format: date-time
@@ -966,23 +846,11 @@ export interface components {
         };
         /** AuditRead */
         AuditRead: {
-            /** Action */
-            action: string;
             /**
-             * Actor Id
-             * Format: uuid
+             * Occurred At
+             * Format: date-time
              */
-            actor_id: string;
-            /** After Data */
-            after_data: {
-                [key: string]: unknown;
-            } | null;
-            /** Before Data */
-            before_data: {
-                [key: string]: unknown;
-            } | null;
-            /** Clinic Id */
-            clinic_id: string | null;
+            occurred_at: string;
             /**
              * Id
              * Format: uuid
@@ -993,161 +861,53 @@ export interface components {
              * Format: uuid
              */
             item_id: string;
+            /** Clinic Id */
+            clinic_id: string | null;
             /** Jurisdiction Id */
             jurisdiction_id: string | null;
             /** Jurisdiction Key */
             jurisdiction_key: string | null;
-            /**
-             * Occurred At
-             * Format: date-time
-             */
-            occurred_at: string;
-            /** Reason */
-            reason: string | null;
             /**
              * Result
              * @constant
              */
             result: "accepted";
             /**
+             * Actor Id
+             * Format: uuid
+             */
+            actor_id: string;
+            /** Action */
+            action: string;
+            /** Before Data */
+            before_data: {
+                [key: string]: unknown;
+            } | null;
+            /** After Data */
+            after_data: {
+                [key: string]: unknown;
+            } | null;
+            /** Reason */
+            reason: string | null;
+            /**
              * Retention Until
              * Format: date-time
              */
             readonly retention_until: string;
         };
-        /** AuthenticationFailedEvent */
-        AuthenticationFailedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "authentication_failed";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__13"];
-        };
-        /** AuthenticationSucceededEvent */
-        AuthenticationSucceededEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "authentication_succeeded";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__14"];
-        };
-        /** AuthorizationDeniedEvent */
-        AuthorizationDeniedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "authorization_denied";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__17"];
-        };
-        /** BillingPeriodAggregatedEvent */
-        BillingPeriodAggregatedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "billing_period_aggregated";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__36"];
-        };
-        /** CatalogCacheObservedEvent */
-        CatalogCacheObservedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "catalog_cache_observed";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__22"];
-        };
         /** CatalogListItem */
         CatalogListItem: {
-            /** Catalog Name */
-            catalog_name: string;
             /**
              * Id
              * Format: uuid
              */
             id: string;
-            /** Is Active */
-            is_active: boolean;
+            /** Catalog Name */
+            catalog_name: string;
             /** Version */
             version: number;
+            /** Is Active */
+            is_active: boolean;
         };
         /** CatalogListResponse */
         CatalogListResponse: {
@@ -1160,15 +920,26 @@ export interface components {
         CatalogResponse: {
             /** Catalog Name */
             catalog_name: string;
-            /** Values */
-            values: components["schemas"]["CatalogValueResponse"][];
             /** Version */
             version: number;
+            /** Values */
+            values: components["schemas"]["CatalogValueResponse"][];
         };
         /** CatalogValueCreate */
         CatalogValueCreate: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
             /** Description */
             description?: string | null;
+            /** Is Open */
+            is_open?: boolean | null;
+            /**
+             * Sort Order
+             * @default 0
+             */
+            sort_order: number;
             /**
              * Effective From
              * Format: date-time
@@ -1176,20 +947,33 @@ export interface components {
             effective_from: string;
             /** Effective To */
             effective_to?: string | null;
-            /** Is Open */
-            is_open?: boolean | null;
+        };
+        /** CatalogValueListItem */
+        CatalogValueListItem: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
             /** Key */
             key: string;
             /** Label */
             label: string;
-            /**
-             * Sort Order
-             * @default 0
-             */
+            /** Description */
+            description: string | null;
+            /** Is Active */
+            is_active: boolean;
+            /** Is Open */
+            is_open: boolean | null;
+            /** Sort Order */
             sort_order: number;
-        };
-        /** CatalogValueListItem */
-        CatalogValueListItem: {
+            /**
+             * Effective From
+             * Format: date-time
+             */
+            effective_from: string;
+            /** Effective To */
+            effective_to: string | null;
             /**
              * Created At
              * Format: date-time
@@ -1200,30 +984,6 @@ export interface components {
              * Format: uuid
              */
             created_by: string;
-            /** Description */
-            description: string | null;
-            /**
-             * Effective From
-             * Format: date-time
-             */
-            effective_from: string;
-            /** Effective To */
-            effective_to: string | null;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Is Active */
-            is_active: boolean;
-            /** Is Open */
-            is_open: boolean | null;
-            /** Key */
-            key: string;
-            /** Label */
-            label: string;
-            /** Sort Order */
-            sort_order: number;
             /**
              * Updated At
              * Format: date-time
@@ -1244,8 +1004,21 @@ export interface components {
         };
         /** CatalogValueResponse */
         CatalogValueResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
             /** Description */
             description: string | null;
+            /** Is Open */
+            is_open: boolean | null;
+            /** Sort Order */
+            sort_order: number;
             /**
              * Effective From
              * Format: date-time
@@ -1253,34 +1026,21 @@ export interface components {
             effective_from: string;
             /** Effective To */
             effective_to: string | null;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Is Open */
-            is_open: boolean | null;
-            /** Key */
-            key: string;
-            /** Label */
-            label: string;
-            /** Sort Order */
-            sort_order: number;
         };
         /** CatalogValueUpdate */
         CatalogValueUpdate: {
+            /** Label */
+            label?: string | null;
             /** Description */
             description?: string | null;
+            /** Is Open */
+            is_open?: boolean | null;
+            /** Sort Order */
+            sort_order?: number | null;
             /** Effective From */
             effective_from?: string | null;
             /** Effective To */
             effective_to?: string | null;
-            /** Is Open */
-            is_open?: boolean | null;
-            /** Label */
-            label?: string | null;
-            /** Sort Order */
-            sort_order?: number | null;
         };
         /** ClinicConfig */
         ClinicConfig: {
@@ -1289,42 +1049,18 @@ export interface components {
         };
         /** ClinicConfigRead */
         ClinicConfigRead: {
-            /**
-             * Clinic Id
-             * Format: uuid
-             */
-            clinic_id: string;
+            /** Reorder Point */
+            reorder_point: number;
             /**
              * Item Id
              * Format: uuid
              */
             item_id: string;
-            /** Reorder Point */
-            reorder_point: number;
-        };
-        /** ClinicalWorkloadAggregatedEvent */
-        ClinicalWorkloadAggregatedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
             /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
+             * Clinic Id
+             * Format: uuid
              */
-            event_type: "clinical_workload_aggregated";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__39"];
+            clinic_id: string;
         };
         /** ComplianceReviewCreate */
         ComplianceReviewCreate: {
@@ -1343,6 +1079,24 @@ export interface components {
         /** ComplianceReviewRead */
         ComplianceReviewRead: {
             /**
+             * Jurisdiction Id
+             * Format: uuid
+             */
+            jurisdiction_id: string;
+            /**
+             * Status
+             * @default open
+             * @enum {string}
+             */
+            status: "open" | "inReview" | "closed" | "cancelled";
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Review Identifier */
+            review_identifier: string;
+            /**
              * Created At
              * Format: date-time
              */
@@ -1352,34 +1106,16 @@ export interface components {
              * Format: uuid
              */
             created_by: string;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /**
-             * Jurisdiction Id
-             * Format: uuid
-             */
-            jurisdiction_id: string;
-            /** Review Identifier */
-            review_identifier: string;
-            /**
-             * Status
-             * @default open
-             * @enum {string}
-             */
-            status: "open" | "inReview" | "closed" | "cancelled";
         };
         /** ComplianceReviewStatusUpdate */
         ComplianceReviewStatusUpdate: {
-            /** Reason */
-            reason?: string | null;
             /**
              * Status
              * @enum {string}
              */
             status: "open" | "inReview" | "closed" | "cancelled";
+            /** Reason */
+            reason?: string | null;
         };
         /** ContextRequest */
         ContextRequest: {
@@ -1404,30 +1140,6 @@ export interface components {
             /** Expiresat */
             expiresAt: string;
         };
-        /** DataIntegrityCheckedEvent */
-        DataIntegrityCheckedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "data_integrity_checked";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__27"];
-        };
         /** ErrorResponse */
         ErrorResponse: {
             /** Detail */
@@ -1435,2276 +1147,10 @@ export interface components {
                 [key: string]: unknown;
             }[];
         };
-        /** ExperiencePeriodAggregatedEvent */
-        ExperiencePeriodAggregatedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "experience_period_aggregated";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__37"];
-        };
-        /** FrontendTimingMeasuredEvent */
-        FrontendTimingMeasuredEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "frontend_timing_measured";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__19"];
-        };
-        /** HTTPValidationError */
-        HTTPValidationError: {
-            /** Detail */
-            detail?: components["schemas"]["ValidationError"][];
-        };
-        /** HealthResponse */
-        HealthResponse: {
-            /**
-             * Status
-             * @constant
-             */
-            status: "ok";
-        };
-        /** InboundOrderCompletedEvent */
-        InboundOrderCompletedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "inbound_order_completed";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__1"];
-        };
-        /** IncidentAssignedEvent */
-        IncidentAssignedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "incident_assigned";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__30"];
-        };
-        /** IncidentAssignmentRequest */
-        IncidentAssignmentRequest: {
-            /** Reason */
-            reason?: string | null;
-            /**
-             * Responsible Area Id
-             * Format: uuid
-             */
-            responsible_area_id: string;
-        };
-        /** IncidentCreate */
-        IncidentCreate: {
-            /**
-             * Affected System Id
-             * Format: uuid
-             */
-            affected_system_id: string;
-            /**
-             * Clinic Id
-             * Format: uuid
-             */
-            clinic_id: string;
-            /** Compliance Review Id */
-            compliance_review_id?: string | null;
-            /** Description */
-            description: string;
-            /**
-             * Entry Channel Value Id
-             * Format: uuid
-             */
-            entry_channel_value_id: string;
-            /**
-             * Incident Type Value Id
-             * Format: uuid
-             */
-            incident_type_value_id: string;
-            /**
-             * Jurisdiction Id
-             * Format: uuid
-             */
-            jurisdiction_id: string;
-            /**
-             * Responsible Area Id
-             * Format: uuid
-             */
-            responsible_area_id: string;
-            /**
-             * Severity Value Id
-             * Format: uuid
-             */
-            severity_value_id: string;
-            /** Title */
-            title: string;
-        };
-        /** IncidentCreatedEvent */
-        IncidentCreatedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "incident_created";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__28"];
-        };
-        /**
-         * IncidentListItem
-         * @description Operational summary returned by the queue; excludes sensitive detail.
-         */
-        IncidentListItem: {
-            /**
-             * Affected System Id
-             * Format: uuid
-             */
-            affected_system_id: string;
-            /**
-             * Clinic Id
-             * Format: uuid
-             */
-            clinic_id: string;
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /**
-             * Entry Channel Value Id
-             * Format: uuid
-             */
-            entry_channel_value_id: string;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Incident Identifier */
-            incident_identifier: string;
-            /**
-             * Incident Type Value Id
-             * Format: uuid
-             */
-            incident_type_value_id: string;
-            /**
-             * Jurisdiction Id
-             * Format: uuid
-             */
-            jurisdiction_id: string;
-            /**
-             * Responsible Area Id
-             * Format: uuid
-             */
-            responsible_area_id: string;
-            /**
-             * Severity Value Id
-             * Format: uuid
-             */
-            severity_value_id: string;
-            /**
-             * Status Value Id
-             * Format: uuid
-             */
-            status_value_id: string;
-            /** Title */
-            title: string;
-            /**
-             * Updated At
-             * Format: date-time
-             */
-            updated_at: string;
-        };
-        /** IncidentListResponse */
-        IncidentListResponse: {
-            /** Items */
-            items: components["schemas"]["IncidentListItem"][];
-            /** Total */
-            total: number;
-        };
-        /** IncidentResponse */
-        IncidentResponse: {
-            /**
-             * Affected System Id
-             * Format: uuid
-             */
-            affected_system_id: string;
-            /**
-             * Clinic Id
-             * Format: uuid
-             */
-            clinic_id: string;
-            /** Compliance Review Id */
-            compliance_review_id?: string | null;
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /**
-             * Created By
-             * Format: uuid
-             */
-            created_by: string;
-            /** Description */
-            description: string;
-            /**
-             * Entry Channel Value Id
-             * Format: uuid
-             */
-            entry_channel_value_id: string;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Incident Identifier */
-            incident_identifier: string;
-            /**
-             * Incident Type Value Id
-             * Format: uuid
-             */
-            incident_type_value_id: string;
-            /**
-             * Jurisdiction Id
-             * Format: uuid
-             */
-            jurisdiction_id: string;
-            /**
-             * Reporter Id
-             * Format: uuid
-             */
-            reporter_id: string;
-            /**
-             * Responsible Area Id
-             * Format: uuid
-             */
-            responsible_area_id: string;
-            /**
-             * Severity Value Id
-             * Format: uuid
-             */
-            severity_value_id: string;
-            /**
-             * Status Value Id
-             * Format: uuid
-             */
-            status_value_id: string;
-            /** Title */
-            title: string;
-            /**
-             * Updated At
-             * Format: date-time
-             */
-            updated_at: string;
-            /**
-             * Updated By
-             * Format: uuid
-             */
-            updated_by: string;
-        };
-        /** IncidentTransitionedEvent */
-        IncidentTransitionedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "incident_transitioned";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__29"];
-        };
-        /** IncidentUpdate */
-        IncidentUpdate: {
-            /** Compliance Review Id */
-            compliance_review_id?: string | null;
-            /** Description */
-            description?: string | null;
-            /** Responsible Area Id */
-            responsible_area_id?: string | null;
-            /** Severity Value Id */
-            severity_value_id?: string | null;
-            /** Title */
-            title?: string | null;
-        };
-        /** InventoryAdjustmentCompletedEvent */
-        InventoryAdjustmentCompletedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "inventory_adjustment_completed";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__10"];
-        };
-        /** InventoryReconciliationFailedEvent */
-        InventoryReconciliationFailedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "inventory_reconciliation_failed";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__12"];
-        };
-        /** InventoryThresholdActivatedEvent */
-        InventoryThresholdActivatedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "inventory_threshold_activated";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__5"];
-        };
-        /** InventoryThresholdClearedEvent */
-        InventoryThresholdClearedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "inventory_threshold_cleared";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__11"];
-        };
-        /** InventoryValidationFailedEvent */
-        InventoryValidationFailedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "inventory_validation_failed";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__3"];
-        };
-        /** InventoryViewedEvent */
-        InventoryViewedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "inventory_viewed";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__6"];
-        };
-        /** ItemCreate */
-        ItemCreate: {
-            /** Pack Label */
-            pack_label?: string | null;
-            /**
-             * Pack Size
-             * @default 1
-             */
-            pack_size: number;
-            /** Product Code */
-            product_code: string;
-            /** Title */
-            title: string;
-            /** Unit */
-            unit: string;
-            /**
-             * Uses Lots
-             * @default false
-             */
-            uses_lots: boolean;
-        };
-        /** ItemRead */
-        ItemRead: {
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /**
-             * Created By
-             * Format: uuid
-             */
-            created_by: string;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Is Active */
-            is_active: boolean;
-            /** Pack Label */
-            pack_label?: string | null;
-            /**
-             * Pack Size
-             * @default 1
-             */
-            pack_size: number;
-            /** Product Code */
-            product_code: string;
-            /** Title */
-            title: string;
-            /** Unit */
-            unit: string;
-            /**
-             * Uses Lots
-             * @default false
-             */
-            uses_lots: boolean;
-        };
-        /** ItemUpdate */
-        ItemUpdate: {
-            /** Pack Label */
-            pack_label?: string | null;
-            /** Pack Size */
-            pack_size?: number | null;
-            /** Title */
-            title?: string | null;
-        };
-        /** JobRunCompletedEvent */
-        JobRunCompletedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "job_run_completed";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__26"];
-        };
-        /** LotCreate */
-        LotCreate: {
-            /** Code */
-            code: string;
-        };
-        /** LotRead */
-        LotRead: {
-            /** Code */
-            code: string;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /**
-             * Item Id
-             * Format: uuid
-             */
-            item_id: string;
-        };
-        /** ManagedCatalogValueResponse */
-        ManagedCatalogValueResponse: {
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /**
-             * Created By
-             * Format: uuid
-             */
-            created_by: string;
-            /** Description */
-            description: string | null;
-            /**
-             * Effective From
-             * Format: date-time
-             */
-            effective_from: string;
-            /** Effective To */
-            effective_to: string | null;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Is Active */
-            is_active: boolean;
-            /** Is Open */
-            is_open: boolean | null;
-            /** Key */
-            key: string;
-            /** Label */
-            label: string;
-            /** Sort Order */
-            sort_order: number;
-            /**
-             * Updated At
-             * Format: date-time
-             */
-            updated_at: string;
-            /**
-             * Updated By
-             * Format: uuid
-             */
-            updated_by: string;
-        };
-        /** ManagementAuditEventListResponse */
-        ManagementAuditEventListResponse: {
-            /** Items */
-            items: components["schemas"]["ManagementAuditEventResponse"][];
-            /** Total */
-            total: number;
-        };
-        /** ManagementAuditEventResponse */
-        ManagementAuditEventResponse: {
-            /** Action */
-            action: string;
-            /**
-             * Actor Id
-             * Format: uuid
-             */
-            actor_id: string;
-            /** After Data */
-            after_data: {
-                [key: string]: unknown;
-            } | null;
-            /** Before Data */
-            before_data: {
-                [key: string]: unknown;
-            } | null;
-            /** Correlation Id */
-            correlation_id: string | null;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /**
-             * Occurred At
-             * Format: date-time
-             */
-            occurred_at: string;
-            /** Reason */
-            reason: string | null;
-            /**
-             * Resource Id
-             * Format: uuid
-             */
-            resource_id: string;
-            /** Resource Type */
-            resource_type: string;
-        };
-        /** ManagementMutationCompletedEvent */
-        ManagementMutationCompletedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "management_mutation_completed";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__31"];
-        };
-        /** MovementCreate */
-        MovementCreate: {
-            /**
-             * Clinic Id
-             * Format: uuid
-             */
-            clinic_id: string;
-            /** Counted Quantity */
-            counted_quantity?: number | null;
-            /**
-             * Item Id
-             * Format: uuid
-             */
-            item_id: string;
-            /**
-             * Kind
-             * @enum {string}
-             */
-            kind: "in" | "out" | "adjust";
-            /** Lot Id */
-            lot_id?: string | null;
-            /** Quantity */
-            quantity?: number | null;
-            /** Reason */
-            reason?: string | null;
-            /**
-             * Unit
-             * @default base
-             * @enum {string}
-             */
-            unit: "base" | "pack";
-        };
-        /** MovementRead */
-        MovementRead: {
-            /**
-             * Actor Id
-             * Format: uuid
-             */
-            actor_id: string;
-            /**
-             * Clinic Id
-             * Format: uuid
-             */
-            clinic_id: string;
-            /** Correction Of */
-            correction_of: string | null;
-            /** Counted Quantity */
-            counted_quantity: number | null;
-            /** Delta */
-            delta: number;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /**
-             * Item Id
-             * Format: uuid
-             */
-            item_id: string;
-            /** Jurisdiction Id */
-            jurisdiction_id: string | null;
-            /** Jurisdiction Key */
-            jurisdiction_key: string | null;
-            /**
-             * Kind
-             * @enum {string}
-             */
-            kind: "in" | "out" | "adjust" | "correction";
-            /** Lot Id */
-            lot_id: string | null;
-            /**
-             * Occurred At
-             * Format: date-time
-             */
-            occurred_at: string;
-            /** Pack Label */
-            pack_label: string | null;
-            /** Pack Size */
-            pack_size: number;
-            /** Previous Quantity */
-            previous_quantity: number;
-            /** Reason */
-            reason: string | null;
-            /**
-             * Result
-             * @constant
-             */
-            result: "accepted";
-            /** Resulting Quantity */
-            readonly resulting_quantity: number;
-            /**
-             * Retention Until
-             * Format: date-time
-             */
-            readonly retention_until: string;
-            /** Unit */
-            unit: string;
-        };
-        /** NavigationViewedEvent */
-        NavigationViewedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "navigation_viewed";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__18"];
-        };
-        /** NotificationDeliveryCompletedEvent */
-        NotificationDeliveryCompletedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "notification_delivery_completed";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__25"];
-        };
-        /** OpenIncidentsBySeverityResponse */
-        OpenIncidentsBySeverityResponse: {
-            /** Open Incident Count */
-            open_incident_count: number;
-            /** Severity Key */
-            severity_key: string;
-            /** Severity Label */
-            severity_label: string;
-            /**
-             * Severity Value Id
-             * Format: uuid
-             */
-            severity_value_id: string;
-        };
-        /** OrderAbandonedEvent */
-        OrderAbandonedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "order_abandoned";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__9"];
-        };
-        /** OrderStartedEvent */
-        OrderStartedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "order_started";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__8"];
-        };
-        /** OutboundOrderCompletedEvent */
-        OutboundOrderCompletedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "outbound_order_completed";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__2"];
-        };
-        /** ProductSelectedEvent */
-        ProductSelectedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "product_selected";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__7"];
-        };
-        /** ReasonRequest */
-        ReasonRequest: {
-            /** Reason */
-            reason: string;
-        };
-        /** ReferenceValueCreate */
-        ReferenceValueCreate: {
-            /** Jurisdiction Id */
-            jurisdiction_id?: string | null;
-            /** Key */
-            key: string;
-            /** Label */
-            label: string;
-        };
-        /** ReferenceValueListItem */
-        ReferenceValueListItem: {
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /**
-             * Created By
-             * Format: uuid
-             */
-            created_by: string;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Is Active */
-            is_active: boolean;
-            /** Jurisdiction Id */
-            jurisdiction_id?: string | null;
-            /** Key */
-            key: string;
-            /** Label */
-            label: string;
-            /**
-             * Updated At
-             * Format: date-time
-             */
-            updated_at: string;
-            /**
-             * Updated By
-             * Format: uuid
-             */
-            updated_by: string;
-        };
-        /** ReferenceValueListResponse */
-        ReferenceValueListResponse: {
-            /** Items */
-            items: components["schemas"]["ReferenceValueListItem"][];
-            /** Total */
-            total: number;
-        };
-        /** ReferenceValueResponse */
-        ReferenceValueResponse: {
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-            /**
-             * Created By
-             * Format: uuid
-             */
-            created_by: string;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Is Active */
-            is_active: boolean;
-            /** Jurisdiction Id */
-            jurisdiction_id?: string | null;
-            /** Key */
-            key: string;
-            /** Label */
-            label: string;
-            /**
-             * Updated At
-             * Format: date-time
-             */
-            updated_at: string;
-            /**
-             * Updated By
-             * Format: uuid
-             */
-            updated_by: string;
-        };
-        /** ReferenceValueUpdate */
-        ReferenceValueUpdate: {
-            /** Jurisdiction Id */
-            jurisdiction_id?: string | null;
-            /** Label */
-            label?: string | null;
-        };
-        /** ServiceHealthCheckedEvent */
-        ServiceHealthCheckedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "service_health_checked";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__23"];
-        };
-        /** SessionEndedEvent */
-        SessionEndedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "session_ended";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__16"];
-        };
-        /** SessionStartedEvent */
-        SessionStartedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "session_started";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__15"];
-        };
-        /** StatusConnectedResponse */
-        StatusConnectedResponse: {
-            /**
-             * Database
-             * @constant
-             */
-            database: "connected";
-            /**
-             * Status
-             * @constant
-             */
-            status: "ok";
-        };
-        /** StatusHistoryResponse */
-        StatusHistoryResponse: {
-            /**
-             * Changed At
-             * Format: date-time
-             */
-            changed_at: string;
-            /**
-             * Changed By
-             * Format: uuid
-             */
-            changed_by: string;
-            /** From Status Value Id */
-            from_status_value_id: string | null;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Reason */
-            reason: string | null;
-            /**
-             * To Status Value Id
-             * Format: uuid
-             */
-            to_status_value_id: string;
-        };
-        /** StatusTransitionRequest */
-        StatusTransitionRequest: {
-            /** Reason */
-            reason?: string | null;
-            /**
-             * Status Value Id
-             * Format: uuid
-             */
-            status_value_id: string;
-        };
-        /** StatusUnavailableResponse */
-        StatusUnavailableResponse: {
-            /**
-             * Database
-             * @constant
-             */
-            database: "unavailable";
-            /**
-             * Status
-             * @constant
-             */
-            status: "error";
-        };
-        /** StockDirectUpdateRejectedEvent */
-        StockDirectUpdateRejectedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "stock_direct_update_rejected";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__4"];
-        };
-        /** StockRead */
-        StockRead: {
-            /** Below Reorder */
-            below_reorder: boolean;
-            /**
-             * Clinic Id
-             * Format: uuid
-             */
-            clinic_id: string;
-            /** Complete Packs */
-            complete_packs: number;
-            /**
-             * Item Id
-             * Format: uuid
-             */
-            item_id: string;
-            /** Lot Id */
-            lot_id?: string | null;
-            /** Pack Label */
-            pack_label: string | null;
-            /** Pack Size */
-            pack_size: number;
-            /** Quantity */
-            quantity: number;
-            /** Remaining Units */
-            remaining_units: number;
-            /** Reorder Point */
-            reorder_point: number;
-            /** Unit */
-            unit: string;
-        };
-        /** SystemJurisdictionsUpdate */
-        SystemJurisdictionsUpdate: {
-            /** Jurisdiction Ids */
-            jurisdiction_ids: string[];
-        };
-        /** TelemetryBatch */
-        TelemetryBatch: {
+        /** EventIngress */
+        EventIngress: {
             /** Events */
-            events: (components["schemas"]["InboundOrderCompletedEvent"] | components["schemas"]["OutboundOrderCompletedEvent"] | components["schemas"]["InventoryValidationFailedEvent"] | components["schemas"]["StockDirectUpdateRejectedEvent"] | components["schemas"]["InventoryThresholdActivatedEvent"] | components["schemas"]["InventoryViewedEvent"] | components["schemas"]["ProductSelectedEvent"] | components["schemas"]["OrderStartedEvent"] | components["schemas"]["OrderAbandonedEvent"] | components["schemas"]["InventoryAdjustmentCompletedEvent"] | components["schemas"]["InventoryThresholdClearedEvent"] | components["schemas"]["InventoryReconciliationFailedEvent"] | components["schemas"]["AuthenticationFailedEvent"] | components["schemas"]["AuthenticationSucceededEvent"] | components["schemas"]["SessionStartedEvent"] | components["schemas"]["SessionEndedEvent"] | components["schemas"]["AuthorizationDeniedEvent"] | components["schemas"]["NavigationViewedEvent"] | components["schemas"]["FrontendTimingMeasuredEvent"] | components["schemas"]["ApiRequestCompletedEvent"] | components["schemas"]["ApplicationErrorObservedEvent"] | components["schemas"]["CatalogCacheObservedEvent"] | components["schemas"]["ServiceHealthCheckedEvent"] | components["schemas"]["AlertTriggeredEvent"] | components["schemas"]["NotificationDeliveryCompletedEvent"] | components["schemas"]["JobRunCompletedEvent"] | components["schemas"]["DataIntegrityCheckedEvent"] | components["schemas"]["IncidentCreatedEvent"] | components["schemas"]["IncidentTransitionedEvent"] | components["schemas"]["IncidentAssignedEvent"] | components["schemas"]["ManagementMutationCompletedEvent"] | components["schemas"]["AuditAccessedEvent"] | components["schemas"]["TelemetryContractRejectedEvent"] | components["schemas"]["TelemetryDeliveryFailedEvent"] | components["schemas"]["AppointmentPeriodAggregatedEvent"] | components["schemas"]["BillingPeriodAggregatedEvent"] | components["schemas"]["ExperiencePeriodAggregatedEvent"] | components["schemas"]["WorkforcePeriodAggregatedEvent"] | components["schemas"]["ClinicalWorkloadAggregatedEvent"])[];
-        };
-        /** TelemetryContractRejectedEvent */
-        TelemetryContractRejectedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "telemetry_contract_rejected";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__33"];
-        };
-        /** TelemetryDeliveryFailedEvent */
-        TelemetryDeliveryFailedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "telemetry_delivery_failed";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__34"];
-        };
-        /** TelemetryError */
-        TelemetryError: {
-            /** Detail */
-            detail: string;
-        };
-        /** TelemetryReceipt */
-        TelemetryReceipt: {
-            /** Received */
-            received: number;
-        };
-        /** TokenRequest */
-        TokenRequest: {
-            /**
-             * Actor Id
-             * Format: uuid
-             */
-            actor_id: string;
-            /** Area Id */
-            area_id?: string | null;
-            /**
-             * Clinic Ids
-             * @default []
-             */
-            clinic_ids: string[];
-            /**
-             * Jurisdiction Ids
-             * @default []
-             */
-            jurisdiction_ids: string[];
-            /** Role */
-            role: string;
-        };
-        /** TokenResponse */
-        TokenResponse: {
-            /** Access Token */
-            access_token: string;
-            /**
-             * Token Type
-             * @default bearer
-             */
-            token_type: string;
-        };
-        /** ValidationError */
-        ValidationError: {
-            /** Context */
-            ctx?: Record<string, never>;
-            /** Input */
-            input?: unknown;
-            /** Location */
-            loc: (string | number)[];
-            /** Message */
-            msg: string;
-            /** Error Type */
-            type: string;
-        };
-        /** WorkforcePeriodAggregatedEvent */
-        WorkforcePeriodAggregatedEvent: {
-            /** Eventid */
-            eventId: string;
-            /** Timestamp */
-            timestamp: string;
-            /** Sessionid */
-            sessionId: string | null;
-            /** Userid */
-            userId: string | null;
-            /**
-             * @description discriminator enum property added by openapi-typescript
-             * @enum {string}
-             */
-            event_type: "workforce_period_aggregated";
-            /**
-             * Schemaversion
-             * @constant
-             */
-            schemaVersion: "1.3.0";
-            /** Requestid */
-            requestId: string | null;
-            properties: components["schemas"]["app__telemetry__schemas__TelemetryProperties__38"];
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__1: {
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /** Itemid */
-            itemId: string;
-            /**
-             * Jurisdiction
-             * @enum {string}
-             */
-            jurisdiction: "US" | "UK";
-            /** Movementid */
-            movementId: string;
-            /** Operationid */
-            operationId: string;
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__10: {
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /**
-             * Jurisdiction
-             * @enum {string}
-             */
-            jurisdiction: "US" | "UK";
-            /** Movementid */
-            movementId: string;
-            /** Operationid */
-            operationId: string;
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__11: {
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /** Episodeid */
-            episodeId: string;
-            /** Itemid */
-            itemId: string;
-            /**
-             * Jurisdiction
-             * @enum {string}
-             */
-            jurisdiction: "US" | "UK";
-            /** Scopeid */
-            scopeId: string;
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__12: {
-            /**
-             * Check
-             * @constant
-             */
-            check: "stock_projection";
-            /** Checkid */
-            checkId: string;
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /**
-             * Jurisdiction
-             * @enum {string}
-             */
-            jurisdiction: "US" | "UK";
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__13: {
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /**
-             * Jurisdiction
-             * @enum {unknown}
-             */
-            jurisdiction: "US" | "UK" | null;
-            /**
-             * Reasoncode
-             * @enum {string}
-             */
-            reasonCode: "missing" | "invalid" | "expired";
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__14: {
-            /**
-             * Channel
-             * @enum {string}
-             */
-            channel: "api" | "backoffice" | "internal";
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /**
-             * Jurisdiction
-             * @enum {unknown}
-             */
-            jurisdiction: "US" | "UK" | null;
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__15: {
-            /**
-             * Application
-             * @enum {string}
-             */
-            application: "incidents" | "management" | "internal_history";
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /**
-             * Jurisdiction
-             * @enum {unknown}
-             */
-            jurisdiction: "US" | "UK" | null;
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__16: {
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /**
-             * Jurisdiction
-             * @enum {unknown}
-             */
-            jurisdiction: "US" | "UK" | null;
-            /**
-             * Reasoncode
-             * @enum {string}
-             */
-            reasonCode: "disconnect" | "expired_observed";
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__17: {
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /**
-             * Jurisdiction
-             * @enum {unknown}
-             */
-            jurisdiction: "US" | "UK" | null;
-            /**
-             * Operation
-             * @enum {string}
-             */
-            operation: "read" | "create" | "update" | "transition" | "assign" | "manage";
-            /**
-             * Reasoncode
-             * @enum {string}
-             */
-            reasonCode: "capability" | "area_scope" | "jurisdiction_scope";
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__18: {
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /**
-             * Jurisdiction
-             * @enum {unknown}
-             */
-            jurisdiction: "US" | "UK" | null;
-            /**
-             * View
-             * @enum {string}
-             */
-            view: "landing" | "incident_queue" | "incident_create" | "incident_detail" | "management" | "internal_history";
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__19: {
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /**
-             * Jurisdiction
-             * @enum {unknown}
-             */
-            jurisdiction: "US" | "UK" | null;
-            /**
-             * Metric
-             * @enum {string}
-             */
-            metric: "lcp_ms" | "inp_ms" | "cls";
-            /** Value */
-            value: number;
-            /**
-             * View
-             * @enum {string}
-             */
-            view: "landing" | "incidents" | "management" | "internal_history";
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__2: {
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /** Itemid */
-            itemId: string;
-            /**
-             * Jurisdiction
-             * @enum {string}
-             */
-            jurisdiction: "US" | "UK";
-            /** Movementid */
-            movementId: string;
-            /** Operationid */
-            operationId: string;
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__20: {
-            /** Durationms */
-            durationMs: number;
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /**
-             * Jurisdiction
-             * @enum {unknown}
-             */
-            jurisdiction: "US" | "UK" | null;
-            /**
-             * Route
-             * @enum {string}
-             */
-            route: "health" | "status" | "auth" | "catalogs" | "incidents" | "management" | "compliance" | "unknown";
-            /** Statuscode */
-            statusCode: number;
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__21: {
-            /**
-             * Component
-             * @enum {string}
-             */
-            component: "api" | "frontend" | "backoffice";
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /**
-             * Jurisdiction
-             * @enum {unknown}
-             */
-            jurisdiction: "US" | "UK" | null;
-            /**
-             * Reasoncode
-             * @enum {string}
-             */
-            reasonCode: "timeout" | "database" | "render" | "load" | "unexpected";
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__22: {
-            /** Bypasses */
-            bypasses: number;
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /** Hits */
-            hits: number;
-            /**
-             * Jurisdiction
-             * @enum {unknown}
-             */
-            jurisdiction: "US" | "UK" | null;
-            /** Misses */
-            misses: number;
-            /** Windowseconds */
-            windowSeconds: number;
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__23: {
-            /**
-             * Check
-             * @enum {string}
-             */
-            check: "liveness" | "database";
-            /** Durationms */
-            durationMs: number;
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /**
-             * Jurisdiction
-             * @enum {unknown}
-             */
-            jurisdiction: "US" | "UK" | null;
-            /**
-             * Outcome
-             * @enum {string}
-             */
-            outcome: "ok" | "failed" | "timeout";
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__24: {
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /** Episodeid */
-            episodeId: string;
-            /**
-             * Jurisdiction
-             * @enum {string}
-             */
-            jurisdiction: "US" | "UK";
-            /**
-             * Rule
-             * @enum {string}
-             */
-            rule: "availability" | "inventory" | "security" | "telemetry_quality" | "business";
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__25: {
-            /**
-             * Channel
-             * @enum {string}
-             */
-            channel: "email" | "sms" | "app";
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /**
-             * Jurisdiction
-             * @enum {string}
-             */
-            jurisdiction: "US" | "UK";
-            /** Notificationid */
-            notificationId: string;
-            /**
-             * Outcome
-             * @enum {string}
-             */
-            outcome: "delivered" | "failed";
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__26: {
-            /** Durationms */
-            durationMs: number;
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /**
-             * Job
-             * @enum {string}
-             */
-            job: "health_checks" | "aggregation" | "reconciliation" | "weekly_report";
-            /**
-             * Jurisdiction
-             * @enum {string}
-             */
-            jurisdiction: "US" | "UK";
-            /**
-             * Outcome
-             * @enum {string}
-             */
-            outcome: "ok" | "failed" | "timeout";
-            /** Runid */
-            runId: string;
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__27: {
-            /**
-             * Check
-             * @enum {string}
-             */
-            check: "references" | "historical_coverage" | "event_contract";
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /**
-             * Jurisdiction
-             * @enum {unknown}
-             */
-            jurisdiction: "US" | "UK" | null;
-            /**
-             * Outcome
-             * @enum {string}
-             */
-            outcome: "ok" | "failed";
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__28: {
-            /** Auditid */
-            auditId: string;
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /** Incidentid */
-            incidentId: string;
-            /**
-             * Jurisdiction
-             * @enum {string}
-             */
-            jurisdiction: "US" | "UK";
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__29: {
-            /** Auditid */
-            auditId: string;
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /** Incidentid */
-            incidentId: string;
-            /**
-             * Jurisdiction
-             * @enum {string}
-             */
-            jurisdiction: "US" | "UK";
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__3: {
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /**
-             * Jurisdiction
-             * @enum {string}
-             */
-            jurisdiction: "US" | "UK";
-            /** Operationid */
-            operationId: string;
-            /**
-             * Reasoncode
-             * @enum {string}
-             */
-            reasonCode: "reference" | "quantity" | "unit" | "scope" | "lot" | "insufficient_stock" | "conflict";
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__30: {
-            /** Auditid */
-            auditId: string;
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /** Incidentid */
-            incidentId: string;
-            /**
-             * Jurisdiction
-             * @enum {string}
-             */
-            jurisdiction: "US" | "UK";
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__31: {
-            /**
-             * Action
-             * @enum {string}
-             */
-            action: "created" | "updated" | "activated" | "deactivated" | "coverage_changed" | "state_changed" | "associated";
-            /** Auditid */
-            auditId: string;
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /**
-             * Jurisdiction
-             * @enum {string}
-             */
-            jurisdiction: "US" | "UK";
-            /**
-             * Resource
-             * @enum {string}
-             */
-            resource: "catalog" | "reference" | "coverage" | "compliance_review";
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__32: {
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /**
-             * Jurisdiction
-             * @enum {string}
-             */
-            jurisdiction: "US" | "UK";
-            /**
-             * Surface
-             * @enum {string}
-             */
-            surface: "incident" | "management";
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__33: {
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /**
-             * Jurisdiction
-             * @enum {unknown}
-             */
-            jurisdiction: "US" | "UK" | null;
-            /**
-             * Producer
-             * @enum {string}
-             */
-            producer: "api" | "frontend" | "worker";
-            /**
-             * Reasoncode
-             * @enum {string}
-             */
-            reasonCode: "schema" | "version" | "privacy" | "timestamp";
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__34: {
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /**
-             * Jurisdiction
-             * @enum {unknown}
-             */
-            jurisdiction: "US" | "UK" | null;
-            /**
-             * Producer
-             * @enum {string}
-             */
-            producer: "api" | "frontend" | "worker";
-            /**
-             * Reasoncode
-             * @enum {string}
-             */
-            reasonCode: "timeout" | "queue_full" | "unavailable";
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__35: {
-            /** Aggregateid */
-            aggregateId: string;
-            /** Attended */
-            attended: number;
-            /** Booked */
-            booked: number;
-            /** Eligibleappointments */
-            eligibleAppointments: number;
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /**
-             * Jurisdiction
-             * @enum {string}
-             */
-            jurisdiction: "US" | "UK";
-            /** Noshows */
-            noShows: number;
-            /** Periodend */
-            periodEnd: string;
-            /** Periodstart */
-            periodStart: string;
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__36: {
-            /** Adjudicatedclaims */
-            adjudicatedClaims: number;
-            /** Aggregateid */
-            aggregateId: string;
-            /** Collectedminor */
-            collectedMinor: number;
-            /**
-             * Currency
-             * @enum {string}
-             */
-            currency: "USD" | "GBP";
-            /** Dueminor */
-            dueMinor: number;
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /**
-             * Jurisdiction
-             * @enum {string}
-             */
-            jurisdiction: "US" | "UK";
-            /** Periodend */
-            periodEnd: string;
-            /** Periodstart */
-            periodStart: string;
-            /** Rejectedclaims */
-            rejectedClaims: number;
-            /**
-             * Stream
-             * @enum {string}
-             */
-            stream: "us_claims" | "uk_private" | "uk_nhs";
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__37: {
-            /** Aggregateid */
-            aggregateId: string;
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /**
-             * Jurisdiction
-             * @enum {string}
-             */
-            jurisdiction: "US" | "UK";
-            /** Periodend */
-            periodEnd: string;
-            /** Periodstart */
-            periodStart: string;
-            /** Satisfiedresponses */
-            satisfiedResponses: number;
-            /** Validresponses */
-            validResponses: number;
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__38: {
-            /** Absencehours */
-            absenceHours: number;
-            /** Aggregateid */
-            aggregateId: string;
-            /** Averageheadcount */
-            averageHeadcount: number;
-            /** Departures */
-            departures: number;
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /** Expiredtraining */
-            expiredTraining: number;
-            /** Filledroles */
-            filledRoles: number;
-            /** Hiringdayssum */
-            hiringDaysSum: number;
-            /**
-             * Jurisdiction
-             * @enum {string}
-             */
-            jurisdiction: "US" | "UK";
-            /** Periodend */
-            periodEnd: string;
-            /** Periodstart */
-            periodStart: string;
-            /** Scheduledhours */
-            scheduledHours: number;
-            /** Trainingeligible */
-            trainingEligible: number;
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__39: {
-            /** Aggregateid */
-            aggregateId: string;
-            /** Documentationminutes */
-            documentationMinutes: number;
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /**
-             * Jurisdiction
-             * @enum {string}
-             */
-            jurisdiction: "US" | "UK";
-            /** Operatordays */
-            operatorDays: number;
-            /** Periodend */
-            periodEnd: string;
-            /** Periodstart */
-            periodStart: string;
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__4: {
-            /**
-             * Channel
-             * @enum {string}
-             */
-            channel: "api" | "ui";
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /**
-             * Jurisdiction
-             * @enum {string}
-             */
-            jurisdiction: "US" | "UK";
-            /** Operationid */
-            operationId: string;
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__5: {
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /** Episodeid */
-            episodeId: string;
-            /** Itemid */
-            itemId: string;
-            /**
-             * Jurisdiction
-             * @enum {string}
-             */
-            jurisdiction: "US" | "UK";
-            /** Scopeid */
-            scopeId: string;
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__6: {
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /**
-             * Jurisdiction
-             * @enum {string}
-             */
-            jurisdiction: "US" | "UK";
-            /**
-             * View
-             * @enum {string}
-             */
-            view: "items" | "stock" | "reorder" | "movements";
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__7: {
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /** Flowid */
-            flowId: string;
-            /**
-             * Jurisdiction
-             * @enum {string}
-             */
-            jurisdiction: "US" | "UK";
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__8: {
-            /**
-             * Direction
-             * @enum {string}
-             */
-            direction: "inbound" | "outbound";
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /** Flowid */
-            flowId: string;
-            /**
-             * Jurisdiction
-             * @enum {string}
-             */
-            jurisdiction: "US" | "UK";
-        };
-        /** TelemetryProperties */
-        app__telemetry__schemas__TelemetryProperties__9: {
-            /** Durationms */
-            durationMs: number;
-            /**
-             * Environment
-             * @enum {string}
-             */
-            environment: "development" | "test" | "production";
-            /** Flowid */
-            flowId: string;
-            /**
-             * Jurisdiction
-             * @enum {string}
-             */
-            jurisdiction: "US" | "UK";
-            /**
-             * Laststep
-             * @enum {string}
-             */
-            lastStep: "selection" | "validation" | "confirmation";
+            events: unknown[];
         };
         /** FlowRequest */
         FlowRequest: {
@@ -3741,15 +1187,318 @@ export interface components {
             /** Expiresat */
             expiresAt: string;
         };
-        /** ReconciliationRead */
-        ReconciliationRead: {
+        /** HTTPValidationError */
+        HTTPValidationError: {
+            /** Detail */
+            detail?: components["schemas"]["ValidationError"][];
+        };
+        /** HealthResponse */
+        HealthResponse: {
             /**
-             * Result
-             * @enum {string}
+             * Status
+             * @constant
              */
-            result: "matched" | "mismatched" | "inconclusive";
-            /** Telemetryaccepted */
-            telemetryAccepted: boolean;
+            status: "ok";
+        };
+        /** IncidentAssignmentRequest */
+        IncidentAssignmentRequest: {
+            /**
+             * Responsible Area Id
+             * Format: uuid
+             */
+            responsible_area_id: string;
+            /** Reason */
+            reason?: string | null;
+        };
+        /** IncidentCreate */
+        IncidentCreate: {
+            /** Title */
+            title: string;
+            /** Description */
+            description: string;
+            /**
+             * Clinic Id
+             * Format: uuid
+             */
+            clinic_id: string;
+            /**
+             * Jurisdiction Id
+             * Format: uuid
+             */
+            jurisdiction_id: string;
+            /**
+             * Affected System Id
+             * Format: uuid
+             */
+            affected_system_id: string;
+            /**
+             * Entry Channel Value Id
+             * Format: uuid
+             */
+            entry_channel_value_id: string;
+            /**
+             * Incident Type Value Id
+             * Format: uuid
+             */
+            incident_type_value_id: string;
+            /**
+             * Severity Value Id
+             * Format: uuid
+             */
+            severity_value_id: string;
+            /**
+             * Responsible Area Id
+             * Format: uuid
+             */
+            responsible_area_id: string;
+            /** Compliance Review Id */
+            compliance_review_id?: string | null;
+        };
+        /**
+         * IncidentListItem
+         * @description Operational summary returned by the queue; excludes sensitive detail.
+         */
+        IncidentListItem: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Incident Identifier */
+            incident_identifier: string;
+            /** Title */
+            title: string;
+            /**
+             * Clinic Id
+             * Format: uuid
+             */
+            clinic_id: string;
+            /**
+             * Jurisdiction Id
+             * Format: uuid
+             */
+            jurisdiction_id: string;
+            /**
+             * Affected System Id
+             * Format: uuid
+             */
+            affected_system_id: string;
+            /**
+             * Entry Channel Value Id
+             * Format: uuid
+             */
+            entry_channel_value_id: string;
+            /**
+             * Incident Type Value Id
+             * Format: uuid
+             */
+            incident_type_value_id: string;
+            /**
+             * Severity Value Id
+             * Format: uuid
+             */
+            severity_value_id: string;
+            /**
+             * Status Value Id
+             * Format: uuid
+             */
+            status_value_id: string;
+            /**
+             * Responsible Area Id
+             * Format: uuid
+             */
+            responsible_area_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /** IncidentListResponse */
+        IncidentListResponse: {
+            /** Items */
+            items: components["schemas"]["IncidentListItem"][];
+            /** Total */
+            total: number;
+        };
+        /** IncidentResponse */
+        IncidentResponse: {
+            /** Title */
+            title: string;
+            /** Description */
+            description: string;
+            /**
+             * Clinic Id
+             * Format: uuid
+             */
+            clinic_id: string;
+            /**
+             * Jurisdiction Id
+             * Format: uuid
+             */
+            jurisdiction_id: string;
+            /**
+             * Affected System Id
+             * Format: uuid
+             */
+            affected_system_id: string;
+            /**
+             * Entry Channel Value Id
+             * Format: uuid
+             */
+            entry_channel_value_id: string;
+            /**
+             * Incident Type Value Id
+             * Format: uuid
+             */
+            incident_type_value_id: string;
+            /**
+             * Severity Value Id
+             * Format: uuid
+             */
+            severity_value_id: string;
+            /**
+             * Responsible Area Id
+             * Format: uuid
+             */
+            responsible_area_id: string;
+            /** Compliance Review Id */
+            compliance_review_id?: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Incident Identifier */
+            incident_identifier: string;
+            /**
+             * Reporter Id
+             * Format: uuid
+             */
+            reporter_id: string;
+            /**
+             * Status Value Id
+             * Format: uuid
+             */
+            status_value_id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Created By
+             * Format: uuid
+             */
+            created_by: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /**
+             * Updated By
+             * Format: uuid
+             */
+            updated_by: string;
+        };
+        /** IncidentUpdate */
+        IncidentUpdate: {
+            /** Title */
+            title?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Severity Value Id */
+            severity_value_id?: string | null;
+            /** Responsible Area Id */
+            responsible_area_id?: string | null;
+            /** Compliance Review Id */
+            compliance_review_id?: string | null;
+        };
+        /** ItemCreate */
+        ItemCreate: {
+            /** Title */
+            title: string;
+            /** Product Code */
+            product_code: string;
+            /** Unit */
+            unit: string;
+            /**
+             * Uses Lots
+             * @default false
+             */
+            uses_lots: boolean;
+            /** Product Category */
+            product_category?: ("medication" | "ppe" | "consumable" | "equipment") | null;
+            /** Expiry Date */
+            expiry_date?: string | null;
+            /** Pack Label */
+            pack_label?: string | null;
+            /**
+             * Pack Size
+             * @default 1
+             */
+            pack_size: number;
+        };
+        /** ItemRead */
+        ItemRead: {
+            /** Title */
+            title: string;
+            /** Product Code */
+            product_code: string;
+            /** Unit */
+            unit: string;
+            /**
+             * Uses Lots
+             * @default false
+             */
+            uses_lots: boolean;
+            /** Product Category */
+            product_category?: ("medication" | "ppe" | "consumable" | "equipment") | null;
+            /** Expiry Date */
+            expiry_date?: string | null;
+            /** Pack Label */
+            pack_label?: string | null;
+            /**
+             * Pack Size
+             * @default 1
+             */
+            pack_size: number;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Is Active */
+            is_active: boolean;
+            /**
+             * Created By
+             * Format: uuid
+             */
+            created_by: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** ItemUpdate */
+        ItemUpdate: {
+            /** Title */
+            title?: string | null;
+            /** Pack Label */
+            pack_label?: string | null;
+            /** Pack Size */
+            pack_size?: number | null;
+            /** Product Category */
+            product_category?: ("medication" | "ppe" | "consumable" | "equipment") | null;
+            /** Expiry Date */
+            expiry_date?: string | null;
         };
         /** KnowledgeQueryRequest */
         KnowledgeQueryRequest: {
@@ -3760,6 +1509,472 @@ export interface components {
         KnowledgeQueryResponse: {
             /** Answer */
             answer: string;
+        };
+        /** LotCreate */
+        LotCreate: {
+            /** Code */
+            code: string;
+            /** Expiry Date */
+            expiry_date?: string | null;
+        };
+        /** LotRead */
+        LotRead: {
+            /** Code */
+            code: string;
+            /** Expiry Date */
+            expiry_date?: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Item Id
+             * Format: uuid
+             */
+            item_id: string;
+        };
+        /** ManagedCatalogValueResponse */
+        ManagedCatalogValueResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Description */
+            description: string | null;
+            /** Is Active */
+            is_active: boolean;
+            /** Is Open */
+            is_open: boolean | null;
+            /** Sort Order */
+            sort_order: number;
+            /**
+             * Effective From
+             * Format: date-time
+             */
+            effective_from: string;
+            /** Effective To */
+            effective_to: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Created By
+             * Format: uuid
+             */
+            created_by: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /**
+             * Updated By
+             * Format: uuid
+             */
+            updated_by: string;
+        };
+        /** ManagementAuditEventListResponse */
+        ManagementAuditEventListResponse: {
+            /** Items */
+            items: components["schemas"]["ManagementAuditEventResponse"][];
+            /** Total */
+            total: number;
+        };
+        /** ManagementAuditEventResponse */
+        ManagementAuditEventResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Resource Type */
+            resource_type: string;
+            /**
+             * Resource Id
+             * Format: uuid
+             */
+            resource_id: string;
+            /** Action */
+            action: string;
+            /**
+             * Actor Id
+             * Format: uuid
+             */
+            actor_id: string;
+            /** Before Data */
+            before_data: {
+                [key: string]: unknown;
+            } | null;
+            /** After Data */
+            after_data: {
+                [key: string]: unknown;
+            } | null;
+            /** Reason */
+            reason: string | null;
+            /** Correlation Id */
+            correlation_id: string | null;
+            /**
+             * Occurred At
+             * Format: date-time
+             */
+            occurred_at: string;
+        };
+        /** MovementCreate */
+        MovementCreate: {
+            /**
+             * Item Id
+             * Format: uuid
+             */
+            item_id: string;
+            /**
+             * Clinic Id
+             * Format: uuid
+             */
+            clinic_id: string;
+            /** Lot Id */
+            lot_id?: string | null;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "in" | "out" | "adjust";
+            /** Quantity */
+            quantity?: number | null;
+            /** Counted Quantity */
+            counted_quantity?: number | null;
+            /**
+             * Unit
+             * @default base
+             * @enum {string}
+             */
+            unit: "base" | "pack";
+            /** Reason */
+            reason?: string | null;
+            /** Unit Cost */
+            unit_cost?: number | string | null;
+            /** Currency */
+            currency?: ("USD" | "GBP") | null;
+            /** Department */
+            department?: ("general_consultation" | "chronic_care") | null;
+            /** Vendor Id */
+            vendor_id?: string | null;
+        };
+        /** MovementRead */
+        MovementRead: {
+            /**
+             * Occurred At
+             * Format: date-time
+             */
+            occurred_at: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Item Id
+             * Format: uuid
+             */
+            item_id: string;
+            /**
+             * Clinic Id
+             * Format: uuid
+             */
+            clinic_id: string;
+            /** Lot Id */
+            lot_id: string | null;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "in" | "out" | "adjust" | "correction";
+            /** Delta */
+            delta: number;
+            /** Unit */
+            unit: string;
+            /** Pack Label */
+            pack_label: string | null;
+            /** Pack Size */
+            pack_size: number;
+            /** Previous Quantity */
+            previous_quantity: number;
+            /** Counted Quantity */
+            counted_quantity: number | null;
+            /** Correction Of */
+            correction_of: string | null;
+            /** Reason */
+            reason: string | null;
+            /** Jurisdiction Id */
+            jurisdiction_id: string | null;
+            /** Jurisdiction Key */
+            jurisdiction_key: string | null;
+            /**
+             * Result
+             * @constant
+             */
+            result: "accepted";
+            /**
+             * Actor Id
+             * Format: uuid
+             */
+            actor_id: string;
+            /** Product Category */
+            product_category?: ("medication" | "ppe" | "consumable" | "equipment") | null;
+            /** Expiry Date */
+            expiry_date?: string | null;
+            /** Unit Cost */
+            unit_cost?: string | null;
+            /** Total Cost */
+            total_cost?: string | null;
+            /** Currency */
+            currency?: ("USD" | "GBP") | null;
+            /** Department */
+            department?: ("general_consultation" | "chronic_care") | null;
+            /** Vendor Id */
+            vendor_id?: string | null;
+            /**
+             * Retention Until
+             * Format: date-time
+             */
+            readonly retention_until: string;
+            /** Resulting Quantity */
+            readonly resulting_quantity: number;
+        };
+        /** OpenIncidentsBySeverityResponse */
+        OpenIncidentsBySeverityResponse: {
+            /**
+             * Severity Value Id
+             * Format: uuid
+             */
+            severity_value_id: string;
+            /** Severity Key */
+            severity_key: string;
+            /** Severity Label */
+            severity_label: string;
+            /** Open Incident Count */
+            open_incident_count: number;
+        };
+        /** ReasonRequest */
+        ReasonRequest: {
+            /** Reason */
+            reason: string;
+        };
+        /** ReconciliationRead */
+        ReconciliationRead: {
+            /**
+             * Result
+             * @enum {string}
+             */
+            result: "matched" | "mismatched" | "inconclusive";
+            /** Telemetryaccepted */
+            telemetryAccepted: boolean;
+        };
+        /** ReferenceValueCreate */
+        ReferenceValueCreate: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Jurisdiction Id */
+            jurisdiction_id?: string | null;
+        };
+        /** ReferenceValueListItem */
+        ReferenceValueListItem: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Is Active */
+            is_active: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Created By
+             * Format: uuid
+             */
+            created_by: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /**
+             * Updated By
+             * Format: uuid
+             */
+            updated_by: string;
+            /** Jurisdiction Id */
+            jurisdiction_id?: string | null;
+        };
+        /** ReferenceValueListResponse */
+        ReferenceValueListResponse: {
+            /** Items */
+            items: components["schemas"]["ReferenceValueListItem"][];
+            /** Total */
+            total: number;
+        };
+        /** ReferenceValueResponse */
+        ReferenceValueResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Is Active */
+            is_active: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Created By
+             * Format: uuid
+             */
+            created_by: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /**
+             * Updated By
+             * Format: uuid
+             */
+            updated_by: string;
+            /** Jurisdiction Id */
+            jurisdiction_id?: string | null;
+        };
+        /** ReferenceValueUpdate */
+        ReferenceValueUpdate: {
+            /** Label */
+            label?: string | null;
+            /** Jurisdiction Id */
+            jurisdiction_id?: string | null;
+        };
+        /** StatusConnectedResponse */
+        StatusConnectedResponse: {
+            /**
+             * Status
+             * @constant
+             */
+            status: "ok";
+            /**
+             * Database
+             * @constant
+             */
+            database: "connected";
+        };
+        /** StatusHistoryResponse */
+        StatusHistoryResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** From Status Value Id */
+            from_status_value_id: string | null;
+            /**
+             * To Status Value Id
+             * Format: uuid
+             */
+            to_status_value_id: string;
+            /**
+             * Changed By
+             * Format: uuid
+             */
+            changed_by: string;
+            /** Reason */
+            reason: string | null;
+            /**
+             * Changed At
+             * Format: date-time
+             */
+            changed_at: string;
+        };
+        /** StatusTransitionRequest */
+        StatusTransitionRequest: {
+            /**
+             * Status Value Id
+             * Format: uuid
+             */
+            status_value_id: string;
+            /** Reason */
+            reason?: string | null;
+        };
+        /** StatusUnavailableResponse */
+        StatusUnavailableResponse: {
+            /**
+             * Status
+             * @constant
+             */
+            status: "error";
+            /**
+             * Database
+             * @constant
+             */
+            database: "unavailable";
+        };
+        /** StockRead */
+        StockRead: {
+            /**
+             * Item Id
+             * Format: uuid
+             */
+            item_id: string;
+            /**
+             * Clinic Id
+             * Format: uuid
+             */
+            clinic_id: string;
+            /** Lot Id */
+            lot_id?: string | null;
+            /** Quantity */
+            quantity: number;
+            /** Unit */
+            unit: string;
+            /** Pack Label */
+            pack_label: string | null;
+            /** Pack Size */
+            pack_size: number;
+            /** Complete Packs */
+            complete_packs: number;
+            /** Remaining Units */
+            remaining_units: number;
+            /** Reorder Point */
+            reorder_point: number;
+            /** Below Reorder */
+            below_reorder: boolean;
+        };
+        /** SystemJurisdictionsUpdate */
+        SystemJurisdictionsUpdate: {
+            /** Jurisdiction Ids */
+            jurisdiction_ids: string[];
+        };
+        /** TelemetryError */
+        TelemetryError: {
+            /** Detail */
+            detail: string;
         };
         /**
          * TelemetryStorageReceipt
@@ -3773,6 +1988,51 @@ export interface components {
             /** Rejected */
             rejected: number;
         };
+        /** TokenRequest */
+        TokenRequest: {
+            /**
+             * Actor Id
+             * Format: uuid
+             */
+            actor_id: string;
+            /** Role */
+            role: string;
+            /** Area Id */
+            area_id?: string | null;
+            /**
+             * Clinic Ids
+             * @default []
+             */
+            clinic_ids: string[];
+            /**
+             * Jurisdiction Ids
+             * @default []
+             */
+            jurisdiction_ids: string[];
+        };
+        /** TokenResponse */
+        TokenResponse: {
+            /** Access Token */
+            access_token: string;
+            /**
+             * Token Type
+             * @default bearer
+             */
+            token_type: string;
+        };
+        /** ValidationError */
+        ValidationError: {
+            /** Location */
+            loc: (string | number)[];
+            /** Message */
+            msg: string;
+            /** Error Type */
+            type: string;
+            /** Input */
+            input?: unknown;
+            /** Context */
+            ctx?: Record<string, never>;
+        };
     };
     responses: never;
     parameters: never;
@@ -3782,982 +2042,6 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    issue_token_auth_tokens_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TokenRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TokenResponse"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Unprocessable Entity */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    get_catalog_catalogs__catalog_name__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                catalog_name: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CatalogResponse"];
-                };
-            };
-            /** @description Unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    create_review_compliance_reviews_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ComplianceReviewCreate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ComplianceReviewRead"];
-                };
-            };
-            /** @description Unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Unprocessable Entity */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    get_review_compliance_reviews__review_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                review_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ComplianceReviewRead"];
-                };
-            };
-            /** @description Unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Unprocessable Entity */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    update_review_status_compliance_reviews__review_id__status_patch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                review_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ComplianceReviewStatusUpdate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ComplianceReviewRead"];
-                };
-            };
-            /** @description Unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Unprocessable Entity */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    health_health_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HealthResponse"];
-                };
-            };
-        };
-    };
-    list_incidents_incidents_get: {
-        parameters: {
-            query?: {
-                status_value_id?: string | null;
-                severity_value_id?: string | null;
-                responsible_area_id?: string | null;
-                sort_by?: string;
-                sort_direction?: string;
-                offset?: number;
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["IncidentListResponse"];
-                };
-            };
-            /** @description Unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Unprocessable Entity */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    create_incident_incidents_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["IncidentCreate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["IncidentResponse"];
-                };
-            };
-            /** @description Unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Unprocessable Entity */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Service Unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    open_incidents_by_severity_incidents_metrics_open_by_severity_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OpenIncidentsBySeverityResponse"][];
-                };
-            };
-            /** @description Unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    get_incident_incidents__incident_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                incident_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["IncidentResponse"];
-                };
-            };
-            /** @description Unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Unprocessable Entity */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    update_incident_incidents__incident_id__patch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                incident_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["IncidentUpdate"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["IncidentResponse"];
-                };
-            };
-            /** @description Unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Unprocessable Entity */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    incident_assignment_history_incidents__incident_id__assignment_history_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                incident_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AssignmentHistoryResponse"][];
-                };
-            };
-            /** @description Unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Unprocessable Entity */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    assign_incident_incidents__incident_id__assignments_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                incident_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["IncidentAssignmentRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["IncidentResponse"];
-                };
-            };
-            /** @description Unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Unprocessable Entity */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    incident_audit_incidents__incident_id__audit_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                incident_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AuditEventResponse"][];
-                };
-            };
-            /** @description Unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Unprocessable Entity */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    incident_history_incidents__incident_id__history_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                incident_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["StatusHistoryResponse"][];
-                };
-            };
-            /** @description Unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Unprocessable Entity */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    transition_incident_incidents__incident_id__transitions_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                incident_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["StatusTransitionRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["IncidentResponse"];
-                };
-            };
-            /** @description Unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Unprocessable Entity */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Internal Server Error */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    access_denials_inventory_access_denials_get: {
-        parameters: {
-            query?: {
-                clinic_id?: string | null;
-                offset?: number;
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AccessDenialRead"][];
-                };
-            };
-            /** @description Unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Unprocessable Entity */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Service Unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
     list_items_inventory_items_get: {
         parameters: {
             query?: {
@@ -5069,20 +2353,20 @@ export interface operations {
             };
         };
     };
-    audit_inventory_items__item_id__audit_get: {
+    deactivate_inventory_items__item_id__deactivation_post: {
         parameters: {
-            query: {
-                clinic_id: string;
-                offset?: number;
-                limit?: number;
-            };
+            query?: never;
             header?: never;
             path: {
                 item_id: string;
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReasonRequest"];
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {
@@ -5090,7 +2374,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AuditRead"][];
+                    "application/json": components["schemas"]["ItemRead"];
                 };
             };
             /** @description Unauthorized */
@@ -5172,86 +2456,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ClinicConfigRead"];
-                };
-            };
-            /** @description Unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Unprocessable Entity */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Service Unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    deactivate_inventory_items__item_id__deactivation_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                item_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ReasonRequest"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ItemRead"];
                 };
             };
             /** @description Unauthorized */
@@ -5411,165 +2615,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LotRead"];
-                };
-            };
-            /** @description Unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Unprocessable Entity */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Service Unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    history_inventory_items__item_id__movements_get: {
-        parameters: {
-            query: {
-                clinic_id: string;
-                offset?: number;
-                limit?: number;
-            };
-            header?: never;
-            path: {
-                item_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MovementRead"][];
-                };
-            };
-            /** @description Unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Unprocessable Entity */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Service Unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    stock_inventory_items__item_id__stock_get: {
-        parameters: {
-            query: {
-                clinic_id: string;
-                lot_id?: string | null;
-            };
-            header?: never;
-            path: {
-                item_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["StockRead"];
                 };
             };
             /** @description Unauthorized */
@@ -5789,15 +2834,16 @@ export interface operations {
             };
         };
     };
-    reorder_inventory_reorder_get: {
+    stock_inventory_items__item_id__stock_get: {
         parameters: {
-            query?: {
-                clinic_id?: string | null;
-                offset?: number;
-                limit?: number;
+            query: {
+                clinic_id: string;
+                lot_id?: string | null;
             };
             header?: never;
-            path?: never;
+            path: {
+                item_id: string;
+            };
             cookie?: never;
         };
         requestBody?: never;
@@ -5808,7 +2854,87 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["StockRead"][];
+                    "application/json": components["schemas"]["StockRead"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    history_inventory_items__item_id__movements_get: {
+        parameters: {
+            query: {
+                clinic_id: string;
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MovementRead"][];
                 };
             };
             /** @description Unauthorized */
@@ -5945,18 +3071,542 @@ export interface operations {
             };
         };
     };
-    set_system_jurisdictions_management_affected_systems__system_id__jurisdictions_put: {
+    reorder_inventory_reorder_get: {
+        parameters: {
+            query?: {
+                clinic_id?: string | null;
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StockRead"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    audit_inventory_items__item_id__audit_get: {
+        parameters: {
+            query: {
+                clinic_id: string;
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditRead"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    access_denials_inventory_access_denials_get: {
+        parameters: {
+            query?: {
+                clinic_id?: string | null;
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccessDenialRead"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    reconcile_inventory_items__item_id__clinics__clinic_id__reconciliation_post: {
+        parameters: {
+            query?: {
+                lot_id?: string | null;
+            };
+            header?: never;
+            path: {
+                item_id: string;
+                clinic_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReconciliationRead"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    issue_token_auth_tokens_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TokenRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TokenResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_catalog_catalogs__catalog_name__get: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                system_id: string;
+                catalog_name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_review_compliance_reviews_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ComplianceReviewCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComplianceReviewRead"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_review_compliance_reviews__review_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                review_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComplianceReviewRead"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    update_review_status_compliance_reviews__review_id__status_patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                review_id: string;
             };
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["SystemJurisdictionsUpdate"];
+                "application/json": components["schemas"]["ComplianceReviewStatusUpdate"];
             };
         };
         responses: {
@@ -5966,7 +3616,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": string[];
+                    "application/json": components["schemas"]["ComplianceReviewRead"];
                 };
             };
             /** @description Unauthorized */
@@ -6016,11 +3666,14 @@ export interface operations {
             };
         };
     };
-    list_management_audit_events_management_audit_events_get: {
+    list_incidents_incidents_get: {
         parameters: {
             query?: {
-                resource_type?: string | null;
-                resource_id?: string | null;
+                status_value_id?: string | null;
+                severity_value_id?: string | null;
+                responsible_area_id?: string | null;
+                sort_by?: string;
+                sort_direction?: string;
                 offset?: number;
                 limit?: number;
             };
@@ -6036,7 +3689,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ManagementAuditEventListResponse"];
+                    "application/json": components["schemas"]["IncidentListResponse"];
                 };
             };
             /** @description Unauthorized */
@@ -6050,6 +3703,549 @@ export interface operations {
             };
             /** @description Forbidden */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    create_incident_incidents_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IncidentCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IncidentResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    open_incidents_by_severity_incidents_metrics_open_by_severity_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OpenIncidentsBySeverityResponse"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_incident_incidents__incident_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                incident_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IncidentResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    update_incident_incidents__incident_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                incident_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IncidentUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IncidentResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    transition_incident_incidents__incident_id__transitions_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                incident_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StatusTransitionRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IncidentResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    assign_incident_incidents__incident_id__assignments_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                incident_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IncidentAssignmentRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IncidentResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    incident_history_incidents__incident_id__history_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                incident_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StatusHistoryResponse"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    incident_assignment_history_incidents__incident_id__assignment_history_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                incident_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssignmentHistoryResponse"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    incident_audit_incidents__incident_id__audit_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                incident_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditEventResponse"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -6643,9 +4839,85 @@ export interface operations {
             };
         };
     };
-    status_status_get: {
+    set_system_jurisdictions_management_affected_systems__system_id__jurisdictions_put: {
         parameters: {
             query?: never;
+            header?: never;
+            path: {
+                system_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SystemJurisdictionsUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string[];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_management_audit_events_management_audit_events_get: {
+        parameters: {
+            query?: {
+                resource_type?: string | null;
+                resource_id?: string | null;
+                offset?: number;
+                limit?: number;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -6658,16 +4930,34 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["StatusConnectedResponse"];
+                    "application/json": components["schemas"]["ManagementAuditEventListResponse"];
                 };
             };
-            /** @description Database unavailable */
-            503: {
+            /** @description Unauthorized */
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["StatusUnavailableResponse"];
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };
@@ -6763,7 +5053,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["TelemetryBatch"];
+                "application/json": components["schemas"]["EventIngress"];
             };
         };
         responses: {
@@ -6919,85 +5209,6 @@ export interface operations {
             };
         };
     };
-    reconcile_inventory_items__item_id__clinics__clinic_id__reconciliation_post: {
-        parameters: {
-            query?: {
-                lot_id?: string | null;
-            };
-            header?: never;
-            path: {
-                item_id: string;
-                clinic_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReconciliationRead"];
-                };
-            };
-            /** @description Unauthorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Forbidden */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Unprocessable Entity */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-            /** @description Service Unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
     knowledge_query_knowledge_query_post: {
         parameters: {
             query?: never;
@@ -7063,6 +5274,55 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    health_health_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthResponse"];
+                };
+            };
+        };
+    };
+    status_status_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StatusConnectedResponse"];
+                };
+            };
+            /** @description Database unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StatusUnavailableResponse"];
                 };
             };
         };

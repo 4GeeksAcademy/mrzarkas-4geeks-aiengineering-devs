@@ -45,6 +45,8 @@ test("Trusted selection and first movement interaction share a server flow witho
   expect(gestures[0].flowId).toBe(gestures[1].flowId);
   expect(gestures.every(value => value.accepted)).toBe(true);
   expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
+  await page.getByLabel('Coste por unidad base').fill('1.00');
+  await page.getByLabel('Moneda de la clínica').selectOption('USD');
   await page.getByRole("button", { name: "Registrar entrada o salida", exact: true }).click();
   const movement = page.waitForResponse(response => response.url().endsWith("/inventory/movements") && response.request().method() === "POST");
   const confirmation = page.waitForRequest(request => request.url().endsWith("/telemetry/inventory-flow") && request.postDataJSON().action === "confirmation");

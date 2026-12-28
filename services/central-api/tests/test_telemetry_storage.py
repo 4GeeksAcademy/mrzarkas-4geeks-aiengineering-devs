@@ -39,12 +39,20 @@ def test_internal_result_counts_after_persistence(monkeypatch, valid_count, inva
     assert len(committed) == valid_count
 
 
-@pytest.mark.parametrize('payload', [{}, {'events': None}, {'events': {}}, [], {'events': []}, {'events': [None] * 21}, {'events': [None], 'extra': True}])
+@pytest.mark.parametrize('payload', [{}, {'events': None}, {'events': {}}, [], {'events': [None] * 21}, {'events': [None], 'extra': True}])
 def test_invalid_envelope_has_no_insert(telemetry, payload):
     _, request = telemetry
     context = request('/telemetry/context', {'clinicId': None}).json()
     response = request('/telemetry/events', payload, {'X-Telemetry-Context': context['contextToken']})
     assert response.status_code == 422
+    assert not request.stored_rows
+
+
+def test_empty_batch_returns_zero_receipt_without_insert(telemetry):
+    _, request = telemetry
+    context = request('/telemetry/context', {'clinicId': None}).json()
+    response = request('/telemetry/events', {'events': []}, {'X-Telemetry-Context': context['contextToken']})
+    assert response.status_code == 200 and response.json() == {'received': 0, 'stored': 0, 'rejected': 0}
     assert not request.stored_rows
 
 
@@ -99,6 +107,10 @@ def test_transaction_cleanup_and_errors_are_not_acknowledged(monkeypatch, failur
             if failure == 'cancel': raise asyncio.CancelledError()
             if failure == 'execute': raise SQLAlchemyError('synthetic-private-marker')
     monkeypatch.setattr(storage.database, 'SessionLocal', Session)
+    async def persist(session, rows, received_at):
+        await session.execute(None)
+        return 0
+    monkeypatch.setattr(storage, 'persist_idempotent', persist)
     with pytest.raises(asyncio.CancelledError if failure == 'cancel' else storage.StorageUnavailable) as error:
         asyncio.run(storage.store_batch(validate_events([example()])))
     assert 'synthetic-private-marker' not in str(error.value)
@@ -140,6 +152,10 @@ def test_storage_success_waits_for_commit_before_result(monkeypatch):
             lifecycle.append('commit')
         async def execute(self, statement): lifecycle.append('insert')
     monkeypatch.setattr(storage.database, 'SessionLocal', Session)
+    async def persist(session, rows, received_at):
+        await session.execute(None)
+        return 0
+    monkeypatch.setattr(storage, 'persist_idempotent', persist)
     result = asyncio.run(storage.store_batch(validate_events([example()] * 5)))
     assert lifecycle == ['insert', 'commit', 'close'] and result.stored == 5
 

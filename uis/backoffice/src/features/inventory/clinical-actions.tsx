@@ -129,9 +129,26 @@ export function ClinicalActions({
               quantity: integer(fd.get("quantity")),
               unit,
               reason: text(fd, "reason") || null,
+              ...(kind === 'in' ? {
+                unit_cost: text(fd, 'unit_cost'),
+                currency: text(fd, 'currency') as 'USD' | 'GBP',
+                vendor_id: text(fd, 'vendor_id') || null,
+              } : {
+                department: text(fd, 'department') as 'general_consultation' | 'chronic_care',
+              }),
             })}
           >
             <div className="form-grid">
+              {kind === 'in' ? <>
+                <Input label="Coste por unidad base" name="unit_cost" type="text" inputMode="decimal" pattern="[0-9]+([.][0-9]{1,6})?" required />
+                <Select label="Moneda de la clínica" name="currency" required defaultValue="">
+                  <option value="">Selecciona moneda</option><option value="USD">USD</option><option value="GBP">GBP</option>
+                </Select>
+                <Input label="UUID del proveedor (opcional)" name="vendor_id" pattern="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}" />
+              </> : <Select label="Departamento de consumo" name="department" required defaultValue="">
+                <option value="">Selecciona departamento</option>
+                <option value="general_consultation">Consulta general</option><option value="chronic_care">Cuidados crónicos</option>
+              </Select>}
               <Select
                 label="Movimiento"
                 value={kind}

@@ -46,9 +46,10 @@ def test_invalid_envelope_or_event_does_not_reflect_input(telemetry, mutation):
     if mutation == 'nan': value['properties']['jurisdiction'] = float('nan')
     # Send explicit JSON to exercise parser including non-standard NaN rejection.
     response = request('/telemetry/events', headers={'X-Telemetry-Context': ctx['contextToken'], 'Content-Type': 'application/json'}, content=json.dumps(batch))
-    assert response.status_code == (422 if mutation in {'empty', 'over-count', 'extra'} else 200)
+    assert response.status_code == (422 if mutation in {'over-count', 'extra'} else 200)
     if response.status_code == 200:
-        assert response.json() == {'received': 1, 'stored': 0, 'rejected': 1}
+        assert response.json() == ({'received': 0, 'stored': 0, 'rejected': 0} if mutation == 'empty'
+                                   else {'received': 1, 'stored': 0, 'rejected': 1})
     assert not request.stored_rows
     assert 'synthetic-sensitive-value' not in response.text
 
