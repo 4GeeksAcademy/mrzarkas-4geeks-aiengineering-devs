@@ -1,0 +1,20 @@
+{
+  "source": "Actual Chrome Playwright responses, not a manual DevTools screenshot",
+  "network": [
+    {
+      "method": "POST",
+      "endpoint": "/telemetry/events",
+      "status": 200,
+      "events": 20,
+      "event_types": [
+        "session_started",
+        "navigation_viewed"
+      ],
+      "response": {
+        "received": 20,
+        "stored": 20,
+        "rejected": 0
+      }
+    }
+  ]
+}

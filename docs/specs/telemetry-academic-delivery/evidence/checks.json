@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-18",
+  "scope": "Four telemetry exercises, technical submission with disclosed academic equivalences",
+  "base": "6919c36661181a04c5cd7055b59877e6670f5106",
+  "backend_tests": 898,
+  "backend_time_seconds": 33.79,
+  "capture_stage_tests": 98,
+  "frontend_tests": 78,
+  "frontend_types": "PASS",
+  "contracts_49_capture_50_report": "PASS",
+  "native_default_build": "PASS",
+  "real_browser_tests": 2,
+  "browser_batch": {
+    "received": 20,
+    "stored": 20,
+    "rejected": 0
+  },
+  "stored_sample_rows": 5,
+  "stored_total_at_query": 211,
+  "columns": 8,
+  "secondary_indices": 3,
+  "technical_report_metrics": [
+    "events_per_day",
+    "error_rate_by_type",
+    "api_latency_per_day"
+  ],
+  "business_reporting": false,
+  "prefect": false,
+  "patient_data": false,
+  "native_devtools_capture": "NOT_OBTAINED_TOOL_UNAVAILABLE",
+  "automated_network_equivalence": "DISCLOSED_FOR_ACADEMIC_REVIEW",
+  "automatic_merge": false
+}

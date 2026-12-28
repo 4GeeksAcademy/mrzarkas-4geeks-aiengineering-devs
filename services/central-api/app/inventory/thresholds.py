@@ -19,7 +19,7 @@ def crossing(before, after, threshold, tracked_threshold, episode):
     return None, None, episode
 
 
-async def observe(session, movement):
+async def observe(session, movement, *, required=False):
     try:
         if movement.kind not in {'in', 'out', 'adjust', 'correction'} or movement.jurisdiction_key not in {'US', 'UK'}:
             return None
@@ -48,9 +48,12 @@ async def observe(session, movement):
             if kind is not None:
                 transition = InventoryThresholdTransition(episode_id=episode, movement_id=movement.id,
                     kind=kind, threshold=config.reorder_point, jurisdiction_id=movement.jurisdiction_id,
-                    jurisdiction_key=movement.jurisdiction_key)
+                    jurisdiction_key=movement.jurisdiction_key, stock_quantity=total)
                 session.add(transition)
             await session.flush()
             return transition.id if transition is not None else None
     except Exception:
+        if required:
+            from fastapi import HTTPException
+            raise HTTPException(503, 'Supply crossing capture unavailable') from None
         return None

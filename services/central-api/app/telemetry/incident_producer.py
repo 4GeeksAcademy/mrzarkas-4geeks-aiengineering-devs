@@ -43,6 +43,8 @@ class IncidentProducer:
         self.settings = settings.model_copy(deep=True)
         self.queue = queue or ServerQueue()
         self.tasks = set()
+        self.supply_tasks = set()
+        self.supply_gate = asyncio.Semaphore(1)
         self.closed = False
         self.discarded = 0
         self.security_seen = {}
@@ -99,6 +101,10 @@ class IncidentProducer:
             task.cancel()
         await asyncio.gather(*self.tasks, return_exceptions=True)
         self.tasks.clear()
+        for task in tuple(self.supply_tasks):
+            task.cancel()
+        await asyncio.gather(*tuple(self.supply_tasks), return_exceptions=True)
+        self.supply_tasks.clear()
         self.security_seen.clear()
         await self.queue.close()
         await self.diagnostic_channel.close()

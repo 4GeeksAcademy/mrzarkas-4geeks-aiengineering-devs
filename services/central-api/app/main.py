@@ -55,9 +55,12 @@ async def lifespan(app):
     service = incident_producer.start()
     capture_startup_integrity(service)
     abandonment_task = abandonment.start(service)
+    from app.telemetry import supply_outbox
+    outbox_task = supply_outbox.start(service)
     try:
         yield
     finally:
+        await supply_outbox.stop(outbox_task)
         await abandonment.stop(abandonment_task)
         await incident_producer.stop()
 

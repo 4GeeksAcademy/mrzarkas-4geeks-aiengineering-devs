@@ -51,7 +51,7 @@ Prototipo interno pre-MVP para desarrollo sintético aislado. Las aplicaciones n
 
 ## Instalación y ejecución
 
-Requiere Node 24 y pnpm 10.18.3; usa Next 16.4.3, React 19.3.1 y TypeScript estricto. Ejecuta desde esta carpeta:
+Requiere Node 24 y pnpm 10.18.3; usa Next 16.4.5, React 19.3.1 y TypeScript estricto. Ejecuta desde esta carpeta:
 
 ```sh
 pnpm install --frozen-lockfile
@@ -166,3 +166,17 @@ La configuración Next devuelve `/telemetry/events` relativo a la raíz. El runt
 POST /telemetry/events devuelve HTTP200 exactamente con received, stored y rejected después delcommit. Son enteros no negativos yreceived=stored+rejected. Los inválidos se rechazan individualmente; fallo de persistencia sigue503. El contrato de eventos,tablaPostgreSQL yrecibos decolas internas no cambian.
 
 El cliente compartido acepta ACKlegacyreceived yeltrescampos durante transición, valida claves/cuentas yfinaliza ellotemixto procesado sinreintentar eventosalmacenados. Actualizar/recargarclientes antesdeactivar elbackend. OpenAPIrespuesta ytiposgeneradosactualizados;modelo original/schemaVersionintactos. Estaadaptaciónfrontendexpresamenteautorizada sustituye larestricciónanterior sólo para esteincremento.
+
+## Campos de telemetría de suministros
+
+Formularios de Inventory incluyen categoría/caducidad, caducidad de lote,
+coste exacto por unidad base/moneda/proveedorUUID en entradas y departamento en
+salidas. La UI nueva exige coste/moneda en compras y general_consultation o
+chronic_care en consumo. API conserva omisiones legacy como NULL; no acreditan
+reporting completo. Backend conserva snapshots históricos, permisos regionales
+y cinco eventos canónicos servidor1.4.0; servicio browser1.3.0 no cambia. Sin stock
+editable ni datos de pacientes. GET /telemetry/report puede consultarse por el
+proxy vigente con roles técnicos en entorno sintético; no dashboard de negocio
+ni ETL implementados.
+
+Actualización de dependencias de seguridad aprobada el 2026-12-17: Next16.4.5, Vite8.3.7 como peer de desarrollo explícito, ws8.23.3 y semver7.8.6 en el lockfile congelado. Se valida con instalaciones temporales limpias; los módulos existentes del workspace pueden seguir antiguos hasta reinstalarlos. Véase ../../docs/specs/telemetry-remediation/security-review.md.

@@ -1,0 +1,36 @@
+{
+  "syntax_json_markdown": "PASS",
+  "original_sources": "UNCHANGED",
+  "legacy_definitions": "UNCHANGED",
+  "protected_paths": "UNCHANGED",
+  "security_candidate_applied": true,
+  "security_candidate_known_advisories": 0,
+  "source_completeness": "UNPROVEN",
+  "secret_pattern_review": "PASS",
+  "changed_paths_reviewed": 114,
+  "tests": {
+    "business-final-tests.xml": {
+      "tests": 865,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "business-focused-tests.xml": {
+      "tests": 106,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "security_candidate_patch_check": "PASS",
+  "temporary_database": "STOPPED_NO_EXISTING_VOLUMES",
+  "staged_changes": [],
+  "security_application_authorization": "User: aprobado, 2026-12-17",
+  "security_known_advisories": 0,
+  "security_tests": 78,
+  "security_build": "PASS",
+  "security_types": "PASS",
+  "security_frozen_install": "PASS",
+  "security_browser_sql": "PASS_NEXT_16_4_5",
+  "protected_dependencies": "AUTHORIZED_PATCH_APPLIED"
+}

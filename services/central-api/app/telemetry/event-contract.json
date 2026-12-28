@@ -2690,5 +2690,27 @@
     {
       "$ref": "#/definitions/clinical_workload_aggregated"
     }
-  ]
+  ],
+  "x-server-catalogue": {
+    "schemaVersion": "1.4.0",
+    "producer": "server-only",
+    "document": "docs/telemetry/supply-event-schemas.json",
+    "events": {
+      "inbound_order_created": {
+        "$ref": "urn:healthcore:telemetry:supply:1.4.0#/schemas/inbound_order_created"
+      },
+      "outbound_order_created": {
+        "$ref": "urn:healthcore:telemetry:supply:1.4.0#/schemas/outbound_order_created"
+      },
+      "stock_threshold_triggered": {
+        "$ref": "urn:healthcore:telemetry:supply:1.4.0#/schemas/stock_threshold_triggered"
+      },
+      "direct_stock_edit_rejected": {
+        "$ref": "urn:healthcore:telemetry:supply:1.4.0#/schemas/direct_stock_edit_rejected"
+      },
+      "supply_expiry_flagged": {
+        "$ref": "urn:healthcore:telemetry:supply:1.4.0#/schemas/supply_expiry_flagged"
+      }
+    }
+  }
 }

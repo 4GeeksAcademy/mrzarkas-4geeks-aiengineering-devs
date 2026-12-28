@@ -48,7 +48,7 @@ def test_changed_threshold_and_missed_recovery_invalidate_state():
 @pytest.mark.parametrize('failure', [None, 'commit', 'capture'])
 def test_threshold_hook_only_after_commit(monkeypatch, operation, failure):
     actor, transition = Actor(uuid4(), 'inventoryManager'), uuid4()
-    created = SimpleNamespace(id=uuid4())
+    created = SimpleNamespace(id=uuid4(), jurisdiction_key='US')
     calls = []
     class Session:
         committed = False
@@ -60,7 +60,7 @@ def test_threshold_hook_only_after_commit(monkeypatch, operation, failure):
             self.committed = True
     session = Session()
     async def create(*args): return created
-    async def observe(*args): return transition
+    async def observe(*args, **kwargs): return transition
     def capture(observed, identity):
         assert session.committed and observed == actor and identity == transition
         calls.append(identity)
@@ -69,6 +69,7 @@ def test_threshold_hook_only_after_commit(monkeypatch, operation, failure):
     monkeypatch.setattr(router, 'observe_threshold', observe)
     monkeypatch.setattr(router, 'capture_threshold', capture)
     monkeypatch.setattr(router, 'capture_inventory', lambda *args: None)
+    monkeypatch.setattr(router.supply_outbox, 'settings_now', lambda: SimpleNamespace(telemetry_enabled=False))
     async def run():
         if operation == 'movement': return await router.movement(None, actor, session)
         return await router.correction(uuid4(), SimpleNamespace(reason='Synthetic'), actor, session)
@@ -242,10 +243,14 @@ def test_postgres_lot_aggregation_pairing_config_and_savepoint(monkeypatch, regi
                         await observer.execute(text('UPDATE inventory_threshold_transition SET threshold=20 WHERE id=:id'), {'id': transitions[0].id})
                 state = await observer.get(InventoryThresholdState, (item.id, c1.id))
                 assert state.episode_id == transitions[-1].episode_id and state.threshold == 10
-            # SQL failure in the observer savepoint must not abort the real movement.
+            # The optional observer remains isolated when called directly. The
+            # durable public route separately requires successful capture.
             async def fail_quantity(session, *args): await session.execute(text('SELECT 1/0'))
             monkeypatch.setattr(thresholds, 'quantity', fail_quantity)
-            created = await move(lots[1])  #9→8 still persists
+            async with factory() as session, session.begin():
+                created = await inventory.movement(session, actor, MovementCreate(item_id=item.id,
+                    clinic_id=c1.id, lot_id=lots[1].id, kind='out', quantity=1))
+                assert await thresholds.observe(session, created) is None  #9→8 still persists
             async with factory() as observer:
                 assert await observer.get(InventoryMovement, created.id) is not None
                 assert await inventory.quantity(observer, item.id, c1.id) == 8

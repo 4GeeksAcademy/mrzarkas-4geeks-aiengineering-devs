@@ -128,10 +128,20 @@ export function InventoryItems() {
                 product_code: text(fd, "product_code"),
                 unit: text(fd, "unit"),
                 uses_lots: fd.get("uses_lots") === "on",
+                product_category: text(fd, 'product_category') as NonNullable<Schema<'ItemCreate'>['product_category']>,
+                expiry_date: text(fd, 'expiry_date') || null,
                 ...presentation(fd),
               })}
             >
               <div className="form-grid">
+                <Select label="Categoría del suministro" name="product_category" required defaultValue="">
+                  <option value="">Selecciona una categoría</option>
+                  <option value="medication">Medicación</option>
+                  <option value="ppe">Protección personal</option>
+                  <option value="consumable">Consumible</option>
+                  <option value="equipment">Equipo</option>
+                </Select>
+                <Input label="Fecha de caducidad (opcional)" name="expiry_date" type="date" />
                 <Input
                   label="Título"
                   name="title"

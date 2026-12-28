@@ -1,0 +1,81 @@
+{
+  "status": "PASS_REAL_POSTGRESQL_AND_HTTP",
+  "populated_upgrade": "0014->0015 preserved1 historical row and8 columns; no fabricated receipt",
+  "receipt": {
+    "received": 20,
+    "stored": 20,
+    "rejected": 0
+  },
+  "replay": {
+    "received": 20,
+    "stored": 20,
+    "rejected": 0
+  },
+  "partial": {
+    "received": 3,
+    "stored": 1,
+    "rejected": 2
+  },
+  "observed": {
+    "technical_events": 104,
+    "movements": 2,
+    "balance": 4,
+    "inbound_events": 1,
+    "outbound_events": 1
+  },
+  "report": {
+    "period": {
+      "from": "2026-12-18T09:02:32.428025Z",
+      "to": "2026-12-18T10:02:32.428025Z"
+    },
+    "metrics": {
+      "events_per_day": [
+        {
+          "date": "2026-12-18",
+          "event_type": "api_request_completed",
+          "count": 40
+        },
+        {
+          "date": "2026-12-18",
+          "event_type": "authentication_succeeded",
+          "count": 3
+        },
+        {
+          "date": "2026-12-18",
+          "event_type": "navigation_viewed",
+          "count": 21
+        },
+        {
+          "date": "2026-12-18",
+          "event_type": "service_health_checked",
+          "count": 40
+        }
+      ],
+      "error_rate_by_type": [
+        {
+          "date": "2026-12-18",
+          "event_type": "api_request_completed",
+          "errors": 0,
+          "total": 40,
+          "error_rate": 0.0
+        },
+        {
+          "date": "2026-12-18",
+          "event_type": "service_health_checked",
+          "errors": 0,
+          "total": 40,
+          "error_rate": 0.0
+        }
+      ],
+      "api_latency_per_day": [
+        {
+          "date": "2026-12-18",
+          "route": "health",
+          "mean_duration_ms": 0.7966124918311834,
+          "count": 40
+        }
+      ]
+    }
+  },
+  "scope": "synthetic general technical; inventory actual HTTP operations; browser not run"
+}

@@ -54,6 +54,15 @@ if VERSION != '1.3.0':
 
 
 def map_event(event: BaseModel, *, include_request_id: bool = False) -> dict:
+    from app.telemetry.supply_schemas import SupplyEvent
+    if isinstance(event, SupplyEvent):
+        tags = event.properties.model_dump(mode='json')
+        tags.update(eventId=str(event.eventId), schemaVersion=event.schemaVersion)
+        if len(json.dumps(tags, allow_nan=False, separators=(',', ':')).encode()) > 2048:
+            raise ValueError('Invalid supply telemetry tags')
+        return dict(timestamp=event.timestamp.astimezone(UTC), service='api', event_type=event.event_type,
+                    level='warn' if event.event_type == 'direct_stock_edit_rejected' else 'info',
+                    value=None, message=None, tags=tags)
     properties = event.properties.model_dump()
     tags = {key: properties[key] for key in EVENT_TAG_FIELDS[event.event_type]}
     tags.update(eventId=event.eventId, schemaVersion=event.schemaVersion)
