@@ -13,6 +13,7 @@ dependencies = [
     "pyjwt>=2.9,<3",
     "healthcore-knowledge",
     "pandas>=2.2,<3",
+    "prefect>=3.6,<4",
 ]
 
 [build-system]
@@ -25,6 +26,7 @@ packages = ["app"]
 [project.scripts]
 seed-catalogs = "app.catalogs.seed:main"
 seed-reference-data = "app.reference_data.seed:main"
+reporting-orchestrate = "app.reporting.local_runner:main"
 
 [dependency-groups]
 dev = [
