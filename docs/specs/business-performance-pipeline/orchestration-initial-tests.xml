@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="6" time="2.075" timestamp="2026-12-17T17:26:04.934905+01:00" hostname="ES-MAD-WKLM1100"><testcase classname="tests.test_business_orchestration" name="test_ratified_calendar_and_two_month_reopening" time="0.002" /><testcase classname="tests.test_business_orchestration" name="test_missing_calendar_has_no_fallback[2026]" time="0.000" /><testcase classname="tests.test_business_orchestration" name="test_missing_calendar_has_no_fallback[2028]" time="0.000" /><testcase classname="tests.test_business_orchestration" name="test_scheduler_requires_aware_clock_and_uses_utc" time="0.000" /><testcase classname="tests.test_business_orchestration" name="test_real_prefect_tasks_replay_incomplete_and_regional_scheduler" time="1.675"><failure message="  File &quot;/Users/arkaitz.bregel/personales/4geeks/4geeks-aiengineering/services/central-api/app/reporting/jobs.py&quot;, line 53&#10;    .order_by(ReportingRequest.created_at).with_for_update(skip_locked=True).limit(1)&#10;IndentationError: unexpected indent">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x10d2b48f0&gt;
+
+    @pytest.mark.integration
+    def test_real_prefect_tasks_replay_incomplete_and_regional_scheduler(monkeypatch):
+        from prefect import settings as ps
+        from prefect.client.orchestration import get_client
+        from prefect.client.schemas.filters import TaskRunFilter, TaskRunFilterFlowRunId
+        from prefect.testing.utilities import prefect_test_harness
+        from sqlalchemy import select
+&gt;       from app.reporting import clock,jobs
+
+/Users/arkaitz.bregel/personales/4geeks/4geeks-aiengineering/services/central-api/tests/test_business_orchestration.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+&lt;frozen importlib._bootstrap_external&gt;:995: in exec_module
+    ???
+/Users/arkaitz.bregel/personales/4geeks/4geeks-aiengineering/services/central-api/.venv/lib/python3.12/site-packages/beartype/claw/_importlib/_clawimpfileloader.py:508: in get_code
+    return super().get_code(fullname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap_external&gt;:1133: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;beartype.claw._importlib._clawimpfileloader.BeartypeSourceFileLoader object at 0x111e12660&gt;
+data = b'"""Durable manual-request dispatch in synthetic development/test, without Prefect."""\nimport asyncio\nfrom datetime...c def stop(task):\n    if task is not None:\n        task.cancel();await asyncio.gather(task,return_exceptions=True)\n'
+path = '/Users/arkaitz.bregel/personales/4geeks/4geeks-aiengineering/services/central-api/app/reporting/jobs.py'
+fullname = None
+
+    def source_to_code(  # type: ignore[override]
+        self,
+    
+        # Mandatory parameters.
+        data: bytes,
+        path: str,
+    
+        # Optional parameters.
+        #
+        # Note that the optional "fullname" parameter is accepted by the
+        # superclass method *ONLY* under Python &gt;= 3.15.
+        fullname: Optional[str] = None,
+    
+        # Optional keyword-only parameters.
+        *,
+        _optimize: int = -1,
+    ) -&gt; CodeType:
+        '''
+        Code object dynamically compiled from the **sourceful Python package or
+        module** (i.e., package or module backed by a ``.py``-suffixed source
+        file) with the passed undecoded contents and filename, efficiently
+        transformed in-place by our abstract syntax tree (AST) transformation
+        automatically applying the :func:`beartype.beartype` decorator to all
+        applicable objects of that package or module.
+    
+        The higher-level :meth:`get_code` superclass method internally calls
+        this lower-level subclass method.
+    
+        Parameters
+        ----------
+        data : bytes
+            **Byte array** (i.e., undecoded list of bytes) of the Python package
+            or module to be decoded and dynamically compiled into a code object.
+        path : str
+            Absolute or relative filename of that Python package or module.
+        fullname : Optional[str], default: None,
+            Fully-qualified name of that Python package or module. In theory,
+            this name *should* be equal to the :mod:`beartype`-specific
+            :attr:`._module_name` instance variable and thus ignorable for
+            :mod:`beartype` purposes. In practice, it's best to assume nothing.
+            Defaults to :data:`None`, presumably for compatibility with
+            third-party packages targeting older Python versions that failed to
+            define this parameter.
+        _optimize : int, default: -1
+            **Optimization level** (i.e., numeric integer signifying increasing
+            levels of optimization under which to compile that Python package or
+            module). Defaults to -1, implying the current interpreter-wide
+            optimization level with which the active Python process was
+            initially invoked (e.g., via the ``-o`` command-line option).
+    
+        Returns
+        -------
+        CodeType
+            Code object dynamically compiled from that Python package or module.
+    
+        Raises
+        ------
+        BeartypeClawImportAstException
+            If our **beartype node transformer** (i.e.,
+            :class:`.BeartypeNodeTransformer` instance) dynamically transforms
+            the original valid abstract syntax tree (AST) governing that Python
+            package or module into a new invalid AST.
+        '''
+        #NOTETOSELF: If you uncomment this and don't see any output, then
+        #bytecode caching is the culprit. Unit or integration tests are probably
+        #failing to properly clear the appropriate bytecode cache. *sigh*
+        # from sys import stderr
+        # print('!!!TRANSFORMING!!!', file=stderr)
+        # print('!!!TRANSFORMING!!!')
+    
+        # If that module has *NOT* been registered for type-checking, preserve
+        # that module as is by simply deferring to the superclass method.
+        if self._module_conf is None:
+            # If the active Python interpreter targets Python &gt;= 3.15, the
+            # superclass method accepts the additional optional "fullname"
+            # parameter. In this case, pass this parameter.
+            if IS_PYTHON_AT_LEAST_3_15:
+                return super().source_to_code(  # type: ignore[call-arg]
+                    data=data,
+                    path=path,
+                    fullname=fullname,  # pyright: ignore
+                    _optimize=_optimize,
+                )
+            # Else, the active Python interpreter targets Python &lt;= 3.14. In
+            # this case, the superclass method accepts *NO* additional optional
+            # "fullname" parameter. Avoid passing this parameter.
+            else:
+&gt;               return super().source_to_code(  # type: ignore[call-arg]
+                    data=data, path=path, _optimize=_optimize)  # pyright: ignore
+E                 File "/Users/arkaitz.bregel/personales/4geeks/4geeks-aiengineering/services/central-api/app/reporting/jobs.py", line 53
+E                   .order_by(ReportingRequest.created_at).with_for_update(skip_locked=True).limit(1)
+E               IndentationError: unexpected indent
+
+/Users/arkaitz.bregel/personales/4geeks/4geeks-aiengineering/services/central-api/.venv/lib/python3.12/site-packages/beartype/claw/_importlib/_clawimpfileloader.py:636: IndentationError</failure></testcase><testcase classname="tests.test_business_orchestration" name="test_cloud_configuration_is_rejected_before_flow" time="0.065"><failure message="  File &quot;/Users/arkaitz.bregel/personales/4geeks/4geeks-aiengineering/services/central-api/app/reporting/jobs.py&quot;, line 53&#10;    .order_by(ReportingRequest.created_at).with_for_update(skip_locked=True).limit(1)&#10;IndentationError: unexpected indent">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x111e13e30&gt;
+
+    def test_cloud_configuration_is_rejected_before_flow(monkeypatch):
+        from prefect import settings as ps
+&gt;       from app.reporting.orchestration import execute
+
+/Users/arkaitz.bregel/personales/4geeks/4geeks-aiengineering/services/central-api/tests/test_business_orchestration.py:107: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/arkaitz.bregel/personales/4geeks/4geeks-aiengineering/services/central-api/app/reporting/orchestration.py:13: in &lt;module&gt;
+    from app.reporting import clock, jobs
+&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load
+    ???
+&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked
+    ???
+&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked
+    ???
+&lt;frozen importlib._bootstrap_external&gt;:995: in exec_module
+    ???
+/Users/arkaitz.bregel/personales/4geeks/4geeks-aiengineering/services/central-api/.venv/lib/python3.12/site-packages/beartype/claw/_importlib/_clawimpfileloader.py:508: in get_code
+    return super().get_code(fullname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen importlib._bootstrap_external&gt;:1133: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;beartype.claw._importlib._clawimpfileloader.BeartypeSourceFileLoader object at 0x111f8f620&gt;
+data = b'"""Durable manual-request dispatch in synthetic development/test, without Prefect."""\nimport asyncio\nfrom datetime...c def stop(task):\n    if task is not None:\n        task.cancel();await asyncio.gather(task,return_exceptions=True)\n'
+path = '/Users/arkaitz.bregel/personales/4geeks/4geeks-aiengineering/services/central-api/app/reporting/jobs.py'
+fullname = None
+
+    def source_to_code(  # type: ignore[override]
+        self,
+    
+        # Mandatory parameters.
+        data: bytes,
+        path: str,
+    
+        # Optional parameters.
+        #
+        # Note that the optional "fullname" parameter is accepted by the
+        # superclass method *ONLY* under Python &gt;= 3.15.
+        fullname: Optional[str] = None,
+    
+        # Optional keyword-only parameters.
+        *,
+        _optimize: int = -1,
+    ) -&gt; CodeType:
+        '''
+        Code object dynamically compiled from the **sourceful Python package or
+        module** (i.e., package or module backed by a ``.py``-suffixed source
+        file) with the passed undecoded contents and filename, efficiently
+        transformed in-place by our abstract syntax tree (AST) transformation
+        automatically applying the :func:`beartype.beartype` decorator to all
+        applicable objects of that package or module.
+    
+        The higher-level :meth:`get_code` superclass method internally calls
+        this lower-level subclass method.
+    
+        Parameters
+        ----------
+        data : bytes
+            **Byte array** (i.e., undecoded list of bytes) of the Python package
+            or module to be decoded and dynamically compiled into a code object.
+        path : str
+            Absolute or relative filename of that Python package or module.
+        fullname : Optional[str], default: None,
+            Fully-qualified name of that Python package or module. In theory,
+            this name *should* be equal to the :mod:`beartype`-specific
+            :attr:`._module_name` instance variable and thus ignorable for
+            :mod:`beartype` purposes. In practice, it's best to assume nothing.
+            Defaults to :data:`None`, presumably for compatibility with
+            third-party packages targeting older Python versions that failed to
+            define this parameter.
+        _optimize : int, default: -1
+            **Optimization level** (i.e., numeric integer signifying increasing
+            levels of optimization under which to compile that Python package or
+            module). Defaults to -1, implying the current interpreter-wide
+            optimization level with which the active Python process was
+            initially invoked (e.g., via the ``-o`` command-line option).
+    
+        Returns
+        -------
+        CodeType
+            Code object dynamically compiled from that Python package or module.
+    
+        Raises
+        ------
+        BeartypeClawImportAstException
+            If our **beartype node transformer** (i.e.,
+            :class:`.BeartypeNodeTransformer` instance) dynamically transforms
+            the original valid abstract syntax tree (AST) governing that Python
+            package or module into a new invalid AST.
+        '''
+        #NOTETOSELF: If you uncomment this and don't see any output, then
+        #bytecode caching is the culprit. Unit or integration tests are probably
+        #failing to properly clear the appropriate bytecode cache. *sigh*
+        # from sys import stderr
+        # print('!!!TRANSFORMING!!!', file=stderr)
+        # print('!!!TRANSFORMING!!!')
+    
+        # If that module has *NOT* been registered for type-checking, preserve
+        # that module as is by simply deferring to the superclass method.
+        if self._module_conf is None:
+            # If the active Python interpreter targets Python &gt;= 3.15, the
+            # superclass method accepts the additional optional "fullname"
+            # parameter. In this case, pass this parameter.
+            if IS_PYTHON_AT_LEAST_3_15:
+                return super().source_to_code(  # type: ignore[call-arg]
+                    data=data,
+                    path=path,
+                    fullname=fullname,  # pyright: ignore
+                    _optimize=_optimize,
+                )
+            # Else, the active Python interpreter targets Python &lt;= 3.14. In
+            # this case, the superclass method accepts *NO* additional optional
+            # "fullname" parameter. Avoid passing this parameter.
+            else:
+&gt;               return super().source_to_code(  # type: ignore[call-arg]
+                    data=data, path=path, _optimize=_optimize)  # pyright: ignore
+E                 File "/Users/arkaitz.bregel/personales/4geeks/4geeks-aiengineering/services/central-api/app/reporting/jobs.py", line 53
+E                   .order_by(ReportingRequest.created_at).with_for_update(skip_locked=True).limit(1)
+E               IndentationError: unexpected indent
+
+/Users/arkaitz.bregel/personales/4geeks/4geeks-aiengineering/services/central-api/.venv/lib/python3.12/site-packages/beartype/claw/_importlib/_clawimpfileloader.py:636: IndentationError</failure></testcase></testsuite></testsuites>

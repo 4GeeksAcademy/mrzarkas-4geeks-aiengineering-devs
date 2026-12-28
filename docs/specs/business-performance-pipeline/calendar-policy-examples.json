@@ -1,0 +1,137 @@
+{
+  "status": "EXAMPLES_FOR_AUTHORIZED_SYNTHETIC_PROFILE",
+  "calendar_version": "reference2027-20261217",
+  "policy": "Earliest regional first workday,09:00UTC; no company calendar adoption yet",
+  "examples": [
+    {
+      "source_month": "2026-12-01",
+      "trigger_utc": "2027-01-01T00:15:00+00:00",
+      "first_workday_us": "2027-01-04",
+      "first_workday_uk": "2027-01-04",
+      "proposed_global_deadline_utc": "2027-01-04T09:00:00+00:00",
+      "deadline_europe_madrid": "2027-01-04T10:00:00+01:00"
+    },
+    {
+      "source_month": "2027-01-01",
+      "trigger_utc": "2027-02-01T00:15:00+00:00",
+      "first_workday_us": "2027-02-01",
+      "first_workday_uk": "2027-02-01",
+      "proposed_global_deadline_utc": "2027-02-01T09:00:00+00:00",
+      "deadline_europe_madrid": "2027-02-01T10:00:00+01:00"
+    },
+    {
+      "source_month": "2027-02-01",
+      "trigger_utc": "2027-03-01T00:15:00+00:00",
+      "first_workday_us": "2027-03-01",
+      "first_workday_uk": "2027-03-01",
+      "proposed_global_deadline_utc": "2027-03-01T09:00:00+00:00",
+      "deadline_europe_madrid": "2027-03-01T10:00:00+01:00"
+    },
+    {
+      "source_month": "2027-03-01",
+      "trigger_utc": "2027-04-01T00:15:00+00:00",
+      "first_workday_us": "2027-04-01",
+      "first_workday_uk": "2027-04-01",
+      "proposed_global_deadline_utc": "2027-04-01T09:00:00+00:00",
+      "deadline_europe_madrid": "2027-04-01T11:00:00+02:00"
+    },
+    {
+      "source_month": "2027-04-01",
+      "trigger_utc": "2027-05-01T00:15:00+00:00",
+      "first_workday_us": "2027-05-03",
+      "first_workday_uk": "2027-05-04",
+      "proposed_global_deadline_utc": "2027-05-03T09:00:00+00:00",
+      "deadline_europe_madrid": "2027-05-03T11:00:00+02:00"
+    },
+    {
+      "source_month": "2027-05-01",
+      "trigger_utc": "2027-06-01T00:15:00+00:00",
+      "first_workday_us": "2027-06-01",
+      "first_workday_uk": "2027-06-01",
+      "proposed_global_deadline_utc": "2027-06-01T09:00:00+00:00",
+      "deadline_europe_madrid": "2027-06-01T11:00:00+02:00"
+    },
+    {
+      "source_month": "2027-06-01",
+      "trigger_utc": "2027-07-01T00:15:00+00:00",
+      "first_workday_us": "2027-07-01",
+      "first_workday_uk": "2027-07-01",
+      "proposed_global_deadline_utc": "2027-07-01T09:00:00+00:00",
+      "deadline_europe_madrid": "2027-07-01T11:00:00+02:00"
+    },
+    {
+      "source_month": "2027-07-01",
+      "trigger_utc": "2027-08-01T00:15:00+00:00",
+      "first_workday_us": "2027-08-02",
+      "first_workday_uk": "2027-08-02",
+      "proposed_global_deadline_utc": "2027-08-02T09:00:00+00:00",
+      "deadline_europe_madrid": "2027-08-02T11:00:00+02:00"
+    },
+    {
+      "source_month": "2027-08-01",
+      "trigger_utc": "2027-09-01T00:15:00+00:00",
+      "first_workday_us": "2027-09-01",
+      "first_workday_uk": "2027-09-01",
+      "proposed_global_deadline_utc": "2027-09-01T09:00:00+00:00",
+      "deadline_europe_madrid": "2027-09-01T11:00:00+02:00"
+    },
+    {
+      "source_month": "2027-09-01",
+      "trigger_utc": "2027-10-01T00:15:00+00:00",
+      "first_workday_us": "2027-10-01",
+      "first_workday_uk": "2027-10-01",
+      "proposed_global_deadline_utc": "2027-10-01T09:00:00+00:00",
+      "deadline_europe_madrid": "2027-10-01T11:00:00+02:00"
+    },
+    {
+      "source_month": "2027-10-01",
+      "trigger_utc": "2027-11-01T00:15:00+00:00",
+      "first_workday_us": "2027-11-01",
+      "first_workday_uk": "2027-11-01",
+      "proposed_global_deadline_utc": "2027-11-01T09:00:00+00:00",
+      "deadline_europe_madrid": "2027-11-01T10:00:00+01:00"
+    },
+    {
+      "source_month": "2027-11-01",
+      "trigger_utc": "2027-12-01T00:15:00+00:00",
+      "first_workday_us": "2027-12-01",
+      "first_workday_uk": "2027-12-01",
+      "proposed_global_deadline_utc": "2027-12-01T09:00:00+00:00",
+      "deadline_europe_madrid": "2027-12-01T10:00:00+01:00"
+    }
+  ],
+  "reopening_examples": [
+    {
+      "run_month": "2027-03-01",
+      "automatic_closed_months": [
+        "2027-01-01",
+        "2027-02-01"
+      ],
+      "older_requires_manual_backfill": [
+        "2026-12-01"
+      ]
+    },
+    {
+      "run_month": "2027-01-01",
+      "automatic_closed_months": [
+        "2026-11-01",
+        "2026-12-01"
+      ],
+      "older_requires_manual_backfill": [
+        "2026-10-01"
+      ]
+    }
+  ],
+  "assertions": {
+    "12_examples": "PASS",
+    "jan_holiday_weekend": "PASS",
+    "may_regional_difference": "PASS",
+    "trigger_before_deadline": "PASS",
+    "utc_period_unchanged": "PASS",
+    "automatic_window_calendar_months_not60days": "PASS"
+  },
+  "no_implementation": true,
+  "no_approval_recorded": false,
+  "generated_while_unapproved": true,
+  "authorization_record": "synthetic-policy-authorization.md"
+}

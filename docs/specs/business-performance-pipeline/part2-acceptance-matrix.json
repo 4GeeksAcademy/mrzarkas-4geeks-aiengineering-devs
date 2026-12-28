@@ -1,0 +1,609 @@
+{
+  "status": "PASS_SYNTHETIC_PART2_TECHNICAL",
+  "evidence": "part2-full-tests.xml",
+  "tests": 1018,
+  "criteria": [
+    {
+      "id": "AC01",
+      "title": "Cuatro KPI/grain/tabla/cadencia",
+      "status": "PASS_SCOPED",
+      "tests": [
+        {
+          "file": "services/central-api/tests/test_business_part2_acceptance.py",
+          "function": "test_twelve_clinic_network_exact_report_and_source_read_only"
+        },
+        {
+          "file": "services/central-api/tests/test_business_schema_contract.py",
+          "function": "test_populated_migration_preserves_metrics_uuid_lineage_and_next_publication"
+        },
+        {
+          "file": "services/central-api/tests/test_business_orchestration.py",
+          "function": "test_ratified_calendar_and_two_month_reopening"
+        }
+      ],
+      "matched_cases": [
+        "tests.test_business_orchestration::test_ratified_calendar_and_two_month_reopening",
+        "tests.test_business_part2_acceptance::test_twelve_clinic_network_exact_report_and_source_read_only",
+        "tests.test_business_schema_contract::test_populated_migration_preserves_metrics_uuid_lineage_and_next_publication"
+      ],
+      "disposition": "Perfil2027, roster sint\u00e9tico12 y diez columnas activas."
+    },
+    {
+      "id": "AC02",
+      "title": "Calidad sin publicaci\u00f3n inv\u00e1lida",
+      "status": "PASS_SCOPED",
+      "tests": [
+        {
+          "file": "services/central-api/tests/test_business_metrics.py",
+          "function": "test_invalid_source_never_becomes_zero_or_partial_metrics"
+        },
+        {
+          "file": "services/central-api/tests/test_source_closure_integration.py",
+          "function": "test_missing_metadata_unknown_receipt_and_expiry_lot_block_closure"
+        }
+      ],
+      "matched_cases": [
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[bad_hash]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[cost_overflow]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[extra_payload]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[float]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[incomplete]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[legacy_alias]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[missing_activity]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[missing_episode]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[missing_lot]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[nan]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[negative_cost]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[null_cost]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[out_of_period]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[unknown_department]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[wrong_clinic]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[wrong_currency]",
+        "tests.test_source_closure_integration::test_missing_metadata_unknown_receipt_and_expiry_lot_block_closure"
+      ],
+      "disposition": "Coste, moneda, fecha, cl\u00ednica/departamento, lote/episodio y l\u00edmites."
+    },
+    {
+      "id": "AC03",
+      "title": "Golden exacto",
+      "status": "PASS_SCOPED",
+      "tests": [
+        {
+          "file": "services/central-api/tests/test_business_metrics.py",
+          "function": "test_golden_four_kpi_currency_and_department_reconciliation"
+        },
+        {
+          "file": "services/central-api/tests/test_business_metrics.py",
+          "function": "test_duplicate_order_and_run_id_do_not_change_metrics_or_output_hash"
+        }
+      ],
+      "matched_cases": [
+        "tests.test_business_metrics::test_duplicate_order_and_run_id_do_not_change_metrics_or_output_hash",
+        "tests.test_business_metrics::test_golden_four_kpi_currency_and_department_reconciliation[UK-7.5]",
+        "tests.test_business_metrics::test_golden_four_kpi_currency_and_department_reconciliation[US-30.75]"
+      ],
+      "disposition": "30.75USD/7.50GBP;counts2/1/1; duplicados de episodio/lote no suman."
+    },
+    {
+      "id": "AC04",
+      "title": "Dedup y conflicto",
+      "status": "PASS_SCOPED",
+      "tests": [
+        {
+          "file": "services/central-api/tests/test_business_extraction_integration.py",
+          "function": "test_durable_four_source_snapshot_concurrent_replay_and_comparison"
+        },
+        {
+          "file": "services/central-api/tests/test_business_metrics.py",
+          "function": "test_conflicting_event_identity_blocks_instead_of_choosing_one_variant"
+        }
+      ],
+      "matched_cases": [
+        "tests.test_business_extraction_integration::test_durable_four_source_snapshot_concurrent_replay_and_comparison[UK]",
+        "tests.test_business_extraction_integration::test_durable_four_source_snapshot_concurrent_replay_and_comparison[US]",
+        "tests.test_business_metrics::test_conflicting_event_identity_blocks_instead_of_choosing_one_variant"
+      ],
+      "disposition": "Mismo eventId/hash cuenta una vez; conflicto bloquea."
+    },
+    {
+      "id": "AC05",
+      "title": "Retry1412/847",
+      "status": "PASS_SCOPED",
+      "tests": [
+        {
+          "file": "services/central-api/tests/test_business_retry_backfill.py",
+          "function": "test_1412_keys_847_partial_staging_retry_equals_clean_publication"
+        },
+        {
+          "file": "services/central-api/tests/test_business_publication_integration.py",
+          "function": "test_publication_faults_preserve_atomic_state_and_recover_ack"
+        }
+      ],
+      "matched_cases": [
+        "tests.test_business_publication_integration::test_publication_faults_preserve_atomic_state_and_recover_ack[expiry]",
+        "tests.test_business_publication_integration::test_publication_faults_preserve_atomic_state_and_recover_ack[lost_ack]",
+        "tests.test_business_publication_integration::test_publication_faults_preserve_atomic_state_and_recover_ack[rollback]",
+        "tests.test_business_retry_backfill::test_1412_keys_847_partial_staging_retry_equals_clean_publication[lost_ack]",
+        "tests.test_business_retry_backfill::test_1412_keys_847_partial_staging_retry_equals_clean_publication[rollback]"
+      ],
+      "disposition": "E1:1412 claves de staging de entrada;847 parciales; rollback/ACK/retry/hash y grain mensual correcto."
+    },
+    {
+      "id": "AC06",
+      "title": "Tard\u00edos/correcciones/grupos",
+      "status": "PASS_SCOPED",
+      "tests": [
+        {
+          "file": "services/central-api/tests/test_business_source_revisions.py",
+          "function": "test_explicit_revision_recalculates_both_groups_and_preserves_source"
+        },
+        {
+          "file": "services/central-api/tests/test_business_extraction_integration.py",
+          "function": "test_snapshot_comparison_detects_cost_change_and_move_between_months"
+        },
+        {
+          "file": "services/central-api/tests/test_business_retry_backfill.py",
+          "function": "test_multi_month_backfill_resumes_without_duplicate_generations"
+        },
+        {
+          "file": "services/central-api/tests/test_business_part2_acceptance.py",
+          "function": "test_offline_burst_arrival_uses_fact_month_and_preserves_event_identity"
+        }
+      ],
+      "matched_cases": [
+        "tests.test_business_extraction_integration::test_snapshot_comparison_detects_cost_change_and_move_between_months",
+        "tests.test_business_part2_acceptance::test_offline_burst_arrival_uses_fact_month_and_preserves_event_identity",
+        "tests.test_business_retry_backfill::test_multi_month_backfill_resumes_without_duplicate_generations",
+        "tests.test_business_source_revisions::test_explicit_revision_recalculates_both_groups_and_preserves_source[clinic]",
+        "tests.test_business_source_revisions::test_explicit_revision_recalculates_both_groups_and_preserves_source[month]"
+      ],
+      "disposition": "Detecta removidos sin borrar; pol\u00edtica ratificada s\u00f3lo revisiones, sin void/refund/FX."
+    },
+    {
+      "id": "AC07",
+      "title": "Cero vs gap",
+      "status": "PASS_SCOPED",
+      "tests": [
+        {
+          "file": "services/central-api/tests/test_business_part2_acceptance.py",
+          "function": "test_comparable_daily_drop_is_real_activity_but_missing_capture_blocks_month"
+        },
+        {
+          "file": "services/central-api/tests/test_business_publication_integration.py",
+          "function": "test_incomplete_checkpoint_never_publishes_or_changes_last_valid_month"
+        },
+        {
+          "file": "services/central-api/tests/test_business_transformation_integration.py",
+          "function": "test_verified_zero_month_stages_an_explicit_zero_row"
+        }
+      ],
+      "matched_cases": [
+        "tests.test_business_part2_acceptance::test_comparable_daily_drop_is_real_activity_but_missing_capture_blocks_month",
+        "tests.test_business_publication_integration::test_incomplete_checkpoint_never_publishes_or_changes_last_valid_month",
+        "tests.test_business_transformation_integration::test_verified_zero_month_stages_an_explicit_zero_row"
+      ],
+      "disposition": "Cobertura positiva permite cero; falta captura conserva \u00faltima publicaci\u00f3n."
+    },
+    {
+      "id": "AC08",
+      "title": "Concurrencia/fencing",
+      "status": "PASS_SCOPED",
+      "tests": [
+        {
+          "file": "services/central-api/tests/test_business_publication_integration.py",
+          "function": "test_one_window_owner_and_expiry_fencing_reject_old_worker"
+        },
+        {
+          "file": "services/central-api/tests/test_business_publication_integration.py",
+          "function": "test_same_run_concurrent_publication_has_one_generation"
+        },
+        {
+          "file": "services/central-api/tests/test_business_orchestration.py",
+          "function": "test_manual_window_excludes_schedule_and_completion_requires_marker"
+        }
+      ],
+      "matched_cases": [
+        "tests.test_business_orchestration::test_manual_window_excludes_schedule_and_completion_requires_marker",
+        "tests.test_business_publication_integration::test_one_window_owner_and_expiry_fencing_reject_old_worker",
+        "tests.test_business_publication_integration::test_same_run_concurrent_publication_has_one_generation"
+      ],
+      "disposition": "Un propietario por ventana; token viejo no publica; manual/scheduled excluidos."
+    },
+    {
+      "id": "AC09",
+      "title": "Restart/cancelaci\u00f3n/ACK",
+      "status": "PASS_SCOPED",
+      "tests": [
+        {
+          "file": "services/central-api/tests/test_business_transformation_integration.py",
+          "function": "test_metrics_staging_concurrency_retry_and_restart_preserve_extraction"
+        },
+        {
+          "file": "services/central-api/tests/test_business_liveness.py",
+          "function": "test_cancelled_dispatch_recovers_durable_checkpoint_without_duplicate_publication"
+        },
+        {
+          "file": "services/central-api/tests/test_business_observability.py",
+          "function": "test_real_prefect_cancellation_preserves_durable_correlation"
+        },
+        {
+          "file": "services/central-api/tests/test_business_orchestration.py",
+          "function": "test_real_prefect_tasks_replay_incomplete_and_regional_scheduler"
+        }
+      ],
+      "matched_cases": [
+        "tests.test_business_liveness::test_cancelled_dispatch_recovers_durable_checkpoint_without_duplicate_publication[Completed]",
+        "tests.test_business_liveness::test_cancelled_dispatch_recovers_durable_checkpoint_without_duplicate_publication[Extracted]",
+        "tests.test_business_liveness::test_cancelled_dispatch_recovers_durable_checkpoint_without_duplicate_publication[Transformed]",
+        "tests.test_business_observability::test_real_prefect_cancellation_preserves_durable_correlation",
+        "tests.test_business_orchestration::test_real_prefect_tasks_replay_incomplete_and_regional_scheduler",
+        "tests.test_business_transformation_integration::test_metrics_staging_concurrency_retry_and_restart_preserve_extraction[UK]",
+        "tests.test_business_transformation_integration::test_metrics_staging_concurrency_retry_and_restart_preserve_extraction[US]"
+      ],
+      "disposition": "PostgreSQL conserva checkpoints; tres tasks reales y marker para Completed."
+    },
+    {
+      "id": "AC10",
+      "title": "HTTP202/lectura/polling",
+      "status": "PASS_SCOPED",
+      "tests": [
+        {
+          "file": "services/central-api/tests/test_business_reporting_api_integration.py",
+          "function": "test_real_manual_worker_reporting_and_exact_numeric_http"
+        },
+        {
+          "file": "services/central-api/tests/test_business_reporting_api_integration.py",
+          "function": "test_signed_role_scope_filters_are_enforced"
+        },
+        {
+          "file": "services/central-api/tests/test_business_reporting_api_integration.py",
+          "function": "test_reporting_errors_are_safe_and_manual_scope_validated"
+        },
+        {
+          "file": "services/central-api/tests/test_business_reporting_api_integration.py",
+          "function": "test_latest_month_ignores_newer_partial_publication_and_poll_is_scoped"
+        },
+        {
+          "file": "services/central-api/tests/test_business_part2_acceptance.py",
+          "function": "test_cancelled_worker_poll_uses_existing_public_error_contract"
+        }
+      ],
+      "matched_cases": [
+        "tests.test_business_part2_acceptance::test_cancelled_worker_poll_uses_existing_public_error_contract",
+        "tests.test_business_reporting_api_integration::test_latest_month_ignores_newer_partial_publication_and_poll_is_scoped",
+        "tests.test_business_reporting_api_integration::test_real_manual_worker_reporting_and_exact_numeric_http",
+        "tests.test_business_reporting_api_integration::test_reporting_errors_are_safe_and_manual_scope_validated",
+        "tests.test_business_reporting_api_integration::test_signed_role_scope_filters_are_enforced[admin-countries0-/reporting/monthly-clinic-supply-performance-403]",
+        "tests.test_business_reporting_api_integration::test_signed_role_scope_filters_are_enforced[direction-countries2-/reporting/monthly-clinic-supply-performance-403]",
+        "tests.test_business_reporting_api_integration::test_signed_role_scope_filters_are_enforced[direction-countries3-/reporting/pipeline-runs/latest-403]",
+        "tests.test_business_reporting_api_integration::test_signed_role_scope_filters_are_enforced[direction-countries6-/reporting/pipeline-runs/latest?country=FR-422]",
+        "tests.test_business_reporting_api_integration::test_signed_role_scope_filters_are_enforced[inventoryRegional-countries4-/reporting/pipeline-runs/latest-403]",
+        "tests.test_business_reporting_api_integration::test_signed_role_scope_filters_are_enforced[technology-countries1-/reporting/monthly-clinic-supply-performance-403]",
+        "tests.test_business_reporting_api_integration::test_signed_role_scope_filters_are_enforced[technology-countries5-/reporting/pipeline-runs/latest?country=UK-403]"
+      ],
+      "disposition": "54operaciones totales; tres rutas normativas+polling; Pending cancelado200 sin nuevo enum."
+    },
+    {
+      "id": "AC11",
+      "title": "Privacidad/RO/monedas/scopes",
+      "status": "PASS_SCOPED",
+      "tests": [
+        {
+          "file": "services/central-api/tests/test_business_part2_acceptance.py",
+          "function": "test_twelve_clinic_network_exact_report_and_source_read_only"
+        },
+        {
+          "file": "services/central-api/tests/test_business_publication_integration.py",
+          "function": "test_scope_binding_and_forged_lease_cannot_cross_namespace"
+        },
+        {
+          "file": "services/central-api/tests/test_business_reporting_api_integration.py",
+          "function": "test_reporting_access_logs_keep_status_and_remove_query_and_path_values"
+        }
+      ],
+      "matched_cases": [
+        "tests.test_business_part2_acceptance::test_twelve_clinic_network_exact_report_and_source_read_only",
+        "tests.test_business_publication_integration::test_scope_binding_and_forged_lease_cannot_cross_namespace",
+        "tests.test_business_reporting_api_integration::test_reporting_access_logs_keep_status_and_remove_query_and_path_values"
+      ],
+      "disposition": "Fuentes antes/despu\u00e9s iguales; sin PHI/payload libre/FX. Gobernanza real fuera del cierre sint\u00e9tico."
+    },
+    {
+      "id": "AC12",
+      "title": "Regresi\u00f3n/l\u00edmites",
+      "status": "PASS_SCOPED",
+      "tests": [
+        {
+          "file": "services/central-api/tests/test_telemetry_report.py",
+          "function": "*"
+        },
+        {
+          "file": "services/central-api/tests/test_auth.py",
+          "function": "test_all_operations_have_explicit_contracts_and_documented_errors"
+        }
+      ],
+      "matched_cases": [
+        "tests.test_auth::test_all_operations_have_explicit_contracts_and_documented_errors",
+        "tests.test_telemetry_report::test_cache_default_explicit_normalization_expiry_and_concurrency",
+        "tests.test_telemetry_report::test_failed_build_is_not_cached",
+        "tests.test_telemetry_report::test_http_auth_dates_safe_failures_and_report_shape"
+      ],
+      "disposition": "E2:restricci\u00f3n documental deParte1;Parte2aditiva autorizada. Handler/analysis/clases/migraciones originales conservados."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": 1,
+      "title": "Evento duplicado/recepci\u00f3n distinta",
+      "status": "PASS_SCOPED",
+      "criteria": [
+        "AC04"
+      ],
+      "tests": [
+        {
+          "file": "services/central-api/tests/test_source_closure_integration.py",
+          "function": "test_four_sources_missing_pending_late_duplicate_conflict_and_quality"
+        }
+      ],
+      "matched_cases": [
+        "tests.test_source_closure_integration::test_four_sources_missing_pending_late_duplicate_conflict_and_quality[UK]",
+        "tests.test_source_closure_integration::test_four_sources_missing_pending_late_duplicate_conflict_and_quality[US]"
+      ],
+      "disposition": "Recepci\u00f3n distinta no decide dedup."
+    },
+    {
+      "id": 2,
+      "title": "Carga parcial847/1412",
+      "status": "PASS_SCOPED",
+      "criteria": [
+        "AC05"
+      ],
+      "tests": [
+        {
+          "file": "services/central-api/tests/test_business_retry_backfill.py",
+          "function": "test_1412_keys_847_partial_staging_retry_equals_clean_publication"
+        }
+      ],
+      "matched_cases": [
+        "tests.test_business_retry_backfill::test_1412_keys_847_partial_staging_retry_equals_clean_publication[lost_ack]",
+        "tests.test_business_retry_backfill::test_1412_keys_847_partial_staging_retry_equals_clean_publication[rollback]"
+      ],
+      "disposition": "Equivalencia E1 expl\u00edcita."
+    },
+    {
+      "id": 3,
+      "title": "Stockout tard\u00edo",
+      "status": "PASS_SCOPED",
+      "criteria": [
+        "AC06"
+      ],
+      "tests": [
+        {
+          "file": "services/central-api/tests/test_source_closure_integration.py",
+          "function": "test_four_sources_missing_pending_late_duplicate_conflict_and_quality"
+        }
+      ],
+      "matched_cases": [
+        "tests.test_source_closure_integration::test_four_sources_missing_pending_late_duplicate_conflict_and_quality[UK]",
+        "tests.test_source_closure_integration::test_four_sources_missing_pending_late_duplicate_conflict_and_quality[US]"
+      ],
+      "disposition": "Cuatro tipos con receiptMarch/eventJanuary; stockout pertenece al mes del hecho."
+    },
+    {
+      "id": 4,
+      "title": "Hora sin eventos con consumo real",
+      "status": "PASS_SCOPED",
+      "criteria": [
+        "AC07"
+      ],
+      "tests": [
+        {
+          "file": "services/central-api/tests/test_business_part2_acceptance.py",
+          "function": "test_comparable_daily_drop_is_real_activity_but_missing_capture_blocks_month"
+        }
+      ],
+      "matched_cases": [
+        "tests.test_business_part2_acceptance::test_comparable_daily_drop_is_real_activity_but_missing_capture_blocks_month"
+      ],
+      "disposition": "Gap de una hora bloquea la partici\u00f3n mensual completa; no inventa cero."
+    },
+    {
+      "id": 5,
+      "title": "Burst de entradas/backlog",
+      "status": "PASS_SCOPED",
+      "criteria": [
+        "AC06",
+        "AC07"
+      ],
+      "tests": [
+        {
+          "file": "services/central-api/tests/test_business_part2_acceptance.py",
+          "function": "test_offline_burst_arrival_uses_fact_month_and_preserves_event_identity"
+        }
+      ],
+      "matched_cases": [
+        "tests.test_business_part2_acceptance::test_offline_burst_arrival_uses_fact_month_and_preserves_event_identity"
+      ],
+      "disposition": "E3:histograma QA por event_time; no detector ni SLA de ingesta."
+    },
+    {
+      "id": 6,
+      "title": "Baja diaria brusca",
+      "status": "PASS_SCOPED",
+      "criteria": [
+        "AC07"
+      ],
+      "tests": [
+        {
+          "file": "services/central-api/tests/test_business_part2_acceptance.py",
+          "function": "test_comparable_daily_drop_is_real_activity_but_missing_capture_blocks_month"
+        }
+      ],
+      "matched_cases": [
+        "tests.test_business_part2_acceptance::test_comparable_daily_drop_is_real_activity_but_missing_capture_blocks_month"
+      ],
+      "disposition": "E3:lunes comparables3vs1; control completo confirma baja real; gap posterior bloquea; sin extrapolar."
+    },
+    {
+      "id": 7,
+      "title": "DB falla tras transformar",
+      "status": "PASS_SCOPED",
+      "criteria": [
+        "AC09"
+      ],
+      "tests": [
+        {
+          "file": "services/central-api/tests/test_business_transformation_integration.py",
+          "function": "test_atomic_outputs_and_ambiguous_commit_recovery"
+        },
+        {
+          "file": "services/central-api/tests/test_business_liveness.py",
+          "function": "test_cancelled_dispatch_recovers_durable_checkpoint_without_duplicate_publication"
+        }
+      ],
+      "matched_cases": [
+        "tests.test_business_liveness::test_cancelled_dispatch_recovers_durable_checkpoint_without_duplicate_publication[Completed]",
+        "tests.test_business_liveness::test_cancelled_dispatch_recovers_durable_checkpoint_without_duplicate_publication[Extracted]",
+        "tests.test_business_liveness::test_cancelled_dispatch_recovers_durable_checkpoint_without_duplicate_publication[Transformed]",
+        "tests.test_business_transformation_integration::test_atomic_outputs_and_ambiguous_commit_recovery[lost_ack]",
+        "tests.test_business_transformation_integration::test_atomic_outputs_and_ambiguous_commit_recovery[rollback]"
+      ],
+      "disposition": "Fallos inyectados de transacci\u00f3n y recuperaci\u00f3n durable, no corte de una base compartida."
+    },
+    {
+      "id": 8,
+      "title": "Cliente offline",
+      "status": "PASS_SCOPED",
+      "criteria": [
+        "AC06"
+      ],
+      "tests": [
+        {
+          "file": "services/central-api/tests/test_business_part2_acceptance.py",
+          "function": "test_offline_burst_arrival_uses_fact_month_and_preserves_event_identity"
+        }
+      ],
+      "matched_cases": [
+        "tests.test_business_part2_acceptance::test_offline_burst_arrival_uses_fact_month_and_preserves_event_identity"
+      ],
+      "disposition": "Un batch de dos meses, orden invertido, UUID/event_time conservados; retries estables."
+    },
+    {
+      "id": 9,
+      "title": "POSTcaptura ACK ambiguo",
+      "status": "PASS_SCOPED",
+      "criteria": [
+        "AC04",
+        "AC05"
+      ],
+      "tests": [
+        {
+          "file": "services/central-api/tests/test_business_extraction_integration.py",
+          "function": "test_durable_four_source_snapshot_concurrent_replay_and_comparison"
+        },
+        {
+          "file": "services/central-api/tests/test_source_closure_integration.py",
+          "function": "test_four_sources_missing_pending_late_duplicate_conflict_and_quality"
+        }
+      ],
+      "matched_cases": [
+        "tests.test_business_extraction_integration::test_durable_four_source_snapshot_concurrent_replay_and_comparison[UK]",
+        "tests.test_business_extraction_integration::test_durable_four_source_snapshot_concurrent_replay_and_comparison[US]",
+        "tests.test_source_closure_integration::test_four_sources_missing_pending_late_duplicate_conflict_and_quality[UK]",
+        "tests.test_source_closure_integration::test_four_sources_missing_pending_late_duplicate_conflict_and_quality[US]"
+      ],
+      "disposition": "Capturas f\u00edsicas duplicadas probadas; dedup sem\u00e1ntico ETL. No modifica capture handler."
+    },
+    {
+      "id": 10,
+      "title": "Dos corridas misma ventana",
+      "status": "PASS_SCOPED",
+      "criteria": [
+        "AC08"
+      ],
+      "tests": [
+        {
+          "file": "services/central-api/tests/test_business_publication_integration.py",
+          "function": "test_one_window_owner_and_expiry_fencing_reject_old_worker"
+        },
+        {
+          "file": "services/central-api/tests/test_business_reporting_api_integration.py",
+          "function": "test_different_keys_racing_same_month_have_one_durable_request"
+        }
+      ],
+      "matched_cases": [
+        "tests.test_business_publication_integration::test_one_window_owner_and_expiry_fencing_reject_old_worker",
+        "tests.test_business_reporting_api_integration::test_different_keys_racing_same_month_have_one_durable_request"
+      ],
+      "disposition": "Carreras reales PostgreSQL; un request/propietario."
+    },
+    {
+      "id": 11,
+      "title": "Dominio cambia retroactivamente",
+      "status": "PASS_SCOPED",
+      "criteria": [
+        "AC06"
+      ],
+      "tests": [
+        {
+          "file": "services/central-api/tests/test_business_source_revisions.py",
+          "function": "test_explicit_revision_recalculates_both_groups_and_preserves_source"
+        },
+        {
+          "file": "services/central-api/tests/test_business_source_revisions.py",
+          "function": "test_invalid_revision_never_replaces_last_valid_publication"
+        }
+      ],
+      "matched_cases": [
+        "tests.test_business_source_revisions::test_explicit_revision_recalculates_both_groups_and_preserves_source[clinic]",
+        "tests.test_business_source_revisions::test_explicit_revision_recalculates_both_groups_and_preserves_source[month]",
+        "tests.test_business_source_revisions::test_invalid_revision_never_replaces_last_valid_publication[foreign_clinic]",
+        "tests.test_business_source_revisions::test_invalid_revision_never_replaces_last_valid_publication[hash]",
+        "tests.test_business_source_revisions::test_invalid_revision_never_replaces_last_valid_publication[incoherent_cost]",
+        "tests.test_business_source_revisions::test_invalid_revision_never_replaces_last_valid_publication[missing_month]",
+        "tests.test_business_source_revisions::test_invalid_revision_never_replaces_last_valid_publication[stale_source]"
+      ],
+      "disposition": "Hash/mes/cl\u00ednica/coste ratificados; grupos viejos/nuevos y source intacto."
+    },
+    {
+      "id": 12,
+      "title": "Falta coste obligatorio",
+      "status": "PASS_SCOPED",
+      "criteria": [
+        "AC02"
+      ],
+      "tests": [
+        {
+          "file": "services/central-api/tests/test_business_metrics.py",
+          "function": "test_invalid_source_never_becomes_zero_or_partial_metrics"
+        },
+        {
+          "file": "services/central-api/tests/test_source_closure_integration.py",
+          "function": "test_missing_metadata_unknown_receipt_and_expiry_lot_block_closure"
+        }
+      ],
+      "matched_cases": [
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[bad_hash]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[cost_overflow]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[extra_payload]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[float]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[incomplete]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[legacy_alias]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[missing_activity]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[missing_episode]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[missing_lot]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[nan]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[negative_cost]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[null_cost]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[out_of_period]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[unknown_department]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[wrong_clinic]",
+        "tests.test_business_metrics::test_invalid_source_never_becomes_zero_or_partial_metrics[wrong_currency]",
+        "tests.test_source_closure_integration::test_missing_metadata_unknown_receipt_and_expiry_lot_block_closure"
+      ],
+      "disposition": "Coste inv\u00e1lido bloquea; no se convierte en gasto0."
+    }
+  ],
+  "teacher_acceptance": false,
+  "git_published": false
+}

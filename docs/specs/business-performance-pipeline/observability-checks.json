@@ -1,0 +1,51 @@
+{
+  "status": "PASS_FOR_SYNTHETIC_T14",
+  "base": "b5d0fd348d8199b2d623a9f8c8d5138e3fd00dd4",
+  "branch": "feature/business-performance-pipeline-design",
+  "backend": {
+    "tests": 1014,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "backend_time_seconds": 124.212,
+  "initial_focused": {
+    "tests": 21,
+    "failures": 0,
+    "note": "Before the final heartbeat timestamp/version fields; not final code evidence"
+  },
+  "new_cases": 5,
+  "new_case_evidence": "Subset of full1014, not another run",
+  "existing_migrations_changed": false,
+  "heartbeat_timestamp_durable": true,
+  "prefect_correlation_durable": true,
+  "diagnostics_scope_required": true,
+  "completion_requires_marker": true,
+  "real_prefect_cancellation_verified": true,
+  "shared_database_migrated": false,
+  "public_api_contract_changed": false,
+  "source_mutation": false,
+  "calendar": "ratified2027 only",
+  "remaining": [
+    "T16 global acceptance matrix",
+    "T17 final delivery/Git",
+    "T18 Part3",
+    "real governance/calendar/deployment for real operation"
+  ],
+  "source_hashes": {
+    "services/central-api/alembic/versions/0025_pipeline_executions.py": "eb2434610445c82e46adaaca44f80f9f528faadb4d382e59732018e6597e8b83",
+    "services/central-api/app/reporting/models.py": "4e0f6a525fa221ae1bffa685538fec47e6582744a62a28cfc528e1eecaa8a843",
+    "services/central-api/app/reporting/observability.py": "69a9db442d30e152702bba39aec0c62277bea562510428be26503252e2999754",
+    "services/central-api/app/reporting/orchestration.py": "0c30f9d4566c650c0d4023582b8453a00faa6e9884293b08c65fcf548eb3aaeb",
+    "services/central-api/app/reporting/jobs.py": "886b65735e4c8bf3b1541d8745f0960c6ba3b07dad6af55d1b85ce3a615607da",
+    "services/central-api/app/reporting/liveness.py": "913ae2e6afc0567e434bda2f764b06c891baffdbf61232647a196a291842cdca",
+    "services/central-api/tests/test_business_observability.py": "9ef8b870071867da29af9d54bf7e7990b308e0d61196b0a1bb182b8af4cca117",
+    "services/central-api/tests/test_business_orchestration.py": "9588fee75b0a50ce4a57cef8f09128e8e62dc2460c38305cdea5e00a29508bc1"
+  },
+  "full_xml_sha256": "a88619fa5461c42ffdc50618dedfb434d0cfdfa40cfde5fa693b19d9d1098e62",
+  "commit_push_deploy": false,
+  "scope": {
+    "existing_changed": 12,
+    "existing_preserved": 119
+  }
+}

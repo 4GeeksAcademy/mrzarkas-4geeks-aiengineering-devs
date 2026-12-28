@@ -1,33 +1,96 @@
 # Plan — Business Performance Pipeline
 
-Estado: diseño documental, **DESIGN_WITH_DEPENDENCIES**. [Spec](spec.md), [tasks](tasks.md), [diseño evaluable](../../../data/pipelines/PIPELINE_DESIGN.md). Ninguna tarea de Partes 2/3 se ejecuta por este plan.
+## Estado vigente — cierre técnico local
 
-## Parte 1 y baseline
+**Parte2 cerrada técnicamente para el perfil sintético ratificado; Parte3 preparada,
+no implementada.** Suite final1.018 PASS/0skips, matriz de12criterios y12escenarios
+con equivalencias explícitas. T16 validado localmente; T17 revisado y candidato Git
+preparado, sin commit/push/PR. Aceptación docente y operación real separadas.
 
-1. Contexto obligatorio leído en orden; índices/Rules/conventions/README/arquitectura/SDD/código/migración/pruebas inspeccionados. Sólo AGENTS raíz encontrado.
-2. Git inicial limpio main=origin/main=6919c36; fetch/pullFF correctos; rama feature/business-performance-pipeline-design creada. Sin cambios de base ni integración pendiente de telemetría inspeccionada.
-3. La ausencia inicial de briefing se resolvió al aportar el propietario healthcore-BRIEFING.md. Este documento fija cuatro KPI de suministros, cadencia mensual y destino exacto. Permanece intacto y sin seguimiento.
-4. La auditoría distingue catálogo, implementación, pruebas de unidad actuales y evidencia histórica SQL. Pasaron 159 pruebas enfocadas; no se ejecutaron nuevas pruebas DB ni Supabase. El reporte técnico solicitado está ausente.
-5. Diseño y SDD documentan D01–09, DEP01–13, AC01–12 y doce escenarios, sin código nuevo.
-6. Validar texto, enlaces, Mermaid, trazabilidad, Git regression guard, diff completo de archivos nuevos y validate-delivery. Sólo si PASS documental, staging de archivos propios, commit solicitado y push sin force. No PR automático. No incluir briefing aportado por el propietario sin disposición explícita; diseño autocontenido conserva sus contratos necesarios.
+[Revisión final](part2-delivery-review.md) · [Matriz](part2-acceptance-matrix.md) ·
+[Candidato Git](part2-git-preparation.md) · [Parte3](part3-preparation.md).
 
-## Parte 2 — gates secuenciales obligatorios
+## Historia de la reconciliación e incrementos
 
-| Gate | Actividades y salida requerida | Riesgo / criterio de paso |
+Los estados/contadores fechados que siguen describen incrementos anteriores;
+la referencia vigente es el cierre técnico de arriba. Se conservan los requisitos
+y criterios originales y las revisiones/evidencias históricas.
+
+Reconciliación documental: 2026-12-28. Rama `feature/business-performance-pipeline-design`, HEAD `b5d0fd3`, con `main` `576801f` integrado. **Parte 1 documentada; Parte 2 implementada parcialmente en el working tree y sin commit; Parte 3 pendiente.** Esta revisión modifica sólo documentación, no introduce funcionalidades ni concede aprobación de piloto o producción.
+
+[Spec](spec.md) · [tasks](tasks.md) · [diseño](../../../data/pipelines/PIPELINE_DESIGN.md) · [estado actual](implementation-readiness.md).
+
+## Parte 1: diseño y reconciliación
+
+La baseline original 6919c36 y el diseño 1e419e4 se conservan en Git y en delivery-review.md como historia. La entrega de telemetría se integró en main mediante PR4–8; el merge b5d0fd3 incorpora main 576801f en esta rama. El reporte técnico y las fuentes canónicas ya existen y no se modifican aquí. El briefing original permanece intacto y sin seguimiento.
+
+Esta reconciliación actualiza diseño/spec/plan/tasks/estado y marca la revisión original como histórica. Conserva16 secciones,24 REQ,18 tareas, cuatro KPI y sus criterios. Criterios de salida: enlaces reales, tablas/fences/IDs correctos; descripción del estado basada en código; evidencias fechadas; ningún cambio fuera de documentación. Validación y limitaciones en reconciliation-review.md.
+
+## Parte 2: incrementos ya presentes
+
+| Gate | Estado observado | Pendiente |
 |---|---|---|
-| G0 negocio/semántica | Ratificar created/completed, departamento, lote distinto, coste/correcciones, moneda, calendario y caducidad | Decisiones aprobadas sin alterar KPI ni granularidad; no inventar umbral de caducidad |
-| G1 privacidad/seguridad/entorno | Revisión de Claire; autorización concreta de permisos, conexiones, Prefect, infraestructura y nuevas migraciones | Datos sintéticos sin PHI, credenciales separadas y DB aislada |
-| G2 fuentes | Implementar cuatro eventos canónicos con campos completos y control de cierre, en incremento autorizado | Hechos sintéticos tras commit; eventId estable; sin equivalencias silenciosas |
-| G3 datos/orquestación | Migraciones reporting, snapshots, funciones puras, staging, upsert, fencing, checkpoints y Prefect | AC01–09 en PostgreSQL aislado; aritmética exacta y ninguna publicación parcial |
-| G4 aplicación | Paquete reporting en API central, dispatcher durable y permisos aprobados | AC10/11; contratos del briefing, 202 asíncrono y ausencia de ETL en routers |
-| G5 entrega | Regresión pertinente, smoke HTTP, revisión de seguridad y validate-delivery | Pruebas apropiadas y revisión PASS; sin atribuir aprobación de producción |
+| G0 negocio/semántica | Perfil sintético ratificado; cuatro fuentes y fórmula definidos | Calendario corporativo/referencias fuera de 2027 |
+| G1 privacidad/permisos | Roles/scopes locales y entorno sintético; autorización de incrementos registrada | Gobernanza real y credenciales operativas separadas |
+| G2 fuentes | Productores canónicos, ledger/outbox/scanner integrados en Git | Emisor operativo de cobertura real; no reconstruir históricosNULL |
+| G3 datos/orquestación |0019–0023, snapshot, métricas, publicación, leases y Prefect locales | Correcciones entre grupos, backfill multimes, retry1.412/847 y observabilidad completa |
+| G4 aplicación | Tres rutas más polling,202 durable y worker recuperable locales | Homogeneizar contrato completo/tipos y evidencias vigentes |
+| G5 entrega | Revisiones parciales;983 PASS histórico | Matriz AC01–12, diff/candidato definitivo, validación y cierre Git |
 
-No instalar paquetes ni preparar infraestructura en esta fase. Ajustar límites/retries/timeouts sólo mediante benchmarks y faulttests, no ampliar pruebas por rutina. Optimización incremental exige ingestion/change tracking probado; el diseño inicial con scan completo es opción correcta a pequeño volumen, no promesa de escala infinita.
+## Secuencia para continuar
 
-## Parte 3 — evolución condicionada
+1. Usar tasks.md como matriz vigente; no tratar todos los incrementos comoPENDING ni todos comoDONE.
+2. CubrirT11/T13/T14/T16 sin alterar los cuatro KPI, grain, precisión, monedas, origenRO o reporte técnico.
+3. Revisar calendario operativo soportado: scheduler sólo 2027; no 2026/2028. Mantener relojes sintéticos de QA explícitos.
+4. Actualizar evidencia enfocada: los XML fallidos se conservan como históricos, no se presentan comoPASS.
+5. Preparar un candidato aislado con implementación, migraciones/dependencias coherentes y docs; revisarT17 y validate-delivery antes de cualquier commit/publicación nueva. No incluir briefing ni archivos protegidos automáticamente.
 
-Subflows por país y fase mantienen RunContext, SnapshotRef y OutputRef. El pack y dashboard consumen el mismo contrato. Se incorporan alertas calibradas de volumen/completitud, runbooks, backfill y pruebas de restauración, con retención aprobada. Cada expansión requiere alcance propio y aprobación cuando toque recursos protegidos; FX e indicadores de pacientes quedan fuera de esta evolución.
+## Parte 3
 
-## Definición de salida
+T18 subflows/pack/dashboard permanecePENDING. Reutilizar contratos verificados de snapshots/salidas; no FX ni indicadores de pacientes. Separar el cierre académico de aprobación clínica/producción.
 
-Parte 1 PASS documental requiere evidencia en delivery-review. Partes 2/3 permanecen PENDING. Commit y push fueron solicitados expresamente, condicionados a superar los gates documentales. No hay autorización de PR, merge o despliegue. Si la publicación falla, conservar el commit local y reportar el comando pendiente, sin force ni reset.
+## Límite de esta tarea
+
+Sólo reconciliación documental. No se ejecuta ETL ni se cambia código, políticasJSON, dependencias, migraciones, auth, CI/infra, Rules o Memory Bank. No se crea commit/push por esta reconciliación. Las aprobaciones anteriores de valores sintéticos no se vuelven a solicitar; no equivalen a revisión real de Claire.
+
+## Continuación: retry y backfill interno
+
+Implementado backfill.py con UUID estables, controles manuales por mes y markers; sin cambiar contratosHTTP ni fuentes. Prueba1412/847 sobre staging de entradas, no sobre1412clínicas ficticias. La tabla local0022 añade cuatro columnas de linaje;T08 siguePARCIAL por esa desviación física. Resultados del incremento en retry-backfill-delivery-review.md.
+
+## Incremento concluido localmente: T08 y políticaT13
+
+Nueva0024 y proyección de revisiones ratificadas validadas:24tests enfocados/1.000fullsin skips. Se conserva el esquema anterior, se separa linaje y se mantienen contratos/fuentes. T08/T13implementados para el perfil sintético autorizado; T14observabilidad/calendario, matrizT16, revisiónGitT17 yParte3siguen pendientes. Sin commit/push/deploy ni migración compartida.
+
+## Continuación T14 — alcance de renovación
+
+Criterios y límites en [liveness-plan.md](liveness-plan.md). Renovar la reserva
+vigente, cancelar trabajo cooperativo al perderla y recuperar checkpoints/markers
+sin duplicación ni Pending sin intentos. Mantener calendario ratificado 2027.
+T14 continúa parcial hasta cerrar correlación/observabilidad; T16 confirma la
+aceptación global. Sin nuevos contratos, migraciones, dependencias o Git.
+
+## Evidencia final de renovación y cancelación
+
+La suite completa final registra **1.009 pruebas, cero fallos, errores u omisiones**
+en PostgreSQL sintético tmpfs nuevo. Los nueve casos de liveness-tests.xml son un
+subconjunto de esa ejecución, no otra suite. La primera completa tuvo un fallo en
+la sincronización de una prueba nueva; se conserva como histórico. Tras esperar
+explícitamente el arranque del executor antes de inyectar el fallo, la suite pasó.
+Ver [liveness-delivery-review.md](liveness-delivery-review.md) y liveness-checks.json.
+T14 sigue parcial: correlación Prefect y observabilidad completa pendientes.
+Sin commit/push ni modificaciones del entorno compartido.
+
+## Estado vigente tras T14
+
+T14 implementado localmente para el perfil sintético ratificado: tres tareas,
+recuperación, renovación/heartbeat durable y correlación con Prefect. Diagnóstico
+interno por entorno/país, con checkpoints verificados, conteos, versiones/hashes
+y marker; metadata Completed sin publicación no confirma éxito. Las menciones
+anteriores de correlación pendiente son historia del incremento de liveness.
+
+Suite final: **1.014 pruebas, cero fallos/errores/skips**. Cinco casos nuevos en
+observability-tests.xml son un subconjunto del full, no otra ejecución. La enfocada
+inicial21 PASS precede los campos finales de heartbeat/versiones. Evidencia y
+límites: [observability-delivery-review.md](observability-delivery-review.md).
+T16 matriz de aceptación global, T17 revisión final/Git y T18 Parte 3 siguen
+pendientes. Calendario 2027 conservado; sin migración compartida, commit o push.

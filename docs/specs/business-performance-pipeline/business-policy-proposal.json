@@ -1,0 +1,152 @@
+{
+  "status": "AUTHORIZED_SYNTHETIC_PROFILE_NOT_IMPLEMENTED",
+  "prepared_on": "2026-12-17",
+  "scope": "isolated synthetic prototype only",
+  "calendar": {
+    "version": "reference2027-20261217",
+    "period_timezone": "UTC",
+    "period_end_exclusive": true,
+    "trigger": "day1 00:15 UTC",
+    "working_weekdays": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "references": {
+      "US": "US_federal_observed",
+      "UK": "UK_england_wales"
+    },
+    "global_deadline": "earliest regional first working day,09:00 UTC",
+    "missing_year": "BLOCK_SCHEDULE_NO_FALLBACK",
+    "reference_is_company_calendar": false
+  },
+  "reopening": {
+    "automatic_closed_calendar_months": 2,
+    "older_periods": "explicit authorized manual backfill",
+    "preserve_lineage_and_generations": true,
+    "backfill_is_reconstruction_of_absent_data": false
+  },
+  "publication": {
+    "require_source_closure_manifest": true,
+    "require_all_expected_clinics_same_month": true,
+    "missing_data": "INCOMPLETE_RETAIN_LAST_VALID",
+    "zero_requires_coverage_evidence": true,
+    "currencies": "US_USD_and_UK_GBP_separate_no_FX"
+  },
+  "proposed_permissions": {
+    "reporting:read": [
+      "direction",
+      "compliance"
+    ],
+    "reporting:status": [
+      "direction",
+      "compliance",
+      "technology",
+      "admin"
+    ],
+    "reporting:run": [
+      "technology",
+      "admin"
+    ],
+    "reporting:backfill": [
+      "admin"
+    ],
+    "jurisdiction_ids_required": true,
+    "empty_scope": "DENY",
+    "country_filter_grants_scope": false,
+    "combined_pack_requires_both_regions": true
+  },
+  "governance": {
+    "owner_approval": {
+      "statement": "autorizo",
+      "date": "2026-12-17",
+      "scope": "synthetic profile in business-decision-package.md",
+      "record": "synthetic-policy-authorization.md",
+      "approved_content_sha256": "93745d8cf7d062b55742bb18e89ebb6875ad529c181dc167fb8d6331bec886e5"
+    },
+    "claire_review_reference": null,
+    "real_retention": "PENDING_REVIEW_NOT_INHERITED_FROM_INVENTORY",
+    "real_international_access": "PENDING_REVIEW",
+    "external_orchestration_provider": "NOT_AUTHORIZED",
+    "test_data": "synthetic supplies only,no real or simulated PHI"
+  },
+  "not_implemented": [
+    "production permission grants",
+    "Prefect dependency",
+    "ETL scheduling and orchestration",
+    "shared environment activation"
+  ],
+  "source_closure_increment": {
+    "status": "IMPLEMENTED_INTERNAL_SYNTHETIC_ONLY",
+    "runtime_policy_applied": false,
+    "coverage_controls": "EXPLICIT_SYNTHETIC_FIXTURES_NO_REAL_EMITTER",
+    "publication_created": false,
+    "scope_record": "source-closure-plan.md"
+  },
+  "extraction_staging_increment": {
+    "status": "IMPLEMENTED_INTERNAL_SYNTHETIC_ONLY",
+    "auxiliary_migration": "0020_extraction_staging",
+    "transform_or_publication": false,
+    "scope_record": "extraction-staging-plan.md"
+  },
+  "transformation_increment": {
+    "status": "IMPLEMENTED_INTERNAL_SYNTHETIC_ONLY",
+    "auxiliary_migration": "0021_metric_outputs",
+    "calculation_version": "clinic-supply-v1",
+    "publication_created": false,
+    "scope_record": "transformation-plan.md"
+  },
+  "publication_increment": {
+    "status": "IMPLEMENTED_INTERNAL_SYNTHETIC_ONLY",
+    "auxiliary_migration": "0022_monthly_publication",
+    "destination": "reporting.monthly_clinic_supply_performance",
+    "HTTP_exposed": false,
+    "schedules_activated": false,
+    "scope_record": "publication-plan.md"
+  },
+  "reporting_API_increment": {
+    "status": "IMPLEMENTED_SYNTHETIC_HTTP_AND_MANUAL_DISPATCH",
+    "auxiliary_migration": "0023_reporting_requests",
+    "reporting_route_policy_applied": true,
+    "global_auth_capabilities_changed": false,
+    "monthly_schedule_activated": false,
+    "scope_record": "reporting-api-plan.md"
+  },
+  "traceability": {
+    "calendar": [
+      "BPP-REQ-002",
+      "BPP-REQ-003",
+      "BPP-REQ-019"
+    ],
+    "reopening": [
+      "BPP-REQ-011",
+      "BPP-REQ-012",
+      "BPP-REQ-014",
+      "BPP-REQ-015"
+    ],
+    "publication": [
+      "BPP-REQ-006",
+      "BPP-REQ-007",
+      "BPP-REQ-010",
+      "BPP-REQ-019"
+    ],
+    "governance": [
+      "BPP-REQ-020",
+      "BPP-REQ-021"
+    ],
+    "pending_tasks": [
+      "BPP-T02",
+      "BPP-T03",
+      "BPP-T06",
+      "BPP-T07",
+      "BPP-T08",
+      "BPP-T15"
+    ]
+  },
+  "policy_version": "synthetic-board-policy-v1",
+  "permissions_design_authorized": true,
+  "permission_grants_applied": false,
+  "runtime_policy_applied": false
+}

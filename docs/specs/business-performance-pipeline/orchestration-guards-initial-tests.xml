@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="1.940" timestamp="2026-12-18T09:26:38.706887+01:00" hostname="ES-MAD-WKLM1100"><testcase classname="tests.test_business_orchestration" name="test_manual_window_excludes_schedule_and_completion_requires_marker" time="1.600"><failure message="AssertionError: assert ('Completed' == 'Failed'&#10;  &#10;  - Failed&#10;  + Completed)">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x1085eff50&gt;
+
+    @pytest.mark.integration
+    def test_manual_window_excludes_schedule_and_completion_requires_marker(monkeypatch):
+        from uuid import uuid4
+        from sqlalchemy import func,select
+        from sqlalchemy.engine import make_url
+        from sqlalchemy.ext.asyncio import async_sessionmaker,create_async_engine
+        from sqlalchemy.pool import AsyncAdaptedQueuePool
+        from app.reporting import jobs
+        from app.reporting.models import ReportingRequest
+        from app.reporting.publication import read_publication
+        from app.reporting.scheduler import enqueue_monthly
+        from test_telemetry_storage_integration import isolated_url
+    
+        async def run():
+            engine = create_async_engine(make_url(isolated_url()).set(database='orchestration_validation'),
+                poolclass=AsyncAdaptedQueuePool)
+            factory = async_sessionmaker(engine,expire_on_commit=False)
+            run_id = uuid4()
+            now = datetime(2027,5,1,0,15,tzinfo=UTC)
+            try:
+                async with factory() as session,session.begin():
+                    session.add(ReportingRequest(run_id=run_id,key_hash=uuid4().hex,parameter_hash=uuid4().hex,
+                        environment='test',country='US',month_start=date(2027,4,1),month_end=date(2027,5,1),
+                        mode='manual',status='Pending',created_at=func.clock_timestamp(),next_attempt_at=func.clock_timestamp(),
+                        attempts=2,records_processed=0,records_loaded=0))
+                scheduled = await enqueue_monthly(factory,'test','US',now)
+                assert len(scheduled)==1
+                async with factory() as session:
+                    assert (await session.get(ReportingRequest,scheduled[0])).month_start==date(2027,3,1)
+                async def incorrect_executor(_):
+                    return dict(status='Completed',error_code=None,records_processed=4,records_loaded=1)
+                assert await jobs.process_once(factory,'test',run_id=run_id,executor=incorrect_executor)
+                async with factory() as session:
+                    row = await session.get(ReportingRequest,run_id)
+                    assert row.status=='Failed' and row.error_code=='RUN_FAILED' and row.records_loaded==0
+                assert await read_publication(factory,run_id) is None
+                resumed = await enqueue_monthly(factory,'test','US',now)
+                assert len(resumed)==2 and scheduled[0] in resumed
+                async with factory() as session:
+                    assert all(row.mode=='scheduled' for row in (await session.scalars(select(ReportingRequest)
+                        .where(ReportingRequest.run_id.in_(resumed)))).all())
+            finally:
+                await engine.dispose()
+&gt;       asyncio.run(run())
+
+/Users/arkaitz.bregel/personales/4geeks/4geeks-aiengineering/services/central-api/tests/test_business_orchestration.py:182: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def run():
+        engine = create_async_engine(make_url(isolated_url()).set(database='orchestration_validation'),
+            poolclass=AsyncAdaptedQueuePool)
+        factory = async_sessionmaker(engine,expire_on_commit=False)
+        run_id = uuid4()
+        now = datetime(2027,5,1,0,15,tzinfo=UTC)
+        try:
+            async with factory() as session,session.begin():
+                session.add(ReportingRequest(run_id=run_id,key_hash=uuid4().hex,parameter_hash=uuid4().hex,
+                    environment='test',country='US',month_start=date(2027,4,1),month_end=date(2027,5,1),
+                    mode='manual',status='Pending',created_at=func.clock_timestamp(),next_attempt_at=func.clock_timestamp(),
+                    attempts=2,records_processed=0,records_loaded=0))
+            scheduled = await enqueue_monthly(factory,'test','US',now)
+            assert len(scheduled)==1
+            async with factory() as session:
+                assert (await session.get(ReportingRequest,scheduled[0])).month_start==date(2027,3,1)
+            async def incorrect_executor(_):
+                return dict(status='Completed',error_code=None,records_processed=4,records_loaded=1)
+            assert await jobs.process_once(factory,'test',run_id=run_id,executor=incorrect_executor)
+            async with factory() as session:
+                row = await session.get(ReportingRequest,run_id)
+&gt;               assert row.status=='Failed' and row.error_code=='RUN_FAILED' and row.records_loaded==0
+E               AssertionError: assert ('Completed' == 'Failed'
+E                 
+E                 - Failed
+E                 + Completed)
+
+/Users/arkaitz.bregel/personales/4geeks/4geeks-aiengineering/services/central-api/tests/test_business_orchestration.py:173: AssertionError</failure></testcase></testsuite></testsuites>

@@ -1,3 +1,5 @@
+> **Revisión histórica del16de diciembre de2026, Parte1.** Las afirmaciones de ausencia de reporte/fuentes/ETL y los18PENDING inferiores describen aquella baseline, no el checkout actual. Revisión vigente de la reconciliación: [reconciliation-review.md](reconciliation-review.md); capacidad actual: [implementation-readiness.md](implementation-readiness.md). El cuerpo original se conserva como evidencia fechada.
+
 # Delivery review — Business Performance Pipeline (Parte 1)
 
 ## 1. Task

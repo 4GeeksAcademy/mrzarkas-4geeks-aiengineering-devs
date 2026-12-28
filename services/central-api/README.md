@@ -1,15 +1,3 @@
-## Telemetry academic delivery — 2026-12-18
-
-Four exercises: plan, capture, PostgreSQL storage and technical report. Evidence and
-exercise-specific PR descriptions: docs/specs/telemetry-academic-delivery/README.md.
-This delivery excludes business reporting and Prefect. The source remains in the
-existing central API, using synthetic supplies only. Apply Alembic through0018,
-then seed_catalogs/seed_reference_data. Run tests using the isolated QA instructions.
-Technical GET /telemetry/report accepts a UTC interval, defaults to7days and caches
-60seconds. Three metrics: volume/day/type, error ratio/day/type and latency/day/route.
-Optional auth-failure aggregation/dashboard not implemented. PostgreSQL, packaging,
-server-origin supply events and transport/validation deviations are documented.
-
 ## Local default start with RAG — 2026-11-29
 
 From the repository root,with the existing private .env:
@@ -41,6 +29,54 @@ VM readers are active. No temporary compose.env/network override is needed here.
 This local startup is expressly authorized; it does not approve clinical use,
 production,commits,push or PR. Current evidence:
 [default-start](../../docs/specs/rag-knowledge-base/default-compose-start.md).
+
+## Internal synthetic source closure — 2026-12-17
+
+Continuation: extraction/input staging now uses this same consistent snapshot.
+`app.reporting.extraction` persists run, manifest and canonical inputs atomically
+in new reporting auxiliaries0020. Pure four-KPI transformation and atomic output
+staging0021 produce verified Transformed checkpoints. Internal monthly publisher0022
+now commits destination, Completed marker and generation atomically with leases/
+fencing and fresh source validation. Four reporting routes now expose read/status/
+durable manual submission and polling with signed jurisdiction scopes; dev/test
+worker uses registered server controls, never inferred coverage.976backend tests
+pass, including16API/worker cases, plus final expired-window receipt replay check.
+Local Prefect3 orchestration and opt-in monthly scheduling are available via
+`uv run --frozen reporting-orchestrate --plan --at 2027-05-01T00:15:00+00:00`.
+See app/reporting/README.md for regional runtime, limits and synthetic-only scope.
+No shared deployment. Existing auth/source checkpoints stay intact.
+Usage, retry and limits: [internal reporting IO](app/reporting/README.md).
+
+`app.telemetry.source_closure.close_sources` evaluates one regional UTC calendar
+month and persists its result in `telemetry_source_closure` (new Alembic0019).
+It has no HTTP route or scheduled caller. The caller supplies an execution UUID
+and explicit `SyntheticClosureControl`: catalogue/evidence digests, expected
+clinics, coverage intervals and independent source denominators. No control means
+`Incomplete`; silence, empty outbox or scanner checkpoint cannot certify zero.
+
+Inventory and the four business event sources are read in one READ ONLY,
+REPEATABLE READ snapshot. Missing metadata/captures/receipts, scope or currency
+conflicts, unknown expiry lots and pending delivery prevent `Complete`. Identical
+captures count once; conflicting contents block closure. Consumption counts
+events, not units. Source month uses event time, not receipt/outbox creation time.
+The synthetic policy permits two closed months; older ones require an explicit
+manual-backfill evidence digest. Calendar reference covers2027 only. No schedules
+or permission grants are activated.
+
+A separate transaction stores regional counts, typed reasons, scope, version/
+digest metadata and the actual database snapshot time. Reads omit actor, reason,
+message and arbitrary tags. Same execution UUID retrieves its committed snapshot;
+new UUID creates a new generation. After unknown commit acknowledgement, query
+`read_manifest` before creating another execution. These are application
+append-only semantics, not new database role grants.
+
+Synthetic only: controls are explicit test fixtures, not integrated operational
+certificates. Monthly publication is internal/synthetic only; no scheduled complete
+ETL, reconstructed history
+or clinical/production approval. Two test clinics do not certify twelve real ones.
+Reads currently materialize regional data; production bounds and trusted real
+coverage acquisition remain future work. Actual retention/international access
+require real review. [Scope and evidence](../../docs/specs/business-performance-pipeline/source-closure-plan.md).
 
 # HealthCore central API
 
@@ -511,3 +547,100 @@ real Compliance approval,commit,PR or deployment is implied.
 POST /telemetry/events now returns HTTP200 with exactly received, stored and rejected after commit. Counts are nonnegative integers and received=stored+rejected. Invalid elements are rejected individually; storage failures remain503. The existing event contract, PostgreSQL table and internal queue receipts are unchanged.
 
 The shared browser client accepts the legacy received-only ACK and the new three-field ACK during rollout, checks exact keys/totals and finalizes a processed mixed batch without retrying stored events. Update/reload clients before activating the backend contract. The reviewed OpenAPI response and generated types are updated; the original event models/schemaVersion remain unchanged. This explicitly authorized frontend adaptation supersedes the earlier no-frontend-change restriction for this increment only.
+
+## Telemetry reconciliation and technical report
+
+`POST /telemetry/events` retains its authenticated partial-batch contract. The
+new `0015_telemetry_ingestion` migration adds an auxiliary event identity ledger
+without changing the eight columns or three indexes of `telemetry_events`.
+Identical `eventId` retries confirm durable storage without inserting another
+row; conflicting projected content is rejected individually. `stored` counts
+items confirmed durable, including identical retries; `received=stored+rejected`.
+A batch still performs at most one multirow INSERT into the event table. The
+ledger records UTC receipt time; adopted historical events have unknown/null
+receipt time. Historical copies are preserved and reporting counts identical
+copies once; conflicting historical identities fail safely.
+
+`GET /telemetry/report` is available to existing admin/technology Actors only in
+development/test. It reads **general technical events only** (null jurisdiction)
+from the same environment. It does not grant access to clinic or regional data.
+ISO8601 `start_date`/`end_date` must include a timezone; defaults are the preceding
+seven days, with inclusive start/exclusive end in UTC. The JSON contains
+`period.from/to` and three metrics: `events_per_day` (count by day/type),
+`error_rate_by_type` (errors/observations by day/type; API status>=400, application
+errors, failed/timed-out health checks or level=error), and `api_latency_per_day`
+(mean durationMs by day/route, excluding missing routes/durations). Empty datasets
+return empty lists. Three independent Pandas functions live in the existing
+API package `app/telemetry/analysis.py`, the architectural equivalent of the
+exercise's historical `services/telemetry/analysis.py` path. The in-process cache
+uses a 60-second TTL and at most128 windows; repeated default requests reuse the
+original period until expiry. Data may therefore be60 seconds stale.
+
+Apply migrations and synchronize dependencies with the existing uv workflow.
+The runtime database role now needs SELECT/INSERT on the event table and ledger;
+UPDATE/DELETE are unnecessary. Insufficient privileges fail with503; no runtime
+grants or deployment configuration have been changed. Pandas is locked with uv.
+Reproducible synthetic PostgreSQL tests and limits:
+[remediation QA](../../docs/specs/telemetry-remediation/qa/README.md).
+Canonical business events, cost/department/expiry sources and real/regional
+access governance remain pending; this does not approve a pilot or production.
+
+## Canonical supply sources (approved continuation)
+
+Apply0016 after0015 to enable category/expiry, lot expiry and exact historical
+cost/department/vendor snapshots. Five canonical server-only supply events1.4.0
+are now produced from actual domain operations; browser1.3.0 models remain intact.
+See Inventory's bilingual README for formulas, windows and legacy limitations.
+Empty authenticated POST /telemetry/events now returns200 with0/0/0 and no insert.
+This is an explicitly approved additive correction to the exercise contract.
+# Read-only source reconciliation
+
+`app.telemetry.source_coverage.source_coverage` is an internal synthetic diagnostic,
+with no HTTP endpoint or repair operation. A fresh session compares inventory facts
+with canonical captures in one regional, read-only PostgreSQL snapshot. It reports
+missing/duplicate/mismatched events, missing receipt and incomplete legacy fields.
+Its global completeness remains `UNPROVEN`: rejected attempts and expiry observations
+have no independent durable denominator. See the telemetry remediation source review.
+
+## Transactional supply outbox — approved synthetic increment
+
+With telemetry enabled for the clinic country in development/test, movements and
+activated threshold facts are captured in telemetry_supply_outbox inside the same
+business transaction. A capture failure returns sanitized503 and rolls back that
+transaction. Threshold observation is required in this scope; optional legacy calls
+retain their isolated savepoint behavior. No capture guarantee is claimed when
+telemetry is disabled or the configured country excludes that clinic.
+
+The API lifespan resumes pending facts every second. It selects up to20 due records
+per country with SKIP LOCKED, acknowledges durable storage through the existing ledger,
+and only then marks delivery. Storage/conflict failures retain the immutable payload
+with a bounded backoff; a process restart needs no original actor or queue in memory.
+The postcommit signal is optional and may be dropped without losing the pending fact.
+Money projections use six decimal places consistently with NUMERIC snapshots.
+
+Only inbound/outbound/stock-threshold events are covered. Expiry observations and
+rejected attempts remain best-effort and globally unproven. No historical outbox
+backfill, new HTTP endpoint, ETL or clinical production approval. The outbox prevents
+capture duplication for the same fact; it does not make business POST requests
+idempotent. See docs/specs/telemetry-remediation/outbox-plan.md at the repository root.
+
+## Durable expiry and rejected attempts
+
+All five canonical supply types use the outbox in enabled synthetic regional capture.
+A recognized top-level stock attempt on POST movements/configuration is reauthorized
+against active catalog/clinic/country before recording; unauthorized/unrecognized
+attempts create no fact. A valid observation is durable before422; capture failure
+returns sanitized503. Its payload contains no submittedstock value, body, reason oractor.
+
+Expiry flags use0..30dUTC and positive accepted movement quantity, lot date beforeitem
+fallback and one first flag per product/lot/clinic/month. Capture occurs with movements,
+authorized stock reads, expiry-date edits in the catalog transaction and the periodic
+scanner. Historic first flags are adopted without changing their time orquantity;
+unknown/foreign country histories and absent lot identities are excluded.
+
+The existing API lifecycle scans up to100 candidates per regional page, commits cursor
+with flags and waits60s after a completed pass. Publication retains the existing20-row
+limit and ledger ACK/retries. A checkpoint is progress, not a monthly completeness
+certificate. No retrospective flags, new endpoint, dependency, stock mutation, shared
+activation or real production/Compliance approval. Calendar/governance remainpending.
+See observations-plan.md in docs/specs/telemetry-remediation at the repository root.

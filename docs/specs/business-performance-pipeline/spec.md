@@ -1,16 +1,34 @@
-# Spec — Business Performance Pipeline (Parte 1)
+# Spec — Business Performance Pipeline
 
-Fecha 2026-12-16. Estado: DOCUMENTED; implementación PENDING. Documento evaluable autocontenido: [PIPELINE_DESIGN.md](../../../data/pipelines/PIPELINE_DESIGN.md). Gate: **DESIGN_WITH_DEPENDENCIES**.
+## Estado vigente — cierre técnico local
+
+**Parte2 cerrada técnicamente para el perfil sintético ratificado; Parte3 preparada,
+no implementada.** Suite final1.018 PASS/0skips, matriz de12criterios y12escenarios
+con equivalencias explícitas. T16 validado localmente; T17 revisado y candidato Git
+preparado, sin commit/push/PR. Aceptación docente y operación real separadas.
+
+[Revisión final](part2-delivery-review.md) · [Matriz](part2-acceptance-matrix.md) ·
+[Candidato Git](part2-git-preparation.md) · [Parte3](part3-preparation.md).
+
+## Historia de la reconciliación e incrementos
+
+Los estados/contadores fechados que siguen describen incrementos anteriores;
+la referencia vigente es el cierre técnico de arriba. Se conservan los requisitos
+y criterios originales y las revisiones/evidencias históricas.
+
+Reconciliación documental: 2026-12-28. Rama `feature/business-performance-pipeline-design`, HEAD `b5d0fd3`, con `main` `576801f` integrado. **Parte 1 documentada; Parte 2 implementada parcialmente en el working tree y sin commit; Parte 3 pendiente.** Esta revisión modifica sólo documentación, no introduce funcionalidades ni concede aprobación de piloto o producción.
 
 ## Alcance y fuentes
 
-Normativa B: `healthcore-BRIEFING.md` facilitado por el propietario; §§1–7. C: `CONTEXT.md`, negocio/restricciones. A: `AGENTS.md`, alcance documental/archivos protegidos. U: solicitud adjunta, fases0–8. E: código/migración/pruebas inspeccionados en diseño§2. Requisitos nuevos NO cambian contratos publicados. Sólo cuatro KPI de suministros; no PHI real/simulado, paciente, FX, otro dashboard, despliegue o implementación.
+B: `healthcore-BRIEFING.md` original del propietario, §§1–7. C: `CONTEXT.md`; A: `AGENTS.md`. U conserva la referencia histórica a la solicitud de diseño. E: código/configuración presentes y evidencias fechadas. Los identificadores, prioridades y enunciados EARS siguientes se conservan; esta reconciliación actualiza su estado, no rebaja aceptación.
 
-La solicitud permitía continuar diseño con dependencias. La falta inicial de briefing se resolvió durante la sesión con el documento específico; no se utilizan KPIs clínicos de CONTEXT para completar este hito. SDD adopta tríada spec/plan/tasks en docs/specs, sin modificar Memory Bank. IDs de decisiones D01–D09 y acceptance BPP-AC-01–12 definidos en documento principal. Todas las decisiones arquitectónicas son propuestas; D02 departamento y D03 lotes requieren ratificación, sin ocultar ambigüedad.
+El briefing exige el reporte mensual, cuatro KPI, tabla exacta, tres rutas, lectura de origen sin PHI ni FX. Prefect, leases, reapertura, polling y subflows pertenecen al diseño/ampliaciones posteriores; no todos son requisitos literales del briefing. `/telemetry/report` es un reporte técnico ya integrado, separado del mensual y fuera de las modificaciones de este hito. D01–D09 y AC01–12 permanecen en el diseño.
+
+`IMPLEMENTED_LOCAL` significa código presente con evidencia previa del incremento; no indica commit ni aceptación completa. `PARTIAL` conserva pendientes. `DOCUMENTED` corresponde al alcance documental. La matriz de18 tareas añade detalle y evidencia.
+
+[Diseño](../../../data/pipelines/PIPELINE_DESIGN.md) · [Plan](plan.md) · [Tareas](tasks.md) · [Estado](implementation-readiness.md).
 
 ## Requisitos EARS y trazabilidad
-
-Cada fila tiene ID, descripción EARS, prioridad, fuente, decisión y aceptación/verificación futura. P0 obligatorio para corrección/alcance; P1 obligatorio operativo. SHALL describe diseño requerido, no implementación existente. Tests AC son previstos, no ejecutados en esta fase.
 
 | ID | Descripción EARS | Prioridad | Fuente | Decisión / sección diseño | Criterio / método previsto |
 |---|---|---|---|---|---|
@@ -35,12 +53,56 @@ Cada fila tiene ID, descripción EARS, prioridad, fuente, decisión y aceptació
 | BPP-REQ-019 | IF a required field, unit, identity, period, currency or reconciliation is invalid THEN the system SHALL block the affected publication with a sanitized diagnostic and shall not silently coerce or omit its required contribution. | P0 | B§3/4/7; U§4 | D01/06;§13 | AC02/07: NaN, campos ausentes, overflow y clínica desconocida impiden publicar |
 | BPP-REQ-020 | The system SHALL enforce existing Bearer authentication and explicitly approved reporting read/run/backfill authorization with separate regional source-reader, reporting-writer and API-reader credentials. | P0 | C; A; B§7; U§4 | D04/07;§12/14 | AC10/11: 401/403 y aislamiento; origen read-only y permisos aprobados |
 | BPP-REQ-021 | The system SHALL exclude patient identifiers, diagnoses and real or simulated PHI from all pipeline inputs selected for processing, outputs and logs, and require governance review for retention, audit and international access. | P0 | B§7; C; A | §14 | AC11: inspección allowlist sin PHI y evidencia de revisión de retención |
-| BPP-REQ-022 | The system SHALL preserve telemetry capture, event contracts, technical-report handlers and analysis code without implementing or repairing them in Part1. | P0 | B§7; U§4/6 | §2/12 | AC12: Git sin cambios de código; ausencia del reporte documentada |
+| BPP-REQ-022 | The system SHALL preserve telemetry capture, event contracts, technical-report handlers and analysis code without implementing or repairing them in Part1. | P0 | B§7; U§4/6 | §2/12 | AC12: diff documental sin cambios de código; reporte técnico existente preservado |
 | BPP-REQ-023 | WHERE subflows are introduced in Part3 THE system SHALL reuse stable SnapshotRef, OutputRef and RunContext transformation contracts. | P1 | U§4/16 | D08;§11/16 | AC09: mismas pruebas de contratos antes y después de subflows |
 | BPP-REQ-024 | The system SHALL deliver Part1 as reviewed Markdown design, specification, plan and pending implementation tasks without installing dependencies or modifying applications, migrations, protected context or infrastructure. | P0 | U§0/6/7; A | §16 | AC12: revisión de Markdown, enlaces, trazabilidad y diff autorizado |
 
+## Estado observado por requisito
+
+| ID | Estado | Evidencia / pendiente |
+|---|---|---|
+| BPP-REQ-001 | IMPLEMENTED_LOCAL | metrics.py/publication.py: cuatro KPI; aceptación del conjunto pendiente. |
+| BPP-REQ-002 | IMPLEMENTED_LOCAL | metrics.py y 0022: clínica-mes, reconciliación departamental y monedas separadas. |
+| BPP-REQ-003 | PARTIAL | calendar.py/scheduler.py: sólo 2027; calendario corporativo, cobertura y SLA completos pendientes. |
+| BPP-REQ-004 | IMPLEMENTED_LOCAL | source_closure.py/extraction.py: whitelist de los cuatro tipos; productores ya en Git. |
+| BPP-REQ-005 | IMPLEMENTED_LOCAL | metrics.py: Decimal exacto y validación de coste/moneda. |
+| BPP-REQ-006 | IMPLEMENTED_LOCAL | extraction.py: snapshot RO, manifiesto y comparación; correcciones completas enREQ 012. |
+| BPP-REQ-007 | IMPLEMENTED_LOCAL | source_closure.py/publication.py: Incomplete conserva última válida; controles sintéticos explícitos. |
+| BPP-REQ-008 | IMPLEMENTED_LOCAL | source_closure.py: dedup y rechazo de hash conflictivo. |
+| BPP-REQ-009 | IMPLEMENTED_LOCAL | metrics.py: lotes/episodios distintos, orden y hashes deterministas. |
+| BPP-REQ-010 | IMPLEMENTED_LOCAL | AC05/E1:1412/847 de staging de entradas, retry/hash limpio y publicación atómica con grain correcto; equivalencia explícita en matriz final. |
+| BPP-REQ-011 | IMPLEMENTED_LOCAL | Reapertura/backfill y revisiones explícitas por hash ratificadas; linaje conservado y origen intacto. |
+| BPP-REQ-012 | IMPLEMENTED_LOCAL | Revisiones verificadas corrigen mes/clínica/coste en ambos grupos; cambios no corroborados permanecen Incomplete. Sin anulación/FX/escritura de fuente. |
+| BPP-REQ-013 | IMPLEMENTED_LOCAL | 0025/observability: heartbeat durable, correlación Prefect y diagnóstico con fases/conteos/versiones/hashes de checkpoints verificados. Sólo perfil sintético. |
+| BPP-REQ-014 | IMPLEMENTED_LOCAL | Checkpoints/marker durables y guard contra falso Completed; orchestration-delivery-review.md. |
+| BPP-REQ-015 | IMPLEMENTED_LOCAL | publication.py/jobs.py: leases/fencing y arbitraje de ventanas. |
+| BPP-REQ-016 | IMPLEMENTED_LOCAL | orchestration.py: flow con tres tasks UUID-only; deployment compartido pendiente. |
+| BPP-REQ-017 | IMPLEMENTED_LOCAL | router/service/jobs:202 durable e Idempotency-Key; replay/409. |
+| BPP-REQ-018 | IMPLEMENTED_LOCAL | router.py/main.py: tres rutas y polling en API central. |
+| BPP-REQ-019 | IMPLEMENTED_LOCAL | source_closure.py/metrics.py: calidad y publicación bloqueada ante errores. |
+| BPP-REQ-020 | PARTIAL | policies.py: roles/scopes sintéticos; identidades separadas operativas pendientes. |
+| BPP-REQ-021 | PARTIAL | Allowlist sin PHI; revisión real de Claire/retención/acceso internacional pendiente. |
+| BPP-REQ-022 | DOCUMENTED | Reconciliación sólo documental; /telemetry/report y analysis.py integrados y preservados. |
+| BPP-REQ-023 | PENDING | Subflows de Parte 3 no implementados. |
+| BPP-REQ-024 | DOCUMENTED | Parte 1 documental preservada; código posterior identificado como alcance separado. |
+
 ## Gate de aceptación
 
-Parte 1 acepta diseño con dependencias explícitas, no ejecución de AC futuros. Exige documento autocontenido, trazabilidad de todos los requisitos a decisión/criterio/tarea, revisión completa de archivos nuevos, enlaces/fences válidos, diagrama ETL, fuentes/KPI/tabla exactos, guard de preservación y revisión validate-delivery válida. Parte 2 no puede iniciar sin fuente canónica, D02/D03, gobernanza, permisos, entorno aislado y dependencias aprobadas. La ausencia de eventos/coste/lote se mantiene como DEP01–03, no se rebaja requisito.
+Parte 1 conserva 16 secciones,24 requisitos y 18 tareas trazables. El diseño original se revisó en `delivery-review.md`; su baseline16 de diciembre es histórica. Esta reconciliación se revisa en `reconciliation-review.md`. Parte 2 no se declara terminada por disponer de 983 tests históricos: faltan aceptación AC01–12, correcciones completas, evidencia literal de retry y cierre Git. Parte 3 sigue pendiente.
 
-No existe obligación de crear/editar Memory Bank, Rules o documentos empresariales. El briefing nuevo del propietario permanece intacto y fuera de staging del agente; su disponibilidad remota se identifica como riesgo de entrega.
+No se modifica Memory Bank, Rules, briefing, código, dependencias, migraciones ni infraestructura. La ratificación sintética de calendario/semántica no acredita gobernanza real. El criterio histórico deREQ 022 sobre ausencia del reporte describe la baseline: en la base actual la aceptación verifica su existencia y preservación, sin modificarlo. Los contratos públicos permanecen intactos.
+
+## Estado vigente tras T14
+
+T14 implementado localmente para el perfil sintético ratificado: tres tareas,
+recuperación, renovación/heartbeat durable y correlación con Prefect. Diagnóstico
+interno por entorno/país, con checkpoints verificados, conteos, versiones/hashes
+y marker; metadata Completed sin publicación no confirma éxito. Las menciones
+anteriores de correlación pendiente son historia del incremento de liveness.
+
+Suite final: **1.014 pruebas, cero fallos/errores/skips**. Cinco casos nuevos en
+observability-tests.xml son un subconjunto del full, no otra ejecución. La enfocada
+inicial21 PASS precede los campos finales de heartbeat/versiones. Evidencia y
+límites: [observability-delivery-review.md](observability-delivery-review.md).
+T16 matriz de aceptación global, T17 revisión final/Git y T18 Parte 3 siguen
+pendientes. Calendario 2027 conservado; sin migración compartida, commit o push.

@@ -1,0 +1,803 @@
+{
+  "branch": "feature/business-performance-pipeline-design",
+  "base": "b5d0fd348d8199b2d623a9f8c8d5138e3fd00dd4",
+  "status": "LOCAL_COMMIT_DELIVERY_RECORD",
+  "file_count": 153,
+  "files": [
+    {
+      "path": "data/pipelines/PIPELINE_DESIGN.md",
+      "sha256": "ad4474eaa08858a27b58325ac9ac63c29fdd121ef9726596ccf5d75e010397f3",
+      "tracked": true
+    },
+    {
+      "path": "data/pipelines/business_performance/README.es.md",
+      "sha256": "aa6c4643642e228085a8d6f5b8f9924e4bf24dd4cde2c2ff457165d07c4df40f",
+      "tracked": false
+    },
+    {
+      "path": "data/pipelines/business_performance/README.md",
+      "sha256": "8a79d95cb4f2bdd672f420c4acb8083075be01f05dcbe4bc6d53522b1bc143c2",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/business-decision-package.md",
+      "sha256": "cd873586b5a77d07875deb41f45802eaac2f8369da778a02255c858156a83397",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/business-decision-review.md",
+      "sha256": "19332255f57d6a6f5acef1cd77daf8d0cc5eeabfc33c33bff5333ebce893b063",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/business-policy-checks.json",
+      "sha256": "e2726fa7217f4b9a18567f9fb62d13ebe8d5608060a928998432db0c1d807c49",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/business-policy-proposal.json",
+      "sha256": "398a0aedb691c1b37209ae7b5926a3bb3dbfc8de26f5f58e7235811f71d628a0",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/calendar-policy-examples.json",
+      "sha256": "490d4f7b3539241668e23346591545993f2a910681a3659eb4bee89b42f948d3",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/calendar-reference-2027.json",
+      "sha256": "5170d73494f9f9f4b3512b3d3b891aef2089838017b465d852ff7b227f482d65",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/delivery-review.md",
+      "sha256": "deb0acd1edc560c64a630ea7b3a2ff937be0f1a5e3abafc71fb173e38951a372",
+      "tracked": true
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/extraction-checks.json",
+      "sha256": "e51bf86d642e3df9ccd986cf7eb561b627567dd5e1f8e6e8362034481cf853e6",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/extraction-delivery-review.md",
+      "sha256": "594e564014d7cc36869ec83b22f3b31e57fda33a1ba03f2b9fd69b6a77217373",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/extraction-initial-regression.xml",
+      "sha256": "8b43711bc6352785a5e3db7c05649b0d12edf141f2881103858ee4af2987f055",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/extraction-staging-plan.md",
+      "sha256": "1ce5808c7c779600d483b303ae3d085b5a3f4a3a53080b1fe56227e477b80046",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/extraction-tests.xml",
+      "sha256": "233edf704ea5764dc4f43a5ee769b212acee326ae74b3d51ef03ca4221f4dcae",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/implementation-readiness.md",
+      "sha256": "f2bf6caf6bd49ea18e0991250e61fb07cf39a3e63c51c289893a0981bcb21933",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/liveness-checks.json",
+      "sha256": "041e689832db90782014671057ce8002fe4bf16341bf9f89e1a1751bccd1dad6",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/liveness-delivery-review.md",
+      "sha256": "1115c7fb03cf72d0480e1d3c8a7c7174a34bbdaaf281cf6672dd875460f3c779",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/liveness-full-tests.xml",
+      "sha256": "5c22bf770b5ae79f09a6d91d5c7296436a828dd7a3a1c3f8faa58fc81c67257f",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/liveness-initial-focused-tests.xml",
+      "sha256": "797f2f0ebb48cb4f8aec6c1b86b07b932d805e713f2bdb8b7600b79f2865d078",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/liveness-initial-full-tests.xml",
+      "sha256": "bb7c8a720f67413ac5b2ae87e6901b4a64b15ac1eab6c5de66df4d66c87cc7fa",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/liveness-plan.md",
+      "sha256": "bc8b849290e5184efcaab87a69ec11dc050a89b1cb3d4aecac42b7287be0767e",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/liveness-tests.xml",
+      "sha256": "53e4925d8a41bcf0d306fa5f365c078d3fa70ed558436787d474b7430db67cce",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/metrics-tests.xml",
+      "sha256": "1b0f54f25ad63e015bcc7586745369ee6813d55cd878e11daae6c4cc79d55897",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/observability-checks.json",
+      "sha256": "fb0b8091e03d7a76d31f779ff11ae60a1768e254b7d1bcc689467570ddc39549",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/observability-delivery-review.md",
+      "sha256": "5d5732405598b9d7b7ff28146b790d2f53c8f66b87f24762b03f771c89da48d7",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/observability-full-tests.xml",
+      "sha256": "a88619fa5461c42ffdc50618dedfb434d0cfdfa40cfde5fa693b19d9d1098e62",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/observability-initial-focused-tests.xml",
+      "sha256": "a8e5c4112373f46bd01d66b053815831a4cf4d70f3544f2294122d9db8852920",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/observability-plan.md",
+      "sha256": "4e0308b7531a486d5ad9287e5cf063cdffecf892ee2f3026ed00ad8e3dc7afa9",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/observability-tests.xml",
+      "sha256": "efee3870fc48b27bac9ea5b15bd39a0d6044d463454a1656141af2a99dbbd2e7",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/orchestration-checks.json",
+      "sha256": "2f7d2102df7042b3cf25fb6b2ec8ae708fc89520dae2f9220f70fb8c80ddce01",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/orchestration-delivery-review.md",
+      "sha256": "bb8000ccbc371ec1da1e24acc1e548c41615be7329379ef179b5cb7294b1ffd8",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/orchestration-guards-initial-tests.xml",
+      "sha256": "4af4f61d8dc5f57df5a0a89ab680feba1a4ac1984ae9c4ad6ce38dc379f4a8de",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/orchestration-guards-tests.xml",
+      "sha256": "05f48029d09ec85b49664c6da48046df228fa8c04335aa6e2a67e9e27e0d9631",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/orchestration-initial-tests.xml",
+      "sha256": "0d65c43d8eea728a071eeecc415d3cefe4af034fa3eb3b6454d92bc6f37ed403",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/orchestration-management-regression-tests.xml",
+      "sha256": "88c76d31c8413e292b843c9cc207bf37d6e78ccfdf5dcd2edab7e3aa312b1adc",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/orchestration-plan.md",
+      "sha256": "9d8f0df164387ed2558908adfe3a81fd0f0437cbe4366b198c5120c5b88a3945",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/orchestration-prior-delivery-review.md",
+      "sha256": "b97485ba43e8a6acf1e21b0ca08319b9a9e1750f083082c3e51a9ebdb99685ec",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/orchestration-tests.xml",
+      "sha256": "0b9e9da4449d044618f3d03579e6eb62fb4462cf359cfec8ed3d8157d034f1e3",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/part2-acceptance-matrix.json",
+      "sha256": "165b1ad83e55823017b28fcef18e886f15f11b4be513b00a0c7b92b3520d00e7",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/part2-acceptance-matrix.md",
+      "sha256": "0c80c24f0be7c27bfaba88dee43e1518c44ceede9264519bfd650d594aad6964",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/part2-candidate-manifest.json",
+      "sha256": null,
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/part2-checks.json",
+      "sha256": "71f3c238f5cb354db562b30754fff234fa17673af0428d94379b8f4a22cc3689",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/part2-closure-plan.md",
+      "sha256": "5ff8ba86fe64400f81ae5a0111cd1fcf2aedd05ab257cfcd6d0acf98592a232f",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/part2-delivery-review.md",
+      "sha256": "ed43d4e698c7fffe7e63261c65c276ef631952df0a8a702bde8e15c53ec2bb95",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/part2-focused-tests.xml",
+      "sha256": "8b03bc48c6d5cdf1b2fd8fe336376cedf35b985904cf49a9ce08d04da4e49ac9",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/part2-full-tests.xml",
+      "sha256": "99474c4f2ba0a09de81bc1bc301f362a4e4bbe46900765fb5e657e266d474397",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/part2-git-preparation.md",
+      "sha256": "eb550968b0248e21b38b65e054133a2dcc9f9d675f12ea014abb0f94c327064f",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/part2-openapi.json",
+      "sha256": "f92c69ac94b598d954945f51b4470ce7b4e016aef16f56f900e3c5d208edeb64",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/part3-contract-baseline.json",
+      "sha256": "7cfff5b1c44dbd85a0ba8642418002e3cd3d3a15d6f7c3774df167a0ea1195c4",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/part3-preparation.md",
+      "sha256": "bd4ef6dda253ff7e036316b0974fbf998be5978ccd0ca239fa3160a677ea49bf",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/plan.md",
+      "sha256": "84e925ef71ddf1140ae26019414e9445924e8f59705a754a3d9d4ac917152776",
+      "tracked": true
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/publication-checks.json",
+      "sha256": "2406b8b328a2bccfebe8a0e8b52e62e0176e4505fb4b20f9a1674cf1d2e50b14",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/publication-delivery-review.md",
+      "sha256": "5ebf538f14ccdfcdd7df8f5785806ea2afdd0553d0b3acb1a5d6eab37fffd685",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/publication-plan.md",
+      "sha256": "1bc5e3ccf76901a704f7b206eca6a965844ecbd4b60ae8a5ad3c50ba1953ba7b",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/publication-tests.xml",
+      "sha256": "5ef46cf64f36886bb77c031de2f5754dde3171782ef6e189f0679a685f203811",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/reconciliation-review.md",
+      "sha256": "25c95ca9417ca98cfcfe9860b064f4a640b9f1656ce9cb89a2f88e81c2abc087",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/reporting-api-checks.json",
+      "sha256": "94cb497023e6dd36133dc9a0f3f8a97e4087158ba439a89d15f9d3c6bfaad6a4",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/reporting-api-delivery-review.md",
+      "sha256": "39ced86a1fdb1af65f440baf59b8f0d9a38b579259af57f836585cd52dcd1fcc",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/reporting-api-openapi.json",
+      "sha256": "20658c5326736b242c7dd2185d7436a3c8768accdab38012f89a66f2d3e68816",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/reporting-api-plan.md",
+      "sha256": "61616a1d7fd2ab04a8b0119bb15dc4fffe45face7831566531c529d579ae9383",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/reporting-api-tests.xml",
+      "sha256": "55876f5415a79d51c1ec072147325b5c9ee6c40b9733a0d90f1d6c325ca6a7f8",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/reporting-replay-tests.xml",
+      "sha256": "ae3c3aa8e694d53b1576da373854159869fda099379b26d9683192c26ee0642c",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/retry-backfill-checks.json",
+      "sha256": "b15489fdf47d762f93130d4412116fb627ed2231e75ccdeaeb26be2eb08a9ab8",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/retry-backfill-delivery-review.md",
+      "sha256": "52bbe915acec87c40577cecd97e960656b01deda7d1ecfcef51bef1174598b96",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/retry-backfill-first-full-tests.xml",
+      "sha256": "e111e1a1e46e0fc450fa79f1ee8afbf92b276622a3a40b7a7a0d7fbc594d9de4",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/retry-backfill-full-tests.xml",
+      "sha256": "f3da6b42e2b1a8abbf5b4a1df2c012e9aa8c6571ddddd2bb87b9439a882e70df",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/retry-backfill-guards-tests.xml",
+      "sha256": "601b39d8ba77ca63f74456af4224cba88e0c95ae833cebc710392169dd936528",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/retry-backfill-initial-tests.xml",
+      "sha256": "34cdf6e7393c5a10f9fad758098996b5f234c310b5fa14d8d509e2f0a6c6f135",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/retry-backfill-inventory-regression-tests.xml",
+      "sha256": "1921df9b1de1f56476521433eb809c8e51c7231e550334f9b66995e57b57c0af",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/retry-backfill-plan.md",
+      "sha256": "edcb49def2beff7f35341bd109d854ad5f4811efd6d33c96737ad3904f71d0a6",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/retry-backfill-tests.xml",
+      "sha256": "0e1334d6775ddd80954b1f1d207d8dacee37a3e9e047dc4adda3355ec0c83d02",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/schema-normalization-plan.md",
+      "sha256": "7844b0c04cc9227be9d3b06683ed6bfe000be5bce1e6c4d283963d2f615012f6",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/schema-revisions-checks.json",
+      "sha256": "cce8672afdbe0830496c42ba5e8647a8c9a6493d35fa4291cfa7f2be5051a25b",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/schema-revisions-delivery-review.md",
+      "sha256": "cf81fe414934d557c15e0daf987ccd51f530236906f96d8764c85b3c308f274f",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/schema-revisions-focused-tests.xml",
+      "sha256": "0582932e5e53f9f4e2f3989668575611b141937cde23c7b50cb30820f041692d",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/schema-revisions-full-tests.xml",
+      "sha256": "eb7e46c1309c738fb6f12209e7ddfd6e252f177bcc2099d848bc32323330312a",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/schema-revisions-initial-full-tests.xml",
+      "sha256": "c87f1d7deb5eacb73ac95072ab8148770d2bd18dc9fb8c49a9a9ea1e16c686b2",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/schema-revisions-tests.xml",
+      "sha256": "ce37e4650388a41fbd17cab6a5037e222060cbf31369c6fb2bbfb06ca011755f",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/source-closure-ack-tests.xml",
+      "sha256": "40fcc74abe1597911c24dbe62b81a4baee85832deb671f0e4a0c335567ee45df",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/source-closure-checks.json",
+      "sha256": "23751365f2fdd07a046a55549da00f9e329ede379361906601daa6511d2564a2",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/source-closure-contract.md",
+      "sha256": "8ce65b457594665b71abdc60d27be16e57f7c0e4ab7eb39678b37f6e8ecae3b6",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/source-closure-delivery-review.md",
+      "sha256": "780d6e1489df825d1b9c1918c06a2e4636ff7203b1a443af5620d44de0ab90c8",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/source-closure-plan.md",
+      "sha256": "9d36cd892330a9e77c5733d47aa6ad603fe282bf2ce7a869933cdcc10b8a0fd0",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/source-closure-tests.xml",
+      "sha256": "be38acab861e31f34642d4f2a8eb6e3dad1cb09f8fd1b4b898787c75cf985c51",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/source-correction-authorization.md",
+      "sha256": "3a4f37bd8afec6df157380bd5ac4be273ef7879e0c9e984ae7b13fd3a2d5fc9c",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/source-correction-proposal.md",
+      "sha256": "4704a237f9b53a02dabc0a532b9137f68efcac99bc6493451d0e1e7a13820860",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/source-revisions-plan.md",
+      "sha256": "df59da702d57826fca4daf8f7e23f4ce2f72fe36e47e41f5365dc44a92baf074",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/spec.md",
+      "sha256": "0709e070ac53ec45776317f7d2468a78021e89ba00c84a722c2a6248ff342270",
+      "tracked": true
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/synthetic-policy-authorization.md",
+      "sha256": "ad77bcd2dd2cc2d37885d03fdd5c6718320aabccbe733b5929552ee85bfe88b5",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/tasks.md",
+      "sha256": "9eee1971125f9024aef0692b3f75535baa48398db642942a8e80ef2c21cf35b4",
+      "tracked": true
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/transformation-checks.json",
+      "sha256": "a000e80c49c63ca74c9aa97f1c330bbf354acf1c478bbaf811072126a97a4f03",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/transformation-delivery-review.md",
+      "sha256": "23209a0debcdb74567031b22eb0ef9519541bbb3af59f4fdea032aa60f2421d4",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/transformation-golden-results.json",
+      "sha256": "6b6288e8680b0d3e1d7a962c144422917c09321c2e08106f4e12cf0af271fbd3",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/transformation-initial-tests.xml",
+      "sha256": "a37b1d899f344056e2f935b1724c95ff085fddd0a80746fa0b5ef885b63bec37",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/transformation-plan.md",
+      "sha256": "443ca12e996f190426fcb99a6b2b37a7949174b3b231d279f4ec784cbd23105c",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline/transformation-tests.xml",
+      "sha256": "a37b1d899f344056e2f935b1724c95ff085fddd0a80746fa0b5ef885b63bec37",
+      "tracked": false
+    },
+    {
+      "path": "docs/specs/telemetry-event-storage/qa/start_database.py",
+      "sha256": "18b27740b859f2382ea295e1961ad386d4b13f1a11c1b4cf5c7c5aebb6e4ab99",
+      "tracked": true
+    },
+    {
+      "path": "services/central-api/README.es.md",
+      "sha256": "3ea944b8ce63bb48c5c89ec61ba15701f06c7cd4368d0df89c9f895e1e77525e",
+      "tracked": true
+    },
+    {
+      "path": "services/central-api/README.md",
+      "sha256": "b1628b66dbe32af8ba9a4e4b1a751e8af8bd0735d310a3590395102eafd4630a",
+      "tracked": true
+    },
+    {
+      "path": "services/central-api/alembic/versions/0019_source_closure.py",
+      "sha256": "a0129fa7831a4feee957b1834f144d574f6f036c0aad80c72cfb8a8e606a8a72",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/alembic/versions/0020_extraction_staging.py",
+      "sha256": "4caf123b0fc4fc18256ea2aa16bb58cd145be4e4641251c5437bc570a19a5863",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/alembic/versions/0021_metric_outputs.py",
+      "sha256": "a688dfac18211726e3a0694b22382fef7593a4d1d39d1ba21fcc82f39a212240",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/alembic/versions/0022_monthly_publication.py",
+      "sha256": "be9d29039f4b1592f717ad4b5391db750295ae6032780c4b430d5d6f0e14f81e",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/alembic/versions/0023_reporting_requests.py",
+      "sha256": "5f9623372396f50b4bcdbcea6a066d041c51b5bd3465d37fefd577940757c138",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/alembic/versions/0024_reporting_contract.py",
+      "sha256": "9b17096016c015cbe44358cdcd786f7228afb9862350cd01cbcf7c1e2eafb8c2",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/alembic/versions/0025_pipeline_executions.py",
+      "sha256": "eb2434610445c82e46adaaca44f80f9f528faadb4d382e59732018e6597e8b83",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/app/db/models/__init__.py",
+      "sha256": "f84c1048dcb9210ad267278041003991742dca302fb9381bc047ae846c750f36",
+      "tracked": true
+    },
+    {
+      "path": "services/central-api/app/main.py",
+      "sha256": "d1855563628c56dd23e011aa99178b77633b7b00d9a9209b5184252cd4e56b42",
+      "tracked": true
+    },
+    {
+      "path": "services/central-api/app/reporting/README.es.md",
+      "sha256": "f77f8629b6a3c05dc63caf29f30f526eb64c87db07d42482586e225d9c58b919",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/app/reporting/README.md",
+      "sha256": "77bf62dcd60fafff9244a9527a8cc76d9a820ff8b90b773e40d8398ef53d6f5f",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/app/reporting/__init__.py",
+      "sha256": "f546bf6fc2fab0c5b6f04f525daa221520ccab5e9dabc98df758cab5e6c6a6a9",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/app/reporting/backfill.py",
+      "sha256": "a8cdc48198944d495828108db6cd65b707bfdd801bf5f52a60dafbcf88a79a37",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/app/reporting/calendar.py",
+      "sha256": "84dc6a1e1f8b982eb5ef42467acb019138f7b100d88187070f82dfc2cc6fc053",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/app/reporting/clock.py",
+      "sha256": "df37459197794cc363105ac39fd162c6ea84944465b6739896a30a13e3100a7f",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/app/reporting/extraction.py",
+      "sha256": "703b77714f20600b0639aedcc6df9218bfec8109282253ee267b42619e848aba",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/app/reporting/jobs.py",
+      "sha256": "886b65735e4c8bf3b1541d8745f0960c6ba3b07dad6af55d1b85ce3a615607da",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/app/reporting/liveness.py",
+      "sha256": "913ae2e6afc0567e434bda2f764b06c891baffdbf61232647a196a291842cdca",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/app/reporting/local_runner.py",
+      "sha256": "acaf24115b38f041231214962ad1edda8af98f703ebaab22f76a483cebec9607",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/app/reporting/metrics.py",
+      "sha256": "deb29b39632d9d6fa242bd02ac189b5a3448fed2e4c7a21c7a0118339602372b",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/app/reporting/models.py",
+      "sha256": "4e0f6a525fa221ae1bffa685538fec47e6582744a62a28cfc528e1eecaa8a843",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/app/reporting/observability.py",
+      "sha256": "69a9db442d30e152702bba39aec0c62277bea562510428be26503252e2999754",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/app/reporting/orchestration.py",
+      "sha256": "0c30f9d4566c650c0d4023582b8453a00faa6e9884293b08c65fcf548eb3aaeb",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/app/reporting/policies.py",
+      "sha256": "328d2bf7d586f62e04d93026149283ff35017a991b1b6cb89a55bce7b1fa71da",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/app/reporting/privacy.py",
+      "sha256": "4fbc679ee072013dae1c4c8104f804c74b6b0c38f8ead4d48c3fb99091af1086",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/app/reporting/publication.py",
+      "sha256": "cc6a8e219864415bb3d027b88168293519bcf99453b1b88d033fc55ebe8ecd26",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/app/reporting/router.py",
+      "sha256": "73960772e973122d3311fcc906787eac2d38f4803040230093589c21e45336a7",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/app/reporting/scheduler.py",
+      "sha256": "4a82569cb57b2641c699d6a7d46fd49f9bbad43281ee815bd57a582a2c90d2d8",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/app/reporting/schemas.py",
+      "sha256": "f2ae761167b2f9077eb649f1b97a7dcf9890c709e9b4b6cadca2b13c532386c4",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/app/reporting/service.py",
+      "sha256": "f4d0af9a9420f245c9cb7ef38fc754392de3475974555a127820fc1b49dc285f",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/app/reporting/source_revision_models.py",
+      "sha256": "ae85a5a40c619e3bba36aab30a28d1cae4cd3ea59bac36d967e26c3f4eb582ae",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/app/reporting/source_revisions.py",
+      "sha256": "29035a541207deb519811df2a2f0096ff3b5351174db843c99460893a912738a",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/app/reporting/transformation.py",
+      "sha256": "f865a33044b84986dbe100e2a750f899d87a9e673635106cd7c554751308db9e",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/app/telemetry/models.py",
+      "sha256": "e86740fc6afc2286fde3ab377066f35822c50a282f971361743f45b2b0c7bdb4",
+      "tracked": true
+    },
+    {
+      "path": "services/central-api/app/telemetry/source_closure.py",
+      "sha256": "8d944f169b64e797b1ee67f582756c3b6922ed696e2ddcc95a1d81006d33ef3a",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/pyproject.toml",
+      "sha256": "a5db7b7468e3834d4478e9b49fdf0b77a310096c559b49e5862d10350b45ad1d",
+      "tracked": true
+    },
+    {
+      "path": "services/central-api/requirements.txt",
+      "sha256": "d7c9a8622e9973d65152282a5e2fa957df0f8745b1c37a7c049907c1e0d0fc95",
+      "tracked": true
+    },
+    {
+      "path": "services/central-api/tests/reporting_test_database.py",
+      "sha256": "296680f72310758f42942122a4b71f9689c16f97cd174cea3b5d1d0ba43ef450",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/tests/test_auth.py",
+      "sha256": "83b8abd4a1ca9d6bbbc7a18cb27a71d2ac68b9def987dea6cee36a4c7c4ad05d",
+      "tracked": true
+    },
+    {
+      "path": "services/central-api/tests/test_business_extraction_integration.py",
+      "sha256": "573345f362ad031ef69151d08dd9a14b06b300217dfdefc744d28b41b1e5a764",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/tests/test_business_liveness.py",
+      "sha256": "91af067d7222b7e8927f20d1bd07f9ada3d27c012d2475ab78d53e1e39a5a21f",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/tests/test_business_metrics.py",
+      "sha256": "c83699f38840af76bcdf6f8b4ad06847853d17c720ea1256d634df4583eba6ad",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/tests/test_business_observability.py",
+      "sha256": "9ef8b870071867da29af9d54bf7e7990b308e0d61196b0a1bb182b8af4cca117",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/tests/test_business_orchestration.py",
+      "sha256": "9588fee75b0a50ce4a57cef8f09128e8e62dc2460c38305cdea5e00a29508bc1",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/tests/test_business_part2_acceptance.py",
+      "sha256": "4a42ca77f9740b886047b37f930d292e73ecfe368a6579fae43f47dc8b7a66de",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/tests/test_business_publication_integration.py",
+      "sha256": "b2553ca5416f17356ec898f7138fec0bee3ab23c9b93ac62209f90e6d8be2f87",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/tests/test_business_reporting_api_integration.py",
+      "sha256": "784f717df49cb51b0bb7d7f98ad6126b46e3c3ff371310c2062b8ba0d807cee1",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/tests/test_business_retry_backfill.py",
+      "sha256": "b17f079735fd42db5d0f320e193db9ba01ae486d2beae6efa7a140755941bf96",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/tests/test_business_schema_contract.py",
+      "sha256": "023580b864f3636bbc0341192c15c5f5b1df877af015aeb0947ba4c325b2fb30",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/tests/test_business_source_revisions.py",
+      "sha256": "dd1764532d85dd6a1b1290fb534f676c10e19e9653debfef6f776f5f99aad99d",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/tests/test_business_transformation_integration.py",
+      "sha256": "c0da4996c928ae225ad3b307ecf24843b408ccb661991515bd0510ff2ce7c950",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/tests/test_source_closure_integration.py",
+      "sha256": "2ba8ea950978edec2dbc245e6c2c22379844128acdd7bd365d507f81806b3cbe",
+      "tracked": false
+    },
+    {
+      "path": "services/central-api/uv.lock",
+      "sha256": "d800ecf60b4b6869b5a6dcfffaae836a8c8d145bd0a6a0f5369a6bdc33b29b34",
+      "tracked": true
+    }
+  ],
+  "self_hash_note": "Manifest is self-describing metadata; other files are hashed. Its patch content is included after writing this manifest.",
+  "excluded": [
+    "healthcore-BRIEFING.md (original source, unchanged)"
+  ],
+  "patch_path": "/var/folders/gk/8kswhhq94555gy57xn_y2z680000gp/T/hc-bpp-commits-2zcal09r/final-delivery.patch",
+  "git_mutation": true,
+  "code_commits": [
+    {
+      "group": 1,
+      "sha": "46931ae02efebc6a319eacbc0cc542945e5d779d",
+      "title": "feat(reporting): add source closure and reporting storage"
+    },
+    {
+      "group": 2,
+      "sha": "4916456e684fba52aeb872c8b738d0d4f596a49c",
+      "title": "feat(reporting): implement metrics publication and backfill"
+    },
+    {
+      "group": 3,
+      "sha": "97285d9bc70c0df6d1862f91d00375ef830c6821",
+      "title": "feat(reporting): expose monthly API and durable worker"
+    },
+    {
+      "group": 4,
+      "sha": "52d930141f76923511eb672fcdb8e204129d3e3b",
+      "title": "feat(reporting): add local Prefect orchestration and diagnostics"
+    }
+  ],
+  "documentation_commit": "contains this record",
+  "push_executed": false
+}

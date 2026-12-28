@@ -1,71 +1,47 @@
-# Business Performance Data Pipeline — Parte 1 de 3
+# Business Performance Data Pipeline — diseño reconciliado
 
-Fecha: 2026-12-16 (Europe/Madrid). Estado: **DESIGN_WITH_DEPENDENCIES**. Entrega exclusivamente documental; ninguna capacidad propuesta se presenta como implementada. Fuente normativa del hito: `healthcore-BRIEFING.md`, facilitado por el propietario durante esta sesión. Contexto empresarial y restricciones: `CONTEXT.md` y `AGENTS.md`. SDD: `docs/specs/business-performance-pipeline/{spec, plan, tasks}.md`.
+Actualizado 2026-12-28,Europe/Madrid. Rama feature/business-performance-pipeline-design, HEAD b5d0fd3 con main 576801f. Parte 1 documentada; Parte 2 local/parcial/sin commit; Parte 3 pendiente. Fuente normativa: healthcore-BRIEFING.md original; negocio CONTEXT/AGENTS. SDD: docs/specs/business-performance-pipeline/{spec,plan,tasks}.md. El diseño inicial 1e419e4 y su revisión se conservan en Git como historia.
+
+[Spec](../../docs/specs/business-performance-pipeline/spec.md) · [Plan](../../docs/specs/business-performance-pipeline/plan.md) · [Tareas](../../docs/specs/business-performance-pipeline/tasks.md) · [Estado](../../docs/specs/business-performance-pipeline/implementation-readiness.md).
+
+Esta reconciliación sólo actualiza documentación. Los apartados describen código observado o contrato objetivo de forma explícita; no conceden permisos ni ejecutanETL. Estado y evidencia: implementation-readiness.md; revisión vigente: reconciliation-review.md del expediente.
 
 ## 1. Executive Summary
 
-El **Monthly Clinic Supply Performance Report** permitirá a la Dra. Sandra Okonkwo y Claire comparar gasto en suministros, consumo, faltas de stock crítico y riesgo de caducidad entre clínicas. El resultado mensual tendrá una fila por clínica y país, con USD y GBP separados, disponible el primer día laborable del mes siguiente. Servirá para priorizar compras, investigar interrupciones y reducir riesgo de desperdicio; no contendrá información de pacientes.
+El Monthly Clinic Supply Performance Report permite comparar gasto, consumo, stockout crítico y caducidad entre clínicas, con una fila clínica-mes UTC y USD/GBP separados, para la Dra. Sandra Okonkwo y Claire. El objetivo es disponibilidad el primer día laborable siguiente; no sustituye el informe ejecutivo semanal general de CONTEXT ni contiene pacientes.
 
-Producirá exactamente **Supply Cost per Clinic**, **Supply Consumption Volume**, **Critical Stockout Frequency** y **Expiry Risk Count**. No producirá KPIs clínicos, financieros de pacientes ni RRHH. El código actual aporta infraestructura de telemetría y PostgreSQL, pero carece de los cuatro eventos y varios campos exigidos. El diseño es viable; la implementación requiere completar contratos y productores de suministros, aprobar controles y validar fuentes sintéticas. La cadencia mensual pertenece a este pack, no sustituye el informe ejecutivo semanal general de `CONTEXT.md`.
+Las fuentes canónicas y el reporte técnico ya están integrados en Git. Extracción, cuatro KPI, publicación mensual, API y Prefect existen como implementación local sintética sin commit. Parte 2 sigue parcial: correcciones completas, aceptación exacta y límites de operación no están cerrados; el backfill interno multimes está implementado. Parte 3 queda pendiente. Este cambio sólo reconcilia documentación.
 
 ## 2. Current State / Estado Actual
 
-### Baseline y evidencia
+### Git y evidencia
 
-Rama inicial `main`, limpia; HEAD y `origin/main` = `6919c36661181a04c5cd7055b59877e6670f5106`. `git fetch origin` y `git pull --ff-only origin main` finalizaron correctamente; divergencia 0/0, pull `Already up to date`. Se creó `feature/business-performance-pipeline-design`. Las ramas `feature/telemetry-http-receipt` y `feature/telemetryEventStorage` tienen respectivamente 0/1 y 0/7 commits exclusivos frente a main: sus trabajos están integrados. No había rama previa de este hito. El propietario añadió después `healthcore-BRIEFING.md`, sin seguimiento; no es un archivo creado por el agente y no se modificará ni incluirá automáticamente en staging.
+Diseño original 1e419e4 sobre baseline 6919c36 del 16 de diciembre. Telemetría se cerró en main 576801f por PR4–8; el merge b5d0fd3 incorpora esa base en feature/business-performance-pipeline-design. La revisión original delivery-review.md es histórica. Estado vigente en docs/specs/business-performance-pipeline/implementation-readiness.md.
 
-| Capacidad | Estado real | Evidencia relativa a raíz |
+| Capacidad | En Git / local | Evidencia y límite |
 |---|---|---|
-| API central FastAPI | Implementada | `services/central-api/app/main.py`; `services/central-api/README.md` |
-| Captura HTTP | Implementada; contrato probado en esta sesión | `app/telemetry/router.py`: POST `/telemetry/events`, Bearer y `X-Telemetry-Context`; máximo 20 elementos/48 KiB |
-| Validación | Implementada; probada | `app/telemetry/schemas.py`, `validation.py`: unión discriminada estricta, TypeAdapter, 2 KiB por evento, rechazo individual |
-| Persistencia | Implementada; unit tests actuales y evidencia histórica PostgreSQL | `storage.py`, `repository.py`: un INSERT multirow y transacción propia por lote, ACK después de commit |
-| Tabla | Modelo y migración implementados | `models.py`, `alembic/versions/0014_telemetry_events.py` |
-| PostgreSQL | Configurado localmente, versión 16 en Compose | `docker-compose.yaml`, `app/db/session.py`; no se consultó DB en esta sesión |
-| Supabase | Sin integración verificada | ADR-001 en `docs/specs/telemetry-event-storage/adrs.md` documenta sustitución anterior aprobada por PostgreSQL; no prueba aceptación de proveedor por evaluador |
-| Identidad de evento | Implementada | `eventId` UUID del envelope, proyectado a `tags.eventId`; PK `id` de la fila es otra UUID |
-| Deduplicación durable | Ausente | `repository.py` usa INSERT, sin UNIQUE por eventId ni ON CONFLICT |
-| Tiempo | Sólo timestamp del evento | `mapping.py` convierte a UTC; no columna de recepción ni modificación |
-| Reporte técnico pedido | No existe equivalente verificable | No `services/telemetry/analysis.py`, ni handler GET `/telemetry/report`; logs y sondas no equivalen a ese reporte |
-| Prefect / reporting | No implementados | Sin dependencia Prefect en `pyproject.toml`/lock; sin módulo reporting ni tabla de destino en modelos/migraciones |
-| Árbol data | Convenciones y pipeline RAG existente | raw: README; process/eval: artefactos RAG; pipelines: paquete knowledge. No pipeline de suministros |
+| API central y backoffice | Integrados | services/central-api y uis/backoffice; no segundo servicio |
+| Captura/almacenamiento | Integrados | Validación individual, ACK posterior a commit, tabla de ocho columnas e índices |
+| Identidad/recepción | Integradas | Ledger/received_at/hash desde 0015; recepción histórica desconocida permaneceNULL |
+| Cuatro fuentes y campos | Integrados | Contratos1.4/productores/0016; coste, clínica, país, departamento y lote; no alias silencioso de legacy1.3 |
+| Entrega de suministros | Integrada | Outbox/0017 y scanner/checkpoint/0018; no certifican cobertura mensual por sí solos |
+| Reporte técnico | Integrado | app/telemetry/report.py,analysis.py y GET/telemetry/report; separado del mensual |
+| Manifiesto/extracción | Locales | source_closure.py y reporting/extraction.py/0019–0020; controles sintéticos explícitos |
+| Cuatro KPI/publicación | Locales | metrics/transformation/publication y 0021–0022; Decimal/hash/marker/fencing |
+| Reporting/manual/poll | Locales | reporting/router/service/jobs/policies y 0023; cuatro operaciones,202 durable |
+| Prefect/scheduler | Locales | Tres tasks,CLI, cron15 0 1 * *; sólo 2027, sin Cloud/deployment compartido |
+| Correcciones/subflows | Parcial / pendientes | T13 yT18; no cierre completo deParte2 |
 
-`telemetry_events` tiene `id UUID PK DEFAULT gen_random_uuid()`, `timestamp TIMESTAMPTZ NOT NULL`, `service TEXT NOT NULL`, `event_type TEXT NOT NULL`, `level TEXT NOT NULL DEFAULT 'info'`, `value NUMERIC NULL`, `message TEXT NULL`, `tags JSONB NOT NULL DEFAULT '{}'`. CHECK level en info/warn/error; índices B-tree timestamp/event_type y GIN tags. No FK clínica, ingestion_time, updated_at ni restricción única de evento.
+Nueva evidencia de telemetría:898 PASS/0 skips y 84 checks del 28 de diciembre; el merge de rama pasó85 checks. Evidencia del pipeline:983 tests/0 fallos/0 errores/0 skips del 18 de diciembre, inspeccionada y no reejecutada aquí. Cinco XML locales conservan fallos históricos; su nombre no implicaPASS.
 
-El catálogo 1.3.0 define 39 tipos: 12 de inventario (inbound/outbound completed, validación, escritura directa rechazada, umbrales activado/desactivado, vista/selección/inicio/abandono, ajuste y reconciliación); 5 de autenticación/sesión/autorización; 3 de navegación/timing/error; 6 de solicitud/caché/salud/alerta/notificación/job; integridad; 3 de incidencias; mutación Management; acceso de auditoría; 2 diagnósticos; y 5 agregados de citas/facturación/experiencia/RRHH/carga clínica. El catálogo completo está en `services/central-api/app/telemetry/event-contract.json`. Tener modelo no demuestra productor: alertas/notificaciones/jobs y los cinco agregados departamentales no tienen productor en el árbol inspeccionado. El cierre de captura documenta 31 tipos instrumentados parcialmente y 8 sin productor; no equivale a cobertura completa.
+### Discrepancias que se conservan explícitas
 
-La proyección conserva jurisdiction/environment, eventId/schemaVersion y campos allowlisted por tipo, elimina userId/sessionId, permite requestId sólo en sinks internos. `service='backoffice'`, `level='info'`, `message=NULL`; `value` sólo contiene timing frontend. La cola interna es acotada y en memoria; no outbox durable ni entrega exactamente una vez. Inbound/outbound actuales llevan operationId/movementId/itemId; umbral lleva itemId/scopeId/episodeId. Ninguno conserva coste ni departamento ni un clinic_id directamente utilizable por el pack. scopeId es un seudónimo, no un clinic_id intercambiable.
-
-### Dependencias y brecha
-
-| Capacidad | Necesaria diseño | Necesaria implementación | Estado / evidencia |
-|---|---|---|---|
-| Captura y almacenamiento | Sí | Sí | Implementados, rutas anteriores |
-| Cuatro eventos normativos | Sí, contratos propuestos | Sí | Ausentes; matriz §3 |
-| eventId estable | Sí | Sí | Envelope disponible; estabilidad semántica de reemisiones requiere nuevo contrato |
-| Tiempo de hecho y de recepción | Sí | Sí | event_time disponible; ingestion_time ausente; extracción completa compensatoria §4 |
-| Coste, moneda, clínica, departamento, lote | Sí | Sí | Campos insuficientes en proyección existente |
-| Actividad/completitud de fuente | Sí | Sí | Colas best effort; sin control de cierre de periodo |
-| PostgreSQL | Sí | Sí | Configurado; ejecución real futura aislada obligatoria |
-| Supabase literal | No, diseño PostgreSQL | Sólo si evaluador exige proveedor | Decisión académica pendiente; no introducir proveedor por inferencia |
-| Prefect | Conceptual | Sí | No instalado; nueva dependencia requiere aprobación futura |
-| Esquema reporting | Diseño | Sí | DDL propuesto, no aplicado |
-| Tablas adicionales de negocio | Sólo control justificado | Según validación | inventory_movement/umbrales existen; coste/caducidad no disponibles; no join de paciente |
-
-Ingeniería puede investigar fallos, latencia, rechazos y movimientos capturados; no puede contestar cuánto gastó cada clínica ni cuántos lotes están en riesgo. Contar filas brutas sobredimensiona actividad tras reintentos. Ninguno de los cuatro KPIs exactos es calculable de manera completa con el origen actual. **Gate: DESIGN_WITH_DEPENDENCIES**, no READY para implementar ni producir datos reales.
-
-### Discrepancias y precedencia
-
-1. El propietario identificó inicialmente company-BRIEFING con CONTEXT, después aportó el briefing específico. Este último fija alcance mensual de suministros; CONTEXT mantiene negocio y restricciones. No se trasladan los cinco KPIs ejecutivos generales a este hito.
-2. Briefing exige `*_created`, `stock_threshold_triggered`, `supply_expiry_flagged`; código usa completed/activated y no tiene caducidad. No renombrar ni aliasar silenciosamente. D01 exige productor/contrato canónico futuro; una equivalencia necesita decisión explícita sobre semántica y coste.
-3. Briefing dice añadir coste «ahora»; solicitud de esta entrega prohíbe código/contratos/migraciones. Se convierte en tarea futura pendiente, sin modificar telemetría.
-4. Briefing consumo «por departamento», pero grain/DDL/endpoint son clínica-mes. D02 mantiene fila clínica-mes y reconcilia suma por departamento en transformación/linaje; no añade filas por departamento a la tabla normativa. Falta aprobación de valores y tratamiento de departamento desconocido.
-5. Expiry describe lotes y fórmula cuenta eventos. D03 exige una bandera canónica por lote/clínica/mes y dedup semántica por esa clave; reiteraciones no crean nuevos lotes. Validar esta interpretación antes de implementar.
-6. `services/reporting/` se exige como módulo nuevo; API real centralizada en services/central-api. D04 propone paquete importable `services/reporting` montado en la API existente; no segundo servicio ni traslado. Packaging/imports pendientes de validación.
-7. README plantilla/technology-stack dicen ausencia de apps; current-state contiene rutas históricas backend/frontend. Código y restauración vigente demuestran services/central-api y uis/website. Se conservan las fuentes discrepantes; no se recrea frontend.
-8. README de Memory Bank pide actualizar current-state; AGENTS y tarea excluyen memory-bank y rules. Se documenta aquí, sin modificarlos.
-9. `healthcore-BRIEFING.md` referencia a sí mismo como briefing previo de telemetría y un enlace español ausente; el catálogo real sustituye esa evidencia faltante, no el requisito del hito. No se edita el documento empresarial.
-10. El briefing denomina Claire Chief Compliance Officer; CONTEXT la identifica como responsable de Cumplimiento y Gobierno del Dato. Se usa nombre y función de CONTEXT, sin inventar cambio de cargo.
+1. La documentación inicial decía que faltaban eventos, coste y reporte: describe la baseline, ya superada técnicamente. Los IDs y criterios del diseño se mantienen.
+2. El briefing pide services/reporting; el paquete local app/reporting mantiene FastAPI central. data/pipelines/business_performance contiene guía del runner; no hay ETL duplicado en data/process.
+3. El briefing fija tabla y cuatro KPI. El objetivo normativo tiene diez columnas y clinic_id TEXT. La tabla local0022 añade run_id, calculation_version, source_manifest_hash y publication_generation; es una desviación que la reconciliación anterior no reflejaba.
+4. Calendario/departamentos/lotes/reapertura se ratificaron para prototipo sintético; no se presentan como aprobación empresarial real. Calendario 2027 no soporta año actual 2026 ni 2028.
+5. Memory Bank/README y revisiones antiguas contienen rutas/estados históricos; no se editan ni se usan para negar código existente.
+6. El briefing original está sin seguimiento, con autorreferencia/enlace español ausente; se conserva intacto. No se atribuye a Claire un cargo/aprobación distinto de CONTEXT.
 
 ## 3. Business Purpose & KPI Contract
 
@@ -76,47 +52,40 @@ Ingeniería puede investigar fallos, latencia, rechazos y movimientos capturados
 | Supply Cost per Clinic | Gasto de compra mensual: SUM(total_cost) de entradas canónicas | USD US / GBP UK | clinic_id, country, mes UTC; sin FX | inbound_order_created: eventId, event_time, clinic_id, country, total_cost, currency | Mensual; coste ausente invalida partición, nunca se sustituye por cero |
 | Supply Consumption Volume | Número de hechos de consumo, COUNT(eventId deduplicado), no unidades físicas | eventos | Clínica-mes; reconciliación interna por department | outbound_order_created: identidad/tiempo/clínica/país, department | Mensual; cobertura/departamento desconocido bloquea completitud |
 | Critical Stockout Frequency | Número de cruces bajo mínimo, COUNT(eventId canónico) | episodios de cruce | Clínica-mes/país | stock_threshold_triggered: identidad/tiempo/clínica/país, episode_id, item_id | Mensual; una emisión por cruce; no cuenta cada sondeo bajo umbral |
-| Expiry Risk Count | Número de lotes distintos marcados ese mes, COUNT(DISTINCT batch_id) por clínica, tras D03 | lotes | Clínica-mes/país | supply_expiry_flagged: identidad/tiempo/clínica/país, batch_id | Mensual; no inventar fecha ni umbral de proximidad; fuente debe definir flag |
+| Expiry Risk Count | Número de lotes distintos marcados ese mes, COUNT(DISTINCT lot_id) por clínica, según D03 sintética | lotes | Clínica-mes/país | supply_expiry_flagged: identidad/tiempo/clínica/país, lot_id | Mensual; no inventar fecha ni umbral de proximidad; fuente debe definir flag |
 
-Grain exacto: una fila por `(clinic_id, month_start)`; country es atributo validado y currency coincide, US/USD o UK/GBP. `month_start` primer día calendario UTC; ventana `[month_start 00:00Z, siguiente mes 00:00Z)`. No convertir ni sumar USD+GBP. Para todos los KPI cero sólo si hay cobertura positiva completa sin actividad; si faltan datos se conserva última publicación válida y se muestra estado incomplete/stale por metadatos del run, sin insertar ceros engañosos.
+Grain exacto: una fila por `(clinic_id, month_start)`; country es atributo validado y currency coincide, US/USD o UK/GBP. `month_start` primer día calendario UTC; ventana `[month_start 00:00 Z, siguiente mes 00:00 Z)`. No convertir ni sumar USD+GBP. Para todos los KPI cero sólo si hay cobertura positiva completa sin actividad; si faltan datos se conserva última publicación válida y se muestra estado incomplete/stale por metadatos del run, sin insertar ceros engañosos.
 
-| KPI requerido | Evento normativo / equivalente observado | Disponibilidad | Brecha verificable |
-|---|---|---|---|
-| Coste | inbound_order_created / inbound_order_completed | Evento normativo ausente | Sin coste/moneda/clinic_id; no inferir gasto de delta o value |
-| Consumo | outbound_order_created / outbound_order_completed | Equivalente no ratificado | Sin department/clinic_id; completed no demuestra created ni mismo hecho económico |
-| Stockout | stock_threshold_triggered / inventory_threshold_activated | Transiciones persistentes, equivalencia pendiente | Falta clinic_id exportable; scopeId/episodeId HMAC no bastan para catálogo aprobado |
-| Caducidad | supply_expiry_flagged / ninguno | Ausente | inventory_lot tiene código/artículo, sin fecha o flag de caducidad; productor inexistente |
+| KPI | Fuente actual | Límite |
+|---|---|---|
+| Coste | inbound_order_created con total_cost/currency inmutables | Datos históricosNULL impiden completar |
+| Consumo | outbound_order_created con department/clinic_id | Reconciliación y cobertura explícitas |
+| Stockout | stock_threshold_triggered con episodio canónico | Un cruce por episodio |
+| Caducidad | supply_expiry_flagged con lot_id/expiry_date | Lote positivo0..30 dUTC y una observación clínica/lote/mes |
 
 ## 4. Data Sources & Extraction Contract
 
-Fuente KPI única: `telemetry_events`, sólo los cuatro event_type del briefing, con lectura de solo lectura. No usar otros eventos para construir KPIs v1. Contrato normalizado futuro, distinto del catálogo publicado actual:
+Fuente KPI única: telemetry_events y los cuatro event_type del briefing. La extracción local lee un snapshot REPEATABLE READ READ ONLY; Inventory y controles sólo verifican cobertura/actividad. Nunca escribe fuente, usa tablas de pacientes ni introduce otro KPI.
 
-| Campo | Tipo / significado |
+| Campo normalizado | Semántica |
 |---|---|
-| source_instance | TEXT, partición regional confiable asignada al conector, nunca derivada de jurisdiction=null |
-| source_row_id / event_id | UUID de fila / UUID estable tags.eventId; se preserva en retries |
-| event_time | TIMESTAMPTZ, timestamp original del hecho en UTC; no tiempo de flush |
-| extraction_observed_at | TIMESTAMPTZ del snapshot; no equivale a ingestion_time histórico |
-| event_type / schema_version | Tipo canónico y versión aprobada; no aceptar cambios desconocidos |
-| clinic_id / country | TEXT de clínica de catálogo sintético aprobado y US/UK históricos del hecho |
-| department | TEXT obligatorio para consumo; vocabulario de fuente pendiente |
-| total_cost / currency | Decimal exacto / USD o GBP; obligatorio entrada; total de compra, no suma de precio unitario sin cantidad |
-| episode_id / item_id / batch_id | Identificadores de suministros según tipo, sin persona/paciente |
-| content_hash | SHA-256 de contenido canónico (incluido event_time), excluye PK de fila y extracción |
+| source_instance / environment | IdentidadUUID y development/test confiables, no derivadas de jurisdicciónNULL |
+| source_row_id / event_id / semantic_key | Fila, identidad de evento y hecho canónico deduplicado |
+| event_time / snapshot_at | Mes UTC del hecho y tiempo real del snapshot; received_at no decide el mes |
+| event_type / schemaVersion | Uno de cuatro tipos y versión1.4; legacy sin metadatos no se reconstruye |
+| clinic_id / country | Catálogo sintético y país históricoUS/UK |
+| department | Obligatorio para consumo y reconciliación departamental |
+| total_cost / currency | Decimal textual exacto de entrada, USD/GBP por país; no precio actual ni float |
+| episode_id / product_id / lot_id | Identidades de suministros según tipo, no personas |
+| input/control/policy hashes | Integridad, versión y trazabilidad separadas |
 
-Propuesta de entrada: total_cost decimal como texto canónico en tags para evitar float JSON; transformarlo a Decimal, sin redondeo silencioso. Precision/escala máximas y política de devoluciones requieren validación de fuente. No cambiar hoy mapping ni event schema. Clínica debe ser identificable sin resolver seudónimos mediante claves de pacientes. No asumir que operationId/movementId son recuperables a UUID de dominio.
+D05: snapshot completo regional/mensual y comparación de entradas; no asumir CDC.0019 persiste cierre y 0020 reserva corrida/manifiesto/entradas en un commit; replayUUID/parámetros recupera checkpoint verificado. Extracted es checkpoint, no publicaciónCompleted. Incomplete no produce entradas utilizables ni ceros. Cambios se detectan con compare_snapshots/snapshot_difference; corregir ambos grupos y multimes sigueT13.
 
-**D05 — extracción inicial completa con detección de diferencias**, ya que falta ingestion_time y CDC. En cada corrida tomar snapshot REPEATABLE READ READ ONLY, paginar por `(timestamp, id)` dentro de ese mismo snapshot, leer todos los cuatro tipos de la partición disponible y generar manifiesto de filas/eventos/hashes. Los límites de tiempo/volumen son fail-fast configurables; nunca truncar silenciosamente. No usar UUID aleatoria como watermark de ingesta ni MAX(timestamp) para descartar eventos tardíos.
-
-Comparar con manifiesto persistido de última publicación: IDs nuevos, contenido cambiado o desapariciones marcan meses afectados, incluidos el mes viejo y nuevo si cambia timestamp/clinic_id. Recalcular desde origen completo las particiones afectadas dentro de ventana automática; diferencias fuera de ella producen alerta y backfill pendiente. Si no puede completarse el scan no avanza checkpoint ni certifica periodo. Snapshot y manifiesto deben persistirse antes de declarar Extraction Completed. Datos históricos ausentes por retención no se reconstruyen por inferencia.
-
-Frecuencia propuesta: corrida mensual automática, manual y backfill explícitos; no polling de minutos para un pack mensual. Watermark persistente = identidad/hash del último snapshot completo y conjunto de meses publicados; no cursor de ingestion inexistente. Optimización incremental futura sólo cuando se apruebe un ingestion_time o mecanismo de cambios fiable; no presupone CDC. Índices existentes ayudan filtro/event_time; coste de scan y límite superior requieren prueba antes de implementación.
-
-Sólo para controles, no nuevos KPIs: manifiesto de cierre emitido por la fuente con lista de clínicas, países, departamentos, volúmenes esperados y periodo/cobertura. No existe hoy. Puede reconciliar actividad de `inventory_movement` y transiciones de umbral mediante conector aprobado, pero no leer actor_id/reason ni tablas de paciente. Catálogo clinic_id-country y calendario son configuración versionada aprobada; no introducir join clínico ni tabla de negocio extra por defecto.
+Ledger/outbox/scanner no bastan para certificar un mes. SyntheticClosureControl declara catálogo, cobertura y denominadores de las fuentes; se registra sólo por operador/QA, sin rutaHTTP. Ausencia o conflicto ->Incomplete. No existe emisor operativo automático de doce clínicas reales. Datos históricos borrados/NULL no se inventan. El scan materializa datos regionales: paginación/caps/benchmarks de operación real pendientes.
 
 ## 5. Pipeline Architecture
 
-ETL: cálculo determinista Python/Decimal reutilizable, seguido de carga transaccional PostgreSQL; no se necesita warehouse, broker o servicio nuevo.
+ETL en el paquete instalado de la API central; funciones puras y adaptadoresIO separados. No warehouse, broker, segundo servidor ni datasets sobre raw.
 
 ```mermaid
 flowchart LR
@@ -128,54 +97,56 @@ flowchart LR
   E --> R[(reporting.pipeline_runs y linaje)]
   T --> R
   L --> R
-  D --> A[services/reporting: consulta autorizada]
+  D --> A[app.reporting: consulta autorizada]
   F[Prefect business_performance_flow] --> E
   F --> T
   F --> L
 ```
 
-D01 contrato canónico futuro sin alias silencioso. D02 grain clínica-mes y detalle departamental sólo como reconciliación/linaje. D03 lote distinto por mes. D04 módulo reporting centralizado. D05 scan completo y manifest. D06 staging y publicación atómica. D07 exclusión durable/fencing. D08 dependencias puras para evolución subflows. D09 ventana de reapertura automática de dos meses propuesta (§7.4). Todas son decisiones propuestas, no autorizaciones de código, permisos, almacenamiento ni despliegue.
+| Decisión | Estado / responsabilidad |
+|---|---|
+| D01 fuente canónica/coste | Integrada en telemetría; supply_schemas/productores |
+| D02 grain/departamento | Sintética ratificada; metrics mantiene fila clínica-mes |
+| D03 lotes/episodios | Sintética ratificada; hechos únicos, no sondeos duplicados |
+| D04 módulo central | app.reporting local; equivalencia física documentada |
+| D05 snapshot/manifiesto | source_closure/extraction locales |
+| D06 staging/publicación | transformation/publication locales y marker atómico |
+| D07 exclusión/fencing | publication/jobs locales |
+| D08 contratos/subflows | TasksUUID-only y cálculo reutilizable; evoluciónParte3 pendiente |
+| D09 calendario/reapertura | Perfil 2027/dos meses ratificado; correcciones completas pendientes |
 
-Extraction lee los cuatro tipos, valida snapshot y cobertura y selecciona meses afectados. Transformation en futuro `data/process/business_performance/` contiene funciones puras: normalización, dedup por evento, control de episodios/lotes, cálculo Decimal, agregación, reconciliación y resultados/error codes sin payload libre. Loading usa repositorio reporting, staging por run y transacción de publicación. Orquestación/adaptadores en futuro `data/pipelines/business_performance/`; ningún router contiene ETL. Artefactos de evaluación sintéticos en data/eval, sin sobrescribir raw. La ubicación de funciones en process es excepción documental explícita a la convención que reserva process principalmente a artefactos, requerida por este ejercicio; separar código de datasets en subdirectorios.
-
-Descartados: reusar telemetry_events como destino (prohibido); renombrar completed a created automáticamente (semántica distinta); cálculo desde todos los 39 eventos (amplía scope); uso de source MAX(timestamp) incremental (pierde offline); suma de monedas o FX (fuera de v1); sólo BackgroundTasks/en memoria (no recuperable); microservicio FastAPI nuevo (arquitectura centralizada).
+metrics.py contiene cálculo puro; extraction/transformation/publication los adaptadores; orchestration/local_runner delegan sin serializar datos ni conexiones. Routers registran/leen fuera delETL. El diseño original de código bajo data/process era conceptual: no se crea ni traslada un árbol para aparentar esa ruta.
 
 ## 6. Destination Schema & Data Contracts
 
-DDL **documental**, no ejecutado. Base exacta del briefing, con controles y metadatos propuestos añadidos:
+DDL del briefing implementado por nueva0024: diez columnas, clinic_id TEXT y unicidad clínica-mes. La versión0022con cuatro campos adicionales queda conservada como tabla_legacy; el linaje se copia a una auxiliar. Se valida copia poblada y continuidad del publisher, sin modificar0022.
 
 ```sql
 CREATE SCHEMA IF NOT EXISTS reporting;
 CREATE TABLE reporting.monthly_clinic_supply_performance (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   clinic_id text NOT NULL,
-  country text NOT NULL CHECK (country IN ('US','UK')),
-  month_start date NOT NULL CHECK (EXTRACT(DAY FROM month_start)=1),
+  country text NOT NULL,
+  month_start date NOT NULL,
   total_supply_cost numeric NOT NULL DEFAULT 0,
-  supply_consumption_count integer NOT NULL DEFAULT 0 CHECK (supply_consumption_count>=0),
-  critical_stockout_count integer NOT NULL DEFAULT 0 CHECK (critical_stockout_count>=0),
-  expiry_risk_count integer NOT NULL DEFAULT 0 CHECK (expiry_risk_count>=0),
+  supply_consumption_count integer NOT NULL DEFAULT 0,
+  critical_stockout_count integer NOT NULL DEFAULT 0,
+  expiry_risk_count integer NOT NULL DEFAULT 0,
   currency text NOT NULL,
   computed_at timestamptz NOT NULL DEFAULT now(),
-  run_id uuid NOT NULL,
-  calculation_version text NOT NULL,
-  source_manifest_hash text NOT NULL,
-  UNIQUE (clinic_id,month_start),
-  CHECK ((country='US' AND currency='USD') OR (country='UK' AND currency='GBP'))
+  UNIQUE (clinic_id, month_start)
 );
-CREATE INDEX ix_mcsp_month_country
-  ON reporting.monthly_clinic_supply_performance(month_start,country);
 ```
 
-Mantener id en conflicto; actualizar todos los KPI, country/currency validados y linaje mediante `ON CONFLICT (clinic_id, month_start) DO UPDATE`. No usar incrementos acumulativos. country nunca añade segunda fila a la misma clínica-mes; desacuerdo exige validación. No imponer CHECK coste>=0 hasta decidir devoluciones. INTEGER counts requiere rechazar overflow, no wrap. NUMERIC sin escala normativa conserva exactitud. No particionado físico inicial; partición lógica clínica-mes y país/instancia regional para ejecución. FK run_id a pipeline_runs se incorporaría en futura migración después de crear auxiliar.
-
-Auxiliares propuestas, todas en reporting y mínimas para recuperación: `pipeline_runs` (§8), `pipeline_run_inputs` (run_id/source_instance/source_row_id/event_id/hash/event_time/mes; PK run_id, source_instance, source_row_id), `pipeline_run_outputs` (staging run_id, clinic_id, month_start y columnas KPI; PK misma clave) y `pipeline_window_locks` (§10). Guardan identificadores de suministros/metadatos, jamás PHI. Snapshot normalizado persistido sólo con campos aprobados permite retomar transformación; no volcar tags arbitrarios. Conservar revisiones previas en historial de publicación por run, utilizando staging final inmutable; evita una segunda tabla de KPIs redundante. Permisos/retención de estos identificadores requieren revisión.
+Upsert reemplaza totales, no suma incrementos, y conservaUUID. La calidad verifica país/moneda, primer día y overflow antes de publicar; NUMERIC mantiene precisión.0019 cierre;0020 pipeline_runs/inputs;0021 transformations/outputs;0022 window_locks/publications/state/destino;0023 requests/controles server-only. Input y output son checkpoints inmutables; markerCompleted es prueba del commit de publicación. Nunca volcar tags/payload arbitrarios.
 
 ## 7. Idempotency & Deduplication
 
+**Estado observado:** Dedup/publicación implementadas localmente; la selección de ambos grupos y el backfill interno multimes están disponibles; la corrección/precedencia de fuentes sigue pendiente. El texto siguiente conserva el contrato objetivo.
+
 ### 7.1 Source deduplication
 
-Clave `(source_instance, eventId)`; source_instance regional confiable, no jurisdicción null del payload. Mismo hash canónico = una sola contribución, aunque dos filas tengan distintas PK/observed_at. Hash distinto con mismo eventId = conflicto permanente, no elegir por PK o recepción; bloquear partición y pedir revisión/versionado autorizado. Reemisiones del mismo hecho deben conservar eventId. Nuevas UUID para la misma operación requieren unicidad semántica fuente: entrada/consumo por operation_id, stockout por episode_id y caducidad por batch_id/clínica/mes. Este contrato aún no está en origen, por lo que la implementación depende de aprobarlo.
+Clave `(source_instance, eventId)`; source_instance regional confiable, no jurisdicción null del payload. Mismo hash canónico = una sola contribución, aunque dos filas tengan distintas PK/observed_at. Hash distinto con mismo eventId = conflicto permanente, no elegir por PK o recepción; bloquear partición y pedir revisión/versionado autorizado. Reemisiones del mismo hecho deben conservar eventId. Nuevas UUID para la misma operación requieren unicidad semántica fuente: entrada/consumo por operation_id, stockout por episode_id y caducidad por lot_id/clínica/mes. Los productores canónicos integrados y el cierre local verifican estas identidades; históricos sin ellas quedan incompletos.
 
 ### 7.2 Deterministic aggregation
 
@@ -189,13 +160,15 @@ D06: transacción única de publicación para conjunto completo solicitado: veri
 
 ### 7.4 Late-arriving events
 
-Propuesta operativa D09: reabrir automáticamente los dos meses calendario cerrados más recientes cuando el manifiesto detecta diferencias, manteniendo estado revised y linaje a corrida sustituida. Periodos más antiguos quedan cerrados para automatismo: alerta y backfill manual autorizado, nunca ignorar definitivamente. Plazo de dos meses es decisión técnica revisable, no requisito del briefing ni garantía de llegada máxima. La corrida vieja no puede sobrescribir generación nueva (§10). Cada publicación revisionada conserva input hash, versión, fecha y parent_run_id. Eventos offline pertenecen a event_time, no mes de flush.
+D09 ratificada para el prototipo: reabrir automáticamente los dos meses calendario cerrados más recientes cuando el manifiesto detecta diferencias, manteniendo estado revised y linaje a corrida sustituida. Periodos más antiguos quedan cerrados para automatismo: alerta y backfill manual autorizado, nunca ignorar definitivamente. Plazo de dos meses es decisión técnica revisable, no requisito del briefing ni garantía de llegada máxima. La corrida vieja no puede sobrescribir generación nueva (§10). Cada publicación revisionada conserva input hash, versión, fecha y parent_run_id. Eventos offline pertenecen a event_time, no mes de flush.
 
 ### 7.5 Mutable sources
 
 API de telemetría es append-only, pero propietario SQL puede alterar contenido y no existe updated_at. D05 compara snapshots completos: hash modificado, ID eliminado o evento movido de mes/clínica recalcula particiones vieja y nueva. Mismo eventId con variantes simultáneas es conflicto; corrección aprobada debe tener revisión/precedencia explícita, no last-write-wins ambiguo. Si cambia registro de dominio usado sólo para control, comparar su versión/hash/catálogo histórico también. No prometer captura incremental de mutaciones ni CDC. Retención insuficiente bloquea backfill y obliga a recuperar un snapshot aprobado.
 
 ## 8. Observability & Audit Trail
+
+**Estado observado:** Conteos/estado/hash/linaje locales disponibles; heartbeat, correlaciónPrefect y observabilidad completa pendientes. La tabla siguiente es contrato objetivo, no descripción exacta de una sola tabla implementada.
 
 `reporting.pipeline_runs`, contrato propuesto:
 
@@ -223,6 +196,8 @@ Ausencia de eventos no demuestra cero: contrastar cobertura y actividad de sumin
 
 ## 9. Failure Handling & Recoverability
 
+**Estado observado:** Checkpoints/marker y recuperación locales; los escenarios completos de cancelación/operación todavía requieren aceptación.
+
 | Fallo | Conducta / recuperación persistente |
 |---|---|
 | Extracción/DB caída | Retry transitorio acotado; si snapshot no completo descartar su checkpoint, repetir snapshot consistente; destino previo intacto |
@@ -238,63 +213,66 @@ Checkpoints válidos: Extracted sólo tras snapshot+manifest completos persistid
 
 ## 10. Concurrency Control
 
+**Estado observado:** Leases/fencing/arbitraje locales disponibles; conservar carreras y límites como criterios de aceptación, no permisos operativos.
+
 D07: identidad de corrida independiente de ventana; exclusión por `(source_instance, country, month_start)`, todas las clínicas del país, adquirida atómicamente en `reporting.pipeline_window_locks` con UNIQUE/PK de esa clave. Lease con owner_run_id, expires_at y fencing_token monotónico. Adquirir/renovar con transacción y compare-and-swap; nunca check previo seguido de INSERT sin protección. Backfill adquiere todos los meses en orden ascendente; si falla uno no publica conjunto parcial.
 
 Programada/manual/retry/backfill con ventana solapada: misma request_key y parámetros = corrida existente; clave reutilizada con parámetros distintos =409. Otra corrida solapada =409 o espera programada acotada, no ETL paralelo de la misma ventana. No colisión entre US y UK en instancias legalmente separadas. Cada publicación bloquea fila de lock FOR UPDATE, comprueba propietario/fence y obtiene generación mayor; worker antiguo no puede escribir tras lease recuperado. Recalcular dentro de lock a partir de snapshot fresco; staging previo sólo se reusa si hash y generación base siguen vigentes.
 
-Liberación por propietario tras commit/rollback; proceso muerto → expiración y recuperación transaccional con token aumentado. Si worker viejo reanuda pierde CAS y aborta. Heartbeat no modifica las tablas negocio. Prefect concurrency limit sirve como optimización, no sustituye guard DB. Lecturas fijan una publicación por país/mes en snapshot; endpoint devuelve todos los países sólo cuando ambos tienen generación mensual completa (o503 con estado incomplete), sin presentar un pack global parcial. No transferencia sanitaria internacional: agregados de suministros requieren igualmente aprobación de arquitectura y acceso; jurisdicciones no se mezclan por defecto.
+Liberación por propietario tras commit/rollback; proceso muerto → expiración y recuperación transaccional con token aumentado. Si worker viejo reanuda pierde CAS y aborta. Heartbeat no modifica las tablas negocio. Prefect concurrency limit sirve como optimización, no sustituye guard DB. Lecturas fijan una publicación por país/mes en snapshot; endpoint devuelve todos los países sólo cuando ambos tienen generación mensual completa (o 503 con estado incomplete), sin presentar un pack global parcial. No transferencia sanitaria internacional: agregados de suministros requieren igualmente aprobación de arquitectura y acceso; jurisdicciones no se mezclan por defecto.
 
 ## 11. Prefect Orchestration Design
 
-Contrato futuro `business_performance_flow(month_start, month_end, source_instance, country, mode, run_id, calculation_version)` → `RunResult(run_id, status, output_hash, generation)`. Meses ISO primer día, end exclusivo; mode scheduled/manual/backfill. El flow valida configuración, reclama ventanas, delega tasks, renueva lease, publica y finaliza. Prefect flow_run_id se guarda como correlación; no sustituye run_id emitido por reporting.
+Implementación local: business_performance_flow(run_idUUID) carga la solicitud durable desde reporting; no serializa conexiones, controles ni eventos en parámetros. Prefect 3.9.5 y reporting-orchestrate están en dependencias/CLI locales. Persistencia de resultados, cache,analytics/logsAPI desactivados para este runtime; sólo development/test y PostgreSQLloopback.
 
-| Task | Entrada → salida | Responsabilidad / dependencia | Retries / timeout propuesto |
-|---|---|---|---|
-| extract_business_events | RunContext → SnapshotRef | Scan read-only, validación/manifest/cobertura; después del lock | Transitorios 3 total; 10 min configurable |
-| transform_business_metrics | SnapshotRef + versión → OutputRef | Funciones puras process, validación/dedup/KPI; después extracción durable | Sin retry validación; 5 min |
-| load_business_metrics | OutputRef + fence → PublicationRef | Staging/reconciliación/upsert+run+watermark; después transformación | Transitorios 3 total; 5 min; COMMIT ambiguo se verifica |
+| Task real | Delegación | Retry / timeout local |
+|---|---|---|
+| extract_task | extract_business_events y checkpoint | Transitorio3 intentos total;60 s |
+| transform_task | transform_business_metrics y output | Transitorio3 intentos total;30 s |
+| load_task | publish_business_metrics y marker | Transitorio3 intentos total;60 s |
 
-Estados Prefect Running, Completed y Failed; Cancelled mapeado explícitamente; un flow sin cobertura termina Failed, run persistente Incomplete. Prefect Completed sólo después de publicación durable; timeout/exception jamás completan por contador staged. Callbacks sanitizados sincronizan estado sin depender sólo de hooks de Prefect. Crash entre solicitud y deployment: dispatcher recupera Pending; run_id único evita duplicar publicación.
+UUID-only y resultado persistido evitan confiar en estadoRAM/Prefect. Sin cobertura el flowFailed y runIncomplete; Completed exige marker. Guard de último intento sin publicación corregido y verificado en evidencia18 de diciembre. Worker usa claim 600 s con executor,120 s manual y hasta3 intentos durables. Heartbeat/correlación/cancelación completas siguen criterio pendiente.
 
-Deployment propuesto por instancia regional: monthly-clinic-supply-performance-us/uk, sin instalar ahora. Schedule técnico inicial primer día calendario a 00:15 UTC; procesa el mes anterior, de modo que puede estar listo antes del primer día laborable. Calendario de festivos/hora máxima y cobertura de cierre se validan con negocio; si fuente no cerrada reintento programado supervisado, con alarma de incumplimiento del primer día laborable, nunca Completed incompleto. No afirmar que existan deployments/work pools/server/Cloud. Manual vía submission durable asincrónica; backfill con rango/permiso específico.
+Scheduler local opt-in: cron15 0 1 * *,UTC, dos meses cerrados y catch-up idempotente. Calendario público ratificado sólo 2027; plazo sintético09 UTC del primer laborable más tempranoUS/UK. No soporta año actual 2026 ni 2028. Manual y scheduled compiten por ventana durable. Fuente sin control permaneceIncomplete.
 
-Blocks propuestos: conexiones PostgreSQL regionales con identidades separadas lectura y reporting; Secret para credenciales, fuera de código/logs; configuración versionada de catálogo/calendario/límites/ventana de corrección. Secrets no en parámetros públicos, Prefect UI ni snapshot. Decisión sobre ejecución local de Prefect vs Cloud requiere revisión de datos/infraestructura antes de proveedor externo. D08 preserva SnapshotRef/OutputRef/RunContext en subflows Parte 3; no cambiar funciones puras al dividir flow.
+Deployment/Blocks/work pools compartidos, SLAalarms y Cloud permanecen propuestas, no implementadas. RunContext/SnapshotRef/OutputRef del diseño original son contratos conceptuales; el runtimeUUID-only reutiliza IO/cálculo sin exponer secretos. Parte 3 puede evolucionarlos tras aceptación.
 
-## 12. Application Integration — Design Only
+## 12. Application Integration
 
-Futuro paquete `services/reporting/` (schemas/router/service/repository), registrado en FastAPI central existente mediante packaging explícito a validar. Imports conceptuales: router → reporting service; service → `data/pipelines/business_performance` submission/status; pipeline → funciones de `data/process/business_performance`; lectura → repositorio reporting de conexión autorizada. No sys.path hacks ni servidor segundo. GET no dispara flow; POST no espera ETL. Estas rutas no existen actualmente.
+Cuatro operaciones locales en services/central-api/app/reporting, registradas en FastAPI existente: tres del briefing y polling. service/jobs deleganETL fuera delrouter. No cambiar ni duplicar el reporte técnico/telemetría. La tabla conserva el contrato objetivo; ejecución manual actual acepta una sola ventana mensual cerrada y backfill de un mes, no multimes.
 
-Autenticación Bearer existente; nuevas capacidades **propuestas**, no concedidas hoy: reporting:read para Dirección y Claire en alcance aprobado; reporting:run para Tecnología/admin autorizado; reporting:backfill adicional. El JWT actual no acredita scope regional individual completo: autorización de alcance requiere diseño/revisión futura, sin desactivar políticas existentes.
+Matriz local: lectura direction/compliance requiere ambos países firmados; status añade technology/admin; run technology/admin; backfill admin. JWTjurisdiction_ids existente, sin emisión/auth global nueva. GETlee una generación completa consistenteUS/UK y no disparaETL; POSTdev/test devuelve 202 tras registro durable. Sin control interno hayIncomplete. Producción no habilitada. Identidades operativas separadas y gobernanza real pendientes.
 
 | Endpoint | Request / parámetros | Response / códigos / delegación |
 |---|---|---|
 | GET `/reporting/monthly-clinic-supply-performance` | Sin body; month_start opcional YYYY-MM-01, defaults mes más reciente completo para ambos países; filtros adicionales fuera de v1 | 200 `{month_start, clinics:[{clinic_id, country, total_supply_cost, supply_consumption_count, critical_stockout_count, expiry_risk_count, currency}]}` exacto del briefing; repositorio lectura, no ETL. 401/403, 422 fecha, 404 sin mes publicado, 503 pack incompleto/fuente de lectura caída |
 | GET `/reporting/pipeline-runs/latest` | Sin body; consulta run más reciente visible; country opcional validado | 200 `{run_id, status, started_at, finished_at, window_start, window_end, records_processed, records_loaded, calculation_version, error_code}`; reporting status/repository. 401/403, 404 ninguno, 422 filtro, 503 DB |
 | POST `/reporting/pipeline-runs` | Header Idempotency-Key; body `{month_start, month_end?, country, mode}`; month_end exclusivo default siguiente mes; manual/default; backfill permiso adicional; límites rango/config | 202 `{run_id, status:'Pending', status_url:'/reporting/pipeline-runs/{run_id}'}`, Location; service registra solicitud durable y delega dispatcher/deployment. 401/403, 409 clave distinta o lock solapado, 422 fecha/rango, 503 no puede persistir solicitud |
-| GET `/reporting/pipeline-runs/{run_id}` | UUID en ruta, sin body | 200 mismo contrato de estado; 404 inexistente/no visible, 401/403, 422 UUID, 503 DB; permite polling de202 |
+| GET `/reporting/pipeline-runs/{run_id}` | UUID en ruta, sin body | 200 mismo contrato de estado; 404 inexistente/no visible, 401/403, 422 UUID, 503 DB; permite polling de 202 |
 
-Coste JSON numérico según ejemplo, serialización Decimal sin float intermediario; el roundtrip exacto deberá probarse en Parte 2. computed_at y metadatos de corrida serían consultables por estado/headers, sin alterar el body normativo. Cache-Control no-store y errores sanitizados sin datos de paciente ni SQL. Defaults no eligen el último run fallido como mes de negocio; campos desconocidos se rechazan. US/UK se muestran por separado, sin total monetario combinado. No cambios en captura ni handlers existentes; ausencia de reporte técnico documentada.
+
+Decimal JSON numérico sin float, errores seguros/no-store y campos desconocidos rechazados se prueban en evidencia previa deAPI. OpenAPI parcial del expediente no sustituye contrato completo/tipos54 operaciones. GET/telemetry/report y analysis.py ya existen en Git y se preservan.
 
 ## 13. Data Quality & Acceptance Criteria
 
-Requisitos EARS completos/prioridades/fuentes/verificación y tareas: SDD enlazado arriba. Acceptance tests futuros sintéticos:
+Requisitos EARS completos/prioridades/fuentes/verificación y tareas: SDD enlazado arriba. Criterios de aceptación sintéticos, con cobertura parcial en pruebas locales; T16 debe mapearlos individualmente:
 
 | Test | Criterio medible / requisitos |
 |---|---|
-| BPP-AC-01 contrato KPI | Exactamente cuatro KPIs, tabla/nombres/grain/cadencia del briefing; consumo son eventos, no unidades; REQ001–003 |
-| BPP-AC-02 calidad | Rechazar coste ausente/NaN, moneda-country errónea, fecha naive/no primer día, clinic/department desconocido, batch/episode ausente, overflow; 0 particiones inválidas publicadas; REQ004–007, 019 |
-| BPP-AC-03 golden | Clínica sintética US: entradas 10.25+20.50=30.75 USD, 2 consumos de dos departamentos, 1 episodio duplicado y un lote repetido → counts 2/1/1; clínica UK 7.50 GBP nunca se suma; REQ001–003, 008–010 |
-| BPP-AC-04 duplicate | Duplicar una fila con mismo eventId/hash no cambia KPI; hash conflictivo bloquea publicación; REQ008, 019 |
-| BPP-AC-05 retry | Escenario 1.412/847: resultado final 1.412 claves, 0 duplicados, mismo output_hash que limpio; commit ambiguo confirmado vía run; REQ010, 014 |
-| BPP-AC-06 late/mutable | Tardío/mes movido/cambio coste/eliminación detectados en scan; ambos meses recalculados, periodo cerrado exige backfill; REQ006, 011–012 |
-| BPP-AC-07 zero/gap | Con movimiento real y cero eventos, status Incomplete y publicación anterior intacta; sólo cobertura completa permite cero; REQ007, 013, 019 |
-| BPP-AC-08 concurrent | Carrera scheduled/manual/backfill: un propietario, viejo fence rechazado, una publicación válida; REQ015 |
-| BPP-AC-09 resilience | Restart tras snapshot/transform/staging recupera checkpoints; cancelación no publica parcial; REQ014–016 |
-| BPP-AC-10 HTTP | 3 rutas normativas+poll, 202 durable/no espera, 401/403/409/422/503 correctos, default último mes completo; REQ017–018, 020 |
-| BPP-AC-11 security | Sin PHI real/simulado, sin usuario/paciente en salidas/logs, origen RO, no FX/cross-country leak, credenciales separadas; REQ020–021 |
-| BPP-AC-12 regression | Git sin cambios en código/frontend/migraciones/telemetría; si aparece reporte en base futura preservar handler/modelo y test; REQ022–024 |
+| BPP-AC-01 contrato KPI | Exactamente cuatro KPIs, tabla/nombres/grain/cadencia del briefing; consumo son eventos, no unidades; REQ 001–003 |
+| BPP-AC-02 calidad | Rechazar coste ausente/NaN, moneda-country errónea, fecha naive/no primer día, clinic/department desconocido, batch/episode ausente, overflow; 0 particiones inválidas publicadas; REQ 004–007, 019 |
+| BPP-AC-03 golden | Clínica sintética US: entradas 10.25+20.50=30.75 USD, 2 consumos de dos departamentos, 1 episodio duplicado y un lote repetido → counts 2/1/1; clínica UK 7.50 GBP nunca se suma; REQ 001–003, 008–010 |
+| BPP-AC-04 duplicate | Duplicar una fila con mismo eventId/hash no cambia KPI; hash conflictivo bloquea publicación; REQ 008, 019 |
+| BPP-AC-05 retry | Escenario 1.412/847: resultado final 1.412 claves, 0 duplicados, mismo output_hash que limpio; commit ambiguo confirmado vía run; REQ 010, 014 |
+| BPP-AC-06 late/mutable | Tardío/mes movido/cambio coste/eliminación detectados en scan; ambos meses recalculados, periodo cerrado exige backfill; REQ 006, 011–012 |
+| BPP-AC-07 zero/gap | Con movimiento real y cero eventos, status Incomplete y publicación anterior intacta; sólo cobertura completa permite cero; REQ 007, 013, 019 |
+| BPP-AC-08 concurrent | Carrera scheduled/manual/backfill: un propietario, viejo fence rechazado, una publicación válida; REQ 015 |
+| BPP-AC-09 resilience | Restart tras snapshot/transform/staging recupera checkpoints; cancelación no publica parcial; REQ 014–016 |
+| BPP-AC-10 HTTP | 3 rutas normativas+poll, 202 durable/no espera, 401/403/409/422/503 correctos, default último mes completo; REQ 017–018, 020 |
+| BPP-AC-11 security | Sin PHI real/simulado, sin usuario/paciente en salidas/logs, origen RO, no FX/cross-country leak, credenciales separadas; REQ 020–021 |
+| BPP-AC-12 regression | Git sin cambios en código/frontend/migraciones/telemetría; si aparece reporte en base futura preservar handler/modelo y test; REQ 022–024 |
 
-**Escenarios obligatorios**, todos mecanismos propuestos y tests pendientes; ejemplos sólo de suministros:
+**Doce escenarios objetivo:** conservar aceptación exacta, no declararlos todos pendientes ni aprobados por contar 983 tests. Casos1.412/847, correcciones entre grupos y operación completa necesitan cierre; ejemplos sólo de suministros:
 
 | # / situación | Riesgo | Esperado / prevención | Recuperación | Evidencia prevista |
 |---|---|---|---|---|
@@ -311,62 +289,105 @@ Requisitos EARS completos/prioridades/fuentes/verificación y tareas: SDD enlaza
 | 11 dominio cambia retroactivamente | Clínica/coste/mes erróneo | Manifest contenido/catálogo, precedencia aprobada | Recalcular grupos viejos+nuevos | AC06 |
 | 12 falta coste obligatorio | Gasto falsamente cero | Validación requerida por evento | Bloquear partición, implementar fuente aprobada | AC02 |
 
-Validación ejecutada esta sesión: 159 pruebas existentes de `test_telemetry{,_context,_storage,_storage_mapping}.py`, **159 passed in 1.12s**, sin skips. Python 3.12.11 del venv existente, desde `/private/tmp`, con lectura de env deshabilitada, DATABASE_URL vacío y RAG_ENABLED=false. Se deshabilitaron bytecode y cache. Estas pruebas usan dobles de persistencia; no verifican una integración PostgreSQL nueva. Se inspeccionó el JUnit histórico `docs/specs/telemetry-event-storage/revalidation-backend-tests-2026-12-15.xml`: 849 casos, sin failure/error/skipped. No se anuncia como nueva ejecución ni se instala dependencia o altera infraestructura para validar el diseño.
+Validación ejecutada esta sesión: 159 pruebas existentes de `test_telemetry{,_context,_storage,_storage_mapping}.py`, **159 passed in 1.12 s**, sin skips. Python 3.12.11 del venv existente, desde `/private/tmp`, con lectura de env deshabilitada, DATABASE_URL vacío y RAG_ENABLED=false. Se deshabilitaron bytecode y cache. Estas pruebas usan dobles de persistencia; no verifican una integración PostgreSQL nueva. Se inspeccionó el JUnit histórico `docs/specs/telemetry-event-storage/revalidation-backend-tests-2026-12-15.xml`: 849 casos, sin failure/error/skipped. No se anuncia como nueva ejecución ni se instala dependencia o altera infraestructura para validar el diseño.
 
 ## 14. Security & Governance
 
-Sólo suministros agregados por clínica/departamento; prohibida PHI real o simulada, identificadores de pacientes y diagnósticos en prompts, fixtures, tabla, API/logs. No joins de paciente. Conector origen SELECT read-only; writer reporting sólo en reporting y sin UPDATE/DELETE sobre telemetry_events; API reader SELECT de publicaciones/estado autorizados, sin credenciales worker. Secrets separados por entorno/región/finalidad y almacenados fuera del repositorio; sin tokens/URLs de conexión en errores. Config/roles nuevos no se aplican en esta entrega.
+Sólo suministros agregados por clínica/departamento; prohibida PHI real o simulada, identificadores de pacientes y diagnósticos en prompts, fixtures, tabla, API/logs. No joins de paciente. Conector origen SELECT read-only; writer reporting sólo en reporting y sin UPDATE/DELETE sobre telemetry_events; API reader SELECT de publicaciones/estado autorizados, sin credenciales worker. Secrets separados por entorno/región/finalidad y almacenados fuera del repositorio; sin tokens/URLs de conexión en errores. Los roles locales ya existen; esta reconciliación no aplica nuevos controles ni credenciales.
 
-El briefing evita PHI, pero identificadores de eventos/suministros y acceso a auditoría no certifican anonimato ni cumplimiento. Revisión de Claire y Gobierno del Dato obligatoria antes de implementar tratamiento/auditoría/retención o transferencias; no existe aprobación real nueva. No reutilizar aprobaciones históricas de inventario como permiso para este pipeline. Retención run/input/staging/publicación y disposición segura pendiente; 24 meses históricos de inventario no son política automática de reporting. Sin despliegue, datos reales o proveedor externo autorizados. HIPAA y UK GDPR separados; no fallback ni copia internacional de origen. El pack de suministros cross-country requiere comprobar base técnica/legal de acceso sin introducir datos sanitarios.
+El briefing evita PHI, pero identificadores de eventos/suministros y acceso a auditoría no certifican anonimato ni cumplimiento. Revisión de Claire y Gobierno del Dato obligatoria para autorizar tratamiento real, retención o transferencias; no existe aprobación real nueva. No reutilizar aprobaciones históricas de inventario como permiso para este pipeline. Retención run/input/staging/publicación y disposición segura pendiente; 24 meses históricos de inventario no son política automática de reporting. Sin despliegue, datos reales o proveedor externo autorizados. HIPAA y UK GDPR separados; no fallback ni copia internacional de origen. El pack de suministros cross-country requiere comprobar base técnica/legal de acceso sin introducir datos sanitarios.
 
 ## 15. Risks, Dependencies & Open Decisions
 
-| ID / prioridad | Tipo / riesgo | Impacto | Mitigación / decisión / evidencia |
-|---|---|---|---|
-| DEP01 P0 | Implementación: cuatro eventos inexistentes | Ningún KPI completos | Contratos/productores canónicos, aprobar semántica created/completed; mapping/productores actuales |
-| DEP02 P0 | Implementación:coste/clinic/department/batch ausentes | Grain/gasto/caducidad inviables | Ampliación explícita futura con fuente, moneda; models/event-contract |
-| DEP03 P0 | Implementación:cobertura best effort | Ceros falsos | Manifiesto cierre/reconciliación fuente; ServerQueue |
-| DEP04 P0 | Implementación:Cumplimiento/permisos/retención | No activar tratamiento real | Revisión Claire; CONTEXT/AGENTS |
-| DEP05 P1 | Decisión:D02/D03 | Ambigüedad departamento/lotes | Ratificar clínica-mes y distinct batch, sin cambiar granularidad; briefing§2/4/5 |
-| DEP06 P1 | Implementación:Prefect/packaging/Blocks ausentes | No flow executable | Aprobar dependencia/infra y probar imports centrales; pyproject |
-| DEP07 P1 | Decisión calendario/hora límite/proximidad caducidad | SLA/fuente incompletos | Negocio valida calendarios US/UK, cierre y flag; no inventar umbral; briefing§1/2 |
-| DEP08 P1 | Scan completo sin ingestion/CDC | Coste escala/retención | Benchmark/caps fail-fast; optimización futura sólo con cambios fiables; models |
-| DEP09 P1 | Supabase literal vs PG actual | Evaluación proveedor | Confirmar aceptación sustitución anterior, no afirmar Supabase probado; ADR001 |
-| DEP10 P1 | Reporte técnico esperado ausente | Requisito de compatibilidad mal descrito | Preservar árbol real y registrar ausencia, no implementarlo; rg/openAPI |
-| DEP11 P1 | Mutación/eliminación SQL sin updated_at | Revisiones ambiguas | Snapshots/corrección versionada; conflictos fallan; models/repository |
-| DEP12 P1 | Briefing nuevo sin seguimiento/enlace español ausente | Fuente no disponible al clonar | Propietario debe versionar fuente o autorizar inclusión separada; no editarla |
-| DEP13 P1 | D09 dos meses/retries/timeouts propuestos | Parámetros no medidos | Validar en Parte 2; no requisitos corporativos inventados |
+| ID | Estado observado | Riesgo / pendiente |
+|---|---|---|
+| DEP01 | RESOLVED_SYNTHETIC | Cuatro eventos canónicos integrados; no alias legacy |
+| DEP02 | RESOLVED_SYNTHETIC | Coste/clínica/departamento/lote actuales disponibles; históricosNULLno reconstruidos |
+| DEP03 | PARTIAL | Outbox/scanner integrados y manifiesto local; falta cobertura operativa real |
+| DEP04 | OPEN_REAL_USE | Claire/retención/credenciales operativas no aprobadas |
+| DEP05 | RATIFIED_SYNTHETIC | D02/D03 cerradas para prototipo, no para operación real |
+| DEP06 | PARTIAL | Prefect/packaging locales; Blocks/deployments pendientes |
+| DEP07 | PARTIAL | Calendario 2027/proximidad sintéticos; fuera de 2027 bloqueado |
+| DEP08 | OPEN | Scan materializado; bounds/paginación/benchmark operativos pendientes |
+| DEP09 | DOCUMENTED | PostgreSQL autorizado, Supabase no integrado; aceptación académica de equivalencia pendiente |
+| DEP10 | RESOLVED_COMMITTED | Reporte técnico/analysis integrados en main y rama; no modificarlos |
+| DEP11 | PARTIAL | Diferencias detectadas; revisiones explícitas por hash ratificadas y ambos grupos implementados; sin anulación de fuente |
+| DEP12 | OPEN_DOCUMENTATION | Briefing original sin seguimiento y enlace español ausente; conservarlo intacto |
+| DEP13 | PARTIAL | Dos meses/retry/timeouts locales ratificados; SLA/observabilidad y escala pendientes |
 
-No hay bloqueo normativo esencial tras aportar el briefing: tabla, KPI, audiencia, cadencia y grain exactos identificados. Estas brechas bloquean implementación o cierre de decisiones, no el diseño completo. Entrega Parte 1 puede validarse sin afirmar que esas dependencias están resueltas.
+No se usan aprobaciones de inventario como permiso real para reporting. El prototipo puede revisarse académicamente sin declararlo apto para clínica/producción; aceptación deParte2 y cierreGit siguen abiertos.
 
 ## 16. Future Implementation Roadmap
 
-Parte 1: expediente autocontenido, SDD/decisiones/tests previstos, validación documental y regression guard. Parte 2: gate fuente/semántica/gobernanza → contratos/productores aprobados → fuentes sintéticas completas → packaging/Prefect aprobado → migraciones reporting nuevas autorizadas → extracción/transformación/carga → pruebas PG aisladas, errores/concurrencia/API → revisión validate-delivery. Parte 3: subflows reutilizando referencias, dashboard/pack, observabilidad avanzada, operación/backfill y escalabilidad medidos; sin FX ni KPIs extra por defecto. Todas las tareas de implementación pendientes; plan no autoriza ejecutarlas.
+| Parte | Estado / siguiente paso |
+|---|---|
+| Parte 1 | Diseño original documentado; reconciliación local de16 secciones/24 REQ/18 tareas y revisión vigente |
+| Parte 2 | Implementación sintética local parcial; cerrarT11/T13/T14/T16 y revisar candidatoT17 |
+| Parte 3 | T18 PENDING: subflows/pack/dashboard tras aceptarParte2 |
 
-### Matriz de conformidad Parte 1
+Conservar cuatro KPI/tabla/monedas/RO sin PHI. No rehacer productores o reporte técnico. Antes de otra entrega mapearAC01–12, actualizar evidencia enfocada histórica, reconciliar contratos completos, preparar commit/candidato aislado y validar alcance. No introducir Cloud, datos reales,FX o infraestructura por esta hoja de ruta.
 
-| Requisito 4Geeks | Evidencia | Resultado documental |
-|---|---|---|
-| Markdown autocontenido/16 secciones | Este archivo | PASS |
-| Contexto/Git/aislamiento/auditoría | §2; contexto leído, fetch/pull/branch | PASS |
-| Briefing correcto/empresa/audiencia/entregable/cadencia | §1/3; healthcore-BRIEFING§1 | PASS |
-| Exactamente cuatro KPIs/métricas/fórmulas/grain | §3; briefing§2–4, D02/D03 explícitas | PASS con decisiones pendientes |
-| Fuentes reales/modelos/timestamps/mutables | §2/4/7.5 | PASS |
-| ETL/Mermaid/responsabilidades/ubicaciones | §5 | PASS |
-| Tabla exacta/schema reporting/DDL/upsert | §6; briefing§5 | PASS |
-| Dedup/determinismo/retry1412/847/tardíos | §7 | PASS |
-| Observabilidad/run fields/heartbeat/cero vs gap | §8 | PASS |
-| Recuperabilidad/checkpoints/COMMIT ambiguo | §9 | PASS |
-| Concurrencia/fencing/locks | §10 | PASS |
-| Prefect: un flow/3 tasks/estados/retries/deployment/Blocks | §11 | PASS conceptual |
-| Reporting: tres endpoints/imports/asíncrono/auth | §12 | PASS diseño |
-| Calidad/12 escenarios/EARS/tareas/trazabilidad | §13; SDD spec/tasks | PASS diseño |
-| Seguridad/gobernanza/sin PHI/sin FX | §14 | PASS diseño; review implementación pendiente |
-| Riesgos/dependencias/roadmap | §15/16; SDD plan | PASS |
-| Reporte técnico/conservación de handlers/contratos | §2/12; Git baseline sin cambios funcionales | PASS preservación; reporte ausente |
-| Sin flows/endpoints/tablas/migraciones/frontend instalados | Git sólo documentos | PASS |
-| Tests existentes relevantes | §13, 159 passed unidad; sin DB | PASS alcance documental |
-| Revisión final/diff/enlaces/consistencia | docs/specs/business-performance-pipeline/delivery-review.md | PASS documental |
-| Staging/commit/publicación condicional | Sólo tras PASS de revisión; cinco documentos propios y briefing separado | Preparado; resultado Git en informe final de sesión |
+### Conformidad documental vigente
 
-PASS diseño no significa IMPLEMENTED, integración real nueva, aprobación regulatoria ni permiso de piloto/producción. El expediente de entrega registrará comandos observados y estado final sin convertir pendientes en éxitos.
+| Criterio | Evidencia / disposición |
+|---|---|
+| Empresa/audiencia/cadencia y cuatro KPI | §§1/3 y briefing; sin mezclar informes semanales |
+| Fuente/destino/contratos | §§4/6/12; tabla exacta y paquete central local |
+| DiagramaETL/decisiones | §5,D01–D09; ubicación real sin duplicados |
+| Dedup/recovery/concurrencia | §§7–11; distinguir implementación y aceptación pendientes |
+| Calidad/doce escenarios | §13 y tasksT16; no aceptar por conteo de tests |
+| Seguridad/gobernanza | §14; prototipo sintético, review real pendiente |
+| Estado/dependencias/roadmap | §§2/15/16; Git vs working tree y evidencias fechadas |
+| SDD/trazabilidad |24 REQ y 18 tareas conservadas; reconciliation-review.md |
+
+PASS de reconciliación documental no acreditaParte2 terminada, aprobación docente, implementación comprometida ni permiso clínico. No se modifican código, Rules, Memory Bank, briefing, dependencias o migraciones por actualizar este diseño.
+
+## Incremento de retry y backfill — 2026-12-28
+
+Pruebas1412/847sobre claves de entrada de staging, sin alterar el grain de salida. Backfill interno de meses con controles explícitos y checkpoints estables; cada mes tiene su transacción. Selección de grupos anterior/nuevo disponible; correcciones reales de fuentes/revisiones aún pendientes. Ver retry-backfill-plan.md y revisión del incremento en el expediente.
+
+## Continuación ratificada — esquema y revisiones
+
+Nueva0024normaliza el contrato a diez columnas y separa linaje, conservando el archivo físico original. Las notas previas de desviación describen0022antesde esa migración. Política explicit-source-hash-v1 ratificada en source-correction-authorization.md: ancla/hash/evidencia y proyección de los campos permitidos, sin escribir hechos originales. Ambas particiones se verifican/recalculan; sin correcciones no corroboradas,anulación oFX. Validación y límites en schema-revisions-delivery-review.md.
+
+### Incremento local T14 — reserva y recuperación
+
+El dispatcher renueva su lease cada 30 segundos con reloj PostgreSQL y CAS por
+entorno/run/token/Running, sólo si no venció. Cada renovación tiene un timeout
+de 10 segundos. Mantiene lease manual 120 segundos y Prefect local 600 segundos.
+Si pierde la reserva cancela el trabajo cooperativo; otro token no se sobrescribe.
+Cancelación consulta el marker, libera sólo el token propio vigente y retoma el
+mismo UUID/checkpoint; sin marker al tercer intento queda Failed y libera ventana.
+No se usa el resultado del executor como prueba de publicación. Sin nueva tabla,
+campo HTTP, auditoría ni cambios de fuentes/KPI. Calendario ratificado sólo 2027.
+Correlación con Prefect y observabilidad completa siguen pendientes en T14.
+
+### T14 implementado localmente para el perfil sintético
+
+Nueva0025 registra el UUID real de cada ejecución Prefect y añade heartbeat_at
+a la solicitud, actualizado con reloj PostgreSQL en claim/renovación CAS. Conserva
+ejecuciones previas y estados/tiempos/códigos cerrados, sin eventos/actores/tokens.
+El operador local usa inspect_run con entorno/país para leer fases, conteos,
+versiones/hashes, generación y liveness desde checkpoints verificados. Completed
+requiere marker; metadata falsa queda Unconfirmed. Cancelación cierra sólo las
+ejecuciones de la reserva vigente, preservando una publicación ya confirmada.
+Downgrade poblado se rechaza; migraciones anteriores y fuentes intactas.
+
+Suite final1.014 PASS/0skips con cinco casos nuevos y Prefect real. T14 implementado
+localmente; T16/T17/Parte3 pendientes. Calendario ratificado sólo2027, sin Cloud,
+SLA de producción ni aplicación de migraciones al entorno compartido. Ver la
+revisión observability-delivery-review.md del expediente SDD.
+
+### Cierre técnico local de Parte2
+
+Suite final1.018 PASS/0skips, matriz AC01–12 y doce escenarios verificados. Caso
+1412/847 en staging de entrada; grain de salida clínica-mes preservado. Restricción
+documental deParte1 separada de la implementación aditiva autorizada deParte2.
+Histogramas diarios/comparaciones de baseline son evidencia QA, sin detector
+automático ni SLA de latencia. Roster sintético12 (9US/3UK) y polling cancelado
+validado dentro del contrato actual. No borra ni reescribe fuentes.
+
+Parte2 técnicamente cerrada en local; candidato y plan Git preparados sin
+publicación. Parte3 preparada con tres subflows y contratos congelados, sin
+implementación ni UI nueva. Evidencia y límites en part2-delivery-review.md del
+expediente. Calendario2027, aceptación docente/gobernanza/producción separados.
