@@ -25,6 +25,7 @@ from fastapi.routing import APIRoute
 def test_all_operations_have_explicit_contracts_and_documented_errors() -> None:
     expected = {
         "/telemetry/context": {"post"}, "/telemetry/events": {"post"},
+        "/telemetry/report": {"get"},
         "/telemetry/inventory-flow": {"post"},
         "/auth/tokens": {"post"}, "/catalogs/{catalog_name}": {"get"},
         "/compliance-reviews": {"post"}, "/compliance-reviews/{review_id}": {"get"},
@@ -63,9 +64,11 @@ def test_all_operations_have_explicit_contracts_and_documented_errors() -> None:
     openapi = app.openapi()
     expected["/inventory/items/{item_id}/clinics/{clinic_id}/reconciliation"] = {"post"}
     expected["/knowledge/query"] = {"post"}
+    expected.update({
+    })
     observed = {path: set(operations) for path, operations in openapi["paths"].items()}
     assert observed == expected
-    assert sum(map(len, observed.values())) == 49
+    assert sum(map(len, observed.values())) == 50
     routes = [route for route in app.routes if isinstance(route, APIRoute)]
     assert all(route.response_model is not None for route in routes)
     for route in routes:

@@ -12,6 +12,7 @@ dependencies = [
     "sqlalchemy[asyncio]>=2.0,<3",
     "pyjwt>=2.9,<3",
     "healthcore-knowledge",
+    "pandas>=2.2,<3",
 ]
 
 [build-system]

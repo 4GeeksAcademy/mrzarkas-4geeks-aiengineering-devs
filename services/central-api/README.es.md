@@ -1,10 +1,12 @@
-## Etapa académica2: remediación de captura
+## Entrega académica de telemetría — 2026-12-18
 
-Se conserva el almacenamiento real existente y se refuerza mediante identidad y
-outbox como prerrequisitos de captura. Cinco hechos canónicos proceden de operaciones
-de inventario autorizadas, con campos y UI adecuados y sin datos de pacientes.
-El reporte técnico se entrega en una etapa posterior; equivalencias/evidencia en
-el expediente académico. No hay reporting de negocio ni Prefect.
+Cuatro ejercicios: plan, captura, almacenamiento PostgreSQL y reporte técnico.
+Evidencias/descripciones: docs/specs/telemetry-academic-delivery. No se incluye
+reporting de negocio ni Prefect. API central existente, datos de suministros
+sintéticos, Alembic hasta0018 y seeds de catálogos/referencia. Pruebas en bases QA
+etiquetadas/tmpfs. GET /telemetry/report ofrece volumen, errores y latencia, ventana
+UTC de7días por defecto y caché60s. Extras de métrica de login/dashboard no entregados.
+Equivalencias de PostgreSQL, empaquetado, eventos servidor y transporte documentadas.
 
 ## Arranque local por defecto con RAG — 2026-11-29
 

@@ -1,6 +1,7 @@
 """Bounded authenticated ingress with individual validation and batch storage."""
 import hmac
 import logging
+from datetime import UTC, datetime
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
@@ -19,6 +20,7 @@ from app.telemetry.schemas import ContextRequest, ContextResponse, GENERAL_EVENT
 from app.telemetry.storage import StorageUnavailable, store_batch
 from app.telemetry.storage_schemas import EventIngress, TelemetryStorageReceipt
 from app.telemetry.validation import validate_events
+from app.telemetry.report import TechnicalReport, cache as report_cache
 
 logger = logging.getLogger('healthcore.telemetry')
 MAX_BODY_BYTES = 48 * 1024
@@ -113,3 +115,21 @@ async def events(payload: EventIngress, request: Request, actor: Actor = Depends
                 result.received, result.stored, result.rejected,
                 ','.join(sorted({event.event_type for event in batch.events})))
     return TelemetryStorageReceipt(received=result.received, stored=result.stored, rejected=result.rejected)
+
+
+@router.get('/report', response_model=TechnicalReport)
+async def technical_report(start_date: datetime | None = None, end_date: datetime | None = None,
+                           actor: Actor = Depends(get_current_actor)):
+    settings = get_settings()
+    if settings.app_environment not in {'development', 'test'}:
+        raise HTTPException(404, 'Telemetry report unavailable')
+    if actor.role not in {'admin', 'technology'}:
+        raise HTTPException(403, 'Telemetry report access denied')
+    if any(value is not None and value.tzinfo is None for value in (start_date, end_date)):
+        raise HTTPException(422, 'Report dates require a timezone')
+    start = start_date.astimezone(UTC) if start_date is not None else None
+    end = end_date.astimezone(UTC) if end_date is not None else None
+    try:
+        return await report_cache.get(start, end, settings.app_environment)
+    except ValueError:
+        raise HTTPException(422, 'Invalid report period') from None
