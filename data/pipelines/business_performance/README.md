@@ -30,3 +30,13 @@ Part2 technical acceptance and the prepared subflow scope are documented in
 `part3-preparation.md`. Part3 has not been implemented. Use the existing durable
 contracts and four KPI; do not add another ETL, API, UI, currency conversion or
 shared deployment through this preparation. [Español](README.es.md).
+
+## Part3 runtime
+
+The coordinator now runs three child flows, reusing the same tasks and durable
+IO contracts. Child relationships are recorded by local Prefect; PostgreSQL
+checkpoints and publication markers remain the source of truth after restart.
+`app.reporting.board_pack.prepare_board_pack` returns board-readable Markdown
+from the existing complete monthly service, with separate USD/GBP tables. It
+adds no UI, export daemon, endpoint or dependency. See Part3 implementation and
+delivery evidence in the SDD; the joint Part2/Part3 PR is reserved for the end.

@@ -391,3 +391,17 @@ Parte2 técnicamente cerrada en local; candidato y plan Git preparados sin
 publicación. Parte3 preparada con tres subflows y contratos congelados, sin
 implementación ni UI nueva. Evidencia y límites en part2-delivery-review.md del
 expediente. Calendario2027, aceptación docente/gobernanza/producción separados.
+
+### Parte3 validada en local
+
+El coordinador usa extract_subflow/transform_subflow/load_subflow, cada uno con
+una task existente y sólo UUID. Prefect registra jerarquía; PostgreSQL conserva
+checkpoints y marker, que el padre exige tras el hijo de carga. Outputs/hash,
+Decimal y contratos deParte2 congelados permanecen iguales. Fallo de carga
+recupera snapshot/output; cancelación conserva metadata y evita publicación parcial.
+
+prepare_board_pack usa el servicio mensual completo y devuelve Markdown con
+cuatro KPI, tablas US/USD y UK/GBP separadas. Sin UI/ruta/dependencia/migración
+nueva ni escritura de fuentes. Ejemplo sintético de dos fixtures; red12 verificada
+por aceptación previa. Suite final1.028 PASS/0skips y diez casos nuevos. PR conjunta
+Parte2/Parte3 al final; sin aprobación clínica/producción ni SLA real.

@@ -1,5 +1,17 @@
 # Spec — Business Performance Pipeline
 
+## Estado vigente de Parte3
+
+**Parte3 implementada y validada en local para el perfil sintético ratificado:**
+tres subflows reales con tasks existentes, recuperación/cancelación y pack mensual
+Markdown desde publicaciones completas. Contratos/KPI/monedas deParte2 conservados.
+Suite final1.028 PASS/0skips; enfocada22 PASS; diez casos nuevos como subconjunto del
+full. [Revisión Parte3](part3-delivery-review.md) y [pack sintético](part3-board-pack-example.md).
+
+Los estados anteriores deParte3 preparada/pendiente son historia. Push/PR conjunta
+conParte2 al final, sin fusión ni despliegue automáticos. Gobernanza/aceptación
+docente/producción separadas. Sin dashboard/UI o dependencias nuevas.
+
 ## Estado vigente — cierre técnico local
 
 **Parte2 cerrada técnicamente para el perfil sintético ratificado; Parte3 preparada,
@@ -83,7 +95,7 @@ El briefing exige el reporte mensual, cuatro KPI, tabla exacta, tres rutas, lect
 | BPP-REQ-020 | PARTIAL | policies.py: roles/scopes sintéticos; identidades separadas operativas pendientes. |
 | BPP-REQ-021 | PARTIAL | Allowlist sin PHI; revisión real de Claire/retención/acceso internacional pendiente. |
 | BPP-REQ-022 | DOCUMENTED | Reconciliación sólo documental; /telemetry/report y analysis.py integrados y preservados. |
-| BPP-REQ-023 | PENDING | Subflows de Parte 3 no implementados. |
+| BPP-REQ-023 | IMPLEMENTED_LOCAL | Tres subflows reutilizan UUID/contexto de negocio y SnapshotRef/OutputRef verificados; core IO/DTO/hash y pack mensual preservados. |
 | BPP-REQ-024 | DOCUMENTED | Parte 1 documental preservada; código posterior identificado como alcance separado. |
 
 ## Gate de aceptación

@@ -55,3 +55,9 @@ correcciones de fuentes, FX, pacientes ni cambios al reporte de telemetría.
 Introducir dependencias, aplicaciones o modificar contratos públicos exige un
 alcance específico. Git/PR se realizarán sólo con autorización expresa sobre el
 candidato revisado. No hay aprobación clínica ni de producción.
+
+## Implementación posterior
+
+El plan se implementó en el perfil sintético local: tres subflows y pack Markdown,
+con equivalencia de contratos/outputs y suite1.028 PASS. Este documento conserva
+la preparación inicial. Estado/evidencia vigentes en part3-delivery-review.md.

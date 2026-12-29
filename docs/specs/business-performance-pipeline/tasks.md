@@ -1,5 +1,17 @@
 # Tasks — Business Performance Pipeline
 
+## Estado vigente de Parte3
+
+**Parte3 implementada y validada en local para el perfil sintético ratificado:**
+tres subflows reales con tasks existentes, recuperación/cancelación y pack mensual
+Markdown desde publicaciones completas. Contratos/KPI/monedas deParte2 conservados.
+Suite final1.028 PASS/0skips; enfocada22 PASS; diez casos nuevos como subconjunto del
+full. [Revisión Parte3](part3-delivery-review.md) y [pack sintético](part3-board-pack-example.md).
+
+Los estados anteriores deParte3 preparada/pendiente son historia. Push/PR conjunta
+conParte2 al final, sin fusión ni despliegue automáticos. Gobernanza/aceptación
+docente/producción separadas. Sin dashboard/UI o dependencias nuevas.
+
 ## Estado vigente — cierre técnico local
 
 **Parte2 cerrada técnicamente para el perfil sintético ratificado; Parte3 preparada,
@@ -41,7 +53,7 @@ Los18 IDs, dependencias, requisitos y criterios originales se conservan. La colu
 | BPP-T15 | Implementar tres rutas y polling en la API central | T03, T07, T12, T14 | BPP-REQ-017, BPP-REQ-018, BPP-REQ-020 | OpenAPI y pruebas 202/401/403/409/422/503 | Body del briefing; dispatcher durable; sin ETL en router | IMPLEMENTED_LOCAL | Cuatro rutas en router.py;202/roles/scopes/replay; reporting-api-delivery-review.md. Contratos completos/tipos a armonizar. |
 | BPP-T16 | Validar E2E aislado y los doce escenarios | T04–T15 | BPP-REQ-001, BPP-REQ-003, BPP-REQ-007, BPP-REQ-010, BPP-REQ-011, BPP-REQ-012, BPP-REQ-014, BPP-REQ-015, BPP-REQ-016, BPP-REQ-017, BPP-REQ-019, BPP-REQ-020, BPP-REQ-021 | AC01–12 con fixtures de suministros y logs sanitizados | Cero fallos obligatorios; sin publicación parcial ni FX | VALIDATED_LOCAL | Matriz AC01–12/escenarios1–12 comprobada contra XML final1.018 PASS/0skips. Perfil sintético y equivalencias E1–E3 explícitos; aceptación docente separada. |
 | BPP-T17 | Revisar entrega, regresión, permisos y diff | T16 | BPP-REQ-020, BPP-REQ-021, BPP-REQ-022, BPP-REQ-024 | validate-delivery y guard de regresión | PASS del alcance aprobado; archivos protegidos intactos | COMMITTED_LOCAL_PUSH_PENDING | Código en cuatro commits locales y entrega en el commit documental que contiene este estado. Revisión técnica PASS; push/PR pendientes. |
-| BPP-T18 | Evolucionar a subflows y pack/dashboard | Parte 2 PASS; nuevo alcance aprobado | BPP-REQ-001, BPP-REQ-013, BPP-REQ-018, BPP-REQ-023 | Pruebas de contratos antes y después de dividir flows | Mismos KPI y contratos; sin FX ni cambio semántico | READY_TO_START | Baseline de contratos y plan de tres subflows preparados; no implementados. Pack/UI posterior dentro de alcance específico. |
+| BPP-T18 | Evolucionar a subflows y pack/dashboard | Parte 2 PASS; nuevo alcance aprobado | BPP-REQ-001, BPP-REQ-013, BPP-REQ-018, BPP-REQ-023 | Pruebas de contratos antes y después de dividir flows | Mismos KPI y contratos; sin FX ni cambio semántico | IMPLEMENTED_LOCAL | Tres subflows y pack Markdown implementados;1.028 PASS/0skips y contratos congelados preservados. Sin UI nueva; Git/aceptación docente separados. |
 
 ## Evidencia y secuencia pendiente
 
@@ -93,3 +105,10 @@ pendientes. Calendario 2027 conservado; sin migración compartida, commit o push
 «Haz los commits» autoriza la partición revisada. Código en cuatro commits y
 documentación en el quinto que contiene esta actualización. Los estados anteriores
 de candidato/preparación se conservan como historia; no se ejecutó push ni PR.
+
+## Entrega conjunta preparada
+
+La Parte3 tiene dos commits de código y el commit documental que contiene esta
+revisión. El usuario pidió una sola PR Parte2/Parte3 al final. La validación
+completa1028, contratos congelados y ambos hitos se incluyen en la revisión;
+no se autoriza fusión ni despliegue automático.

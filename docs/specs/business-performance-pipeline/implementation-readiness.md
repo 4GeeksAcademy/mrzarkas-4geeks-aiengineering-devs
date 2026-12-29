@@ -1,5 +1,17 @@
 # Estado vigente — Business Performance Pipeline
 
+## Estado vigente de Parte3
+
+**Parte3 implementada y validada en local para el perfil sintético ratificado:**
+tres subflows reales con tasks existentes, recuperación/cancelación y pack mensual
+Markdown desde publicaciones completas. Contratos/KPI/monedas deParte2 conservados.
+Suite final1.028 PASS/0skips; enfocada22 PASS; diez casos nuevos como subconjunto del
+full. [Revisión Parte3](part3-delivery-review.md) y [pack sintético](part3-board-pack-example.md).
+
+Los estados anteriores deParte3 preparada/pendiente son historia. Push/PR conjunta
+conParte2 al final, sin fusión ni despliegue automáticos. Gobernanza/aceptación
+docente/producción separadas. Sin dashboard/UI o dependencias nuevas.
+
 **Parte2 cerrada técnicamente en local para el perfil sintético ratificado. Parte3
 preparada, no implementada.** No equivale a aceptación docente, commit/push/PR,
 piloto o producción. Calendario soportado:2027.
@@ -82,3 +94,10 @@ migraciones anteriores y volúmenes del usuario permanecen intactos.
 
 La entrega documental es el quinto commit, que contiene esta actualización.
 La instrucción «haz los commits» no se amplía a push o fusión con main.
+
+## Entrega conjunta preparada
+
+La Parte3 tiene dos commits de código y el commit documental que contiene esta
+revisión. El usuario pidió una sola PR Parte2/Parte3 al final. La validación
+completa1028, contratos congelados y ambos hitos se incluyen en la revisión;
+no se autoriza fusión ni despliegue automático.

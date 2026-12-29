@@ -26,3 +26,12 @@ El cierre técnico de Parte2 y la preparación de subflows están en
 está implementada. No se autoriza uso clínico ni producción.
 
 [English](README.md).
+
+## Runtime Parte3
+
+El coordinador usa tres subflows y reutiliza tasks/contratos IO existentes.
+Prefect local registra relaciones padre/hijos; checkpoints y marker PostgreSQL
+conservan autoridad después de reiniciar. board_pack.prepare_board_pack devuelve
+Markdown mensual del servicio completo, separando USD/GBP. Sin UI, exportador
+automático, endpoint o dependencia nueva. Ver implementación/evidencia Parte3
+en el expediente; PR conjunta Parte2/Parte3 al final.

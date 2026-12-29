@@ -1,5 +1,17 @@
 # Plan — Business Performance Pipeline
 
+## Estado vigente de Parte3
+
+**Parte3 implementada y validada en local para el perfil sintético ratificado:**
+tres subflows reales con tasks existentes, recuperación/cancelación y pack mensual
+Markdown desde publicaciones completas. Contratos/KPI/monedas deParte2 conservados.
+Suite final1.028 PASS/0skips; enfocada22 PASS; diez casos nuevos como subconjunto del
+full. [Revisión Parte3](part3-delivery-review.md) y [pack sintético](part3-board-pack-example.md).
+
+Los estados anteriores deParte3 preparada/pendiente son historia. Push/PR conjunta
+conParte2 al final, sin fusión ni despliegue automáticos. Gobernanza/aceptación
+docente/producción separadas. Sin dashboard/UI o dependencias nuevas.
+
 ## Estado vigente — cierre técnico local
 
 **Parte2 cerrada técnicamente para el perfil sintético ratificado; Parte3 preparada,
