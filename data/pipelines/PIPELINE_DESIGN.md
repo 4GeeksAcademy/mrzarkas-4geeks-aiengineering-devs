@@ -14,6 +14,22 @@ Las fuentes canónicas y el reporte técnico ya están integrados en Git. Extrac
 
 ## 2. Current State / Estado Actual
 
+### Respuesta del reporte técnico y brecha de negocio
+
+El reporte existente `GET /telemetry/report` devuelve `period` y tres series en
+`metrics`: `events_per_day` (volumen diario de eventos), `error_rate_by_type`
+(tasa de errores por tipo) y `api_latency_per_day` (latencia API por día).
+`app/telemetry/report.py` delega estas consultas en `analysis.py`. Ingeniería
+puede revisar actividad, errores y rendimiento; este reporte no entrega los
+cuatro KPI mensuales de suministros por clínica y país.
+
+La pregunta pendiente de la Dra. Sandra Okonkwo y Claire es: **¿cuánto gastó cada
+una de las 12 clínicas este mes en suministros, cuántos eventos de consumo
+registró y qué frecuencia de stockouts críticos y riesgo de caducidad tuvo?**
+El Monthly Clinic Supply Performance Report responde mediante una fila por
+clínica-mes, con USD y GBP separados. Requiere el pipeline dedicado descrito
+aquí; no amplía ni modifica el reporte técnico existente.
+
 ### Git y evidencia
 
 Diseño original 1e419e4 sobre baseline 6919c36 del 16 de diciembre. Telemetría se cerró en main 576801f por PR4–8; el merge b5d0fd3 incorpora esa base en feature/business-performance-pipeline-design. La revisión original delivery-review.md es histórica. Estado vigente en docs/specs/business-performance-pipeline/implementation-readiness.md.
@@ -66,6 +82,38 @@ Grain exacto: una fila por `(clinic_id, month_start)`; country es atributo valid
 ## 4. Data Sources & Extraction Contract
 
 Fuente KPI única: telemetry_events y los cuatro event_type del briefing. La extracción local lee un snapshot REPEATABLE READ READ ONLY; Inventory y controles sólo verifican cobertura/actividad. Nunca escribe fuente, usa tablas de pacientes ni introduce otro KPI.
+
+### Formato de llegada y frecuencia de actualización
+
+Los productores de suministros generan eventos JSON con `eventId`, `timestamp`
+con zona horaria, `schemaVersion: "1.4.0"`, `event_type` y `properties`. Los
+campos de dominio de `properties` incluyen `clinic_id`, `country`,
+`environment` y las identidades de movimiento, episodio o lote según el tipo.
+Las entradas incorporan `unit_cost`, `total_cost` y `currency`; los consumos,
+`department`. Los costes se serializan como texto decimal exacto. No se incluyen
+identificadores de pacientes ni PHI.
+
+El mapper persiste filas PostgreSQL en `telemetry_events` con `id`, `timestamp`,
+`service`, `event_type`, `level`, `value`, `message` y `tags` JSONB. Para eventos
+de suministros, `tags` conserva las propiedades permitidas, `eventId` y
+`schemaVersion`; el coste se obtiene de `tags.total_cost`, no de `value`.
+`telemetry_ingestion` mantiene por separado identidad, hash y `received_at`.
+El extractor recibe filas SQL de un snapshot consistente y reconstruye la
+representación normalizada de la tabla siguiente; no consume un CSV ni un
+payload arbitrario de pacientes.
+
+| Origen / proceso | Frecuencia observada o propuesta | Significado |
+|---|---|---|
+| Entradas, consumos y cruces de umbral | Por operación de dominio confirmada | El outbox se registra en la transacción del movimiento; sólo la activación del episodio genera el stockout |
+| Publicación del outbox | Worker local habilitado: ciclo de sondeo de 1 segundo, hasta 20 eventos por región en cada lote | Inserta en telemetría tras validación y confirma almacenamiento después del commit; reintentos pueden retrasar la llegada |
+| Caducidad | Observación al cambiar suministros y scanner regional paginado; tras completar el recorrido, espera de 60 segundos | Emite banderas canónicas por clínica/lote/mes; un ciclo no demuestra cobertura mensual completa |
+| Extracción del pipeline mensual | Ejecución programada propuesta el día 1 a las 00:15 UTC, o solicitud manual/backfill | Lee el mes del hecho mediante `timestamp`; es independiente de la frecuencia de llegada de eventos |
+
+La fuente se actualiza por eventos, no mediante una entrega mensual única. Los
+intervalos anteriores describen el runtime local cuando está habilitado, no un
+SLA de ingesta. Un cliente offline o un fallo del publicador puede entregar hechos
+tardíos; `received_at` no cambia su mes de negocio. La ausencia de filas no prueba
+actividad cero: la publicación mensual exige controles de cobertura reconciliados.
 
 | Campo normalizado | Semántica |
 |---|---|
@@ -236,6 +284,31 @@ UUID-only y resultado persistido evitan confiar en estadoRAM/Prefect. Sin cobert
 Scheduler local opt-in: cron15 0 1 * *,UTC, dos meses cerrados y catch-up idempotente. Calendario público ratificado sólo 2027; plazo sintético09 UTC del primer laborable más tempranoUS/UK. No soporta año actual 2026 ni 2028. Manual y scheduled compiten por ventana durable. Fuente sin control permaneceIncomplete.
 
 Deployment/Blocks/work pools compartidos, SLAalarms y Cloud permanecen propuestas, no implementadas. RunContext/SnapshotRef/OutputRef del diseño original son contratos conceptuales; el runtimeUUID-only reutiliza IO/cálculo sin exponer secretos. Parte 3 puede evolucionarlos tras aceptación.
+
+### Prefect Blocks propuestos: configuración y credenciales
+
+Para un futuro deployment aprobado se propone separar configuración no secreta
+y credenciales por entorno, país y finalidad. Los nombres siguientes son plantillas
+de diseño, no Blocks creados ni conexiones concedidas:
+
+| Nombre propuesto | Tipo conceptual de Block | Contenido y uso |
+|---|---|---|
+| `healthcore-{environment}-{country}-source-reader` | Secret | DSN PostgreSQL de una identidad de sólo lectura para telemetría y controles autorizados; lo resolvería `extract_task` dentro del proceso worker |
+| `healthcore-{environment}-{country}-reporting-writer` | Secret | DSN PostgreSQL con escritura limitada a reporting; lo resolverían las etapas que persisten checkpoints y `load_task`, sin permiso de escritura en telemetría |
+| `healthcore-{environment}-{country}-pipeline-config` | JSON de configuración | País, entorno, versión de cálculo/política, referencias a los dos Blocks secretos y parámetros técnicos aprobados de retry/timeout; sin credenciales ni eventos |
+
+PostgreSQL es la alternativa autorizada a Supabase; no se requiere un Block ni
+SDK de Supabase. La credencial de lectura de la API se gestionaría fuera del
+worker y separada de sus Blocks. Los DSN secretos se cargarían durante la
+ejecución, sin serializarlos en parámetros, resultados, logs ni documentos.
+Las credenciales US/UK no son intercambiables y un fallo no habilita fallback
+internacional. El acceso a estos Blocks se limitaría al worker autorizado de
+cada entorno y región.
+
+El prototipo actual usa configuración local existente y mantiene los guards de
+Prefect local/entorno sintético; no crea ni carga estos Blocks. Esta propuesta
+requiere revisión de permisos y configuración antes de su implementación y no
+autoriza Cloud, despliegues compartidos, datos reales ni cambios de infraestructura.
 
 ## 12. Application Integration
 
