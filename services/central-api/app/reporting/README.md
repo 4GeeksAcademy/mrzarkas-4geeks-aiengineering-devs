@@ -283,3 +283,28 @@ backlog facts from two months, equivalent weekday activity and capture gaps.
 Daily histograms are QA evidence, not an automatic anomaly detector or a measured
 ingestion-latency SLA. Source events, telemetry reporting and public DTOs stay
 unchanged. See the Part2 acceptance matrix and Part3 preparation in the SDD.
+
+## Part3 child flows
+
+The coordinator calls `extract_subflow`, `transform_subflow` and `load_subflow`.
+Each child receives only the business UUID and delegates to one existing task.
+Task retries/timeouts and durable IO contracts are unchanged; child flows add no
+retry layer or result persistence. Permanent coverage failures propagate as
+Incomplete. The coordinator confirms a PostgreSQL marker after the load child;
+a Completed child alone cannot certify a publication. Replay reuses the marker.
+
+```mermaid
+flowchart LR
+    P[Coordinator: run UUID] --> E[Extract subflow]
+    E --> T[Transform subflow]
+    T --> L[Load subflow]
+    E -.-> ET[Existing extract task]
+    T -.-> TT[Existing transform task]
+    L -.-> LT[Existing load task]
+    LT --> M[(PostgreSQL publication marker)]
+```
+
+Prefect records parent/child relationships. PostgreSQL continues to correlate the
+coordinator UUID; no migration or new API fields are added. Operators can inspect
+the same verified checkpoints/marker with `inspect_run`. A cancelled worker
+retains the existing lease/CAS recovery and execution metadata behavior.

@@ -232,3 +232,16 @@ dos meses, actividad en días equivalentes y gaps de captura. Los histogramas
 diarios son evidencia QA, sin detector automático de anomalías ni SLA de latencia
 de ingesta. Fuentes, reporte de telemetría y DTO públicos conservados. Ver matriz
 de aceptación Parte2 y preparación de Parte3 en el expediente SDD.
+
+## Parte3: subflows
+
+El coordinador invoca extract_subflow, transform_subflow y load_subflow. Cada
+hijo recibe sólo el UUID de negocio y delega en una task existente. Se conservan
+reintentos/timeouts y contratos durables; los hijos no añaden otra capa de retry
+ni persistencia de resultados. Cobertura inválida propaga Incomplete. El padre
+consulta el marker PostgreSQL después del hijo de carga: un hijo Completed no
+certifica una publicación. Replay recupera el marker sin nueva generación.
+
+Prefect registra relaciones padre/hijos; PostgreSQL conserva la correlación del
+coordinador. Sin migraciones ni campos API nuevos. inspect_run sigue recuperando
+checkpoints y marker verificados; cancelación mantiene lease/CAS y metadata.

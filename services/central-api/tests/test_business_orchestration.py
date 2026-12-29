@@ -9,6 +9,18 @@ from app.reporting.calendar import HOLIDAYS, monthly_deadlines
 from app.reporting.scheduler import CalendarUnavailable, CRON, scheduled_windows
 
 
+async def subflow_tree(client, parent_id):
+    from prefect.client.schemas.filters import (FlowRunFilter, FlowRunFilterParentTaskRunId,
+        TaskRunFilter, TaskRunFilterFlowRunId)
+    parents = await client.read_task_runs(task_run_filter=TaskRunFilter(
+        flow_run_id=TaskRunFilterFlowRunId(any_=[parent_id])))
+    children = await client.read_flow_runs(flow_run_filter=FlowRunFilter(
+        parent_task_run_id=FlowRunFilterParentTaskRunId(any_=[row.id for row in parents])))
+    tasks = await client.read_task_runs(task_run_filter=TaskRunFilter(
+        flow_run_id=TaskRunFilterFlowRunId(any_=[row.id for row in children])))
+    return parents, children, tasks
+
+
 def test_ratified_calendar_and_two_month_reopening():
     from pathlib import Path
     from cronsim import CronSim
@@ -102,9 +114,13 @@ def test_real_prefect_tasks_replay_incomplete_and_regional_scheduler(monkeypatch
             assert await jobs.process_once(factory,'test',run_id=valid_id,executor=executor)
             assert states[-1].is_completed()
             async with get_client() as client:
-                tasks = await client.read_task_runs(task_run_filter=TaskRunFilter(
-                    flow_run_id=TaskRunFilterFlowRunId(any_=[states[-1].state_details.flow_run_id])))
+                parents,children,tasks = await subflow_tree(client,states[-1].state_details.flow_run_id)
+            assert len(parents)==len(children)==3 and all(row.state.is_completed() for row in children)
+            for name in ('business-extract-subflow','business-transform-subflow','business-load-subflow'):
+                assert sum(row.name.startswith(name) for row in parents)==1
             assert len(tasks)==3 and all(row.state.is_completed() for row in tasks)
+            for name in ('extract-business-events','transform-business-metrics','load-business-metrics'):
+                assert sum(row.name.startswith(name) for row in tasks)==1
             assert len(extract_calls)==2
             marker = await read_publication(factory,valid_id)
             assert marker is not None and marker['rows_loaded']==1

@@ -121,6 +121,40 @@ async def load_task(run_id: UUID):
         raise RuntimeError('PUBLICATION_UNAVAILABLE') from None
 
 
+async def _stage(task_function, run_id):
+    try:
+        return await task_function(run_id)
+    except PipelineIncomplete as exc:
+        return Failed(message=exc.code, data=dict(status='Incomplete', error_code=exc.code,
+            records_processed=exc.processed, records_loaded=0))
+
+
+@flow(name='business-extract-subflow', persist_result=False, log_prints=False, retries=0)
+async def extract_subflow(run_id: UUID):
+    return await _stage(extract_task, run_id)
+
+
+@flow(name='business-transform-subflow', persist_result=False, log_prints=False, retries=0)
+async def transform_subflow(run_id: UUID):
+    return await _stage(transform_task, run_id)
+
+
+@flow(name='business-load-subflow', persist_result=False, log_prints=False, retries=0)
+async def load_subflow(run_id: UUID):
+    return await _stage(load_task, run_id)
+
+
+async def _run_subflow(stage, run_id):
+    state = await stage(run_id, return_state=True)
+    value = await state.result(raise_on_failure=False)
+    if state.is_completed():
+        return value
+    if (isinstance(value, dict) and value.get('status') == 'Incomplete'
+            and value.get('error_code') in {'SOURCE_INCOMPLETE', 'BACKFILL_CONTROL_MISSING', 'SOURCE_OR_WINDOW_CONFLICT'}):
+        raise PipelineIncomplete(value['error_code'], value['records_processed'])
+    raise RuntimeError('SUBFLOW_UNAVAILABLE') from None
+
+
 async def _business_performance(run_id):
     factory, _ = await request(run_id)
     marker = await read_publication(factory, run_id)
@@ -128,10 +162,14 @@ async def _business_performance(run_id):
         return dict(status='Completed', error_code=None, records_processed=0, records_loaded=marker['rows_loaded'])
     processed = 0
     try:
-        processed = await extract_task(run_id)
-        await transform_task(run_id)
-        loaded = await load_task(run_id)
-        return dict(status='Completed', error_code=None, records_processed=processed, records_loaded=loaded)
+        processed = await _run_subflow(extract_subflow, run_id)
+        await _run_subflow(transform_subflow, run_id)
+        await _run_subflow(load_subflow, run_id)
+        marker = await read_publication(factory, run_id)
+        if marker is None:
+            raise RuntimeError('PUBLICATION_UNCONFIRMED')
+        return dict(status='Completed', error_code=None, records_processed=processed,
+            records_loaded=marker['rows_loaded'])
     except PipelineIncomplete as exc:
         return Failed(message=exc.code, data=dict(status='Incomplete', error_code=exc.code,
             records_processed=exc.processed or processed, records_loaded=0))
