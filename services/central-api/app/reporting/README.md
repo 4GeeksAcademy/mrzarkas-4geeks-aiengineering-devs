@@ -284,7 +284,7 @@ Daily histograms are QA evidence, not an automatic anomaly detector or a measure
 ingestion-latency SLA. Source events, telemetry reporting and public DTOs stay
 unchanged. See the Part2 acceptance matrix and Part3 preparation in the SDD.
 
-## Part3 child flows
+## Part3 child flows and board pack
 
 The coordinator calls `extract_subflow`, `transform_subflow` and `load_subflow`.
 Each child receives only the business UUID and delegates to one existing task.
@@ -308,3 +308,16 @@ Prefect records parent/child relationships. PostgreSQL continues to correlate th
 coordinator UUID; no migration or new API fields are added. Operators can inspect
 the same verified checkpoints/marker with `inspect_run`. A cancelled worker
 retains the existing lease/CAS recovery and execution metadata behavior.
+
+At the trusted local operator boundary, `board_pack.prepare_board_pack(factory,
+"test", month_start)` formats the existing complete monthly service response as
+Markdown. `render_board_pack(report)` is formatting only and does not prove
+publication. The pack contains month and four KPI per clinic, with separate
+US/USD and UK/GBP tables and exact Decimal text. Missing country publication,
+invalid currency, duplicate clinic or invalid month cannot produce a valid pack.
+No sums across currencies, raw events, actors or credentials are included.
+
+The module returns text; it installs no export daemon, UI, route, permission or
+external integration. A caller explicitly decides where to save/share a pack.
+All examples/tests are synthetic; public reporting contracts and calendar2027
+remain unchanged. Push and the joint Part2/Part3 PR stay deferred until the end.

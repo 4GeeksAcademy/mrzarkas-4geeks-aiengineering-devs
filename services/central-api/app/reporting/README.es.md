@@ -233,7 +233,7 @@ diarios son evidencia QA, sin detector automático de anomalías ni SLA de laten
 de ingesta. Fuentes, reporte de telemetría y DTO públicos conservados. Ver matriz
 de aceptación Parte2 y preparación de Parte3 en el expediente SDD.
 
-## Parte3: subflows
+## Parte3: subflows y pack mensual
 
 El coordinador invoca extract_subflow, transform_subflow y load_subflow. Cada
 hijo recibe sólo el UUID de negocio y delega en una task existente. Se conservan
@@ -245,3 +245,15 @@ certifica una publicación. Replay recupera el marker sin nueva generación.
 Prefect registra relaciones padre/hijos; PostgreSQL conserva la correlación del
 coordinador. Sin migraciones ni campos API nuevos. inspect_run sigue recuperando
 checkpoints y marker verificados; cancelación mantiene lease/CAS y metadata.
+
+Desde el operador local confiable, board_pack.prepare_board_pack(factory,"test",
+month_start) formatea la respuesta del servicio mensual completo en Markdown.
+render_board_pack(report) sólo formatea, sin certificar publicación. Incluye mes
+y cuatro KPI por clínica, con tablas US/USD y UK/GBP separadas y Decimal exacto.
+Falta de publicación de un país, moneda incoherente, clínica duplicada o mes
+inválido impiden un pack válido. Sin sumar monedas ni incluir eventos/actores/secretos.
+
+Devuelve texto: no instala exportador automático, UI, ruta, permiso o integración
+externa. El llamador decide explícitamente dónde guardar/compartir. Ejemplos y
+pruebas sintéticos; contratos públicos/calendario2027 conservados. Push y PR
+conjunta Parte2/Parte3 se mantienen para el final.
