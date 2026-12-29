@@ -8,10 +8,10 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from app.reporting.extraction import extract_business_events, load_snapshot
-from app.reporting.metrics import CALCULATION_VERSION, MetricsInvalid
+from healthcore_business_performance.extraction import extract_business_events, load_snapshot
+from healthcore_business_performance.metrics import CALCULATION_VERSION, MetricsInvalid
 from app.reporting.models import PipelineRun, PipelineRunOutput, PipelineTransformation
-from app.reporting.transformation import TransformationUnavailable, load_output, transform_business_metrics
+from healthcore_business_performance.transformation import TransformationUnavailable, load_output, transform_business_metrics
 from test_business_extraction_integration import params, source
 from test_telemetry_storage_integration import connection
 

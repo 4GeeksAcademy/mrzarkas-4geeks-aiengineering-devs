@@ -7,11 +7,11 @@ import pytest
 from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-from app.reporting import jobs, liveness, orchestration
-from app.reporting.extraction import extract_business_events
+from healthcore_business_performance import jobs, liveness, orchestration
+from healthcore_business_performance.extraction import extract_business_events
 from app.reporting.models import PipelineExecution, ReportingRequest
-from app.reporting.observability import (ObservationInvalid, finish_execution, inspect_run, start_execution)
-from app.reporting.transformation import transform_business_metrics
+from healthcore_business_performance.observability import (ObservationInvalid, finish_execution, inspect_run, start_execution)
+from healthcore_business_performance.transformation import transform_business_metrics
 from reporting_test_database import cleanup_reporting_database, fresh_reporting_database
 from test_business_liveness import register
 from test_business_publication_integration import prepared, publish

@@ -1,5 +1,9 @@
 ## Arranque local por defecto con RAG — 2026-11-29
 
+## Ubicación vigente del ETL
+
+El ETL y sus flows viven en `data/pipelines/business_performance/src/healthcore_business_performance/`. La API central conserva HTTP, permisos, DTO y modelos compartidos. `app.reporting.service` traduce errores HTTP y delega en `healthcore_business_performance.requests`: `monthly_pack`, `run_status` y `submit`. El POST conserva202 y el worker ejecuta después la solicitud durable. No hay implementación ETL duplicada. El paquete se incluye en la rueda de la API mediante Hatch force-include; pytest añade su src y Docker copia la carpeta. Los estados antiguos de preparación son historia anterior al traslado.
+
 Desde la raíz del repositorio,con el .env privado existente:
 
 ```sh
@@ -34,7 +38,7 @@ commit,push o PR. Evidencia vigente:
 ## Cierre interno de fuentes sintéticas — 2026-12-17
 
 Continuación: extracción/staging de entradas comparte este snapshot consistente.
-`app.reporting.extraction` persiste corrida, manifiesto y entradas canónicas en
+`healthcore_business_performance.extraction` persiste corrida, manifiesto y entradas canónicas en
 un commit, nuevas auxiliares reporting0020. El cálculo puro de cuatro KPI y staging
 atómico0021 produce checkpoint Transformed verificado. Publisher interno0022
 confirma destino/marker Completed/generación con leases/fencing y revalidación

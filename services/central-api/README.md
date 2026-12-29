@@ -1,5 +1,9 @@
 ## Local default start with RAG — 2026-11-29
 
+## Current ETL location
+
+ETL and flows live in `data/pipelines/business_performance/src/healthcore_business_performance/`. The central API retains HTTP, policies, DTOs and shared models. `app.reporting.service` translates HTTP errors and delegates to `healthcore_business_performance.requests`: `monthly_pack`, `run_status` and `submit`. POST keeps202; the worker executes the durable request later. There is no duplicate ETL. Hatch force-include bundles the package into the API wheel; pytest adds its src and Docker copies the directory. Earlier preparation statuses describe history before this relocation.
+
 From the repository root,with the existing private .env:
 
 ```sh
@@ -33,7 +37,7 @@ production,commits,push or PR. Current evidence:
 ## Internal synthetic source closure — 2026-12-17
 
 Continuation: extraction/input staging now uses this same consistent snapshot.
-`app.reporting.extraction` persists run, manifest and canonical inputs atomically
+`healthcore_business_performance.extraction` persists run, manifest and canonical inputs atomically
 in new reporting auxiliaries0020. Pure four-KPI transformation and atomic output
 staging0021 produce verified Transformed checkpoints. Internal monthly publisher0022
 now commits destination, Completed marker and generation atomically with leases/

@@ -1,5 +1,9 @@
 # Local synthetic Prefect orchestration and reporting
 
+## Current ETL location
+
+ETL and flows live in `data/pipelines/business_performance/src/healthcore_business_performance/`. The central API retains HTTP, policies, DTOs and shared models. `app.reporting.service` translates HTTP errors and delegates to `healthcore_business_performance.requests`: `monthly_pack`, `run_status` and `submit`. POST keeps202; the worker executes the durable request later. There is no duplicate ETL. Hatch force-include bundles the package into the API wheel; pytest adds its src and Docker copies the directory. Earlier preparation statuses describe history before this relocation.
+
 `reporting-orchestrate --plan --at 2027-05-01T00:15:00+00:00` prints the UTC
 schedule, two eligible closed months and ratified regional/global deadlines without
 connecting to PostgreSQL or Prefect. Run commands from services/central-api using
@@ -168,7 +172,7 @@ retention and legal review remain pending. [Spanish](README.es.md).
 
 ## Trusted multi-month backfill
 
-`app.reporting.backfill.reprocess_months` reuses extraction, transformation and
+`healthcore_business_performance.backfill.reprocess_months` reuses extraction, transformation and
 publication for an explicit list of closed 2027 months. Call it only from the trusted
 local operator boundary, with a batch UUID, one country/environment/source and
 manual-evidence controls for each month. It adds no HTTP route or permission grant.
@@ -256,7 +260,7 @@ At the trusted local operator boundary use:
 await inspect_run(factory, run_id, environment="test", country="US")
 ```
 
-Import `inspect_run` from `app.reporting.observability`. Both scope arguments are
+Import `inspect_run` from `healthcore_business_performance.observability`. Both scope arguments are
 required; a different scope returns None. It reads verified snapshots/outputs and
 the publication marker, returning phase, counts, versions/hashes, generation,
 heartbeat/lease and historical Prefect identities/statuses/times. It returns no

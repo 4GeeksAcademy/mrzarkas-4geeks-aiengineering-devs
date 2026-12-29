@@ -13,7 +13,7 @@ from app.inventory.models import InventoryItem, InventoryLot, InventoryMovement
 from app.inventory.threshold_models import InventoryThresholdTransition
 from app.reference_data import seed
 from app.reference_data.models import Jurisdiction
-from app.reporting.extraction import (ExtractionConflict, ExtractionUnavailable,
+from healthcore_business_performance.extraction import (ExtractionConflict, ExtractionUnavailable,
     compare_snapshots, extract_business_events, load_snapshot)
 from app.reporting.models import PipelineRun, PipelineRunInput
 from app.telemetry.mapping import map_event
@@ -188,7 +188,7 @@ def test_staging_atomicity_and_committed_ack_recovery(monkeypatch, fault):
             if fault == 'rollback':
                 assert snapshot is None
                 from uuid import NAMESPACE_URL, uuid5
-                from app.reporting.extraction import VERSION
+                from healthcore_business_performance.extraction import VERSION
                 manifest_id = uuid5(NAMESPACE_URL, f'healthcore|{VERSION}|{request["run_id"]}')
                 async with factory() as session:
                     assert await session.get(SourceClosureManifest, manifest_id) is None
@@ -250,7 +250,7 @@ def test_corrupted_input_cannot_resume_as_extracted(monkeypatch):
 def test_snapshot_comparison_detects_cost_change_and_move_between_months():
     """Business golden cases of verified snapshots, without source UPDATE/DELETE."""
     from copy import deepcopy
-    from app.reporting.extraction import snapshot_difference
+    from healthcore_business_performance.extraction import snapshot_difference
     from app.telemetry.source_closure import digest
     clinic, instance = str(seed.UK_CLINIC), str(uuid4())
     def snapshot(month, cost):

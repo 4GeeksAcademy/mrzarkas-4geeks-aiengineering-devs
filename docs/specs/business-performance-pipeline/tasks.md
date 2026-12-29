@@ -1,5 +1,16 @@
 # Tasks — Business Performance Pipeline
 
+## Ubicación vigente del ETL
+
+Incremento autorizado posterior a PR9: la única implementación de extracción,
+transformación, carga, subflows y worker está en
+`data/pipelines/business_performance/src/healthcore_business_performance/`.
+HTTP, permisos, DTO y modelos compartidos permanecen en la API central.
+El adaptador HTTP delega en requests.monthly_pack/run_status/submit del paquete;
+202 durable, tablas/KPI/contratos y mecanismos de recuperación se conservan.
+Los estados de Git/ubicación anteriores son historia. Validación del incremento:
+[etl-relocation-review](etl-relocation-review.md).
+
 ## Estado vigente de Parte3
 
 **Parte3 implementada y validada en local para el perfil sintético ratificado:**

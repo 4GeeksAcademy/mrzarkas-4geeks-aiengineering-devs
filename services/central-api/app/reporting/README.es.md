@@ -1,5 +1,9 @@
 # IO interno de reporting sintético
 
+## Ubicación vigente del ETL
+
+El ETL y sus flows viven en `data/pipelines/business_performance/src/healthcore_business_performance/`. La API central conserva HTTP, permisos, DTO y modelos compartidos. `app.reporting.service` traduce errores HTTP y delega en `healthcore_business_performance.requests`: `monthly_pack`, `run_status` y `submit`. El POST conserva202 y el worker ejecuta después la solicitud durable. No hay implementación ETL duplicada. El paquete se incluye en la rueda de la API mediante Hatch force-include; pytest añade su src y Docker copia la carpeta. Los estados antiguos de preparación son historia anterior al traslado.
+
 ## API reporting y despacho manual
 
 | Ruta | Comportamiento |
@@ -125,7 +129,7 @@ permisos efectivos, retención y revisión legal permanecen pendientes.
 
 ## Backfill interno de varios meses
 
-`app.reporting.backfill.reprocess_months` reutiliza extracción, transformación y
+`healthcore_business_performance.backfill.reprocess_months` reutiliza extracción, transformación y
 publicación para una lista explícita de meses cerrados de 2027. Es una función de
 operador local confiable: UUID de lote, país/entorno/instancia y controles con
 evidencia manual por mes. No añade rutas HTTP ni permisos. UUID estables por mes
@@ -201,7 +205,7 @@ actor, token del worker, pacientes ni mensajes de excepción libres. Es metadata
 operativa, sin sustituir auditoría legal ni certificar la publicación.
 
 Desde el límite de operador local, importar `inspect_run` de
-`app.reporting.observability` e invocar:
+`healthcore_business_performance.observability` e invocar:
 
 ```python
 await inspect_run(factory, run_id, environment="test", country="US")

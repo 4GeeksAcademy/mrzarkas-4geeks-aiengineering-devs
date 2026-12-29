@@ -4,7 +4,7 @@ from copy import deepcopy
 from datetime import UTC, date, datetime
 from uuid import UUID
 
-from app.reporting.extraction import load_snapshot
+from healthcore_business_performance.extraction import load_snapshot
 from app.telemetry.source_closure import (
     NAMES, POLICY_HASH, SyntheticClosureControl, _canonical_snapshot, _source_session,
     digest, month_bounds, normalized, quality, semantic,

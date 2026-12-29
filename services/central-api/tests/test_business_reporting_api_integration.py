@@ -13,7 +13,7 @@ from app.auth.security import create_access_token
 from app.inventory.models import InventoryMovement
 from app.main import app
 from app.reference_data.models import Jurisdiction
-from app.reporting import clock,jobs
+from healthcore_business_performance import clock, jobs
 from app.reporting.models import ReportingRequest
 from app.reporting.schemas import ExactJSONResponse
 from app.telemetry.supply_facts import movement_event

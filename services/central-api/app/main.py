@@ -59,7 +59,7 @@ async def lifespan(app):
     abandonment_task = abandonment.start(service)
     from app.telemetry import supply_outbox
     outbox_task = supply_outbox.start(service)
-    from app.reporting import jobs as reporting_jobs
+    from healthcore_business_performance import jobs as reporting_jobs
     reporting_task = reporting_jobs.start()
     try:
         yield

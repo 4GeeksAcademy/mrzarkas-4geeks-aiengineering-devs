@@ -1,5 +1,31 @@
 # Business Performance Data Pipeline — diseño reconciliado
 
+## Ubicación vigente tras el traslado del ETL
+
+Referencia del cambio: main, baseline `ebcd8b8`. Los estados anteriores de
+implementación local/PR pendiente son historia: Partes2/3 integradas por PR9.
+El incremento actual sitúa la única implementación ETL en
+`data/pipelines/business_performance/src/healthcore_business_performance/`.
+HTTP permanece en `services/central-api/app/reporting/`, el módulo de reporting
+de la API central equivalente a `services/reporting/`; no se crea otro servidor.
+
+| Endpoint | Función importada del paquete en data/pipelines | Ejecución |
+|---|---|---|
+| GET `/reporting/monthly-clinic-supply-performance` | `requests.monthly_pack` | Lee publicaciones completas; no ejecuta ETL |
+| GET `/reporting/pipeline-runs/latest` | `requests.run_status` | Consulta el estado durable |
+| POST `/reporting/pipeline-runs` | `requests.submit` | Registra la solicitud y devuelve202; el worker usa `jobs.process_once` y `orchestration.business_performance_flow` |
+| GET `/reporting/pipeline-runs/{run_id}` | `requests.run_status` | Polling del mismo contrato |
+
+El adaptador `app.reporting.service` sólo convierte errores del pipeline a HTTP.
+Extracción/cálculo/carga, subflows, recuperación, calendario y backfill viven en
+el paquete de data. Los modelos/contratos de origen siguen compartidos en la API;
+los adaptadores reciben su factory de conexión y el runner local conserva la
+configuración existente. Hatch incorpora el paquete a la rueda de la API;
+Docker y pytest incluyen su ruta. Sin nueva dependencia, tabla, contrato HTTP,
+PHI, migración compartida ni deployment. Mismos KPI, Decimal, idempotencia y marker.
+La revisión y evidencia de este incremento están en
+[etl-relocation-review](../../docs/specs/business-performance-pipeline/etl-relocation-review.md).
+
 Actualizado 2026-12-28,Europe/Madrid. Rama feature/business-performance-pipeline-design, HEAD b5d0fd3 con main 576801f. Parte 1 documentada; Parte 2 local/parcial/sin commit; Parte 3 pendiente. Fuente normativa: healthcore-BRIEFING.md original; negocio CONTEXT/AGENTS. SDD: docs/specs/business-performance-pipeline/{spec,plan,tasks}.md. El diseño inicial 1e419e4 y su revisión se conservan en Git como historia.
 
 [Spec](../../docs/specs/business-performance-pipeline/spec.md) · [Plan](../../docs/specs/business-performance-pipeline/plan.md) · [Tareas](../../docs/specs/business-performance-pipeline/tasks.md) · [Estado](../../docs/specs/business-performance-pipeline/implementation-readiness.md).
@@ -13,6 +39,22 @@ El Monthly Clinic Supply Performance Report permite comparar gasto, consumo, sto
 Las fuentes canónicas y el reporte técnico ya están integrados en Git. Extracción, cuatro KPI, publicación mensual, API y Prefect existen como implementación local sintética sin commit. Parte 2 sigue parcial: correcciones completas, aceptación exacta y límites de operación no están cerrados; el backfill interno multimes está implementado. Parte 3 queda pendiente. Este cambio sólo reconcilia documentación.
 
 ## 2. Current State / Estado Actual
+
+### Respuesta del reporte técnico y brecha de negocio
+
+El reporte existente `GET /telemetry/report` devuelve `period` y tres series en
+`metrics`: `events_per_day` (volumen diario de eventos), `error_rate_by_type`
+(tasa de errores por tipo) y `api_latency_per_day` (latencia API por día).
+`app/telemetry/report.py` delega estas consultas en `analysis.py`. Ingeniería
+puede revisar actividad, errores y rendimiento; este reporte no entrega los
+cuatro KPI mensuales de suministros por clínica y país.
+
+La pregunta pendiente de la Dra. Sandra Okonkwo y Claire es: **¿cuánto gastó cada
+una de las 12 clínicas este mes en suministros, cuántos eventos de consumo
+registró y qué frecuencia de stockouts críticos y riesgo de caducidad tuvo?**
+El Monthly Clinic Supply Performance Report responde mediante una fila por
+clínica-mes, con USD y GBP separados. Requiere el pipeline dedicado descrito
+aquí; no amplía ni modifica el reporte técnico existente.
 
 ### Git y evidencia
 
@@ -67,6 +109,38 @@ Grain exacto: una fila por `(clinic_id, month_start)`; country es atributo valid
 
 Fuente KPI única: telemetry_events y los cuatro event_type del briefing. La extracción local lee un snapshot REPEATABLE READ READ ONLY; Inventory y controles sólo verifican cobertura/actividad. Nunca escribe fuente, usa tablas de pacientes ni introduce otro KPI.
 
+### Formato de llegada y frecuencia de actualización
+
+Los productores de suministros generan eventos JSON con `eventId`, `timestamp`
+con zona horaria, `schemaVersion: "1.4.0"`, `event_type` y `properties`. Los
+campos de dominio de `properties` incluyen `clinic_id`, `country`,
+`environment` y las identidades de movimiento, episodio o lote según el tipo.
+Las entradas incorporan `unit_cost`, `total_cost` y `currency`; los consumos,
+`department`. Los costes se serializan como texto decimal exacto. No se incluyen
+identificadores de pacientes ni PHI.
+
+El mapper persiste filas PostgreSQL en `telemetry_events` con `id`, `timestamp`,
+`service`, `event_type`, `level`, `value`, `message` y `tags` JSONB. Para eventos
+de suministros, `tags` conserva las propiedades permitidas, `eventId` y
+`schemaVersion`; el coste se obtiene de `tags.total_cost`, no de `value`.
+`telemetry_ingestion` mantiene por separado identidad, hash y `received_at`.
+El extractor recibe filas SQL de un snapshot consistente y reconstruye la
+representación normalizada de la tabla siguiente; no consume un CSV ni un
+payload arbitrario de pacientes.
+
+| Origen / proceso | Frecuencia observada o propuesta | Significado |
+|---|---|---|
+| Entradas, consumos y cruces de umbral | Por operación de dominio confirmada | El outbox se registra en la transacción del movimiento; sólo la activación del episodio genera el stockout |
+| Publicación del outbox | Worker local habilitado: ciclo de sondeo de 1 segundo, hasta 20 eventos por región en cada lote | Inserta en telemetría tras validación y confirma almacenamiento después del commit; reintentos pueden retrasar la llegada |
+| Caducidad | Observación al cambiar suministros y scanner regional paginado; tras completar el recorrido, espera de 60 segundos | Emite banderas canónicas por clínica/lote/mes; un ciclo no demuestra cobertura mensual completa |
+| Extracción del pipeline mensual | Ejecución programada propuesta el día 1 a las 00:15 UTC, o solicitud manual/backfill | Lee el mes del hecho mediante `timestamp`; es independiente de la frecuencia de llegada de eventos |
+
+La fuente se actualiza por eventos, no mediante una entrega mensual única. Los
+intervalos anteriores describen el runtime local cuando está habilitado, no un
+SLA de ingesta. Un cliente offline o un fallo del publicador puede entregar hechos
+tardíos; `received_at` no cambia su mes de negocio. La ausencia de filas no prueba
+actividad cero: la publicación mensual exige controles de cobertura reconciliados.
+
 | Campo normalizado | Semántica |
 |---|---|
 | source_instance / environment | IdentidadUUID y development/test confiables, no derivadas de jurisdicciónNULL |
@@ -85,7 +159,7 @@ Ledger/outbox/scanner no bastan para certificar un mes. SyntheticClosureControl 
 
 ## 5. Pipeline Architecture
 
-ETL en el paquete instalado de la API central; funciones puras y adaptadoresIO separados. No warehouse, broker, segundo servidor ni datasets sobre raw.
+ETL en `data/pipelines/business_performance/src/healthcore_business_performance`, incluido en el runtime instalado de la API; funciones puras y adaptadores IO separados. No warehouse, broker, segundo servidor ni datasets sobre raw.
 
 ```mermaid
 flowchart LR
@@ -237,9 +311,34 @@ Scheduler local opt-in: cron15 0 1 * *,UTC, dos meses cerrados y catch-up idempo
 
 Deployment/Blocks/work pools compartidos, SLAalarms y Cloud permanecen propuestas, no implementadas. RunContext/SnapshotRef/OutputRef del diseño original son contratos conceptuales; el runtimeUUID-only reutiliza IO/cálculo sin exponer secretos. Parte 3 puede evolucionarlos tras aceptación.
 
+### Prefect Blocks propuestos: configuración y credenciales
+
+Para un futuro deployment aprobado se propone separar configuración no secreta
+y credenciales por entorno, país y finalidad. Los nombres siguientes son plantillas
+de diseño, no Blocks creados ni conexiones concedidas:
+
+| Nombre propuesto | Tipo conceptual de Block | Contenido y uso |
+|---|---|---|
+| `healthcore-{environment}-{country}-source-reader` | Secret | DSN PostgreSQL de una identidad de sólo lectura para telemetría y controles autorizados; lo resolvería `extract_task` dentro del proceso worker |
+| `healthcore-{environment}-{country}-reporting-writer` | Secret | DSN PostgreSQL con escritura limitada a reporting; lo resolverían las etapas que persisten checkpoints y `load_task`, sin permiso de escritura en telemetría |
+| `healthcore-{environment}-{country}-pipeline-config` | JSON de configuración | País, entorno, versión de cálculo/política, referencias a los dos Blocks secretos y parámetros técnicos aprobados de retry/timeout; sin credenciales ni eventos |
+
+PostgreSQL es la alternativa autorizada a Supabase; no se requiere un Block ni
+SDK de Supabase. La credencial de lectura de la API se gestionaría fuera del
+worker y separada de sus Blocks. Los DSN secretos se cargarían durante la
+ejecución, sin serializarlos en parámetros, resultados, logs ni documentos.
+Las credenciales US/UK no son intercambiables y un fallo no habilita fallback
+internacional. El acceso a estos Blocks se limitaría al worker autorizado de
+cada entorno y región.
+
+El prototipo actual usa configuración local existente y mantiene los guards de
+Prefect local/entorno sintético; no crea ni carga estos Blocks. Esta propuesta
+requiere revisión de permisos y configuración antes de su implementación y no
+autoriza Cloud, despliegues compartidos, datos reales ni cambios de infraestructura.
+
 ## 12. Application Integration
 
-Cuatro operaciones locales en services/central-api/app/reporting, registradas en FastAPI existente: tres del briefing y polling. service/jobs deleganETL fuera delrouter. No cambiar ni duplicar el reporte técnico/telemetría. La tabla conserva el contrato objetivo; ejecución manual actual acepta una sola ventana mensual cerrada y backfill de un mes, no multimes.
+Cuatro operaciones locales en services/central-api/app/reporting, registradas en FastAPI existente: tres del briefing y polling. El adaptador service delega en requests del paquete data/pipelines y su worker jobs ejecuta el ETL fuera del router. No cambiar ni duplicar el reporte técnico/telemetría. La tabla conserva el contrato objetivo; ejecución manual actual acepta una sola ventana mensual cerrada y backfill de un mes, no multimes.
 
 Matriz local: lectura direction/compliance requiere ambos países firmados; status añade technology/admin; run technology/admin; backfill admin. JWTjurisdiction_ids existente, sin emisión/auth global nueva. GETlee una generación completa consistenteUS/UK y no disparaETL; POSTdev/test devuelve 202 tras registro durable. Sin control interno hayIncomplete. Producción no habilitada. Identidades operativas separadas y gobernanza real pendientes.
 

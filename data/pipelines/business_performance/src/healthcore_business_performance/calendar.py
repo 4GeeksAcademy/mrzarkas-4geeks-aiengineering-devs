@@ -1,7 +1,7 @@
 """Ratified synthetic public references, not actual HealthCore clinic holidays."""
 from datetime import UTC, date, datetime, timedelta
 
-from app.reporting.scheduler import CalendarUnavailable
+from healthcore_business_performance.scheduler import CalendarUnavailable
 
 HOLIDAYS = {
     'US': frozenset(date.fromisoformat(value) for value in (

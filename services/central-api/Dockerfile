@@ -9,12 +9,13 @@ COPY services/central-api/app ./app
 COPY services/central-api/alembic.ini ./alembic.ini
 COPY services/central-api/alembic ./alembic
 COPY data/pipelines/knowledge /workspace/data/pipelines/knowledge
+COPY data/pipelines/business_performance /workspace/data/pipelines/business_performance
 
 FROM base AS production
 
 # Install the project itself so [project.scripts] creates seed-catalogs.
-RUN uv export --frozen --no-dev --no-emit-local --output-file /tmp/requirements.txt --quiet \
-    && cmp requirements.txt /tmp/requirements.txt \
+RUN uv export --frozen --no-dev --no-emit-local --no-header --output-file /tmp/requirements.txt --quiet \
+    && tail -n +3 requirements.txt | cmp - /tmp/requirements.txt \
     && uv venv \
     && uv pip install -r requirements.txt \
     && uv sync --frozen --no-dev

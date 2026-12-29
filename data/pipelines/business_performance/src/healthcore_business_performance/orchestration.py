@@ -13,13 +13,13 @@ from sqlalchemy.engine import make_url
 
 from app.core.config import get_settings
 from app.db import session as database
-from app.reporting import clock, jobs
-from app.reporting.extraction import extract_business_events
-from app.reporting.metrics import MetricsInvalid
+from healthcore_business_performance import clock, jobs
+from healthcore_business_performance.extraction import extract_business_events
+from healthcore_business_performance.metrics import MetricsInvalid
 from app.reporting.models import ReportingRequest
-from app.reporting.observability import finish_execution, start_execution
-from app.reporting.publication import PublicationConflict, publish_business_metrics, read_publication
-from app.reporting.transformation import transform_business_metrics
+from healthcore_business_performance.observability import finish_execution, start_execution
+from healthcore_business_performance.publication import PublicationConflict, publish_business_metrics, read_publication
+from healthcore_business_performance.transformation import transform_business_metrics
 
 
 class PipelineIncomplete(Exception):
