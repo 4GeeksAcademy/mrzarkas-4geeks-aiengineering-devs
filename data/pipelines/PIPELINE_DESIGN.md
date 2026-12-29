@@ -1,5 +1,31 @@
 # Business Performance Data Pipeline — diseño reconciliado
 
+## Ubicación vigente tras el traslado del ETL
+
+Referencia del cambio: main, baseline `ebcd8b8`. Los estados anteriores de
+implementación local/PR pendiente son historia: Partes2/3 integradas por PR9.
+El incremento actual sitúa la única implementación ETL en
+`data/pipelines/business_performance/src/healthcore_business_performance/`.
+HTTP permanece en `services/central-api/app/reporting/`, el módulo de reporting
+de la API central equivalente a `services/reporting/`; no se crea otro servidor.
+
+| Endpoint | Función importada del paquete en data/pipelines | Ejecución |
+|---|---|---|
+| GET `/reporting/monthly-clinic-supply-performance` | `requests.monthly_pack` | Lee publicaciones completas; no ejecuta ETL |
+| GET `/reporting/pipeline-runs/latest` | `requests.run_status` | Consulta el estado durable |
+| POST `/reporting/pipeline-runs` | `requests.submit` | Registra la solicitud y devuelve202; el worker usa `jobs.process_once` y `orchestration.business_performance_flow` |
+| GET `/reporting/pipeline-runs/{run_id}` | `requests.run_status` | Polling del mismo contrato |
+
+El adaptador `app.reporting.service` sólo convierte errores del pipeline a HTTP.
+Extracción/cálculo/carga, subflows, recuperación, calendario y backfill viven en
+el paquete de data. Los modelos/contratos de origen siguen compartidos en la API;
+los adaptadores reciben su factory de conexión y el runner local conserva la
+configuración existente. Hatch incorpora el paquete a la rueda de la API;
+Docker y pytest incluyen su ruta. Sin nueva dependencia, tabla, contrato HTTP,
+PHI, migración compartida ni deployment. Mismos KPI, Decimal, idempotencia y marker.
+La revisión y evidencia de este incremento están en
+[etl-relocation-review](../../docs/specs/business-performance-pipeline/etl-relocation-review.md).
+
 Actualizado 2026-12-28,Europe/Madrid. Rama feature/business-performance-pipeline-design, HEAD b5d0fd3 con main 576801f. Parte 1 documentada; Parte 2 local/parcial/sin commit; Parte 3 pendiente. Fuente normativa: healthcore-BRIEFING.md original; negocio CONTEXT/AGENTS. SDD: docs/specs/business-performance-pipeline/{spec,plan,tasks}.md. El diseño inicial 1e419e4 y su revisión se conservan en Git como historia.
 
 [Spec](../../docs/specs/business-performance-pipeline/spec.md) · [Plan](../../docs/specs/business-performance-pipeline/plan.md) · [Tareas](../../docs/specs/business-performance-pipeline/tasks.md) · [Estado](../../docs/specs/business-performance-pipeline/implementation-readiness.md).
@@ -133,7 +159,7 @@ Ledger/outbox/scanner no bastan para certificar un mes. SyntheticClosureControl 
 
 ## 5. Pipeline Architecture
 
-ETL en el paquete instalado de la API central; funciones puras y adaptadoresIO separados. No warehouse, broker, segundo servidor ni datasets sobre raw.
+ETL en `data/pipelines/business_performance/src/healthcore_business_performance`, incluido en el runtime instalado de la API; funciones puras y adaptadores IO separados. No warehouse, broker, segundo servidor ni datasets sobre raw.
 
 ```mermaid
 flowchart LR
@@ -312,7 +338,7 @@ autoriza Cloud, despliegues compartidos, datos reales ni cambios de infraestruct
 
 ## 12. Application Integration
 
-Cuatro operaciones locales en services/central-api/app/reporting, registradas en FastAPI existente: tres del briefing y polling. service/jobs deleganETL fuera delrouter. No cambiar ni duplicar el reporte técnico/telemetría. La tabla conserva el contrato objetivo; ejecución manual actual acepta una sola ventana mensual cerrada y backfill de un mes, no multimes.
+Cuatro operaciones locales en services/central-api/app/reporting, registradas en FastAPI existente: tres del briefing y polling. El adaptador service delega en requests del paquete data/pipelines y su worker jobs ejecuta el ETL fuera del router. No cambiar ni duplicar el reporte técnico/telemetría. La tabla conserva el contrato objetivo; ejecución manual actual acepta una sola ventana mensual cerrada y backfill de un mes, no multimes.
 
 Matriz local: lectura direction/compliance requiere ambos países firmados; status añade technology/admin; run technology/admin; backfill admin. JWTjurisdiction_ids existente, sin emisión/auth global nueva. GETlee una generación completa consistenteUS/UK y no disparaETL; POSTdev/test devuelve 202 tras registro durable. Sin control interno hayIncomplete. Producción no habilitada. Identidades operativas separadas y gobernanza real pendientes.
 
