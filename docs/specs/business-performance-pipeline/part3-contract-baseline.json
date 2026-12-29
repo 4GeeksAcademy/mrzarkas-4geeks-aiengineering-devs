@@ -1,0 +1,21 @@
+{
+  "source": "Part2 local candidate",
+  "files": {
+    "services/central-api/app/reporting/schemas.py": "f2ae761167b2f9077eb649f1b97a7dcf9890c709e9b4b6cadca2b13c532386c4",
+    "services/central-api/app/reporting/extraction.py": "703b77714f20600b0639aedcc6df9218bfec8109282253ee267b42619e848aba",
+    "services/central-api/app/reporting/metrics.py": "deb29b39632d9d6fa242bd02ac189b5a3448fed2e4c7a21c7a0118339602372b",
+    "services/central-api/app/reporting/transformation.py": "f865a33044b84986dbe100e2a750f899d87a9e673635106cd7c554751308db9e",
+    "services/central-api/app/reporting/publication.py": "cc6a8e219864415bb3d027b88168293519bcf99453b1b88d033fc55ebe8ecd26",
+    "services/central-api/app/reporting/orchestration.py": "0c30f9d4566c650c0d4023582b8453a00faa6e9884293b08c65fcf548eb3aaeb"
+  },
+  "invariants": [
+    "fourKPI",
+    "clinic-month",
+    "Decimal",
+    "USD/GBP separate",
+    "verified checkpoints",
+    "marker required",
+    "HTTP202 and existing DTO"
+  ],
+  "implemented_subflows": false
+}

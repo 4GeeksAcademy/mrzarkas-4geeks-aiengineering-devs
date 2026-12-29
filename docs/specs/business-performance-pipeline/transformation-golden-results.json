@@ -1,0 +1,56 @@
+{
+  "scope": "SYNTHETIC_PURE_GOLDEN_NOT_A_PUBLICATION",
+  "publication_created": false,
+  "cases": {
+    "US": {
+      "rows": [
+        {
+          "clinic_id": "00000000-0000-0000-0000-000000000101",
+          "country": "US",
+          "month_start": "2027-08-01",
+          "total_supply_cost": "30.75",
+          "supply_consumption_count": 2,
+          "critical_stockout_count": 1,
+          "expiry_risk_count": 1,
+          "currency": "USD"
+        }
+      ],
+      "department_counts": {
+        "00000000-0000-0000-0000-000000000101": {
+          "general_consultation": 1,
+          "chronic_care": 1
+        }
+      },
+      "calculation_version": "clinic-supply-v1",
+      "country": "US",
+      "month_start": "2027-08-01",
+      "catalogue_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "output_hash": "313ecf4762b58c28e6a9bb691678a0471f9b18a76e01f47ad2d35a9554195e98"
+    },
+    "UK": {
+      "rows": [
+        {
+          "clinic_id": "00000000-0000-0000-0000-000000000102",
+          "country": "UK",
+          "month_start": "2027-08-01",
+          "total_supply_cost": "7.5",
+          "supply_consumption_count": 2,
+          "critical_stockout_count": 1,
+          "expiry_risk_count": 1,
+          "currency": "GBP"
+        }
+      ],
+      "department_counts": {
+        "00000000-0000-0000-0000-000000000102": {
+          "general_consultation": 1,
+          "chronic_care": 1
+        }
+      },
+      "calculation_version": "clinic-supply-v1",
+      "country": "UK",
+      "month_start": "2027-08-01",
+      "catalogue_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "output_hash": "8009a05a32e36d5a3204620d5854020f5b1cad480109a0829f33cd502119f6fb"
+    }
+  }
+}

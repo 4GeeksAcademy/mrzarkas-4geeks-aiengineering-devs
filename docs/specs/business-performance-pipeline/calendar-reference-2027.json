@@ -1,0 +1,117 @@
+{
+  "status": "PUBLIC_REFERENCE_NOT_HEALTHCORE_POLICY",
+  "retrieved_on": "2026-12-17",
+  "version": "reference2027-20261217",
+  "sources": [
+    {
+      "url": "https://www.gov.uk/bank-holidays.json",
+      "division": "england-and-wales",
+      "sha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c"
+    },
+    {
+      "url": "https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/",
+      "scope": "Federal employees; not private clinic calendars",
+      "sha256": "d1b08173e028983252e3cb0c09154b1236767448606b99cb62da01e987ec01b0"
+    }
+  ],
+  "calendars": {
+    "US_federal_observed": [
+      {
+        "date": "2027-01-01",
+        "title": "New Year’s Day",
+        "schedule_year": 2027
+      },
+      {
+        "date": "2027-01-18",
+        "title": "Birthday of Martin Luther King, Jr.",
+        "schedule_year": 2027
+      },
+      {
+        "date": "2027-02-15",
+        "title": "Washington’s Birthday",
+        "schedule_year": 2027
+      },
+      {
+        "date": "2027-05-31",
+        "title": "Memorial Day",
+        "schedule_year": 2027
+      },
+      {
+        "date": "2027-06-18",
+        "title": "Juneteenth National Independence Day",
+        "schedule_year": 2027
+      },
+      {
+        "date": "2027-07-05",
+        "title": "Independence Day",
+        "schedule_year": 2027
+      },
+      {
+        "date": "2027-09-06",
+        "title": "Labor Day",
+        "schedule_year": 2027
+      },
+      {
+        "date": "2027-10-11",
+        "title": "Columbus Day",
+        "schedule_year": 2027
+      },
+      {
+        "date": "2027-11-11",
+        "title": "Veterans Day",
+        "schedule_year": 2027
+      },
+      {
+        "date": "2027-11-25",
+        "title": "Thanksgiving Day",
+        "schedule_year": 2027
+      },
+      {
+        "date": "2027-12-24",
+        "title": "Christmas Day",
+        "schedule_year": 2027
+      },
+      {
+        "date": "2027-12-31",
+        "title": "New Year’s Day (2028, observed)",
+        "schedule_year": 2028,
+        "note": "Published Dec31 entry in the2028 schedule; preceding Friday for SaturdayJan1."
+      }
+    ],
+    "UK_england_wales": [
+      {
+        "date": "2027-01-01",
+        "title": "New Year’s Day"
+      },
+      {
+        "date": "2027-03-26",
+        "title": "Good Friday"
+      },
+      {
+        "date": "2027-03-29",
+        "title": "Easter Monday"
+      },
+      {
+        "date": "2027-05-03",
+        "title": "Early May bank holiday"
+      },
+      {
+        "date": "2027-05-31",
+        "title": "Spring bank holiday"
+      },
+      {
+        "date": "2027-08-30",
+        "title": "Summer bank holiday"
+      },
+      {
+        "date": "2027-12-27",
+        "title": "Christmas Day"
+      },
+      {
+        "date": "2027-12-28",
+        "title": "Boxing Day"
+      }
+    ]
+  },
+  "limitation": "References only; company adoption, state/local closures and deadline require owner review."
+}

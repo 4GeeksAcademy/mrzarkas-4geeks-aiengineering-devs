@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-28",
+  "base": "b5d0fd348d8199b2d623a9f8c8d5138e3fd00dd4",
+  "branch": "feature/business-performance-pipeline-design",
+  "status": "PASS_FOR_SYNTHETIC_INCREMENT",
+  "backend": {
+    "tests": 1000,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "backend_time_seconds": 94.901,
+  "focused_cases": 24,
+  "new_cases_in_full": 10,
+  "new_case_evidence": "Subset of full1000, not another run",
+  "active_monthly_columns": 10,
+  "lineage_separate": true,
+  "legacy_table_and_data_retained": true,
+  "existing_migrations_changed": false,
+  "real_shared_data_migrated": false,
+  "source_mutation": false,
+  "correction_policy": "explicit-source-hash-v1, owner ratified",
+  "initial_full_failure": "PostgreSQL connection lost during generated database creation;110failed/890passed, historical",
+  "owned_database_cleanup": "Generated exact registry/prefix/loopback only; no shared DROP",
+  "source_hashes": {
+    "services/central-api/alembic/versions/0024_reporting_contract.py": "9b17096016c015cbe44358cdcd786f7228afb9862350cd01cbcf7c1e2eafb8c2",
+    "services/central-api/app/reporting/models.py": "1f50ff3ff69589fa2bce47603da37318db3eff2d8b11041c2ea5c3074f28d681",
+    "services/central-api/app/reporting/publication.py": "cc6a8e219864415bb3d027b88168293519bcf99453b1b88d033fc55ebe8ecd26",
+    "services/central-api/app/reporting/source_revision_models.py": "ae85a5a40c619e3bba36aab30a28d1cae4cd3ea59bac36d967e26c3f4eb582ae",
+    "services/central-api/app/reporting/source_revisions.py": "29035a541207deb519811df2a2f0096ff3b5351174db843c99460893a912738a",
+    "services/central-api/app/reporting/metrics.py": "deb29b39632d9d6fa242bd02ac189b5a3448fed2e4c7a21c7a0118339602372b",
+    "services/central-api/app/reporting/backfill.py": "a8cdc48198944d495828108db6cd65b707bfdd801bf5f52a60dafbcf88a79a37",
+    "services/central-api/app/telemetry/source_closure.py": "8d944f169b64e797b1ee67f582756c3b6922ed696e2ddcc95a1d81006d33ef3a",
+    "services/central-api/tests/reporting_test_database.py": "296680f72310758f42942122a4b71f9689c16f97cd174cea3b5d1d0ba43ef450",
+    "services/central-api/tests/test_business_schema_contract.py": "023580b864f3636bbc0341192c15c5f5b1df877af015aeb0947ba4c325b2fb30",
+    "services/central-api/tests/test_business_source_revisions.py": "dd1764532d85dd6a1b1290fb534f676c10e19e9653debfef6f776f5f99aad99d",
+    "services/central-api/tests/test_business_retry_backfill.py": "b17f079735fd42db5d0f320e193db9ba01ae486d2beae6efa7a140755941bf96"
+  },
+  "full_xml_sha256": "eb7e46c1309c738fb6f12209e7ddfd6e252f177bcc2099d848bc32323330312a",
+  "commit_push_deploy": false
+}

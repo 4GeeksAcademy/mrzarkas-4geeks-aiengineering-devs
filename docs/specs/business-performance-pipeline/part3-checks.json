@@ -1,0 +1,58 @@
+{
+  "status": "PASS_SYNTHETIC_PART3",
+  "base": "699394a317d290eb9cb2d4eb596ce67673d74a62",
+  "branch": "feature/business-performance-pipeline-design",
+  "backend": {
+    "tests": 1028,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "backend_time_seconds": 234.789,
+  "focused_tests": 22,
+  "new_cases": 10,
+  "new_case_evidence": "Subset of full1028, not another run",
+  "source_hashes": {
+    "services/central-api/app/reporting/orchestration.py": "4a597f549623bbe2e50ea144cff930285a6152c167a96be9c0e1390b2aaee3f2",
+    "services/central-api/app/reporting/board_pack.py": "6e6b0bf6b8e731a5f11dfb5b6ef439690d6de47cb0c0bd11f000eb4f3f416d37",
+    "services/central-api/tests/test_business_orchestration.py": "b16528f4515b77ea415f95d8c4d96c766b661c0488a8229d79516796edf2f664",
+    "services/central-api/tests/test_business_subflows.py": "cf7a4cdf41c22fbf14c220c9d1d7b74851dd90d03f2f7bc8842f9e0c72b68029",
+    "services/central-api/tests/test_business_board_pack.py": "47e8b59231eb880fb7dfd08b639f299b7775bb9fd23ab71431f16e78cc6bbc1c"
+  },
+  "evidence_sha256": {
+    "part3-full-tests.xml": "20ef5a69d72ae23180e1350ef692bf2343d18e564a7497ab42f4d675027a92d1",
+    "part3-focused-tests.xml": "e60a8d449cf1fdc7fa5765ba4fdf5b9e8ab0c406b8ca65298d047d8adaa01089",
+    "part3-board-pack-example.md": "00969a0d7c290f6ad48b8a41b767a126962196d954d684466873ce7be166f33e"
+  },
+  "core_dto_io_metrics_publication_unchanged": true,
+  "parent_child_subflows": 3,
+  "sample_clinics": 2,
+  "network12_acceptance_preserved": true,
+  "new_dependencies_migrations_public_routes": false,
+  "shared_data_migrated": false,
+  "original_briefing_unchanged": true,
+  "initial_qa_preparation_failure": "Old disposable copy omitted committed migrations; complete git archive HEAD verified before tests",
+  "git_publication": "joint Part2/Part3 PR requested, after delivery review",
+  "calendar": "ratified2027 only",
+  "scope": {
+    "existing_changed": 12,
+    "existing_preserved": 1029
+  },
+  "code_commits": [
+    {
+      "group": 1,
+      "sha": "71e9defe33a2395c60d2fcd7b2d30c0ad38f88fa",
+      "title": "feat(reporting): split monthly orchestration into subflows"
+    },
+    {
+      "group": 2,
+      "sha": "e1eeb7e85febc726bd725eba210292092efc77e6",
+      "title": "feat(reporting): render complete monthly board packs"
+    }
+  ],
+  "documentation_commit": "contains this record",
+  "prefix_pure_checks": [
+    5,
+    10
+  ]
+}

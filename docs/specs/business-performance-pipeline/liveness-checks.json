@@ -1,0 +1,47 @@
+{
+  "status": "PASS_FOR_SYNTHETIC_LIVENESS_INCREMENT",
+  "branch": "feature/business-performance-pipeline-design",
+  "base": "b5d0fd348d8199b2d623a9f8c8d5138e3fd00dd4",
+  "backend": {
+    "tests": 1009,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "backend_time_seconds": 105.887,
+  "new_cases": 9,
+  "new_cases_evidence": "Subset of final1009, not another execution",
+  "initial_focused": {
+    "tests": 14,
+    "failures": 0,
+    "note": "Earlier code version before timeout/retry-budget additions"
+  },
+  "initial_full": {
+    "tests": 1009,
+    "failures": 1,
+    "passed": 1008,
+    "note": "Fault injection raced executor startup; explicit startup event now precedes injected renewal failure"
+  },
+  "heartbeat_seconds": 30,
+  "renewal_timeout_seconds": 10,
+  "existing_migrations_changed": false,
+  "public_contract_changed": false,
+  "source_mutation": false,
+  "calendar": "ratified2027 only",
+  "remaining_t14": [
+    "Prefect correlation",
+    "complete observability/operation acceptance"
+  ],
+  "scope": {
+    "existing_changed": 7,
+    "existing_preserved": 115
+  },
+  "source_hashes": {
+    "services/central-api/app/reporting/jobs.py": "f2e7a6c0a7fa9c5d84cb685e1e6838ba0ec97d10f2b985f2bb4707d9e1f6555a",
+    "services/central-api/app/reporting/liveness.py": "c101413d70ec632cee44bd02a2a28640de3b0b7e50ef015a6e1dc39143bec3af",
+    "services/central-api/tests/test_business_liveness.py": "91af067d7222b7e8927f20d1bd07f9ada3d27c012d2475ab78d53e1e39a5a21f"
+  },
+  "full_xml_sha256": "5c22bf770b5ae79f09a6d91d5c7296436a828dd7a3a1c3f8faa58fc81c67257f",
+  "commit_push_deploy": false,
+  "shared_database_migrated": false
+}

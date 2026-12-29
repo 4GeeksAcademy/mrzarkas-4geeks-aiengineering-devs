@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="29" time="2.312" timestamp="2026-12-17T10:01:14.422177+01:00" hostname="ES-MAD-WKLM1100"><testcase classname="tests.test_business_metrics" name="test_golden_four_kpi_currency_and_department_reconciliation[US-30.75]" time="0.005" /><testcase classname="tests.test_business_metrics" name="test_golden_four_kpi_currency_and_department_reconciliation[UK-7.5]" time="0.001" /><testcase classname="tests.test_business_metrics" name="test_duplicate_order_and_run_id_do_not_change_metrics_or_output_hash" time="0.001" /><testcase classname="tests.test_business_metrics" name="test_zero_month_requires_explicit_full_coverage_and_catalogue" time="0.001" /><testcase classname="tests.test_business_metrics" name="test_invalid_source_never_becomes_zero_or_partial_metrics[null_cost]" time="0.001" /><testcase classname="tests.test_business_metrics" name="test_invalid_source_never_becomes_zero_or_partial_metrics[nan]" time="0.001" /><testcase classname="tests.test_business_metrics" name="test_invalid_source_never_becomes_zero_or_partial_metrics[float]" time="0.001" /><testcase classname="tests.test_business_metrics" name="test_invalid_source_never_becomes_zero_or_partial_metrics[wrong_currency]" time="0.001" /><testcase classname="tests.test_business_metrics" name="test_invalid_source_never_becomes_zero_or_partial_metrics[wrong_clinic]" time="0.001" /><testcase classname="tests.test_business_metrics" name="test_invalid_source_never_becomes_zero_or_partial_metrics[unknown_department]" time="0.001" /><testcase classname="tests.test_business_metrics" name="test_invalid_source_never_becomes_zero_or_partial_metrics[missing_episode]" time="0.001" /><testcase classname="tests.test_business_metrics" name="test_invalid_source_never_becomes_zero_or_partial_metrics[missing_lot]" time="0.001" /><testcase classname="tests.test_business_metrics" name="test_invalid_source_never_becomes_zero_or_partial_metrics[legacy_alias]" time="0.001" /><testcase classname="tests.test_business_metrics" name="test_invalid_source_never_becomes_zero_or_partial_metrics[out_of_period]" time="0.001" /><testcase classname="tests.test_business_metrics" name="test_invalid_source_never_becomes_zero_or_partial_metrics[negative_cost]" time="0.001" /><testcase classname="tests.test_business_metrics" name="test_invalid_source_never_becomes_zero_or_partial_metrics[cost_overflow]" time="0.001" /><testcase classname="tests.test_business_metrics" name="test_invalid_source_never_becomes_zero_or_partial_metrics[extra_payload]" time="0.001" /><testcase classname="tests.test_business_metrics" name="test_invalid_source_never_becomes_zero_or_partial_metrics[incomplete]" time="0.001" /><testcase classname="tests.test_business_metrics" name="test_invalid_source_never_becomes_zero_or_partial_metrics[bad_hash]" time="0.001" /><testcase classname="tests.test_business_metrics" name="test_invalid_source_never_becomes_zero_or_partial_metrics[missing_activity]" time="0.001" /><testcase classname="tests.test_business_metrics" name="test_conflicting_event_identity_blocks_instead_of_choosing_one_variant" time="0.001" /><testcase classname="tests.test_business_metrics" name="test_exact_sum_at_source_numeric_limits_ignores_ambient_decimal_precision" time="0.001"><failure message="app.reporting.metrics.MetricsInvalid: INPUT_INVALID">def test_exact_sum_at_source_numeric_limits_ignores_ambient_decimal_precision():
+        snapshot = golden()
+        snapshot['inputs'][0]['payload']['properties'].update(quantity=10**18,
+            unit_cost='999999999999.999999', total_cost='999999999999999999000000000000')
+        snapshot['inputs'][1]['payload']['properties'].update(unit_cost='0.000001', total_cost='0.000001')
+        with localcontext() as ambient:
+            ambient.prec = 9
+&gt;           result = calculate_metrics(rehash(snapshot))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/arkaitz.bregel/personales/4geeks/4geeks-aiengineering/services/central-api/tests/test_business_metrics.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/arkaitz.bregel/personales/4geeks/4geeks-aiengineering/services/central-api/app/reporting/metrics.py:41: in calculate_metrics
+    return _calculate(snapshot)
+           ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+snapshot = {'inputs': [{'content_hash': 'addfec2414cdf2f7beabf089f77ad241cc42916951ecb8853974276c861223fe', 'event_id': '2488b3f9...e80ab223a2273ff0c16ab931087', 'period': {'from': '2027-08-01T00:00:00+00:00', 'to': '2027-09-01T00:00:00+00:00'}, ...}}
+
+    def _calculate(snapshot):
+        reference, inputs = snapshot['reference'], snapshot['inputs']
+        if reference['status'] != 'Extracted' or reference['policy_hash'] != POLICY_HASH:
+            raise MetricsInvalid('SNAPSHOT_NOT_READY')
+        control = SyntheticClosureControl.model_validate(reference['source_control'])
+        start, end = month_bounds(datetime.fromisoformat(reference['period']['from']))
+        if (reference['period']['to'] != end.isoformat() or start != control.month_start.astimezone(UTC)
+            or reference['environment'] != control.environment or reference['country'] != control.country
+            or not control.clinics or start.year != 2027):
+            raise MetricsInvalid('SCOPE_INVALID')
+        if any(not covered(row.intervals, start, end) for row in control.clinics):
+            raise MetricsInvalid('COVERAGE_GAP')
+        if reference['records_processed'] != len(inputs):
+            raise MetricsInvalid('INPUT_COUNT_MISMATCH')
+        if digest(sorted([[row['semantic_key'], row['content_hash']] for row in inputs])) != reference['input_hash']:
+            raise MetricsInvalid('INPUT_HASH_MISMATCH')
+        clinics = {str(row.clinic_id): row for row in control.clinics}
+        country, currency = control.country, 'USD' if control.country == 'US' else 'GBP'
+        facts, identities = {}, {}
+        required = {'semantic_key', 'source_row_id', 'event_id', 'content_hash', 'payload'}
+        for row in inputs:
+            if set(row) != required or digest(row['payload']) != row['content_hash']:
+                raise MetricsInvalid('INPUT_INVALID')
+            UUID(row['source_row_id'])
+            identity = str(UUID(row['event_id']))
+            value = row['payload']
+            name = value['event_type']
+            if name not in NAMES:
+                raise MetricsInvalid('EVENT_TYPE_INVALID')
+            event = SUPPLY_MODELS[name].model_validate_json(json.dumps(dict(value, eventId=identity)))
+            props, key, signature = event.properties, '|'.join(semantic(event)), digest(normalized(event))
+            if normalized(event) != value or key != row['semantic_key']:
+&gt;               raise MetricsInvalid('INPUT_INVALID')
+E               app.reporting.metrics.MetricsInvalid: INPUT_INVALID
+
+/Users/arkaitz.bregel/personales/4geeks/4geeks-aiengineering/services/central-api/app/reporting/metrics.py:80: MetricsInvalid</failure></testcase><testcase classname="tests.test_business_transformation_integration" name="test_metrics_staging_concurrency_retry_and_restart_preserve_extraction[US]" time="0.242" /><testcase classname="tests.test_business_transformation_integration" name="test_metrics_staging_concurrency_retry_and_restart_preserve_extraction[UK]" time="0.220" /><testcase classname="tests.test_business_transformation_integration" name="test_atomic_outputs_and_ambiguous_commit_recovery[rollback]" time="0.128" /><testcase classname="tests.test_business_transformation_integration" name="test_atomic_outputs_and_ambiguous_commit_recovery[lost_ack]" time="0.146" /><testcase classname="tests.test_business_transformation_integration" name="test_incomplete_input_cannot_transform_or_stage_outputs" time="0.115" /><testcase classname="tests.test_business_transformation_integration" name="test_output_hash_corruption_is_rejected" time="0.178" /><testcase classname="tests.test_business_transformation_integration" name="test_verified_zero_month_stages_an_explicit_zero_row" time="0.165" /></testsuite></testsuites>

@@ -27,6 +27,8 @@ from app.telemetry.request_producer import mark_general_request
 from app.telemetry.inventory_view_completion import InventoryViewCompletionMiddleware
 from app.telemetry.inventory_flow_router import router as inventory_flow_router
 from app.knowledge.router import router as knowledge_router
+from app.reporting.router import router as reporting_router
+from app.reporting.privacy import ReportingAccessFilter
 from app.knowledge.privacy import KnowledgePrivacyMiddleware, KnowledgeAccessFilter, PRIVATE_HEADERS
 from fastapi.exceptions import RequestValidationError
 from fastapi.exception_handlers import request_validation_exception_handler
@@ -57,9 +59,12 @@ async def lifespan(app):
     abandonment_task = abandonment.start(service)
     from app.telemetry import supply_outbox
     outbox_task = supply_outbox.start(service)
+    from app.reporting import jobs as reporting_jobs
+    reporting_task = reporting_jobs.start()
     try:
         yield
     finally:
+        await reporting_jobs.stop(reporting_task)
         await supply_outbox.stop(outbox_task)
         await abandonment.stop(abandonment_task)
         await incident_producer.stop()
@@ -74,6 +79,7 @@ app.add_middleware(DiagnosticCompletionMiddleware)
 app.add_middleware(RequestCompletionMiddleware)
 app.add_middleware(KnowledgePrivacyMiddleware)
 logging.getLogger("uvicorn.access").addFilter(KnowledgeAccessFilter())
+logging.getLogger("uvicorn.access").addFilter(ReportingAccessFilter())
 settings = get_settings()
 if settings.app_environment in {"development", "test"}:
     # Local static backoffice only. Shared environments should serve the UI
@@ -98,6 +104,7 @@ app.include_router(management_router)
 app.include_router(telemetry_router)
 app.include_router(inventory_flow_router)
 app.include_router(knowledge_router)
+app.include_router(reporting_router)
 
 
 @app.exception_handler(RequestValidationError)

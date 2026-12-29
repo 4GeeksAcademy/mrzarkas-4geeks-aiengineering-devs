@@ -1,0 +1,20 @@
+{
+  "status": "PASS_AUTHORIZATION_RECORD",
+  "public_reference_dates": "US12_UK8",
+  "calendar_examples": 12,
+  "policy_approval": "AUTHORIZED_SYNTHETIC_PROFILE",
+  "real_governance_review": "PENDING",
+  "application_and_prior_briefing_hashes": "UNCHANGED_THIS_INCREMENT",
+  "requirements24_tasks18": "PENDING_IMPLEMENTATION",
+  "links_json_fences": "PASS",
+  "tests_reexecuted": false,
+  "ETL_implemented": false,
+  "staged": [],
+  "review": "PASS_DOCUMENTARY_ONLY",
+  "application_policy_applied": false,
+  "permission_grants_applied": false,
+  "content_hash": "VERIFIED",
+  "source_closure": "IMPLEMENTED_INTERNAL_SYNTHETIC_ONLY",
+  "source_closure_review": "source-closure-delivery-review.md",
+  "prior_fields_scope": "PREVIOUS_DOCUMENTARY_AUTHORIZATION_INCREMENT"
+}

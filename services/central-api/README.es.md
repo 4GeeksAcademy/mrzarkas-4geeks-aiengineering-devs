@@ -1,13 +1,3 @@
-## Entrega académica de telemetría — 2026-12-18
-
-Cuatro ejercicios: plan, captura, almacenamiento PostgreSQL y reporte técnico.
-Evidencias/descripciones: docs/specs/telemetry-academic-delivery. No se incluye
-reporting de negocio ni Prefect. API central existente, datos de suministros
-sintéticos, Alembic hasta0018 y seeds de catálogos/referencia. Pruebas en bases QA
-etiquetadas/tmpfs. GET /telemetry/report ofrece volumen, errores y latencia, ventana
-UTC de7días por defecto y caché60s. Extras de métrica de login/dashboard no entregados.
-Equivalencias de PostgreSQL, empaquetado, eventos servidor y transporte documentadas.
-
 ## Arranque local por defecto con RAG — 2026-11-29
 
 Desde la raíz del repositorio,con el .env privado existente:
@@ -40,6 +30,52 @@ se necesita compose.env temporal ni override de red adicional.
 Arranque local expresamente autorizado; sin aprobación clínica,producción,
 commit,push o PR. Evidencia vigente:
 [default-start](../../docs/specs/rag-knowledge-base/default-compose-start.md).
+
+## Cierre interno de fuentes sintéticas — 2026-12-17
+
+Continuación: extracción/staging de entradas comparte este snapshot consistente.
+`app.reporting.extraction` persiste corrida, manifiesto y entradas canónicas en
+un commit, nuevas auxiliares reporting0020. El cálculo puro de cuatro KPI y staging
+atómico0021 produce checkpoint Transformed verificado. Publisher interno0022
+confirma destino/marker Completed/generación con leases/fencing y revalidación
+de fuente. Cuatro rutas reporting de lectura/status/solicitud durable/polling con
+scope firmado y worker manual dev/test; controles sólo servidor, sin inferir
+cobertura.976tests pasan,16API/worker y replay final de ventana expirada verificado.
+Prefect3 local y programación mensual opt-in disponibles mediante
+`uv run --frozen reporting-orchestrate --plan --at 2027-05-01T00:15:00+00:00`.
+README de app/reporting describe ejecución regional y límites sintéticos.
+Sin despliegue compartido; auth/fuente/checkpoints intactos.
+Uso, retries y límites: [IO interno](app/reporting/README.es.md).
+
+`app.telemetry.source_closure.close_sources` evalúa un mes UTC y país, y persiste
+su resultado en `telemetry_source_closure` (nueva Alembic0019). Sin ruta HTTP ni
+caller programado. El caller aporta UUID de ejecución y `SyntheticClosureControl`:
+digests de catálogo/evidencia, clínicas esperadas, intervalos de cobertura y
+denominadores independientes. Sin control, `Incomplete`; silencio, outbox vacío
+o checkpoint no prueban cero.
+
+Inventory y las cuatro fuentes de negocio se leen en un snapshot READ ONLY,
+REPEATABLE READ. Campos/capturas/receipts ausentes, conflictos de ámbito/moneda,
+lotes desconocidos o entrega pendiente impiden `Complete`. Duplicados idénticos
+cuentan una vez; contenido conflictivo bloquea. Consumo cuenta eventos, no unidades.
+El mes se determina por fecha del hecho, no receipt/creación del outbox. El perfil
+sintético admite dos meses cerrados; meses anteriores requieren digest de backfill
+manual explícito. Calendario sólo2027. Sin activar schedules ni grants.
+
+Una transacción separada guarda recuentos regionales, motivos tipados, ámbito,
+versiones/digests y hora real del snapshot de la base. No carga actor, motivo,
+mensaje ni tags arbitrarios. El mismo UUID recupera el snapshot confirmado; nueva
+generación necesita otro UUID. Ante ACK de commit desconocido, consultar
+`read_manifest` antes de crear otra ejecución. Append-only es una regla de la
+aplicación, no un nuevo grant de base de datos.
+
+Sólo sintético: controles son fixtures explícitos, no certificados operativos
+integrados. Publicación mensual sólo interna/sintética; sin ETL programado completo,
+reconstrucción histórica
+o aprobación clínica/producción. Dos fixtures no certifican doce clínicas reales.
+La lectura materializa datos regionales; límites de escala y adquisición confiable
+de cobertura real quedan pendientes. Retención/acceso internacional necesitan
+revisión real. [Alcance y evidencia](../../docs/specs/business-performance-pipeline/source-closure-plan.md).
 
 # API central de HealthCore
 
@@ -493,3 +529,92 @@ aprobación real de Cumplimiento,commit,PR ni despliegue implícitos.
 POST /telemetry/events devuelve HTTP200 exactamente con received, stored y rejected después delcommit. Son enteros no negativos yreceived=stored+rejected. Los inválidos se rechazan individualmente; fallo de persistencia sigue503. El contrato de eventos,tablaPostgreSQL yrecibos decolas internas no cambian.
 
 El cliente compartido acepta ACKlegacyreceived yeltrescampos durante transición, valida claves/cuentas yfinaliza ellotemixto procesado sinreintentar eventosalmacenados. Actualizar/recargarclientes antesdeactivar elbackend. OpenAPIrespuesta ytiposgeneradosactualizados;modelo original/schemaVersionintactos. Estaadaptaciónfrontendexpresamenteautorizada sustituye larestricciónanterior sólo para esteincremento.
+
+## Reconciliación de telemetría y reporte técnico
+
+`POST /telemetry/events` conserva autenticación y aceptación parcial. La nueva
+migración `0015_telemetry_ingestion` añade un registro auxiliar de identidad sin
+alterar las ocho columnas ni los tres índices de `telemetry_events`. Un reintento
+con igual `eventId` y proyección confirma almacenamiento sin crear otra fila;
+un contenido conflictivo se rechaza individualmente. `stored` cuenta elementos
+confirmados duraderos, incluidos reintentos idénticos; `received=stored+rejected`.
+Cada lote hace como máximo un INSERT multirow en la tabla de eventos. La recepción
+se conserva en UTC; los históricos adoptados mantienen recepción desconocida/NULL.
+No se borran copias históricas: el reporte cuenta las idénticas una vez y falla
+con seguridad ante identidades históricas conflictivas.
+
+`GET /telemetry/report` admite roles existentes admin/technology sólo en
+development/test y consulta eventos técnicos generales (jurisdicción NULL) del
+mismo entorno. No concede acceso clínico ni regional. start_date/end_date ISO8601
+requieren zona horaria; por defecto últimos siete días, inicio inclusivo y fin
+exclusivo UTC. Devuelve period.from/to y events_per_day (cantidad por día/tipo),
+error_rate_by_type (errores/observaciones por día/tipo: status API>=400, errores
+de aplicación, salud fallida/timeout o level=error) y api_latency_per_day (media
+durationMs por día/ruta, descartando dimensiones nulas). Sin datos devuelve listas
+vacías. Las tres funciones independientes de Pandas viven en el paquete vigente
+app/telemetry/analysis.py, equivalente arquitectónico de la ruta histórica del
+ejercicio services/telemetry/analysis.py. Caché por proceso TTL60s, máximo128
+ventanas; los defaults reutilizan el periodo hasta caducar. Puede haber60s de retraso.
+
+Aplicar migraciones y sincronizar dependencias con uv. El rol DB de ejecución
+necesita SELECT/INSERT en eventos y registro auxiliar; no UPDATE/DELETE. Sin
+permisos devuelve503; no se han cambiado grants reales ni despliegue. Pandas
+está bloqueado con uv. Pruebas PostgreSQL sintéticas reproducibles y límites:
+[QA de remediación](../../docs/specs/telemetry-remediation/qa/README.es.md).
+Siguen pendientes eventos canónicos de negocio, fuentes de coste/departamento/
+caducidad y gobernanza de acceso regional/real; no autoriza piloto ni producción.
+
+## Fuentes canónicas de suministros (continuación aprobada)
+
+Aplicar0016 tras0015 para categoría/caducidad, lotes y snapshots de coste exacto/
+departamento/proveedor. Cinco eventos canónicos servidor1.4.0 se producen desde
+operaciones reales; modelos browser1.3.0 intactos. Fórmulas, ventanas y límites
+legacy en README bilingüe de Inventory. POST /telemetry/events vacío autenticado
+devuelve200 con0/0/0 y sin INSERT: corrección aditiva aprobada del contrato.
+# Conciliación de fuentes de sólo lectura
+
+`app.telemetry.source_coverage.source_coverage` es un diagnóstico sintético interno,
+sin endpoint HTTP ni reparación. Una sesión nueva compara hechos de inventario con
+capturas canónicas en un snapshot regional PostgreSQL de sólo lectura. Informa de
+ausencias, duplicados, diferencias, receipt desconocido y campos legacy incompletos.
+La completitud global sigue `UNPROVEN`: intentos rechazados y observaciones de caducidad
+no tienen un denominador durable independiente. Véase la revisión de fuentes de la remediación.
+
+## Outbox transaccional — incremento sintético aprobado
+
+Con telemetría habilitada para el país de la clínica en development/test, movimientos
+y activaciones de umbral guardan su evento en telemetry_supply_outbox dentro de la
+misma transacción. Un fallo de captura devuelve503 saneado y revierte la transacción.
+Observar umbrales es obligatorio en ese ámbito; las llamadas legacy opcionales
+conservan su savepoint aislado. Sin telemetría o fuera del país configurado, no se
+reclama esa garantía de captura.
+
+El lifecycle de la API retoma pendientes cada segundo, hasta20 registros vencidos por
+país con SKIP LOCKED. Marca entrega sólo tras ACK durable del ledger; fallos de storage
+o conflicto conservan payload y backoff limitado. Un reinicio no necesita el actor
+original ni una cola en memoria. Perder la señal postcommit no pierde el hecho.
+Las proyecciones monetarias se normalizan a seis decimales como los snapshotsNUMERIC.
+
+Cubre entradas/salidas/stock-threshold; caducidades e intentos rechazados siguen
+best-effort y no prueban completitudglobal. Sin backfill, endpoint nuevo, ETL ni
+aprobación clínica real. Deduplicar capturas no convierte POST de negocio en idempotente.
+Plan y evidencia en docs/specs/telemetry-remediation/outbox-plan.md desde la raíz.
+
+## Caducidades e intentos rechazados durables
+
+Los cinco tipos canónicos usan outbox en la captura regional sintética habilitada.
+El intento reconocido de stock de primer nivel en POSTmovements/configuration se
+reautoriza con catálogo/clínica/país activos antes de registrarlo; sin autorización
+no crea hecho. Se guarda antes de422; si falla la captura devuelve503 saneado.
+No conserva valorstock, cuerpo, motivo ni actor en elpayload.
+
+Flag0..30dUTC, stockpositivo, fecha de lote sobreartículo y primer flag porproducto
+/lote/clínica/mes. Se captura con movimientos, lecturas autorizadas, cambios de fecha
+en transacción de catálogo y escaneo periódico. Se adoptan primeras observaciones
+históricas reales sin alterarlas; historial desconocido/otro país o loteausente se excluye.
+
+El lifecycle procesa100 candidatos porpágina regional, confirma cursor con susflags
+y espera60s al completar una pasada. Publicación20/ledgerACK/reintentos permanece.
+Checkpoint no certifica completitud mensual. Sin flagsretrospectivos, endpoint/dependencia,
+modificación de stock, activación compartida ni firmareal deCumplimiento. Calendario y
+gobernanza pendientes; plan en docs/specs/telemetry-remediation/observations-plan.md.

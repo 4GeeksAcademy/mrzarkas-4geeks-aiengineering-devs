@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-28",
+  "branch": "feature/business-performance-pipeline-design",
+  "base": "b5d0fd348d8199b2d623a9f8c8d5138e3fd00dd4",
+  "status": "PASS_FOR_SYNTHETIC_INCREMENT",
+  "backend": {
+    "tests": 990,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "backend_time_seconds": 74.697,
+  "new_cases": 7,
+  "new_cases_evidence": "Subset derived from final990; not another focused invocation",
+  "pure_guard_tests": 3,
+  "legacy_inventory_regression": 1,
+  "initial_focused_failure": "7existing extraction failures from publication-before-extraction fixture order; six new cases passed",
+  "first_full_failure": "1existing capture assertion,7of8events; seven new cases passed",
+  "normal_order_final_full": "PASS",
+  "source_hashes": {
+    "services/central-api/app/reporting/backfill.py": "71f7b821be90119957fb51ae6897ff8c4bd1ede1a964f91c0d069f70ef876201",
+    "services/central-api/tests/reporting_test_database.py": "b0fa1988d9a8dabd1dea3497676b44360f08b613bd34c2585ecf0f70ec62625a",
+    "services/central-api/tests/test_business_retry_backfill.py": "a82f438c0eac3e3468ce5dae4f6bb234221c7bd152ce3b478e40b6ee2efa36b0"
+  },
+  "full_xml_sha256": "f3da6b42e2b1a8abbf5b4a1df2c012e9aa8c6571ddddd2bb87b9439a882e70df",
+  "original_evidence_preserved": true,
+  "public_http_contracts_changed": false,
+  "existing_migrations_changed": false,
+  "source_mutation": false,
+  "schema_deviation": "0022 has10briefing fields plus4lineage fields; explicitly pending disposition",
+  "git_commit_or_push": false
+}

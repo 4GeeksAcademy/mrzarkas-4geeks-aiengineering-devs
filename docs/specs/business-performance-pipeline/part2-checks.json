@@ -1,0 +1,110 @@
+{
+  "status": "PASS_SYNTHETIC_PART2_TECHNICAL",
+  "base": "b5d0fd348d8199b2d623a9f8c8d5138e3fd00dd4",
+  "branch": "feature/business-performance-pipeline-design",
+  "backend": {
+    "tests": 1018,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "focused_tests": 4,
+  "criteria_mapped": 12,
+  "scenarios_mapped": 12,
+  "network": {
+    "US": 9,
+    "UK": 3,
+    "synthetic": true
+  },
+  "openapi_operations": 54,
+  "reporting_routes": 4,
+  "scope": {
+    "existing_changed": 9,
+    "existing_preserved": 131
+  },
+  "code_hashes": {
+    "services/central-api/app/reporting/__init__.py": "f546bf6fc2fab0c5b6f04f525daa221520ccab5e9dabc98df758cab5e6c6a6a9",
+    "services/central-api/app/reporting/backfill.py": "a8cdc48198944d495828108db6cd65b707bfdd801bf5f52a60dafbcf88a79a37",
+    "services/central-api/app/reporting/calendar.py": "84dc6a1e1f8b982eb5ef42467acb019138f7b100d88187070f82dfc2cc6fc053",
+    "services/central-api/app/reporting/clock.py": "df37459197794cc363105ac39fd162c6ea84944465b6739896a30a13e3100a7f",
+    "services/central-api/app/reporting/extraction.py": "703b77714f20600b0639aedcc6df9218bfec8109282253ee267b42619e848aba",
+    "services/central-api/app/reporting/jobs.py": "886b65735e4c8bf3b1541d8745f0960c6ba3b07dad6af55d1b85ce3a615607da",
+    "services/central-api/app/reporting/liveness.py": "913ae2e6afc0567e434bda2f764b06c891baffdbf61232647a196a291842cdca",
+    "services/central-api/app/reporting/local_runner.py": "acaf24115b38f041231214962ad1edda8af98f703ebaab22f76a483cebec9607",
+    "services/central-api/app/reporting/metrics.py": "deb29b39632d9d6fa242bd02ac189b5a3448fed2e4c7a21c7a0118339602372b",
+    "services/central-api/app/reporting/models.py": "4e0f6a525fa221ae1bffa685538fec47e6582744a62a28cfc528e1eecaa8a843",
+    "services/central-api/app/reporting/observability.py": "69a9db442d30e152702bba39aec0c62277bea562510428be26503252e2999754",
+    "services/central-api/app/reporting/orchestration.py": "0c30f9d4566c650c0d4023582b8453a00faa6e9884293b08c65fcf548eb3aaeb",
+    "services/central-api/app/reporting/policies.py": "328d2bf7d586f62e04d93026149283ff35017a991b1b6cb89a55bce7b1fa71da",
+    "services/central-api/app/reporting/privacy.py": "4fbc679ee072013dae1c4c8104f804c74b6b0c38f8ead4d48c3fb99091af1086",
+    "services/central-api/app/reporting/publication.py": "cc6a8e219864415bb3d027b88168293519bcf99453b1b88d033fc55ebe8ecd26",
+    "services/central-api/app/reporting/router.py": "73960772e973122d3311fcc906787eac2d38f4803040230093589c21e45336a7",
+    "services/central-api/app/reporting/scheduler.py": "4a82569cb57b2641c699d6a7d46fd49f9bbad43281ee815bd57a582a2c90d2d8",
+    "services/central-api/app/reporting/schemas.py": "f2ae761167b2f9077eb649f1b97a7dcf9890c709e9b4b6cadca2b13c532386c4",
+    "services/central-api/app/reporting/service.py": "f4d0af9a9420f245c9cb7ef38fc754392de3475974555a127820fc1b49dc285f",
+    "services/central-api/app/reporting/source_revision_models.py": "ae85a5a40c619e3bba36aab30a28d1cae4cd3ea59bac36d967e26c3f4eb582ae",
+    "services/central-api/app/reporting/source_revisions.py": "29035a541207deb519811df2a2f0096ff3b5351174db843c99460893a912738a",
+    "services/central-api/app/reporting/transformation.py": "f865a33044b84986dbe100e2a750f899d87a9e673635106cd7c554751308db9e",
+    "services/central-api/tests/test_business_part2_acceptance.py": "4a42ca77f9740b886047b37f930d292e73ecfe368a6579fae43f47dc8b7a66de"
+  },
+  "evidence_sha256": {
+    "part2-full-tests.xml": "99474c4f2ba0a09de81bc1bc301f362a4e4bbe46900765fb5e657e266d474397",
+    "part2-focused-tests.xml": "8b03bc48c6d5cdf1b2fd8fe336376cedf35b985904cf49a9ce08d04da4e49ac9",
+    "part2-openapi.json": "f92c69ac94b598d954945f51b4470ce7b4e016aef16f56f900e3c5d208edeb64",
+    "part2-acceptance-matrix.json": "165b1ad83e55823017b28fcef18e886f15f11b4be513b00a0c7b92b3520d00e7"
+  },
+  "guards": {
+    "old_migrations_unchanged": true,
+    "telemetry_report_analysis_router_unchanged": true,
+    "original_telemetry_model_classes_unchanged": true,
+    "auth_unchanged": true,
+    "public_contracts_unchanged_this_closure": true,
+    "original24EARS_and18task_criteria_retained": true,
+    "secret_marker_scan_pass": true
+  },
+  "calendar": "ratified2027 only",
+  "part3": "prepared_not_implemented",
+  "teacher_accepted": false,
+  "shared_database_migrated": false,
+  "commit_authorization": "haz los commits",
+  "code_commits": [
+    {
+      "group": 1,
+      "sha": "46931ae02efebc6a319eacbc0cc542945e5d779d",
+      "title": "feat(reporting): add source closure and reporting storage"
+    },
+    {
+      "group": 2,
+      "sha": "4916456e684fba52aeb872c8b738d0d4f596a49c",
+      "title": "feat(reporting): implement metrics publication and backfill"
+    },
+    {
+      "group": 3,
+      "sha": "97285d9bc70c0df6d1862f91d00375ef830c6821",
+      "title": "feat(reporting): expose monthly API and durable worker"
+    },
+    {
+      "group": 4,
+      "sha": "52d930141f76923511eb672fcdb8e204129d3e3b",
+      "title": "feat(reporting): add local Prefect orchestration and diagnostics"
+    }
+  ],
+  "documentation_commit": "contains this record",
+  "push_executed": false,
+  "pr_executed": false,
+  "commit_validation": {
+    "prefix_contract_tests": [
+      1,
+      24,
+      24,
+      24
+    ],
+    "prefect_pure_guards": 5,
+    "calendar_fixture_dependency_resolved": true,
+    "code_markdown_default_diff_check": "PASS",
+    "literal_xml_diff_check": "PASS with blank-at-eol excluded only for XML trace artifacts",
+    "xml_parse_hash_count": 34,
+    "xml_bytes_preserved": true,
+    "persistent_git_config_changed": false
+  }
+}
