@@ -1,1 +1,1 @@
-"""Internal synthetic reporting IO; no router or public publication yet."""
+"""HTTP reporting adapters, DTOs and shared persistence models; ETL lives in data/pipelines."""

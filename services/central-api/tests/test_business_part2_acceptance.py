@@ -13,10 +13,10 @@ from app.inventory.models import InventoryItem, InventoryMovement
 from app.main import app
 from app.reference_data import seed
 from app.reference_data.models import Clinic, Jurisdiction
-from app.reporting import jobs
-from app.reporting.extraction import extract_business_events, load_snapshot
-from app.reporting.publication import read_month
-from app.reporting.transformation import transform_business_metrics
+from healthcore_business_performance import jobs
+from healthcore_business_performance.extraction import extract_business_events, load_snapshot
+from healthcore_business_performance.publication import read_month
+from healthcore_business_performance.transformation import transform_business_metrics
 from app.telemetry.supply_facts import movement_event
 from app.telemetry.supply_outbox import put_event
 from reporting_test_database import cleanup_reporting_database, fresh_reporting_database

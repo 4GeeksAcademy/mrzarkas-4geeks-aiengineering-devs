@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, WithJsonSchema, field_validat
 import re
 from starlette.responses import Response
 
-from app.reporting.metrics import decimal_text
+from healthcore_business_performance.metrics import decimal_text
 
 Cost = Annotated[Decimal, WithJsonSchema({'type':'number'},mode='serialization')]
 Country = Literal['US','UK']

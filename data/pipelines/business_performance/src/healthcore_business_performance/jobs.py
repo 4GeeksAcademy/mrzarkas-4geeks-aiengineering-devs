@@ -8,13 +8,13 @@ from sqlalchemy.dialects.postgresql import insert
 
 from app.core.config import get_settings
 from app.db import session as database
-from app.reporting import clock
-from app.reporting.extraction import extract_business_events
-from app.reporting.liveness import WorkerLeaseLost, run_reserved
-from app.reporting.metrics import MetricsInvalid
+from healthcore_business_performance import clock
+from healthcore_business_performance.extraction import extract_business_events
+from healthcore_business_performance.liveness import WorkerLeaseLost, run_reserved
+from healthcore_business_performance.metrics import MetricsInvalid
 from app.reporting.models import PipelineExecution, ReportingControl, ReportingRequest
-from app.reporting.publication import PublicationConflict, publish_business_metrics, read_publication
-from app.reporting.transformation import transform_business_metrics
+from healthcore_business_performance.publication import PublicationConflict, publish_business_metrics, read_publication
+from healthcore_business_performance.transformation import transform_business_metrics
 from app.telemetry.source_closure import SyntheticClosureControl, digest
 
 

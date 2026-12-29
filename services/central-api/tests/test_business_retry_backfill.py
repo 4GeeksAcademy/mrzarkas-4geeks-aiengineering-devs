@@ -14,12 +14,12 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from app.inventory.models import InventoryItem, InventoryMovement
 from app.reference_data import seed
 from app.reference_data.models import Jurisdiction
-from app.reporting import backfill
-from app.reporting.backfill import changed_months, plan_months, reprocess_months
-from app.reporting.extraction import ExtractionConflict, ExtractionUnavailable, extract_business_events, load_snapshot
+from healthcore_business_performance import backfill
+from healthcore_business_performance.backfill import changed_months, plan_months, reprocess_months
+from healthcore_business_performance.extraction import ExtractionConflict, ExtractionUnavailable, extract_business_events, load_snapshot
 from app.reporting.models import MonthlyClinicSupplyPerformance as Monthly, PipelineRunInput
-from app.reporting.publication import read_month, read_publication
-from app.reporting.transformation import load_output, transform_business_metrics
+from healthcore_business_performance.publication import read_month, read_publication
+from healthcore_business_performance.transformation import load_output, transform_business_metrics
 from app.telemetry.models import SupplyOutbox
 from app.telemetry.supply_facts import movement_event
 from reporting_test_database import fresh_reporting_database, cleanup_reporting_database

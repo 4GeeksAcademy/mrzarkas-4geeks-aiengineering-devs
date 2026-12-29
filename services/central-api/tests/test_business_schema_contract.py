@@ -14,7 +14,7 @@ from sqlalchemy import MetaData, Table, func, select, text
 from sqlalchemy.dialects.postgresql import insert
 
 from app.reporting.models import PipelinePublication, MonthlyPublicationState
-from app.reporting.publication import context, read_publication, read_month, acquire_window, release_window
+from healthcore_business_performance.publication import context, read_publication, read_month, acquire_window, release_window
 from reporting_test_database import fresh_reporting_database, cleanup_reporting_database
 from test_business_publication_integration import prepared, publish, repack
 

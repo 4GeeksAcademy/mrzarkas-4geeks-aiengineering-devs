@@ -7,11 +7,11 @@ from uuid import UUID
 from sqlalchemy import func, select, update
 from sqlalchemy.dialects.postgresql import insert
 
-from app.reporting.extraction import load_snapshot
-from app.reporting.metrics import CALCULATION_VERSION, decimal_text, output_digest
+from healthcore_business_performance.extraction import load_snapshot
+from healthcore_business_performance.metrics import CALCULATION_VERSION, decimal_text, output_digest
 from app.reporting.models import (MonthlyClinicSupplyPerformance as Monthly, MonthlyClinicSupplyLineage as Lineage, MonthlyPublicationState as State,
     PipelinePublication as Publication, PipelineRun, PipelineWindowLock as Window)
-from app.reporting.transformation import load_output
+from healthcore_business_performance.transformation import load_output
 from app.telemetry.source_closure import SyntheticClosureControl, _snapshot, month_bounds
 
 

@@ -10,12 +10,12 @@ from sqlalchemy import select
 from app.inventory.models import InventoryMovement
 from app.reference_data import seed
 from app.reference_data.models import Clinic, Jurisdiction
-from app.reporting.backfill import reprocess_months
-from app.reporting.extraction import extract_business_events, load_snapshot
+from healthcore_business_performance.backfill import reprocess_months
+from healthcore_business_performance.extraction import extract_business_events, load_snapshot
 from app.reporting.source_revision_models import ApprovedSourceRevision, SourceReplacement
-from app.reporting.source_revisions import replace_event, event_from_row
-from app.reporting.publication import read_month
-from app.reporting.transformation import transform_business_metrics
+from healthcore_business_performance.source_revisions import replace_event, event_from_row
+from healthcore_business_performance.publication import read_month
+from healthcore_business_performance.transformation import transform_business_metrics
 from app.telemetry.models import TelemetryRecord
 from app.telemetry.source_closure import SyntheticClosureControl, digest, normalized
 from app.telemetry.supply_facts import movement_event

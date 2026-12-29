@@ -8,8 +8,8 @@ from datetime import UTC, datetime
 from sqlalchemy.engine import make_url
 
 from app.core.config import get_settings
-from app.reporting.calendar import monthly_deadlines
-from app.reporting.scheduler import CRON, CalendarUnavailable, enqueue_monthly, scheduled_windows
+from healthcore_business_performance.calendar import monthly_deadlines
+from healthcore_business_performance.scheduler import CRON, CalendarUnavailable, enqueue_monthly, scheduled_windows
 
 
 def plan(now):
@@ -23,8 +23,8 @@ def plan(now):
 
 async def tick(country):
     from app.db import session as database
-    from app.reporting import clock, jobs
-    from app.reporting.orchestration import execute
+    from healthcore_business_performance import clock, jobs
+    from healthcore_business_performance.orchestration import execute
     settings = get_settings()
     try:
         await enqueue_monthly(database.SessionLocal, settings.app_environment, country, clock.now())

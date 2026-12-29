@@ -6,16 +6,16 @@ It uses existing controls/checkpoints and never modifies telemetry or Inventory.
 from datetime import UTC, date, datetime
 from uuid import UUID, uuid5
 
-from app.reporting.extraction import (
+from healthcore_business_performance.extraction import (
     ExtractionConflict, ExtractionUnavailable, extract_business_events,
     load_snapshot, snapshot_difference,
 )
-from app.reporting.metrics import MetricsInvalid
-from app.reporting.publication import (
+from healthcore_business_performance.metrics import MetricsInvalid
+from healthcore_business_performance.publication import (
     PublicationConflict, PublicationUnavailable, WindowBusy, acquire_window,
     publish_business_metrics, read_publication, release_window,
 )
-from app.reporting.transformation import TransformationUnavailable, transform_business_metrics
+from healthcore_business_performance.transformation import TransformationUnavailable, transform_business_metrics
 from app.telemetry.source_closure import SyntheticClosureControl
 
 
@@ -71,7 +71,7 @@ async def reprocess_months(factory, *, batch_id: UUID, environment: str, country
         raise ValueError('One source instance required')
     revision_controls = [value for value in approved.values() if value is not None and value.revisions]
     if revision_controls:
-        from app.reporting.source_revisions import SourceRevisionInvalid, revision_months
+        from healthcore_business_performance.source_revisions import SourceRevisionInvalid, revision_months
         from app.telemetry.source_closure import digest
         try:
             seed = revision_controls[0]

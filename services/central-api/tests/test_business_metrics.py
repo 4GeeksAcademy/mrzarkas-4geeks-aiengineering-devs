@@ -7,7 +7,7 @@ from uuid import uuid4
 import pytest
 
 from app.reference_data import seed
-from app.reporting.metrics import MetricsInvalid, calculate_metrics
+from healthcore_business_performance.metrics import MetricsInvalid, calculate_metrics
 from app.telemetry.source_closure import POLICY_HASH, digest, month_bounds, normalized, semantic
 from app.telemetry.supply_schemas import supply_event
 from test_source_closure_integration import control

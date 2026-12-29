@@ -1,5 +1,5 @@
 """Monthly board-readable Markdown from verified synthetic reporting output."""
-from app.reporting.metrics import decimal_text
+from healthcore_business_performance.metrics import decimal_text
 from app.reporting.schemas import MonthlyReport
 from app.reporting.service import monthly_pack
 

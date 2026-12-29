@@ -11,12 +11,12 @@ from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.inventory.models import InventoryMovement
-from app.reporting.extraction import extract_business_events
+from healthcore_business_performance.extraction import extract_business_events
 from app.reporting.models import (MonthlyClinicSupplyPerformance as Monthly, MonthlyPublicationState as State,
     PipelineWindowLock as Window)
-from app.reporting.publication import (PublicationConflict, PublicationUnavailable, StaleLease, WindowBusy,
+from healthcore_business_performance.publication import (PublicationConflict, PublicationUnavailable, StaleLease, WindowBusy,
     acquire_window, publish_business_metrics, read_month, read_publication, release_window, renew_window)
-from app.reporting.transformation import transform_business_metrics
+from healthcore_business_performance.transformation import transform_business_metrics
 from app.telemetry.supply_facts import movement_event
 from app.telemetry.supply_outbox import put_event
 from test_business_extraction_integration import deliver, params, source

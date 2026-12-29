@@ -6,6 +6,8 @@
 !data/pipelines/
 !data/pipelines/knowledge/
 !data/pipelines/knowledge/**
+!data/pipelines/business_performance/
+!data/pipelines/business_performance/**
 .git
 .env
 .env.*

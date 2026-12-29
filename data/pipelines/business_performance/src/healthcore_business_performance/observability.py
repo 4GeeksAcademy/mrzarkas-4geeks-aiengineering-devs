@@ -4,10 +4,10 @@ from uuid import UUID
 from sqlalchemy import func, select, update
 from sqlalchemy.dialects.postgresql import insert
 
-from app.reporting.extraction import load_snapshot
+from healthcore_business_performance.extraction import load_snapshot
 from app.reporting.models import PipelineExecution, ReportingRequest
-from app.reporting.publication import read_publication
-from app.reporting.transformation import load_output
+from healthcore_business_performance.publication import read_publication
+from healthcore_business_performance.transformation import load_output
 
 ERROR_CODES = frozenset(('SOURCE_INCOMPLETE', 'BACKFILL_CONTROL_MISSING',
     'SOURCE_OR_WINDOW_CONFLICT', 'ORCHESTRATION_UNAVAILABLE', 'WORKER_INTERRUPTED'))

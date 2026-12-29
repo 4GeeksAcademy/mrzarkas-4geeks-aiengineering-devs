@@ -5,8 +5,8 @@ from datetime import UTC, date, datetime, timedelta
 
 import pytest
 
-from app.reporting.calendar import HOLIDAYS, monthly_deadlines
-from app.reporting.scheduler import CalendarUnavailable, CRON, scheduled_windows
+from healthcore_business_performance.calendar import HOLIDAYS, monthly_deadlines
+from healthcore_business_performance.scheduler import CalendarUnavailable, CRON, scheduled_windows
 
 
 async def subflow_tree(client, parent_id):
@@ -61,13 +61,13 @@ def test_real_prefect_tasks_replay_incomplete_and_regional_scheduler(monkeypatch
     from sqlalchemy.ext.asyncio import async_sessionmaker,create_async_engine
     from sqlalchemy.pool import AsyncAdaptedQueuePool
     from app.db import session as database
-    from app.reporting import clock,jobs
+    from healthcore_business_performance import clock, jobs
     from app.reporting.models import ReportingRequest
-    from app.reporting.orchestration import business_performance_flow,execute
-    from app.reporting import orchestration
-    from app.reporting.publication import read_publication
-    from app.reporting.observability import inspect_run
-    from app.reporting.scheduler import enqueue_monthly
+    from healthcore_business_performance.orchestration import business_performance_flow,execute
+    from healthcore_business_performance import orchestration
+    from healthcore_business_performance.publication import read_publication
+    from healthcore_business_performance.observability import inspect_run
+    from healthcore_business_performance.scheduler import enqueue_monthly
     from test_business_publication_integration import prepared
     from test_telemetry_storage_integration import connection,isolated_url
 
@@ -159,7 +159,7 @@ def test_real_prefect_tasks_replay_incomplete_and_regional_scheduler(monkeypatch
 
 def test_cloud_configuration_is_rejected_before_flow(monkeypatch):
     from prefect import settings as ps
-    from app.reporting.orchestration import execute
+    from healthcore_business_performance.orchestration import execute
     with ps.temporary_settings(updates={ps.PREFECT_API_URL:'https://api.prefect.cloud/api',ps.PREFECT_API_KEY:None,
             ps.PREFECT_SERVER_ANALYTICS_ENABLED:False,ps.PREFECT_LOGGING_TO_API_ENABLED:False}):
         with pytest.raises(RuntimeError,match='LOCAL_PREFECT_REQUIRED'):
@@ -173,10 +173,10 @@ def test_manual_window_excludes_schedule_and_completion_requires_marker(monkeypa
     from sqlalchemy.engine import make_url
     from sqlalchemy.ext.asyncio import async_sessionmaker,create_async_engine
     from sqlalchemy.pool import AsyncAdaptedQueuePool
-    from app.reporting import jobs
+    from healthcore_business_performance import jobs
     from app.reporting.models import ReportingRequest
-    from app.reporting.publication import read_publication
-    from app.reporting.scheduler import enqueue_monthly
+    from healthcore_business_performance.publication import read_publication
+    from healthcore_business_performance.scheduler import enqueue_monthly
     from test_telemetry_storage_integration import isolated_url
 
     async def run():

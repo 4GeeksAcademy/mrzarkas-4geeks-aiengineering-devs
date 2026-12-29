@@ -234,7 +234,7 @@ async def _source_session(factory, existing=None):
 
 async def _snapshot(factory, environment, country, start, end, control, now, *, extracted=None):
     if control is not None and control.revisions:
-        from app.reporting.source_revisions import revision_snapshot
+        from healthcore_business_performance.source_revisions import revision_snapshot
         return await revision_snapshot(factory, environment, country, start, end, control, now, extracted=extracted)
     return await _canonical_snapshot(factory, environment, country, start, end, control, now, extracted=extracted)
 
