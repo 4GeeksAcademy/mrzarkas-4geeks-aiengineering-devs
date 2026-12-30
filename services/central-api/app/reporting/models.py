@@ -2,7 +2,7 @@
 from datetime import date, datetime
 from uuid import UUID
 
-from sqlalchemy import BigInteger, CheckConstraint, Date, DateTime, ForeignKey, ForeignKeyConstraint, Index, Integer, Numeric, Text, UniqueConstraint, text, select
+from sqlalchemy import BigInteger, Boolean, CheckConstraint, Date, DateTime, ForeignKey, ForeignKeyConstraint, Index, Integer, Numeric, Text, UniqueConstraint, text, select
 from decimal import Decimal
 from sqlalchemy.dialects.postgresql import JSONB, UUID as PGUUID
 from sqlalchemy.orm import Mapped, mapped_column, column_property
@@ -235,3 +235,21 @@ class PipelineExecution(Base):
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     status: Mapped[str] = mapped_column(Text)
     error_code: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class PipelineExecutionDiagnostic(Base):
+    """Secondary outcomes; never changes the public run-status or business schema."""
+    __tablename__ = 'pipeline_execution_diagnostics'
+    __table_args__ = (
+        CheckConstraint("task_name IN ('calculate-business-metrics','evaluate-business-publication')", name='pipeline_diagnostic_task'),
+        CheckConstraint("status IN ('Completed','Failed') AND origin IN ('CLI','API','scheduled')", name='pipeline_diagnostic_state'),
+        CheckConstraint("error_code IS NULL OR error_code IN ('EVALUATION_FAILED','CACHE_RECOMPUTED','TRANSFORMATION_FAILED')", name='pipeline_diagnostic_error'),
+        {'schema': 'reporting'},
+    )
+    prefect_flow_run_id: Mapped[UUID] = mapped_column(ForeignKey(PipelineExecution.prefect_flow_run_id), primary_key=True)
+    task_name: Mapped[str] = mapped_column(Text, primary_key=True)
+    status: Mapped[str] = mapped_column(Text)
+    error_code: Mapped[str | None] = mapped_column(Text, nullable=True)
+    cache_hit: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    origin: Mapped[str] = mapped_column(Text)
+    observed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
