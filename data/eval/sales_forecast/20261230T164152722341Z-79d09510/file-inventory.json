@@ -1,0 +1,563 @@
+{
+  "scope": "complete reviewed snapshot before results commit",
+  "files": [
+    {
+      "path": "data/eval/sales_forecast/20261230T160933081486Z-f94abfe8/SALES_FORECAST_REPORT.md",
+      "sha256": "ab177018a515cf2abd11dee6f6de9920c19cdf32066eb4846e1f1c1ab98a13df",
+      "size_bytes": 6395
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T160933081486Z-f94abfe8/calibration-residuals.csv",
+      "sha256": "f15256252522baf8dc5141ac9b9371bdbbf8901f6af2395d9aa5607ce107c705",
+      "size_bytes": 22681
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T160933081486Z-f94abfe8/eda-training.json",
+      "sha256": "101ef2f867760c03c653921d647fc91a9d51acc6a33c4c8100486f261989d2a9",
+      "size_bytes": 1958
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T160933081486Z-f94abfe8/figures/forecast.png",
+      "sha256": "dcadc3b990ee47cbdcb1e85bdf29cbcf9eebae8b4e2e96c31fca10329d17aaf4",
+      "size_bytes": 220716
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T160933081486Z-f94abfe8/figures/forecast.svg",
+      "sha256": "c6cf79aa5ab8508ac1a77fac742cd7f24bffb58629f6aa69e6a15374cdcef4f0",
+      "size_bytes": 67930
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T160933081486Z-f94abfe8/figures/history.png",
+      "sha256": "5c5996ef9eff87a46486618fdfd764e4de11a4325e7c6352f099cea223f3b923",
+      "size_bytes": 100591
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T160933081486Z-f94abfe8/figures/history.svg",
+      "sha256": "31a8380c1bdb09d33764b25c5a83d5128edaf4c4ec2cc416a143f56a2eb91cb0",
+      "size_bytes": 41946
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T160933081486Z-f94abfe8/figures/horizon.png",
+      "sha256": "4c935d085236957892c8240ae17bc78fc2e554737a2c2eca0159e7d9e8238c4b",
+      "size_bytes": 117172
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T160933081486Z-f94abfe8/figures/horizon.svg",
+      "sha256": "4e390f7288b1c5361af8dd1eb1a05038cf9ecb2cad79c3ac56fa11663c858bb3",
+      "size_bytes": 50583
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T160933081486Z-f94abfe8/figures/residuals.png",
+      "sha256": "fe8364e3e751886994b3bbe0962dff5df071a8fce7f41f5df5b5d03edd7a1a9d",
+      "size_bytes": 93614
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T160933081486Z-f94abfe8/figures/residuals.svg",
+      "sha256": "875c5422c3b4ae81d266c684a6dfc637f3dff89e6ea0f5e2ed326ed1ff69b349",
+      "size_bytes": 52989
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T160933081486Z-f94abfe8/manifest.json",
+      "sha256": "918942d4f4482e0cd09248f45da77564fd78f2d2a3c5551f1517c0a911efaf46",
+      "size_bytes": 8940
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T160933081486Z-f94abfe8/metrics.json",
+      "sha256": "edae88ef5b75461e08e7bb0f9b3401477537d9ba1285d89db38c9a1205d8a20f",
+      "size_bytes": 11389
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T160933081486Z-f94abfe8/predictions-frozen.csv",
+      "sha256": "a709b853a07fbfea1d6eb9ece45f1cd05086771dc539fc458e4f3ab5a6158c92",
+      "size_bytes": 1986
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T160933081486Z-f94abfe8/predictions.csv",
+      "sha256": "e6802d819106b6931ceb26d2a1dfd5a86d7a9e52dccaca188d5414221f35f6e7",
+      "size_bytes": 2258
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T160933081486Z-f94abfe8/selection.json",
+      "sha256": "2c09ceb6c71c6f132a64983d5e8ed52115f64ead7c85b8eb86ee560f4dc17808",
+      "size_bytes": 3326
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T161137575995Z-ce47fce4/SALES_FORECAST_REPORT.md",
+      "sha256": "3211aa92c7dfa2b8539da8fdca36c768616b049c12a194ff73a3a6d903f2c6e3",
+      "size_bytes": 6741
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T161137575995Z-ce47fce4/calibration-residuals.csv",
+      "sha256": "f15256252522baf8dc5141ac9b9371bdbbf8901f6af2395d9aa5607ce107c705",
+      "size_bytes": 22681
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T161137575995Z-ce47fce4/eda-training.json",
+      "sha256": "101ef2f867760c03c653921d647fc91a9d51acc6a33c4c8100486f261989d2a9",
+      "size_bytes": 1958
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T161137575995Z-ce47fce4/figures/forecast.png",
+      "sha256": "dcadc3b990ee47cbdcb1e85bdf29cbcf9eebae8b4e2e96c31fca10329d17aaf4",
+      "size_bytes": 220716
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T161137575995Z-ce47fce4/figures/forecast.svg",
+      "sha256": "e88a354ea6bbdc2d252d373e489e98fdca4b51e176ba77bc58fe8f06043e23fd",
+      "size_bytes": 67930
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T161137575995Z-ce47fce4/figures/history.png",
+      "sha256": "5c5996ef9eff87a46486618fdfd764e4de11a4325e7c6352f099cea223f3b923",
+      "size_bytes": 100591
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T161137575995Z-ce47fce4/figures/history.svg",
+      "sha256": "4e87fee2b01a6c424c17d40d6227bcaaf6e8877d71c870a0e6ce0bf529fc640f",
+      "size_bytes": 41946
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T161137575995Z-ce47fce4/figures/horizon.png",
+      "sha256": "4c935d085236957892c8240ae17bc78fc2e554737a2c2eca0159e7d9e8238c4b",
+      "size_bytes": 117172
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T161137575995Z-ce47fce4/figures/horizon.svg",
+      "sha256": "9b0a23b6e870ff5ad9d807d39c900e74c6b5c0a3cea96dc39e163356c753d4f7",
+      "size_bytes": 50583
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T161137575995Z-ce47fce4/figures/residuals.png",
+      "sha256": "fe8364e3e751886994b3bbe0962dff5df071a8fce7f41f5df5b5d03edd7a1a9d",
+      "size_bytes": 93614
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T161137575995Z-ce47fce4/figures/residuals.svg",
+      "sha256": "11f2dc8f460317269f327f603bd1327e5d14ec713e1719629c79dd7b7f552882",
+      "size_bytes": 52989
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T161137575995Z-ce47fce4/manifest.json",
+      "sha256": "9536141c17f9782d18c9973fae1343896b90e2d834ee258d7d3030f0166d5d09",
+      "size_bytes": 9641
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T161137575995Z-ce47fce4/metrics.json",
+      "sha256": "edae88ef5b75461e08e7bb0f9b3401477537d9ba1285d89db38c9a1205d8a20f",
+      "size_bytes": 11389
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T161137575995Z-ce47fce4/predictions-frozen.csv",
+      "sha256": "a709b853a07fbfea1d6eb9ece45f1cd05086771dc539fc458e4f3ab5a6158c92",
+      "size_bytes": 1986
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T161137575995Z-ce47fce4/predictions.csv",
+      "sha256": "e6802d819106b6931ceb26d2a1dfd5a86d7a9e52dccaca188d5414221f35f6e7",
+      "size_bytes": 2258
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T161137575995Z-ce47fce4/regression.xml",
+      "sha256": "b5ff5b00994f25aaf2eb9f4f16bfc02cfc132138ab8d9424d9ae78c01fc93452",
+      "size_bytes": 24324
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T161137575995Z-ce47fce4/selection.json",
+      "sha256": "2c09ceb6c71c6f132a64983d5e8ed52115f64ead7c85b8eb86ee560f4dc17808",
+      "size_bytes": 3326
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T161137575995Z-ce47fce4/tests.xml",
+      "sha256": "b990f48d0e0c0a628e4e375910ec0e92f0865fe4903c363a43bed8c25ce5dbcf",
+      "size_bytes": 7474
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T161137575995Z-ce47fce4/validation.json",
+      "sha256": "33598f2b4820858fe146319aeefe366bc60a0e6ab69adbd416973e534f7f95cd",
+      "size_bytes": 3031
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T162430355534Z-38f0d23b/SALES_FORECAST_REPORT.md",
+      "sha256": "2f5fcfc9f7950e48db88dbd5ea1d01b2881fd1a69375b36e9df7fcfdbc3dd526",
+      "size_bytes": 7131
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T162430355534Z-38f0d23b/calibration-residuals.csv",
+      "sha256": "f15256252522baf8dc5141ac9b9371bdbbf8901f6af2395d9aa5607ce107c705",
+      "size_bytes": 22681
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T162430355534Z-38f0d23b/eda-training.json",
+      "sha256": "101ef2f867760c03c653921d647fc91a9d51acc6a33c4c8100486f261989d2a9",
+      "size_bytes": 1958
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T162430355534Z-38f0d23b/figures/forecast.png",
+      "sha256": "dcadc3b990ee47cbdcb1e85bdf29cbcf9eebae8b4e2e96c31fca10329d17aaf4",
+      "size_bytes": 220716
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T162430355534Z-38f0d23b/figures/forecast.svg",
+      "sha256": "3b15e03d3bd10db3a9ab2c79745e0953bb0b1b822c1648b84fe8682132159f3e",
+      "size_bytes": 67930
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T162430355534Z-38f0d23b/figures/history.png",
+      "sha256": "5c5996ef9eff87a46486618fdfd764e4de11a4325e7c6352f099cea223f3b923",
+      "size_bytes": 100591
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T162430355534Z-38f0d23b/figures/history.svg",
+      "sha256": "abdb7826812e09b35ab249e63e74e17f8a907e66af7f9783716a5e65be686cce",
+      "size_bytes": 41946
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T162430355534Z-38f0d23b/figures/horizon.png",
+      "sha256": "4c935d085236957892c8240ae17bc78fc2e554737a2c2eca0159e7d9e8238c4b",
+      "size_bytes": 117172
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T162430355534Z-38f0d23b/figures/horizon.svg",
+      "sha256": "1fb8591ed3503ee4cb06920fec722e6359cd4506ba3ea7f98d0c33d24fd22c87",
+      "size_bytes": 50583
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T162430355534Z-38f0d23b/figures/residuals.png",
+      "sha256": "fe8364e3e751886994b3bbe0962dff5df071a8fce7f41f5df5b5d03edd7a1a9d",
+      "size_bytes": 93614
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T162430355534Z-38f0d23b/figures/residuals.svg",
+      "sha256": "88a8c8cc00ce39bc3ab2bc3593f62c520cd54777e83254f462c0ff62a915f584",
+      "size_bytes": 52989
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T162430355534Z-38f0d23b/manifest.json",
+      "sha256": "9b92ca9228a934a419a778c54ad8a6181c05d64f18d1767989b2dc226c3124c8",
+      "size_bytes": 9696
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T162430355534Z-38f0d23b/metrics.json",
+      "sha256": "58d4ff5648655be9753f89dc0ca166fa94862e35e1ba3da2844b176fece2c961",
+      "size_bytes": 11533
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T162430355534Z-38f0d23b/predictions-frozen.csv",
+      "sha256": "a709b853a07fbfea1d6eb9ece45f1cd05086771dc539fc458e4f3ab5a6158c92",
+      "size_bytes": 1986
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T162430355534Z-38f0d23b/predictions.csv",
+      "sha256": "e6802d819106b6931ceb26d2a1dfd5a86d7a9e52dccaca188d5414221f35f6e7",
+      "size_bytes": 2258
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T162430355534Z-38f0d23b/selection.json",
+      "sha256": "2c09ceb6c71c6f132a64983d5e8ed52115f64ead7c85b8eb86ee560f4dc17808",
+      "size_bytes": 3326
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T162430355534Z-38f0d23b/tests.xml",
+      "sha256": "9b47daac363066939055aa6f7fd39b290b8481a8179a370c397ed242203b989d",
+      "size_bytes": 8746
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T162430355534Z-38f0d23b/validation.json",
+      "sha256": "129c7880aadfa7874d179f908c60211bd84af7244c821952701a0aba8c326b97",
+      "size_bytes": 1976
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T164152722341Z-79d09510/SALES_FORECAST_REPORT.md",
+      "sha256": "3014616ef54dd8c640543a5d19d05716291c94e3cf6d6b2aaba9af3bd1eead9b",
+      "size_bytes": 7797
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T164152722341Z-79d09510/calibration-residuals.csv",
+      "sha256": "f15256252522baf8dc5141ac9b9371bdbbf8901f6af2395d9aa5607ce107c705",
+      "size_bytes": 22681
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T164152722341Z-79d09510/eda-training.json",
+      "sha256": "101ef2f867760c03c653921d647fc91a9d51acc6a33c4c8100486f261989d2a9",
+      "size_bytes": 1958
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T164152722341Z-79d09510/figures/forecast.png",
+      "sha256": "dcadc3b990ee47cbdcb1e85bdf29cbcf9eebae8b4e2e96c31fca10329d17aaf4",
+      "size_bytes": 220716
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T164152722341Z-79d09510/figures/forecast.svg",
+      "sha256": "d403293f42a9ac8ef2344bdf8de24313256308c0657d63caea5a56e4c83ea2b4",
+      "size_bytes": 67930
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T164152722341Z-79d09510/figures/history.png",
+      "sha256": "5c5996ef9eff87a46486618fdfd764e4de11a4325e7c6352f099cea223f3b923",
+      "size_bytes": 100591
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T164152722341Z-79d09510/figures/history.svg",
+      "sha256": "b7993edb4fb890709a945fb46c3a068356bf08f676afe31846adebd13c66770a",
+      "size_bytes": 41946
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T164152722341Z-79d09510/figures/horizon.png",
+      "sha256": "4c935d085236957892c8240ae17bc78fc2e554737a2c2eca0159e7d9e8238c4b",
+      "size_bytes": 117172
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T164152722341Z-79d09510/figures/horizon.svg",
+      "sha256": "e9556f34dcc8d4c99e9e37327b55d79c0877996831e33c8f2bd202c9ff62e247",
+      "size_bytes": 50583
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T164152722341Z-79d09510/figures/residuals.png",
+      "sha256": "fe8364e3e751886994b3bbe0962dff5df071a8fce7f41f5df5b5d03edd7a1a9d",
+      "size_bytes": 93614
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T164152722341Z-79d09510/figures/residuals.svg",
+      "sha256": "c56486288be1be8c519c5e2c3833c241e8a3cb445aad2445d029acab5492f052",
+      "size_bytes": 52989
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T164152722341Z-79d09510/figures/training.png",
+      "sha256": "4e12acf3854f9440ca8280896903938635fd8686628cccf4e2f142eb613c4d6f",
+      "size_bytes": 117360
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T164152722341Z-79d09510/figures/training.svg",
+      "sha256": "19046c783610fb74e13b65e66aa7368241d399811ce61e372a4558956765d124",
+      "size_bytes": 51182
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T164152722341Z-79d09510/file-inventory.json",
+      "sha256": "717d754717e9751cfc7bdecf5fc723f011d1821c128a6ffea22c127f91540ecf",
+      "size_bytes": 22997
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T164152722341Z-79d09510/manifest.json",
+      "sha256": "84c5b0801ca405d0bd2a21f87c49c2c36f13402349fcea71ef60a709d55be699",
+      "size_bytes": 9696
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T164152722341Z-79d09510/metrics.json",
+      "sha256": "58d4ff5648655be9753f89dc0ca166fa94862e35e1ba3da2844b176fece2c961",
+      "size_bytes": 11533
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T164152722341Z-79d09510/predictions-frozen.csv",
+      "sha256": "a709b853a07fbfea1d6eb9ece45f1cd05086771dc539fc458e4f3ab5a6158c92",
+      "size_bytes": 1986
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T164152722341Z-79d09510/predictions.csv",
+      "sha256": "e6802d819106b6931ceb26d2a1dfd5a86d7a9e52dccaca188d5414221f35f6e7",
+      "size_bytes": 2258
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T164152722341Z-79d09510/regression.xml",
+      "sha256": "71bc45e80ef22b509e233f7ae66c29c291847fadf1fb830723fa4e1a3aa81c44",
+      "size_bytes": 24324
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T164152722341Z-79d09510/selection.json",
+      "sha256": "2c09ceb6c71c6f132a64983d5e8ed52115f64ead7c85b8eb86ee560f4dc17808",
+      "size_bytes": 3326
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T164152722341Z-79d09510/tests.xml",
+      "sha256": "946c42e930eb7ba2bfa42b299c37f51549e0cf03fd00b1de1d0796ff786cca83",
+      "size_bytes": 8746
+    },
+    {
+      "path": "data/eval/sales_forecast/20261230T164152722341Z-79d09510/validation.json",
+      "sha256": "9b9f72c34b450a426b5b0a71d40448c46013648d8c3a6f6dcb500c0fb4efff32",
+      "size_bytes": 4619
+    },
+    {
+      "path": "data/pipelines/sales_forecast/README.es.md",
+      "sha256": "820afaec4dc516630e0d2bbb84c6ca51a04549035a1355248eaaca3f40740ec3",
+      "size_bytes": 3340
+    },
+    {
+      "path": "data/pipelines/sales_forecast/README.md",
+      "sha256": "0b2507c137d1c39b4945118478711d810256da088a075721bf828534b4db0c45",
+      "size_bytes": 3404
+    },
+    {
+      "path": "data/pipelines/sales_forecast/__init__.py",
+      "sha256": "da2f7b7cd9839bcf83d405b271cc8f226898163fe71a7b2ed94ec3334b18f970",
+      "size_bytes": 84
+    },
+    {
+      "path": "data/pipelines/sales_forecast/dataset.py",
+      "sha256": "bcf34117300f16e0e056e1b189124a293d3d06889f94da32f9d689943dcbb551",
+      "size_bytes": 5065
+    },
+    {
+      "path": "data/pipelines/sales_forecast/evaluation.py",
+      "sha256": "dcef1bee13946d9235552bc0ae2f04213dd7e6542b8081e6a813bb52d9baa1e1",
+      "size_bytes": 4550
+    },
+    {
+      "path": "data/pipelines/sales_forecast/features.py",
+      "sha256": "42e2066e99511a79b4d0c017efadedb07d6a7193f2117c0ae8c5772e818ae02e",
+      "size_bytes": 2170
+    },
+    {
+      "path": "data/pipelines/sales_forecast/forecast.py",
+      "sha256": "b7450e206124673b2b2f05871d04952d050bdbab40cf74c2d39999def0d2b0b1",
+      "size_bytes": 4944
+    },
+    {
+      "path": "data/pipelines/sales_forecast/pipeline.py",
+      "sha256": "06ed9aed3e38d703282ab623180ae623458a72b45106c5d2ced120ab08562170",
+      "size_bytes": 15430
+    },
+    {
+      "path": "data/pipelines/sales_forecast/uncertainty.py",
+      "sha256": "788f4328c8724b5751d23a5b0e2a2e852029027b7436f233bc2e5b972ed88270",
+      "size_bytes": 2295
+    },
+    {
+      "path": "data/pipelines/sales_forecast/visualization.py",
+      "sha256": "27f4d63a1cc25f4da86e3a998572d8801f8064ec623585796db5a5897c1f3c4f",
+      "size_bytes": 4895
+    },
+    {
+      "path": "data/raw/healthcore_sales.csv",
+      "sha256": "bb4dd5128049d7efdaccac4c3cd1d166b2e1fe56bcaca0bd9a4084b01345be7c",
+      "size_bytes": 5922
+    },
+    {
+      "path": "docs/model-training/SALES_FORECAST_REPORT.md",
+      "sha256": "b2400d1d89d27674a5a2b7f5e480adcecc8bf93ed7044c2d532aa0f331bd8d16",
+      "size_bytes": 8637
+    },
+    {
+      "path": "docs/model-training/healthcore-BRIEFING.es.md",
+      "sha256": "6d467d87b6363aa083e0f3f090388b1e105231ec9ddc53f0509a21ff50e307a9",
+      "size_bytes": 4929
+    },
+    {
+      "path": "docs/model-training/healthcore_sales.csv",
+      "sha256": "bb4dd5128049d7efdaccac4c3cd1d166b2e1fe56bcaca0bd9a4084b01345be7c",
+      "size_bytes": 5922
+    },
+    {
+      "path": "docs/specs/sales-forecast-model/data-contract.md",
+      "sha256": "d7eefe1acccbbdbe15d4dec31ab945c349706eb0c92c3ee0210eeb6e79d347c4",
+      "size_bytes": 5378
+    },
+    {
+      "path": "docs/specs/sales-forecast-model/plan.md",
+      "sha256": "ccad5f3ff6d8ab4efcf189f13be78443f525fbbb18777420099b0d3ee0daea18",
+      "size_bytes": 16414
+    },
+    {
+      "path": "docs/specs/sales-forecast-model/research.md",
+      "sha256": "25aa424f12b5d3ea09159c7e16352b6c5c9c40dbfd4fe084046f75b2a9b4417c",
+      "size_bytes": 19816
+    },
+    {
+      "path": "docs/specs/sales-forecast-model/spec.md",
+      "sha256": "549ec466a3f90f1d33e9757b6b4c749517e21eb06b287fc1ff22b71b8ab9768e",
+      "size_bytes": 53896
+    },
+    {
+      "path": "docs/specs/sales-forecast-model/tasks.md",
+      "sha256": "4aeaab43ee744cba85ac3829d438735fcf5468507a9be4f1e66f3baf8bdc48b1",
+      "size_bytes": 19805
+    },
+    {
+      "path": "docs/specs/sales-forecast-model/traceability-matrix.md",
+      "sha256": "8cafbc991cf961fb908ce778a5fd1698e9720d26c61ce840b7fc451afaba2509",
+      "size_bytes": 15067
+    },
+    {
+      "path": "docs/specs/sales-forecast-model/validation-checklist.md",
+      "sha256": "978b5e88e2850b87a0fa291d144384a814036cc5a8dc4c8f4781e80a23b8e765",
+      "size_bytes": 22357
+    },
+    {
+      "path": "notebooks/sales_forecast.ipynb",
+      "sha256": "4cb10b95e5fd31ecad72afb3beaa77a1568aa0a0c5dc1474f636c0ac01c64204",
+      "size_bytes": 10175
+    },
+    {
+      "path": "scripts/README.es.md",
+      "sha256": "087f3944fffce52fabd1784cecf80be15a900b33f22e0584710201904cabf18e",
+      "size_bytes": 3215
+    },
+    {
+      "path": "scripts/README.md",
+      "sha256": "1cc69cb663ac4651e0f378282a16d02c6462119b8dc6734acd67b8bc76dcb096",
+      "size_bytes": 3245
+    },
+    {
+      "path": "scripts/train_sales_forecast.py",
+      "sha256": "067ebf2fc79ebb2bba0b11e41fdbe126de634e0409ea8caacadd1f07895ced17",
+      "size_bytes": 753
+    },
+    {
+      "path": "services/central-api/README.es.md",
+      "sha256": "c969bc54be53943f9f5c6820cab90f25b951533b96aa3c57fef0a8a85ec8cb7d",
+      "size_bytes": 53854
+    },
+    {
+      "path": "services/central-api/README.md",
+      "sha256": "d648098188293146395198312ad0cfe01a2bac115c268fff7a7fb532f13f14e5",
+      "size_bytes": 55055
+    },
+    {
+      "path": "services/central-api/pyproject.toml",
+      "sha256": "92f9f1ab9aa44590066564f4d951b291446200be3fd6187f937cc82f5b2811e0",
+      "size_bytes": 1400
+    },
+    {
+      "path": "services/central-api/uv.lock",
+      "sha256": "b359ae6a8f2031f5a1b895f4bc407d3a129df28398d18a256069d271f77e99d4",
+      "size_bytes": 267894
+    },
+    {
+      "path": "tests/pipelines/sales_forecast/conftest.py",
+      "sha256": "b50b10c94729f8a04d6fbc3d99cbd9b6b586d2a9e2b6b5ebb0fb1fd63df7b62e",
+      "size_bytes": 1014
+    },
+    {
+      "path": "tests/pipelines/sales_forecast/test_dataset.py",
+      "sha256": "c8ba4202dd13bf250a3e7c1cf5614337dbaa0225545c107a48d093e866a92bbd",
+      "size_bytes": 3191
+    },
+    {
+      "path": "tests/pipelines/sales_forecast/test_forecast.py",
+      "sha256": "31d686548852bc979661b0f5831d27e36095c95d77acab6b1f92965db6d047cc",
+      "size_bytes": 5941
+    },
+    {
+      "path": "tests/pipelines/sales_forecast/test_metrics.py",
+      "sha256": "97a0419867612323eb404571180b7af37c5735eae875a0d40f02f6916c2f4ebd",
+      "size_bytes": 4220
+    },
+    {
+      "path": "tests/pipelines/sales_forecast/test_notebook.py",
+      "sha256": "e2d2f1c578b569d8f1b5fe70c169495fd717d3ab0ad6a0650f56a2aafcf453b4",
+      "size_bytes": 1042
+    },
+    {
+      "path": "tests/pipelines/sales_forecast/test_pipeline.py",
+      "sha256": "b10ace73ec4b4958ddcb7af18585784972eedc4e4266001c8535bf89aca0890b",
+      "size_bytes": 3290
+    },
+    {
+      "path": "tests/pipelines/sales_forecast/test_uncertainty.py",
+      "sha256": "44feb36407e14b8c5ada0a8f4a14d36594b7bd0cee7cfc4d9e3a7073618bfb30",
+      "size_bytes": 1481
+    }
+  ],
+  "source_commit": "6d72b34f323a5cf8afc125805212e1f4e17efdea",
+  "test_commit": "62a469432cb9549ec11f5e2531dc85ba0e606673",
+  "note": "Self hash omitted; SDD provenance extended after results commit. SVG trailing whitespace normalized with equal XML semantics, immutable numerical/raster/source content unchanged."
+}

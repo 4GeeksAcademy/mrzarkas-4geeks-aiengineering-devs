@@ -1,0 +1,44 @@
+{
+  "review_scope": "DEC-001 interpretation K2=R²",
+  "technical_status": "PASS",
+  "decision": "RESOLVED_BY_USER_ASSUMPTION",
+  "decision_source": "User: supongamos que es R2",
+  "academic_confirmation": false,
+  "forecast_tests": {
+    "tests": 62,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "notebook": "PASS,15code cells, no errors, identical metrics/frozen predictions to CLI",
+  "historical_frozen_predictions_unchanged": true,
+  "prior_regression": {
+    "tests": 159,
+    "status": "PASS_PREVIOUS_EXECUTION",
+    "rerun_for_this_increment": false,
+    "reason": "No backend/dependencies changes in the R² increment"
+  },
+  "commands": {
+    "tests": "MPLCONFIGDIR=/private/tmp/healthcore-sales-matplotlib PYTHONDONTWRITEBYTECODE=1 /private/tmp/uv-aarch64-apple-darwin/uv run --project services/central-api --frozen --no-sync --cache-dir /private/tmp/healthcore-sales-uv-cache pytest tests/pipelines/sales_forecast -p no:cacheprovider --junitxml=/private/tmp/healthcore-sales-r2-tests.xml -q",
+    "cli": "uv run --project services/central-api --frozen --no-sync python scripts/train_sales_forecast.py",
+    "notebook": "python -m nbconvert --execute --to notebook --ExecutePreprocessor.timeout=180 --output-dir /private/tmp/healthcore-sales-notebook-r2 notebooks/sales_forecast.ipynb (existing uv/kernel, same temporary environment variables as previous validation)"
+  },
+  "business_viability": "UNDETERMINED",
+  "git_publication": "NOT_AUTHORIZED",
+  "final_scope_check": {
+    "status": "PASS",
+    "exit_code": 0,
+    "command": "python3 /private/tmp/validate_sales_r2.py",
+    "checks": [
+      "67unique requirements",
+      "23tasks",
+      "62tests,9TST012cases",
+      "15executed notebook cells",
+      "canonical R²/alias/model/baseline equality",
+      "historical frozen predictions and other metrics unchanged",
+      "dataset/code/lock/metrics/frozenSHA",
+      "links/AST/approved scope/staged0",
+      "git diff --check"
+    ]
+  }
+}

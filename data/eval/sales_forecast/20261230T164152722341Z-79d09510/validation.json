@@ -1,0 +1,83 @@
+{
+  "review_scope": "complete local offline sales feasibility delivery and authorized commits",
+  "status": "PASS_LOCAL_TECHNICAL",
+  "approvals": {
+    "sdd": "bueno pues empecemos",
+    "dependencies": "Explicit user authorization for numpy/sklearn/matplotlib and Jupyter dev via uv",
+    "metric_interpretation": "supongamos que es R2",
+    "commits": "cierra y haz los commits",
+    "push_pr_deployment": false
+  },
+  "forecast_tests": {
+    "tests": 62,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "regression_tests": {
+    "tests": 159,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "notebook": {
+    "sections": 18,
+    "executed_code_cells": 15,
+    "errors": 0,
+    "metrics_and_frozen_predictions_match_cli": true
+  },
+  "original_dataset_sha256": "bb4dd5128049d7efdaccac4c3cd1d166b2e1fe56bcaca0bd9a4084b01345be7c",
+  "original_dataset_unchanged": true,
+  "prior_frozen_predictions_unchanged": true,
+  "training_only_figure": "PASS,2016-2023 only; reviewed visually",
+  "external_decisions": {
+    "finance_error_threshold": "NOT_DEFINED; no viability approval inferred",
+    "academic_mse_and_regional_psi_acceptance": "OPEN; rigorous units and unavailable regional data documented",
+    "k2": "R_SQUARED_BY_EXPLICIT_USER_ASSUMPTION; not academic confirmation",
+    "publication": "NOT_AUTHORIZED"
+  },
+  "commands": {
+    "forecast_tests": "MPLCONFIGDIR=/private/tmp/healthcore-sales-matplotlib PYTHONDONTWRITEBYTECODE=1 /private/tmp/uv-aarch64-apple-darwin/uv run --project services/central-api --frozen --no-sync --cache-dir /private/tmp/healthcore-sales-uv-cache pytest tests/pipelines/sales_forecast -p no:cacheprovider --junitxml=/private/tmp/healthcore-sales-delivery-tests.xml -q",
+    "cli": "MPLCONFIGDIR=/private/tmp/healthcore-sales-matplotlib PYTHONDONTWRITEBYTECODE=1 /private/tmp/uv-aarch64-apple-darwin/uv run --project services/central-api --frozen --no-sync --cache-dir /private/tmp/healthcore-sales-uv-cache python scripts/train_sales_forecast.py",
+    "notebook": "JUPYTER_PATH=/private/tmp/healthcore-sales-jupyter/share/jupyter JUPYTER_RUNTIME_DIR=/private/tmp/healthcore-sales-jupyter-runtime IPYTHONDIR=/private/tmp/healthcore-sales-ipython MPLCONFIGDIR=/private/tmp/healthcore-sales-matplotlib PYTHONDONTWRITEBYTECODE=1 /private/tmp/uv-aarch64-apple-darwin/uv run --project services/central-api --frozen --no-sync --cache-dir /private/tmp/healthcore-sales-uv-cache python -m nbconvert --execute --to notebook --ExecutePreprocessor.timeout=180 --output-dir /private/tmp/healthcore-sales-notebook-delivery notebooks/sales_forecast.ipynb",
+    "regression": "Python through existing uv, DATABASE_URL empty/RAG_ENABLED=false and Settings.model_config[env_file]=None in process; pytest services/central-api/tests/test_telemetry{,_context,_storage,_storage_mapping}.py -q -p no:cacheprovider --junitxml=/private/tmp/healthcore-sales-delivery-regression.xml",
+    "lock_check": "uv lock --project services/central-api --check --offline --cache-dir /private/tmp/healthcore-sales-uv-cache",
+    "final_review": "python3 /private/tmp/validate_sales_release.py and git diff --check"
+  },
+  "provenance": "Manifest records baseline and dirty worktree at computation time; source code and lock SHA-256 identify the implementation subsequently committed. Historical runs are immutable.",
+  "complete_release_review": {
+    "status": "PASS_LOCAL_TECHNICAL",
+    "command": "python3 /private/tmp/validate_sales_release.py",
+    "exit_code": 0,
+    "requirements": 67,
+    "tasks": 23,
+    "original_statement_sections": 29,
+    "dod_dispositions": 24,
+    "candidate_files": 111,
+    "tests": 62,
+    "regression": 159,
+    "notebook_code_cells": 15,
+    "links_fragments_ast_scope_hashes": "PASS",
+    "original_source": "UNCHANGED",
+    "commit_authorization": "cierra y haz los commits",
+    "publication_authorization": false
+  },
+  "source_line_endings": {
+    "original_format": "CRLF",
+    "git_staged_blob_matches_original_bytes": true,
+    "check": "git -c core.whitespace=cr-at-eol diff --cached --check",
+    "status": "PASS",
+    "exit_code": 0,
+    "persistent_configuration_changed": false
+  },
+  "delivery_source_commit": "6d72b34f323a5cf8afc125805212e1f4e17efdea",
+  "delivery_test_commit": "62a469432cb9549ec11f5e2531dc85ba0e606673",
+  "committed_source_hashes_match_manifest": true,
+  "svg_presentation_normalization": {
+    "scope": "Trailing whitespace in Matplotlib-generated SVG files only",
+    "files": 17,
+    "xml_tokens_and_structure_unchanged": true,
+    "png_hashes_unchanged": true,
+    "numeric_results_and_source_code_unchanged": true
+  }
+}
