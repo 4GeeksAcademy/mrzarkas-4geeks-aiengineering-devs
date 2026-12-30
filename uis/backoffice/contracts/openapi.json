@@ -4939,6 +4939,120 @@
           }
         }
       }
+    },
+    "/reporting/monthly-clinic-supply-performance": {
+      "get": {
+        "tags": [
+          "reporting"
+        ],
+        "summary": "Monthly",
+        "operationId": "monthly_reporting_monthly_clinic_supply_performance_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "month_start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Month Start"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MonthlyReport"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportingError"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportingError"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportingError"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportingError"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportingError"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportingError"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportingError"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -8253,6 +8367,98 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "ReportingError": {
+        "properties": {
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "ReportingError"
+      },
+      "ClinicPerformance": {
+        "properties": {
+          "clinic_id": {
+            "type": "string",
+            "title": "Clinic Id"
+          },
+          "country": {
+            "type": "string",
+            "enum": [
+              "US",
+              "UK"
+            ],
+            "title": "Country"
+          },
+          "total_supply_cost": {
+            "type": "number",
+            "title": "Total Supply Cost"
+          },
+          "supply_consumption_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Supply Consumption Count"
+          },
+          "critical_stockout_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Critical Stockout Count"
+          },
+          "expiry_risk_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Expiry Risk Count"
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "GBP"
+            ],
+            "title": "Currency"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "clinic_id",
+          "country",
+          "total_supply_cost",
+          "supply_consumption_count",
+          "critical_stockout_count",
+          "expiry_risk_count",
+          "currency"
+        ],
+        "title": "ClinicPerformance"
+      },
+      "MonthlyReport": {
+        "properties": {
+          "month_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Month Start"
+          },
+          "clinics": {
+            "items": {
+              "$ref": "#/components/schemas/ClinicPerformance"
+            },
+            "type": "array",
+            "title": "Clinics"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "month_start",
+          "clinics"
+        ],
+        "title": "MonthlyReport"
       }
     },
     "securitySchemes": {
