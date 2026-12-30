@@ -7,6 +7,23 @@ The existing central FastAPI app supplies HTTP adapters, authorization, DTOs,
 shared SQLAlchemy models and approved source contracts. This is an in-process
 package bundled with that application, not an independent service.
 
+## Current manual UTC month support
+
+The authorized closure increment allows manual monthly CLI/API runs for closed
+UTC months outside2027, with the same coverage, regional and source-quality guards.
+`BPP_COUNTRY=US python data/pipelines/pipeline.py` selects the previous actual UTC
+month. Environment configuration is explicit; the command does not load.env.
+Months older than the existing two-month manual window still require backfill.
+No valid publication is produced when trusted coverage is missing.
+
+The shared source validator retains its2027default. The pipeline explicitly opts
+into `utc-months-v1` for other years during extraction and the fresh publication
+check; the policy is bound into snapshot identity. The original2027path is stable.
+Holiday scheduling and advanced revision/batch adapters retain their prior scope;
+manual aggregation does not infer holiday calendars. Earlier statements below
+about2027-only manual execution are historical. See the Part2 closure review in
+`docs/specs/business-performance-pipeline-part-02/` for executed evidence.
+
 ## Packaging and execution
 
 The central API wheel includes this package with Hatch `force-include`; no new

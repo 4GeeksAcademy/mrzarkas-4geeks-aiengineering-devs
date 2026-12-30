@@ -53,7 +53,7 @@ def _calculate(snapshot):
     start, end = month_bounds(datetime.fromisoformat(reference['period']['from']))
     if (reference['period']['to'] != end.isoformat() or start != control.month_start.astimezone(UTC)
         or reference['environment'] != control.environment or reference['country'] != control.country
-        or not control.clinics or start.year != 2027):
+        or not control.clinics):
         raise MetricsInvalid('SCOPE_INVALID')
     if any(not covered(row.intervals, start, end) for row in control.clinics):
         raise MetricsInvalid('COVERAGE_GAP')

@@ -549,3 +549,18 @@ snapshotRR/RO antes de materializar, sin editar telemetría. BPP_MAX_SOURCE_ROWS
 es un presupuesto técnico inicial100000/SELECT, configurable y sin truncamiento.
 No SLAclínico, nuevo scheduler, Cloud, PHI ni migración de entorno compartido.
 Evidencia vigente del incremento en docs/specs/business-performance-pipeline-part-02/.
+## Authorized manual UTC month closure — 2026-12-30
+
+La autorización posterior «hazlo» habilita el cambio interno de política de
+source_closure para que la ejecución mensual manual no dependa del año de festivos
+del scheduler. validate_run conserva mes cerrado y ventana de dos meses/backfill;
+metrics conserva íntegramente las cuatro fórmulas y elimina sólo la guardia de año.
+Extract y fresh-source check seleccionan utc-months-v1 fuera de2027; manifiesto e
+identidad vinculan esa política. La ruta2027conserva parámetros/identidad previos.
+
+El validador de telemetría mantiene reference2027-20261217por defecto; políticas
+desconocidas, cobertura incompleta y meses abiertos siguen fallando. La ampliación
+no modifica telemetry_events, eventos, análisis técnico, contratos HTTP, auth ni
+calendarios. Scheduler y adaptadores avanzados de revisión/backfill por lotes
+conservan su alcance2027. El comando raíz sin argumentos se prueba tanto en2027QA
+como con el mes anterior del reloj real, seguido de SQL y HTTP de la misma publicación.

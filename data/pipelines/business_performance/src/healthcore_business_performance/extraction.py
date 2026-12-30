@@ -8,12 +8,17 @@ from sqlalchemy.dialects.postgresql import insert
 
 from app.reporting.models import PipelineRun, PipelineRunInput
 from app.telemetry.models import SourceClosureManifest
-from app.telemetry.source_closure import (POLICY_HASH, SyntheticClosureControl, _snapshot,
+from app.telemetry.source_closure import (POLICY_HASH, UTC_MONTHS, SyntheticClosureControl, _snapshot,
     digest, month_bounds, normalized, semantic)
 from app.telemetry.supply_schemas import SUPPLY_MODELS
 from healthcore_business_performance.read_bounds import bounded_factory
 
 VERSION = 'synthetic-business-extraction-v1'
+
+
+def snapshot_calendar_options(start):
+    """Keep 2027 checkpoint identity; explicitly select UTC months for other years."""
+    return {} if start.year == 2027 else {'calendar_policy': UTC_MONTHS}
 
 
 class ExtractionUnavailable(RuntimeError):
@@ -91,8 +96,12 @@ async def extract_business_events(factory, *, run_id: UUID, environment: str, co
     if control is not None and (control.environment != environment or control.country != country
                                or control.month_start.astimezone(UTC) != start):
         raise ValueError('Extraction control scope mismatch')
-    request_hash = digest(dict(environment=environment, country=country, start=start.isoformat(),
-        control=control.model_dump(mode='json') if control is not None else None, version=VERSION, policy=POLICY_HASH))
+    calendar_options = snapshot_calendar_options(start)
+    request_identity = dict(environment=environment, country=country, start=start.isoformat(),
+        control=control.model_dump(mode='json') if control is not None else None, version=VERSION, policy=POLICY_HASH)
+    if calendar_options:
+        request_identity['calendar'] = calendar_options['calendar_policy']
+    request_hash = digest(request_identity)
 
     def confirmed(snapshot):
         if snapshot is None:
@@ -107,7 +116,7 @@ async def extract_business_events(factory, *, run_id: UUID, environment: str, co
     try:
         extracted = []
         manifest, at = await _snapshot(bounded_factory(factory), environment, country, start, end, control, evaluated_at,
-                                       extracted=extracted)
+                                       extracted=extracted, **calendar_options)
         rows = [dict(row, source_row_id=UUID(row['source_row_id']), event_id=UUID(row['event_id']),
                      content_hash=digest(row['payload']), run_id=run_id) for row in extracted]
         manifest_id = uuid5(NAMESPACE_URL, f'healthcore|{VERSION}|{run_id}')

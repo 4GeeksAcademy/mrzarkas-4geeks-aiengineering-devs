@@ -49,7 +49,7 @@ async def monthly_pack(factory,environment,month_start):
 def validate_run(payload):
     now=clock.now();start=payload.month_start
     age=(now.year-start.year)*12+now.month-start.month
-    if start.year!=2027 or age<1:raise PipelineRequestError(422,'Unsupported or unclosed reporting month')
+    if age<1:raise PipelineRequestError(422,'Unsupported or unclosed reporting month')
     if age>2 and payload.mode!='backfill':raise PipelineRequestError(422,'Explicit backfill required')
 
 

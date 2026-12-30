@@ -6,6 +6,23 @@ backfill, reservas del worker, diagnóstico y flows/subflows de Prefect.
 La API FastAPI central conserva HTTP, permisos, DTO, modelos SQLAlchemy
 compartidos y contratos de origen. Es un paquete del mismo runtime, no otro servicio.
 
+## Soporte vigente de meses UTC manuales
+
+El cierre autorizado admite ejecuciones CLI/API mensuales manuales para meses UTC
+cerrados de otros años, conservando cobertura, aislamiento regional y calidad de
+fuente. `BPP_COUNTRY=US python data/pipelines/pipeline.py` selecciona el mes UTC
+anterior real. La configuración es explícita; el comando no carga.env. Los meses
+anteriores a la ventana manual de dos meses siguen requiriendo backfill. Sin
+cobertura confiable no se produce una publicación válida.
+
+El validador compartido conserva2027por defecto. El pipeline selecciona
+`utc-months-v1` para otros años tanto al extraer como al comprobar la fuente fresca
+antes de publicar; la política participa en la identidad del snapshot. La ruta2027
+permanece estable. El scheduler de festivos y los adaptadores avanzados de revisión
+y lotes conservan su alcance previo; el agregado manual no infiere calendarios.
+Las afirmaciones posteriores de ejecución manual sólo2027son historia. Evidencias
+en la revisión de cierre de `docs/specs/business-performance-pipeline-part-02/`.
+
 ## Instalación y ejecución
 
 Hatch `force-include` incorpora el paquete a la rueda de la API. No se introduce

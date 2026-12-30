@@ -343,3 +343,11 @@ Manual Prefect execution runs outside ASGI with an independent loop/DB pool for
 the same factory URL. Cooperative cancellation completes before lease recovery;
 only an API-owned ephemeral server is closed. Processed counts use a matching
 country/environment/window extraction checkpoint after later-stage failure.
+## Current manual month closure
+
+Manual requests and the root CLI accept closed UTC months outside2027 using an
+explicit internal source-validation policy. The public body, DTOs, permissions,
+two-month manual window and backfill requirements are unchanged. Holiday scheduling
+and advanced revision/batch adapters retain their existing scope. Earlier2027-only
+manual descriptions are historical. See the data pipeline README and the
+Part2 closure review for the real-clock CLI–SQL–HTTP test and regression evidence.

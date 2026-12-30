@@ -279,3 +279,11 @@ Prefect manual se ejecuta fuera de ASGI con loop/pool DB independientes para la
 misma URL de la factory. La cancelación cooperativa termina antes de recuperar
 la reserva; sólo se cierra el servidor efímero propio. El conteo procesado usa
 un checkpoint de país/entorno/ventana coincidentes tras fallos posteriores.
+## Cierre vigente de meses manuales
+
+Las solicitudes manuales y la CLIraíz admiten meses UTC cerrados de otros años
+mediante una política interna explícita de validación de fuente. Body, DTO,
+permisos, ventana manual de dos meses y backfill se conservan. Scheduler de festivos
+y adaptadores avanzados de revisión/lotes mantienen su alcance anterior. Las
+afirmaciones anteriores de ejecución manual sólo2027son historia. Ver README del
+pipeline y revisión de cierre Parte2 para CLI–SQL–HTTP con reloj real y regresión.

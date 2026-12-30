@@ -183,7 +183,9 @@ async def publish_business_metrics(factory, run_id, *, lease=None, evaluated_at=
         control = SyntheticClosureControl.model_validate(source['source_control'])
         start, end = month_bounds(datetime.fromisoformat(source['period']['from']))
         from healthcore_business_performance.read_bounds import bounded_factory
-        fresh, _ = await _snapshot(bounded_factory(factory), value['environment'], value['country'], start, end, control, now)
+        from healthcore_business_performance.extraction import snapshot_calendar_options
+        fresh, _ = await _snapshot(bounded_factory(factory), value['environment'], value['country'], start, end, control, now,
+                                  **snapshot_calendar_options(start))
         if fresh['status'] != 'Complete' or fresh['input_hash'] != source['snapshot_hash']:
             raced = await read_publication(factory,run_id)
             if raced is not None:
