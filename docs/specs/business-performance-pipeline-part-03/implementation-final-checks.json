@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "local_links_checked": 96,
+  "ears": 45,
+  "acceptance_criteria": 33,
+  "gates": 8,
+  "kpis": 4,
+  "errors": []
+}

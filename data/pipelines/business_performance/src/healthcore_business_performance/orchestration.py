@@ -9,7 +9,7 @@ from prefect import flow, task, get_run_logger
 from prefect.cache_policies import NO_CACHE
 from prefect.context import get_run_context
 from prefect.settings import get_current_settings
-from prefect.states import Failed
+from prefect.states import Failed, State
 from sqlalchemy.engine import make_url
 
 from app.core.config import get_settings
@@ -17,7 +17,8 @@ from app.db import session as database
 from healthcore_business_performance import clock, jobs
 from healthcore_business_performance.errors import is_transient_failure
 from healthcore_business_performance.extraction import extract_business_events, load_snapshot
-from healthcore_business_performance.metrics import MetricsInvalid, calculate_metrics
+from healthcore_business_performance.metrics import MetricsInvalid
+from healthcore_business_performance.kpi_tasks import calculate_clinic_supply_tasks as calculate_metrics
 from healthcore_business_performance.computation_cache import input_identity, cache_key_fn, storage_directory, validate_pack, needs_refresh
 from healthcore_business_performance.execution_context import execution_id, session_factory
 from app.reporting.models import ReportingRequest
@@ -234,22 +235,29 @@ async def _stage(task_function, run_id):
 
 
 @flow(name='business-extract-subflow', persist_result=False, log_prints=False, retries=0)
-async def extract_subflow(run_id: UUID):
+async def extract_subflow(run_id: UUID) -> int | State:
     return await _stage(extract_task, run_id)
 
 
 @flow(name='business-transform-subflow', persist_result=False, log_prints=False, retries=0)
-async def transform_subflow(run_id: UUID):
+async def transform_subflow(run_id: UUID, *, expected_records_processed: int | None = None) -> str | State:
+    if expected_records_processed is not None:
+        factory, _ = await request(run_id)
+        snapshot = await load_snapshot(factory, run_id)
+        if (type(expected_records_processed) is not int or expected_records_processed < 0 or snapshot is None
+                or snapshot['reference']['records_processed'] != expected_records_processed):
+            return Failed(message='SOURCE_OR_WINDOW_CONFLICT', data=dict(status='Incomplete',
+                error_code='SOURCE_OR_WINDOW_CONFLICT', records_processed=0, records_loaded=0))
     return await _stage(transform_task, run_id)
 
 
 @flow(name='business-load-subflow', persist_result=False, log_prints=False, retries=0)
-async def load_subflow(run_id: UUID):
+async def load_subflow(run_id: UUID) -> int | State:
     return await _stage(load_task, run_id)
 
 
-async def _run_subflow(stage, run_id):
-    state = await stage(run_id, return_state=True)
+async def _run_subflow(stage, run_id, **parameters):
+    state = await stage(run_id, **parameters, return_state=True)
     value = await state.result(raise_on_failure=False)
     if state.is_completed():
         return value
@@ -272,8 +280,14 @@ async def _business_performance(run_id):
     processed = 0
     try:
         processed = await _run_subflow(extract_subflow, run_id)
-        await _run_subflow(transform_subflow, run_id)
-        await _run_subflow(load_subflow, run_id)
+        transformed = await _run_subflow(transform_subflow, run_id, expected_records_processed=processed)
+        try:
+            output_run_id = UUID(transformed)
+        except (ValueError, TypeError, AttributeError):
+            raise PipelineIncomplete('SOURCE_OR_WINDOW_CONFLICT', processed) from None
+        if output_run_id != run_id:
+            raise PipelineIncomplete('SOURCE_OR_WINDOW_CONFLICT', processed)
+        await _run_subflow(load_subflow, output_run_id)
         marker = await read_publication(factory, run_id)
         if marker is None:
             raise RuntimeError('PUBLICATION_UNCONFIRMED')

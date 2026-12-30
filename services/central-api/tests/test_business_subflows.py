@@ -61,7 +61,11 @@ def test_three_child_flows_match_part2_outputs_and_replay_generation(monkeypatch
             async with get_client() as client:
                 parents, children, tasks = await subflow_tree(client, states[-1].state_details.flow_run_id)
                 for row in children:
-                    assert set(row.parameters) == {'run_id'} and str(row.parameters['run_id']) == str(request['run_id'])
+                    assert str(row.parameters['run_id']) == str(request['run_id'])
+                    if 'expected_records_processed' in row.parameters:
+                        assert row.parameters['expected_records_processed'] == 4
+                    else:
+                        assert set(row.parameters) == {'run_id'}
             assert len(parents) == len(children) == len(tasks) == 3
             assert all(row.state.is_completed() for row in children + tasks)
             actual = await load_output(factory, request['run_id'])
@@ -135,6 +139,71 @@ def test_completed_child_without_publication_cannot_complete_parent(monkeypatch)
             assert not info['publication_confirmed'] and info['phase']=='Transformed'
             assert info['request_status']=='Failed' and info['records_loaded']==0
             assert info['executions'][0]['status']=='Failed'
+        finally:
+            await cleanup_reporting_database(engine)
+    local_test(run)
+
+
+@pytest.mark.integration
+def test_transform_subflow_rejects_an_inconsistent_extraction_count(monkeypatch):
+    """BPP-FLOW-002: explicit count must match the durable source checkpoint."""
+    async def run():
+        engine, factory = await fresh_reporting_database(monkeypatch)
+        try:
+            request, _, _ = await request_for(factory, 'US')
+            monkeypatch.setattr(clock, 'now', lambda: datetime(2027,3,1,tzinfo=UTC))
+            state = await orchestration.transform_subflow(request['run_id'], expected_records_processed=999, return_state=True)
+            assert state.is_failed()
+            value = await state.result(raise_on_failure=False)
+            assert value['status'] == 'Incomplete' and value['error_code'] == 'SOURCE_OR_WINDOW_CONFLICT'
+            assert await load_output(factory, request['run_id']) is None
+            assert await read_publication(factory, request['run_id']) is None
+        finally:
+            await cleanup_reporting_database(engine)
+    local_test(run)
+
+
+@pytest.mark.integration
+def test_coordinator_rejects_a_transformation_reference_for_another_run(monkeypatch):
+    """BPP-FLOW-002/004: a different run reference must never reach loading."""
+    @flow(name='synthetic-wrong-output-reference', persist_result=False, log_prints=False)
+    async def other_run(run_id, *, expected_records_processed=None):
+        return str(uuid4())
+    async def run():
+        engine, factory = await fresh_reporting_database(monkeypatch)
+        try:
+            request, _, _ = await request_for(factory, 'US')
+            monkeypatch.setattr(clock, 'now', lambda: datetime(2027,3,1,tzinfo=UTC))
+            monkeypatch.setattr(orchestration, 'transform_subflow', other_run)
+            state = await orchestration.business_performance_flow(request['run_id'], return_state=True)
+            assert state.is_failed()
+            value = await state.result(raise_on_failure=False)
+            assert value['status'] == 'Incomplete' and value['error_code'] == 'SOURCE_OR_WINDOW_CONFLICT'
+            assert await read_publication(factory, request['run_id']) is None
+        finally:
+            await cleanup_reporting_database(engine)
+    local_test(run)
+
+
+@pytest.mark.integration
+def test_supply_subflows_execute_independently_with_durable_references(monkeypatch):
+    """BPP-ARCH-002: each child runs as a top-level flow with explicit references."""
+    async def run():
+        engine, factory = await fresh_reporting_database(monkeypatch)
+        try:
+            request, baseline, old = await request_for(factory, 'US')
+            monkeypatch.setattr(clock, 'now', lambda: datetime(2027,3,1,tzinfo=UTC))
+            run_id = request['run_id']
+            extracted = await orchestration.extract_subflow(run_id, return_state=True)
+            assert extracted.is_completed()
+            processed = await extracted.result()
+            assert processed == 4
+            transformed = await orchestration.transform_subflow(run_id, expected_records_processed=processed, return_state=True)
+            assert transformed.is_completed() and await transformed.result() == str(run_id)
+            loaded = await orchestration.load_subflow(run_id, return_state=True)
+            assert loaded.is_completed() and await loaded.result() == 1
+            assert (await load_output(factory, run_id))['reference']['output_hash'] == baseline['reference']['output_hash']
+            assert (await read_publication(factory, run_id))['generation'] == old['generation']+1
         finally:
             await cleanup_reporting_database(engine)
     local_test(run)

@@ -1,0 +1,3 @@
+
+> healthcore-backoffice@0.1.0 types:check /private/var/folders/gk/8kswhhq94555gy57xn_y2z680000gp/T/hc-bpp3-ui-_72fczg7/backoffice
+> node scripts/check-contracts.mjs

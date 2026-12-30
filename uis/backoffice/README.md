@@ -181,3 +181,25 @@ GET /telemetry/report is authorized through the current API proxy for technical
 roles in synthetic environments; no business dashboard or ETL is implemented.
 
 Security dependency update approved on 2026-12-17: Next16.4.5, explicit Vite8.3.7 development peer, ws8.23.3 and semver7.8.6 in the frozen lockfile. Validation uses clean temporary installations; existing workspace modules may remain older until reinstalled. See ../../docs/specs/telemetry-remediation/security-review.md.
+
+## Monthly supply reporting
+
+`/next/reporting` displays the four Monthly Clinic Supply Performance Report KPIs
+from the existing reporting service. Direction and compliance see its navigation
+link; backend authorization also requires both US and UK jurisdiction scopes.
+Costs remain separate in USD and GBP. The response month is visible and optional
+month selection reads an existing publication; the page never triggers ETL.
+
+The proxy enables only GET `/reporting/monthly-clinic-supply-performance` with
+optional `month_start`. It preserves the signed bearer, fixed upstream and private
+no-store response. Loading, no publication, incomplete/unavailable, invalid response
+and permission errors remain distinct; zero is displayed only when returned by the
+published report. Existing sessions and abort handling discard stale responses.
+
+Validation uses a temporary installation of the frozen lockfile, leaving workspace
+modules untouched. `pnpm test`, `pnpm typecheck`, `pnpm types:check` and `pnpm build`
+apply. `tests/e2e/reporting.spec.ts` additionally requires the existing synthetic
+loopback E2E environment and `HC_REPORTING_QA_FILE`, a private temporary fixture
+containing test tokens and expected persisted data. `HC_REPORTING_SCREENSHOT`
+optionally selects the output screenshot path. Never commit that token fixture.
+See `../../data/pipelines/PIPELINE_PRODUCTION_REPORT.md` for executed evidence.

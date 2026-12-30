@@ -12,6 +12,7 @@ const modules = [
   "inventory",
   "telemetry",
   "knowledge",
+  "reporting",
 ];
 const managementReads = [
   "/management/catalogs",
@@ -22,6 +23,7 @@ export function allowedRoute(
   segments: string[],
   method: string,
 ): string | null {
+  if (segments[0] === "reporting" && (method !== "GET" || segments.join("/") !== "reporting/monthly-clinic-supply-performance")) return null;
   if (segments[0] === "knowledge" && (method !== "POST" || segments.join("/") !== "knowledge/query")) return null;
   if (
     !modules.includes(segments[0]) ||
@@ -98,6 +100,12 @@ export async function forward(
   const template = allowedRoute(segments, request.method);
   if (!template) return json(404, "Not found");
   if (template === "/knowledge/query" && new URL(request.url).search) return json(422, "URL parameters are forbidden");
+  if (template === "/reporting/monthly-clinic-supply-performance") {
+    const query = new URL(request.url).searchParams;
+    if ([...query.keys()].some(key => key !== "month_start") || query.getAll("month_start").length > 1
+      || (query.has("month_start") && !/^\d{4}-\d{2}-01$/.test(query.get("month_start")!)))
+      return json(422, "Invalid reporting query");
+  }
   const bearer = request.headers.get("authorization");
   if (!bearer?.startsWith("Bearer "))
     return json(401, "Authentication required");

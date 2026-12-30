@@ -129,3 +129,21 @@ it("allows only POST for the reviewed reconciliation route", () => {
   expect(allowedRoute(parts, "GET")).toBeNull();
   expect(allowedRoute(parts, "PATCH")).toBeNull();
 });
+
+it("BPP-SEC-003: allows only the reviewed monthly reporting GET", async () => {
+  const route = ["reporting", "monthly-clinic-supply-performance"];
+  expect(allowedRoute(route, "GET")).toBe("/reporting/monthly-clinic-supply-performance");
+  for (const method of ["POST", "PATCH", "DELETE"]) expect(allowedRoute(route, method)).toBeNull();
+  for (const path of [["reporting", "pipeline-runs"], ["reporting", "pipeline-runs", "latest"], ["reporting", "arbitrary"]])
+    expect(allowedRoute(path, "GET")).toBeNull();
+  const fetcher = vi.fn(async () => Response.json({month_start:"2027-08-01",clinics:[]}));
+  const response = await forward(req("/reporting/monthly-clinic-supply-performance?month_start=2027-08-01"),route,fetcher);
+  expect(response.status).toBe(200);
+  expect(response.headers.get("cache-control")).toBe("private, no-store");
+  expect(fetcher).toHaveBeenCalledOnce();
+  for (const query of ["country=US", "month_start=2027-08-02", "month_start=2027-08-01&month_start=2027-09-01"]) {
+    const rejected = vi.fn();
+    expect((await forward(req("/reporting/monthly-clinic-supply-performance?"+query),route,rejected)).status).toBe(422);
+    expect(rejected).not.toHaveBeenCalled();
+  }
+});

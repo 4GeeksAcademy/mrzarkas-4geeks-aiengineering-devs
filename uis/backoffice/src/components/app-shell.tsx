@@ -30,6 +30,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         ]
       : [
           ["/summary", "Resumen"],
+          ...(["direction", "compliance"].includes(session.claims.role) ? [["/reporting", "Suministros mensuales"]] : []),
           ["/incidents", "Incidencias"],
           ...(canQueryKnowledge(session.claims) ? [["/knowledge", "Conocimiento"]] : []),
           ...(session.claims.role !== "direction"
@@ -69,7 +70,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </svg>
           </span>
           <span>
-            <span className="brand-name">HealthCore</span>
+            <span className="brand-name">HealthCore</span>{" "}
             <span className="brand-unit">DIGITAL</span>
           </span>
         </Link>

@@ -144,3 +144,30 @@ por flow; transform no multiplica ese presupuesto. El dispatcher puede retomar
 hasta3veces: máximo9intentos de cálculo. La consulta de estado toma el conteo
 procesado del checkpoint de extracción autorizado incluso si una etapa posterior
 falló.
+
+## Parte 3: tasks KPI independientes y dashboard mensual
+
+Los subflows existentes conservan inputs UUID y outputs int/string/int. El
+coordinador pasa el recuento a `transform_subflow(expected_records_processed=...)`,
+lo contrasta con el snapshot durable y valida/pasa el UUID de transformación a
+carga. El marker PostgreSQL sigue siendo la prueba de éxito.
+
+`metrics.py` prepara una vez los hechos canónicos y contiene las cuatro fórmulas
+puras. `kpi_tasks.py` expone tasks distintas de coste, consumo, stockouts y caducidad;
+el cálculo cacheado compone sus funciones `.fn` sin serializar eventos en Prefect.
+`calculate_metrics(snapshot)` directo y el cálculo cacheado conservan campos,
+aritmética Decimal exacta y hash del resultado.
+
+Desde la raíz, con el entorno Python existente configurado:
+
+```sh
+python -m pytest tests/pipelines/test_pipeline.py
+python data/pipelines/pipeline.py
+```
+
+Las unitarias no necesitan DB, API ni servidor Prefect. El CLI conserva requisitos
+de configuración regional, controles sintéticos de cobertura y PostgreSQL aislado.
+El backoffice Next `/next/reporting` consulta el endpoint mensual existente;
+sólo direction/compliance con ambos ámbitos nacionales pueden leer el pack completo.
+Ver [validación de preparación](../PIPELINE_PRODUCTION_REPORT.md) para resultados
+sintéticos y límites. No autoriza uso clínico real.

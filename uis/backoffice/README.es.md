@@ -180,3 +180,25 @@ proxy vigente con roles técnicos en entorno sintético; no dashboard de negocio
 ni ETL implementados.
 
 Actualización de dependencias de seguridad aprobada el 2026-12-17: Next16.4.5, Vite8.3.7 como peer de desarrollo explícito, ws8.23.3 y semver7.8.6 en el lockfile congelado. Se valida con instalaciones temporales limpias; los módulos existentes del workspace pueden seguir antiguos hasta reinstalarlos. Véase ../../docs/specs/telemetry-remediation/security-review.md.
+
+## Reporting mensual de suministros
+
+`/next/reporting` muestra los cuatro KPI del Monthly Clinic Supply Performance
+Report desde el servicio de reporting existente. Dirección y Cumplimiento ven
+el enlace; la autorización del backend exige además ámbitos jurisdiccionales US
+y UK. Costes separados USD/GBP, mes devuelto visible y selector opcional para leer
+una publicación existente. La página nunca dispara el ETL.
+
+El proxy habilita sólo GET `/reporting/monthly-clinic-supply-performance` con
+`month_start` opcional. Conserva bearer firmado, upstream fijo y respuesta privada
+no-store. Carga, ausencia, incompletitud/indisponibilidad, respuesta inválida y
+permisos son estados distintos; sólo muestra cero si lo devuelve el reporte
+publicado. La sesión y cancelación existentes descartan respuestas obsoletas.
+
+Se valida con instalación temporal del lockfile frozen sin tocar los módulos del
+workspace: `pnpm test`, `pnpm typecheck`, `pnpm types:check` y `pnpm build`.
+`tests/e2e/reporting.spec.ts` requiere además entorno E2E sintético loopback y
+`HC_REPORTING_QA_FILE`, fixture temporal privada con tokens de prueba y resultados
+persistidos esperados. `HC_REPORTING_SCREENSHOT` indica opcionalmente la ruta de
+captura. Nunca incorporar esa fixture de tokens al repositorio.
+Evidencias: `../../data/pipelines/PIPELINE_PRODUCTION_REPORT.md`.

@@ -1,0 +1,65 @@
+{
+  "scope": "Git whitespace cleanup of QA logs only, including initial and final outputs",
+  "records": [
+    {
+      "file": "dashboard-e2e-initial.txt",
+      "original_sha256": "e3ef05bed5061aec68aef99b5cbfbf26ad389912cf8cd597160dda200417164c",
+      "published_sha256": "d2cf5791f400852e5051df18c00bdc341f7acc3532dc476db36b897a9149341b",
+      "normalization": "Remove trailing spaces/tabs only; preserve test outcome, attributes and failure count"
+    },
+    {
+      "file": "full-tests-initial.xml",
+      "original_sha256": "1c47d6e05f759d9b4700fdada7ea7e83fb75b5cf895de11943e662de337fe22e",
+      "published_sha256": "53c857ff40b871ff695f794c9f89fdfcc757a0e5b11c5661eb3b770696ae24ac",
+      "normalization": "Remove trailing spaces/tabs only; preserve test outcome, attributes and failure count"
+    },
+    {
+      "file": "full-tests.xml",
+      "original_sha256": "75ebe1d168c72a0d3cc66482139b89f4fbd6c8eb8bda00b106b90115b43ec9cf",
+      "published_sha256": "80f31cfaa1e536471556d8e04fab6c1e0efb733d46467ac5ee7eb95432637f6e",
+      "normalization": "Trailing whitespace and final blank lines only; XML attributes/results unchanged"
+    },
+    {
+      "file": "integration-tests.xml",
+      "original_sha256": "8539785bf85f33485644641d485d004b5317e2fb4b3aa998a122f57f1cbf75f9",
+      "published_sha256": "a1bb8b86f99feb2a7bbddeab7b1215bbf7ef4e9e714a2234b33b8da1cdffdf19",
+      "normalization": "Trailing whitespace and final blank lines only; XML attributes/results unchanged"
+    },
+    {
+      "file": "subflow-contract-tests.xml",
+      "original_sha256": "131ee33d88b8ce3452df2c815968118e74489b9c9e9c7f1fea90565061f45e63",
+      "published_sha256": "46911e1f16f8c489b691815bfa1ef02bda7fa3b06b02aa25f555a9970e4e4455",
+      "normalization": "Trailing whitespace and final blank lines only; XML attributes/results unchanged"
+    },
+    {
+      "file": "ui-build.txt",
+      "original_sha256": "f343e61a56919ee642fdc10233f7c8726559d5bda619ec209486f4ce547c5edb",
+      "published_sha256": "b7b12dc22016340928d2161e166f0dd407c1fb4fa430cc091b4b481e1eda9d95",
+      "normalization": "Trailing whitespace and final blank lines only; XML attributes/results unchanged"
+    },
+    {
+      "file": "ui-tests.txt",
+      "original_sha256": "3a21f8340fdab432357370d86ceded69d2bc3b452fa276d34ae104a7bc9cea71",
+      "published_sha256": "8cf1d3bbeda90c806f5d6a977e0b1f9b3290476296ad0da9457edc8dac3a6950",
+      "normalization": "Trailing whitespace and final blank lines only; XML attributes/results unchanged"
+    },
+    {
+      "file": "ui-typecheck.txt",
+      "original_sha256": "3b77a0719399d4a352acb1845c9524ed9ec9438d2ec035e5b562ba1a343f4be0",
+      "published_sha256": "180ea2644efd07f2aa30940a5716e4208032875aa0f491fbf6a9601c3ee78393",
+      "normalization": "Trailing whitespace and final blank lines only; XML attributes/results unchanged"
+    },
+    {
+      "file": "ui-types.txt",
+      "original_sha256": "e501800fe124f30ef2bb5e63986f700c423f66a8875ea79b31d66a6001f5ca63",
+      "published_sha256": "6c7093d0f6b996aa682dea408c795f90de5a4867b3969e8718c0562e4c9d1f64",
+      "normalization": "Trailing whitespace and final blank lines only; XML attributes/results unchanged"
+    },
+    {
+      "file": "unit-tests.xml",
+      "original_sha256": "f8c0255f145db043cbe07f3fd254cea4c7f6ec35ad0f96b0e58a3da3af1a4578",
+      "published_sha256": "3b1a7a03e4c0e5182c95fb6a8cb4ef85c9c9ffaed3c80ce7da93e66acdefc559",
+      "normalization": "Trailing whitespace and final blank lines only; XML attributes/results unchanged"
+    }
+  ]
+}

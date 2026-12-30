@@ -1,0 +1,12 @@
+
+> healthcore-backoffice@0.1.0 test /private/var/folders/gk/8kswhhq94555gy57xn_y2z680000gp/T/hc-bpp3-ui-_72fczg7/backoffice
+> vitest run
+
+
+ RUN  v4.1.12 /private/var/folders/gk/8kswhhq94555gy57xn_y2z680000gp/T/hc-bpp3-ui-_72fczg7/backoffice
+
+
+ Test Files  11 passed (11)
+      Tests  91 passed (91)
+   Start at  13:20:50
+   Duration  1.86s (transform 1.05s, setup 3.25s, import 1.24s, tests 1.56s, environment 7.11s)

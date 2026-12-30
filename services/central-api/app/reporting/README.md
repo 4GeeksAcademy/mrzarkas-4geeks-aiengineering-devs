@@ -351,3 +351,13 @@ two-month manual window and backfill requirements are unchanged. Holiday schedul
 and advanced revision/batch adapters retain their existing scope. Earlier2027-only
 manual descriptions are historical. See the data pipeline README and the
 Part2 closure review for the real-clock CLI–SQL–HTTP test and regression evidence.
+
+## Monthly backoffice consumer
+
+The existing monthly GET is now consumed by the Next backoffice `/next/reporting`.
+The frontend proxy allows only this reporting read; submission and status routes
+are not exposed by that view. Backend DTOs, errors, `private, no-store`, and the
+signed direction/compliance policy requiring US and UK scopes remain unchanged.
+The page formats persisted clinic-month values; it does not run ETL or calculate
+KPIs. See `data/pipelines/PIPELINE_PRODUCTION_REPORT.md` from the repository root
+for the synthetic CLI/SQL/HTTP/dashboard validation.
