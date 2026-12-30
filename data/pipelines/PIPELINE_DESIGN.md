@@ -564,3 +564,27 @@ no modifica telemetry_events, eventos, análisis técnico, contratos HTTP, auth 
 calendarios. Scheduler y adaptadores avanzados de revisión/backfill por lotes
 conservan su alcance2027. El comando raíz sin argumentos se prueba tanto en2027QA
 como con el mes anterior del reloj real, seguido de SQL y HTTP de la misma publicación.
+
+## Incremento Parte 3 — tasks KPI y dashboard mensual
+
+Autorización posterior al SDD: el propietario indicó «adlante» tras la propuesta
+concreta de diseño, proxy mensual limitado y PostgreSQL aislado. Se preserva esta
+historia; el incremento no reconstruye los tres subflows ya integrados.
+
+El padre transmite el conteo de extracción a transformación mediante keyword
+opcional, valida el snapshot durable y transmite la referencia UUID de salida a
+carga. Outputs existentes, marker, retries/cache/leases/cancelación se conservan.
+Las cuatro fórmulas puras viven en metrics; wrappers de dominio distintos en
+kpi_tasks se componen vía `.fn` dentro del cálculo cacheable, sin eventos en
+metadata Prefect. La API directa y el hash mantienen equivalencia con main.
+
+La nueva página Next `/next/reporting` lee el GET mensual existente. El proxy
+habilita sólo esa lectura exacta; ningún endpoint de control adicional. Cuatro
+KPI exactos, clínica/país/mes y USD/GBP separados, sin fórmulas JavaScript, nuevos
+DTO o cambios en auth. La API conserva la lectura direction/compliance con ambos
+ámbitos. La ausencia de publicación no se convierte en cero.
+
+Unitarias raíz `tests/pipelines/test_pipeline.py`, regresión PostgreSQL y E2E con
+12clínicas sintéticas se documentan en [PIPELINE_PRODUCTION_REPORT](PIPELINE_PRODUCTION_REPORT.md).
+No nuevas dependencias, migraciones, fuentes o telemetría técnica modificadas;
+no cumplimiento regulatorio, piloto, producción, commit/push/PR por inferencia.

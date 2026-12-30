@@ -1,0 +1,10 @@
+
+Running 3 tests using 1 worker
+
+  ✓  1 tests/e2e/reporting.spec.ts:12:3 › BPP-DASH-001/002/SEC-002: direction reads 12 persisted clinic reports (1.4s)
+  ✓  2 tests/e2e/reporting.spec.ts:12:3 › BPP-DASH-001/002/SEC-002: compliance reads 12 persisted clinic reports (821ms)
+  ✓  3 tests/e2e/reporting.spec.ts:41:1 › BPP-SEC-002: roles, scopes and missing session retain backend denial (62ms)
+
+  3 passed (3.8s)
+(node:99572) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

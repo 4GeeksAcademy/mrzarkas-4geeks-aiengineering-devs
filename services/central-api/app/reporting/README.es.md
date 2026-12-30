@@ -287,3 +287,13 @@ permisos, ventana manual de dos meses y backfill se conservan. Scheduler de fest
 y adaptadores avanzados de revisión/lotes mantienen su alcance anterior. Las
 afirmaciones anteriores de ejecución manual sólo2027son historia. Ver README del
 pipeline y revisión de cierre Parte2 para CLI–SQL–HTTP con reloj real y regresión.
+
+## Consumidor mensual del backoffice
+
+El GET mensual existente se consume desde `/next/reporting` del backoffice Next.
+El proxy habilita sólo esa lectura de reporting; la vista no expone disparo ni
+estado. Se conservan DTO, errores, `private, no-store` y política firmada de
+lectura direction/compliance con ámbitos US y UK. La página formatea valores
+clínica-mes persistidos; no ejecuta ETL ni calcula KPI. Ver desde la raíz
+`data/pipelines/PIPELINE_PRODUCTION_REPORT.md` para la validación sintética
+CLI/SQL/HTTP/dashboard.

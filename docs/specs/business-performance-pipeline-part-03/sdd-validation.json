@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "scope": "SDD documentation only",
+  "requirements": 45,
+  "priorities": {
+    "P0": 38,
+    "P1": 6,
+    "P2": 1
+  },
+  "categories": {
+    "Ubiquitous": 27,
+    "Event-driven": 8,
+    "Unwanted behavior": 6,
+    "State-driven": 3,
+    "Optional feature": 1
+  },
+  "tasks": 27,
+  "checklist_items": 33,
+  "kpis": 4,
+  "quality_gates": 8,
+  "local_links_checked": 53,
+  "dependency_graph": "acyclic",
+  "briefing_sha256": "81a5a688dd280ee11a975e7862d6d533ab8f8b9a58ead4ffaee404e358b945da",
+  "tracked_changes": [],
+  "staged_changes": [],
+  "files": [
+    "docs/specs/business-performance-pipeline-part-03/delivery-review.md",
+    "docs/specs/business-performance-pipeline-part-03/kpi-coverage-matrix.md",
+    "docs/specs/business-performance-pipeline-part-03/plan.md",
+    "docs/specs/business-performance-pipeline-part-03/reconciliation-report.md",
+    "docs/specs/business-performance-pipeline-part-03/sdd-validation.json",
+    "docs/specs/business-performance-pipeline-part-03/spec.md",
+    "docs/specs/business-performance-pipeline-part-03/tasks.md",
+    "docs/specs/business-performance-pipeline-part-03/traceability-matrix.md",
+    "healthcore-BRIEFING.md"
+  ],
+  "errors": []
+}

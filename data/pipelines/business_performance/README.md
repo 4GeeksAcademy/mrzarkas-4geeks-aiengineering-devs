@@ -148,3 +148,30 @@ most3attempts per flow; transform does not multiply that child's retry budget.
 The durable dispatcher may resume up to3times, for at most9calculation attempts.
 Status reads derive processed counts from scoped extraction checkpoints even
 when a later task failed.
+
+## Part 3: independent KPI tasks and monthly dashboard
+
+The existing subflows keep UUID inputs and int/string/int outputs. The coordinator
+passes the extraction count to `transform_subflow(expected_records_processed=...)`,
+checks it against the durable snapshot, then validates and passes the transformation
+UUID to loading. PostgreSQL publication markers still decide success.
+
+`metrics.py` prepares canonical facts once and owns the four pure KPI formulas.
+`kpi_tasks.py` exposes distinct supply-cost, consumption, stockout and expiry tasks;
+the cached calculation composes their `.fn` functions without serializing events
+into Prefect. Direct `calculate_metrics(snapshot)` and cached outputs retain the
+same fields, exact Decimal arithmetic and output hash.
+
+From the root, in the existing configured Python environment:
+
+```sh
+python -m pytest tests/pipelines/test_pipeline.py
+python data/pipelines/pipeline.py
+```
+
+Unit tests need no database, API or Prefect server. The CLI still needs approved
+regional configuration, synthetic source controls and isolated PostgreSQL. The
+Next backoffice `/next/reporting` reads the existing monthly reporting endpoint;
+only direction/compliance with both country scopes can read a complete pack.
+See [production-readiness validation](../PIPELINE_PRODUCTION_REPORT.md) for the
+executed synthetic checks and limits. This does not authorize real clinical use.

@@ -1,0 +1,48 @@
+
+> healthcore-backoffice@0.1.0 prebuild /private/var/folders/gk/8kswhhq94555gy57xn_y2z680000gp/T/hc-bpp3-ui-_72fczg7/backoffice
+> node scripts/sync-assets.mjs
+
+
+> healthcore-backoffice@0.1.0 build /private/var/folders/gk/8kswhhq94555gy57xn_y2z680000gp/T/hc-bpp3-ui-_72fczg7/backoffice
+> NEXT_TELEMETRY_DISABLED=1 next build
+
+▲ Next.js 16.4.5 (Turbopack)
+✓ Running next.config.ts took 73ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 539ms
+  Running TypeScript ...
+  Finished TypeScript in 1225ms ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/16) ...
+  Generating static pages using 11 workers (4/16)
+  Generating static pages using 11 workers (8/16)
+  Generating static pages using 11 workers (12/16)
+✓ Generating static pages using 11 workers (16/16) in 165ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api-core/[...path]
+├ ○ /connect
+├ ƒ /incidents
+├ ƒ /incidents/[id]
+├ ○ /incidents/new
+├ ○ /inventory
+├ ○ /inventory/audit
+├ ○ /inventory/items
+├ ƒ /inventory/items/[id]
+├ ○ /inventory/reorder
+├ ○ /inventory/stock
+├ ○ /knowledge
+├ ○ /management/audit
+├ ○ /management/catalogs
+├ ○ /management/reference-data
+├ ○ /reporting
+├ ○ /summary
+└ ƒ /telemetry/config.json
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand

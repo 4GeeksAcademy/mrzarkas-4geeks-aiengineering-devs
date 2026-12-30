@@ -1,0 +1,142 @@
+{
+  "month_start": "2026-11-01",
+  "runs": [
+    {
+      "command": "python data/pipelines/pipeline.py",
+      "country": "US",
+      "exit_code": 0,
+      "result": {
+        "records_loaded": 9,
+        "records_processed": 20,
+        "run_id": "af387e19-f130-4c1e-857c-85073327c0f2",
+        "status": "Completed"
+      }
+    },
+    {
+      "command": "python data/pipelines/pipeline.py",
+      "country": "UK",
+      "exit_code": 0,
+      "result": {
+        "records_loaded": 3,
+        "records_processed": 8,
+        "run_id": "3cff0439-f492-4403-80fc-843e46d97f44",
+        "status": "Completed"
+      }
+    }
+  ],
+  "sql": [
+    {
+      "clinic_id": "00000000-0000-0000-0000-000000000101",
+      "country": "US",
+      "total_supply_cost": "21.25",
+      "supply_consumption_count": 1,
+      "critical_stockout_count": 1,
+      "expiry_risk_count": 1,
+      "currency": "USD"
+    },
+    {
+      "clinic_id": "5bfe39f1-50ad-4c7f-89f9-518df40c7587",
+      "country": "US",
+      "total_supply_cost": "1.25",
+      "supply_consumption_count": 1,
+      "critical_stockout_count": 0,
+      "expiry_risk_count": 0,
+      "currency": "USD"
+    },
+    {
+      "clinic_id": "6bbbf49e-6267-43f9-a60c-7ca84e4ed852",
+      "country": "US",
+      "total_supply_cost": "1.25",
+      "supply_consumption_count": 1,
+      "critical_stockout_count": 0,
+      "expiry_risk_count": 0,
+      "currency": "USD"
+    },
+    {
+      "clinic_id": "81d75f1b-cfe6-47a2-b80b-a0ac5c390c37",
+      "country": "US",
+      "total_supply_cost": "1.25",
+      "supply_consumption_count": 1,
+      "critical_stockout_count": 0,
+      "expiry_risk_count": 0,
+      "currency": "USD"
+    },
+    {
+      "clinic_id": "8b39fa1b-eb3e-4a73-a2c8-397b805fb5e2",
+      "country": "US",
+      "total_supply_cost": "1.25",
+      "supply_consumption_count": 1,
+      "critical_stockout_count": 0,
+      "expiry_risk_count": 0,
+      "currency": "USD"
+    },
+    {
+      "clinic_id": "b553d9fd-cc3d-43a7-b1d8-b38e25da0d91",
+      "country": "US",
+      "total_supply_cost": "1.25",
+      "supply_consumption_count": 1,
+      "critical_stockout_count": 0,
+      "expiry_risk_count": 0,
+      "currency": "USD"
+    },
+    {
+      "clinic_id": "c009cc72-34e2-4d25-8bb7-af2c9fdd5039",
+      "country": "US",
+      "total_supply_cost": "1.25",
+      "supply_consumption_count": 1,
+      "critical_stockout_count": 0,
+      "expiry_risk_count": 0,
+      "currency": "USD"
+    },
+    {
+      "clinic_id": "d1ed99fc-e5bf-4ef0-ae33-65d212c3c8fe",
+      "country": "US",
+      "total_supply_cost": "1.25",
+      "supply_consumption_count": 1,
+      "critical_stockout_count": 0,
+      "expiry_risk_count": 0,
+      "currency": "USD"
+    },
+    {
+      "clinic_id": "dda93bbb-732d-49c9-9eef-d977b8752544",
+      "country": "US",
+      "total_supply_cost": "1.25",
+      "supply_consumption_count": 1,
+      "critical_stockout_count": 0,
+      "expiry_risk_count": 0,
+      "currency": "USD"
+    },
+    {
+      "clinic_id": "00000000-0000-0000-0000-000000000102",
+      "country": "UK",
+      "total_supply_cost": "21.25",
+      "supply_consumption_count": 1,
+      "critical_stockout_count": 1,
+      "expiry_risk_count": 1,
+      "currency": "GBP"
+    },
+    {
+      "clinic_id": "4680074a-aed5-4c20-abd0-546600abf2b8",
+      "country": "UK",
+      "total_supply_cost": "2.5",
+      "supply_consumption_count": 1,
+      "critical_stockout_count": 0,
+      "expiry_risk_count": 0,
+      "currency": "GBP"
+    },
+    {
+      "clinic_id": "4cb445e3-fba1-408c-9f03-d68e56b8d6ec",
+      "country": "UK",
+      "total_supply_cost": "2.5",
+      "supply_consumption_count": 1,
+      "critical_stockout_count": 0,
+      "expiry_risk_count": 0,
+      "currency": "GBP"
+    }
+  ],
+  "source_unchanged": true,
+  "network": {
+    "US": 9,
+    "UK": 3
+  }
+}

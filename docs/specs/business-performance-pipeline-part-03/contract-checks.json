@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "backend_openapi_identical": true,
+  "backend_paths": 47,
+  "backend_operations": 54,
+  "frontend_only_new_path": "/reporting/monthly-clinic-supply-performance",
+  "existing_frontend_contracts_identical": true,
+  "sha256": "9a259d0a956c39641dd9aea8acebef62d66e3149534e9547b368a1e8ea346373",
+  "baseline_formula_equivalence_cases": 4
+}
