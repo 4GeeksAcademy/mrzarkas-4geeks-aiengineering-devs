@@ -18,6 +18,12 @@ async def subflow_tree(client, parent_id):
         parent_task_run_id=FlowRunFilterParentTaskRunId(any_=[row.id for row in parents])))
     tasks = await client.read_task_runs(task_run_filter=TaskRunFilter(
         flow_run_id=TaskRunFilterFlowRunId(any_=[row.id for row in children])))
+    # Preserve assertions about the Part3 subflow/core-ETL tree. The additional
+    # calculation and optional parent task have independent acceptance tests.
+    parent_ids = {row.parent_task_run_id for row in children}
+    parents = [row for row in parents if row.id in parent_ids]
+    tasks = [row for row in tasks if row.name.startswith(
+        ('extract-business-events', 'transform-business-metrics', 'load-business-metrics'))]
     return parents, children, tasks
 
 
@@ -96,7 +102,7 @@ def test_real_prefect_tasks_replay_incomplete_and_regional_scheduler(monkeypatch
             extract_calls = []
             async def transient_extract(*args,**kwargs):
                 extract_calls.append(kwargs['run_id'])
-                if len(extract_calls)==1:raise RuntimeError('Synthetic transient fault')
+                if len(extract_calls)==1:raise TimeoutError('Synthetic transient fault')
                 return await original_extract(*args,**kwargs)
             original_publish = orchestration.publish_business_metrics
             async def lost_ack(*args,**kwargs):

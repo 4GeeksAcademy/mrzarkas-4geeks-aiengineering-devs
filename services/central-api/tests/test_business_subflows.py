@@ -91,7 +91,7 @@ def test_failed_load_child_recovers_part2_checkpoints_on_next_worker_attempt(mon
             calls = []
             async def unavailable(*args, **kwargs):
                 calls.append(True)
-                raise RuntimeError('Synthetic load connection unavailable')
+                raise ConnectionError('Synthetic load connection unavailable')
             monkeypatch.setattr(orchestration, 'publish_business_metrics', unavailable)
             assert await jobs.process_once(factory, 'test', run_id=run_id, executor=orchestration.execute)
             snapshot = await load_snapshot(factory, run_id)
@@ -133,7 +133,7 @@ def test_completed_child_without_publication_cannot_complete_parent(monkeypatch)
             assert await read_publication(factory,request['run_id']) is None
             info=await inspect_run(factory,request['run_id'],environment='test',country='US')
             assert not info['publication_confirmed'] and info['phase']=='Transformed'
-            assert info['request_status']=='Pending' and info['records_loaded']==0
+            assert info['request_status']=='Failed' and info['records_loaded']==0
             assert info['executions'][0]['status']=='Failed'
         finally:
             await cleanup_reporting_database(engine)

@@ -65,7 +65,7 @@ async def load_output(factory, run_id: UUID):
         raise TransformationUnavailable('Transformation unavailable') from None
 
 
-async def transform_business_metrics(factory, run_id: UUID):
+async def transform_business_metrics(factory, run_id: UUID, *, compute=None):
     """One (run,version) checkpoint and all clinic outputs commit together."""
     existing = await load_output(factory, run_id)
     if existing is not None:
@@ -76,7 +76,9 @@ async def transform_business_metrics(factory, run_id: UUID):
         raise TransformationUnavailable('Transformation unavailable') from None
     if snapshot is None:
         raise MetricsInvalid('SNAPSHOT_MISSING')
-    pack = calculate_metrics(snapshot)  # Permanent validation errors keep typed codes.
+    # Direct adapters retain the pure implementation; Prefect can supply a
+    # cache-aware calculation without skipping this run's durable checkpoint.
+    pack = await compute(snapshot) if compute is not None else calculate_metrics(snapshot)
     source = snapshot['reference']
     result = dict(run_id=str(run_id), calculation_version=CALCULATION_VERSION, status='Transformed',
         country=source['country'], period=source['period'], input_hash=source['input_hash'],

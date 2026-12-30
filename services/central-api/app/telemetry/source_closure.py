@@ -28,6 +28,7 @@ from app.reporting.source_revision_models import ApprovedSourceRevision
 NAMES = ('inbound_order_created', 'outbound_order_created', 'stock_threshold_triggered', 'supply_expiry_flagged')
 POLICY_HASH = '93745d8cf7d062b55742bb18e89ebb6875ad529c181dc167fb8d6331bec886e5'
 CALENDAR = 'reference2027-20261217'
+UTC_MONTHS = 'utc-months-v1'
 DEPARTMENTS = ('general_consultation', 'chronic_care')
 Digest = str
 
@@ -232,15 +233,23 @@ async def _source_session(factory, existing=None):
             yield session
 
 
-async def _snapshot(factory, environment, country, start, end, control, now, *, extracted=None):
+async def _snapshot(factory, environment, country, start, end, control, now, *, extracted=None, calendar_policy=CALENDAR):
+    if calendar_policy not in (CALENDAR, UTC_MONTHS):
+        raise ValueError('UNKNOWN_SOURCE_CALENDAR_POLICY')
     if control is not None and control.revisions:
+        if calendar_policy != CALENDAR:
+            raise ValueError('SOURCE_REVISION_CALENDAR_UNAVAILABLE')
         from healthcore_business_performance.source_revisions import revision_snapshot
         return await revision_snapshot(factory, environment, country, start, end, control, now, extracted=extracted)
-    return await _canonical_snapshot(factory, environment, country, start, end, control, now, extracted=extracted)
+    return await _canonical_snapshot(factory, environment, country, start, end, control, now,
+                                     extracted=extracted, calendar_policy=calendar_policy)
 
 
-async def _canonical_snapshot(factory, environment, country, start, end, control, now, *, extracted=None, read_session=None):
+async def _canonical_snapshot(factory, environment, country, start, end, control, now, *, extracted=None, read_session=None,
+                              calendar_policy=CALENDAR):
     """Optional internal output shares this exact read-only source snapshot."""
+    if calendar_policy not in (CALENDAR, UTC_MONTHS):
+        raise ValueError('UNKNOWN_SOURCE_CALENDAR_POLICY')
     reasons, inputs = set(), []
     counts = {name: dict(expected=0, captured=0, identical_duplicates=0, pending=0) for name in NAMES}
     now = now.astimezone(UTC)
@@ -249,7 +258,9 @@ async def _canonical_snapshot(factory, environment, country, start, end, control
         reasons.add('PERIOD_NOT_CLOSED')
     elif age > 2 and (control is None or control.manual_backfill_digest is None):
         reasons.add('MANUAL_BACKFILL_REQUIRED')
-    if start.year != 2027:
+    # Monthly manual reporting needs UTC month bounds, not holiday deadlines.
+    # Existing source evaluators retain the ratified 2027 default unchanged.
+    if calendar_policy == CALENDAR and start.year != 2027:
         reasons.add('CALENDAR_YEAR_UNAVAILABLE')
     clinics = {row.clinic_id: row for row in control.clinics} if control is not None else {}
     if not clinics:
@@ -429,13 +440,16 @@ async def _canonical_snapshot(factory, environment, country, start, end, control
                     event_time=event.timestamp.astimezone(UTC), clinic_id=event.properties.clinic_id,
                     country=country, month_start=start.date(), payload=normalized(event)))
     control_json = control.model_dump(mode='json') if control is not None else None
-    input_hash = digest({'control': control_json, 'scope': [environment, country, start.isoformat()],
-                         'policy': POLICY_HASH, 'inputs': sorted(inputs, key=digest),
-                         'reasons': sorted(reasons), 'counts': counts})
+    identity = {'control': control_json, 'scope': [environment, country, start.isoformat()],
+                'policy': POLICY_HASH, 'inputs': sorted(inputs, key=digest),
+                'reasons': sorted(reasons), 'counts': counts}
+    if calendar_policy != CALENDAR:
+        identity['calendar'] = calendar_policy
+    input_hash = digest(identity)
     return dict(status='Incomplete' if reasons else 'Complete', reasons=sorted(reasons),
         environment=environment, country=country, period={'from': start.isoformat(), 'to': end.isoformat()},
         snapshot_at=snapshot.isoformat(), input_hash=input_hash, sources=counts,
-        contract_version='synthetic-source-closure-v1', policy_hash=POLICY_HASH, calendar_version=CALENDAR,
+        contract_version='synthetic-source-closure-v1', policy_hash=POLICY_HASH, calendar_version=calendar_policy,
         evidence_digest=control.evidence_digest if control else None,
         catalogue_digest=control.catalogue_digest if control else None,
         expected_clinics=len(clinics), source_instance=str(control.instance_id) if control else None,

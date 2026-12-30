@@ -1,4 +1,4 @@
-"""Durable manual-request dispatch in synthetic development/test, without Prefect."""
+"""Durable scoped request dispatch, with Prefect for CLI and manual HTTP runs."""
 import asyncio
 from datetime import UTC, datetime, timedelta
 from uuid import uuid4
@@ -9,6 +9,7 @@ from sqlalchemy.dialects.postgresql import insert
 from app.core.config import get_settings
 from app.db import session as database
 from healthcore_business_performance import clock
+from healthcore_business_performance.errors import is_transient_failure
 from healthcore_business_performance.extraction import extract_business_events
 from healthcore_business_performance.liveness import WorkerLeaseLost, run_reserved
 from healthcore_business_performance.metrics import MetricsInvalid
@@ -40,7 +41,7 @@ async def get_control(factory,environment,country,month_start):
         return control
 
 
-async def process_once(factory,environment,*,run_id=None,country=None,executor=None):
+async def process_once(factory,environment,*,run_id=None,country=None,executor=None,manual_only=False):
     if environment not in ('development','test'):return False
     token=uuid4()
     async with factory() as session,session.begin():
@@ -54,7 +55,7 @@ async def process_once(factory,environment,*,run_id=None,country=None,executor=N
             .order_by(ReportingRequest.created_at).with_for_update(skip_locked=True).limit(1))
         if run_id is not None:query=query.where(ReportingRequest.run_id==run_id)
         if country is not None:query=query.where(ReportingRequest.country==country)
-        if executor is None:query=query.where(ReportingRequest.mode!='scheduled')
+        if executor is None or manual_only:query=query.where(ReportingRequest.mode!='scheduled')
         row=await session.scalar(query)
         if row is None:return False
         row.status='Running';row.worker_token=token;row.attempts+=1
@@ -86,10 +87,10 @@ async def process_once(factory,environment,*,run_id=None,country=None,executor=N
                         publication=await publish_business_metrics(factory,run_id,evaluated_at=clock.now())
             if publication is not None:status,error,loaded='Completed',None,publication['rows_loaded']
         except (MetricsInvalid,PublicationConflict):status,error='Incomplete','SOURCE_OR_WINDOW_CONFLICT'
-        except Exception:
+        except Exception as failure:
             publication=await read_publication(factory,run_id)
             if publication is not None:status,error,loaded='Completed',None,publication['rows_loaded']
-            elif attempt<3:status,error='Pending','STORAGE_UNAVAILABLE'
+            elif attempt<3 and is_transient_failure(failure):status,error='Pending','STORAGE_UNAVAILABLE'
             else:status,error='Failed','RUN_FAILED'
         return status,error,processed,loaded
 
@@ -142,15 +143,31 @@ async def recover_interrupted(factory,run_id,token,environment):
 def start():
     settings=get_settings()
     if settings.app_environment not in ('development','test') or database.SessionLocal is None:return None
+    from prefect.settings import get_current_settings
+    from prefect.server.api.server import SubprocessASGIServer
+    # A configured server or an already-running engine belongs to its caller.
+    # Only the default ephemeral engine created by this API worker is ours.
+    owns_server = not get_current_settings().api.url and not SubprocessASGIServer().running
     async def run():
+        from healthcore_business_performance.threaded_execution import execute_threaded
+        factory = database.SessionLocal
+        async def execute(run_id):
+            return await execute_threaded(run_id, factory)
         while True:
-            try:await process_once(database.SessionLocal,settings.app_environment)
+            # Manual HTTP requests use the same Prefect path as CLI/scheduled
+            # runs; the durable dispatcher remains outside the HTTP handler.
+            try:await process_once(database.SessionLocal,settings.app_environment,executor=execute,manual_only=True)
             except asyncio.CancelledError:raise
             except Exception:pass  # No payload, actor, SQL or credential logging.
             await asyncio.sleep(1)
-    return asyncio.create_task(run())
+    task = asyncio.create_task(run())
+    task.owns_prefect_server = owns_server
+    return task
 
 
 async def stop(task):
     if task is not None:
         task.cancel();await asyncio.gather(task,return_exceptions=True)
+        if getattr(task, 'owns_prefect_server', False):
+            from prefect.server.api.server import SubprocessASGIServer
+            await asyncio.to_thread(SubprocessASGIServer().stop)

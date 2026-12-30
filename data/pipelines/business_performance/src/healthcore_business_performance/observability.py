@@ -5,7 +5,8 @@ from sqlalchemy import func, select, update
 from sqlalchemy.dialects.postgresql import insert
 
 from healthcore_business_performance.extraction import load_snapshot
-from app.reporting.models import PipelineExecution, ReportingRequest
+from app.reporting.models import PipelineExecution, PipelineExecutionDiagnostic, ReportingRequest
+from healthcore_business_performance.execution_context import execution_id, execution_origin
 from healthcore_business_performance.publication import read_publication
 from healthcore_business_performance.transformation import load_output
 
@@ -22,6 +23,50 @@ class ObservationInvalid(ValueError):
 class ObservationUnavailable(RuntimeError):
     def __init__(self):
         super().__init__('OBSERVATION_UNAVAILABLE')
+
+
+async def record_diagnostic(factory, run_id, task_name, status, *, error_code=None, cache_hit=None):
+    """Independent transaction: publication rollback never removes this evidence."""
+    prefect_id = execution_id.get()
+    if prefect_id is None:
+        return  # Pure/adaptor callers without a Prefect execution have no such row.
+    try:
+        async with factory() as session, session.begin():
+            parent = await session.get(PipelineExecution, prefect_id)
+            request = await session.get(ReportingRequest, run_id)
+            if parent is None or parent.run_id != run_id or request is None:
+                raise ObservationInvalid()
+            origin = 'scheduled' if request.mode == 'scheduled' else execution_origin.get()
+            values = dict(prefect_flow_run_id=prefect_id, task_name=task_name, status=status,
+                error_code=error_code, cache_hit=cache_hit, origin=origin, observed_at=func.clock_timestamp())
+            statement = insert(PipelineExecutionDiagnostic).values(values)
+            await session.execute(statement.on_conflict_do_update(
+                index_elements=[PipelineExecutionDiagnostic.prefect_flow_run_id, PipelineExecutionDiagnostic.task_name],
+                set_={key: getattr(statement.excluded, key) for key in ('status','error_code','cache_hit','origin','observed_at')}))
+    except ObservationInvalid:
+        raise
+    except Exception:
+        raise ObservationUnavailable() from None
+
+
+async def read_diagnostics(factory, run_id, *, environment, country):
+    """Trusted local read, separately scoped; no public DTO or endpoint changes."""
+    if not isinstance(run_id, UUID) or environment not in ('development', 'test') or country not in ('US', 'UK'):
+        raise ObservationInvalid()
+    try:
+        async with factory() as session:
+            request = await session.scalar(select(ReportingRequest).where(ReportingRequest.run_id == run_id,
+                ReportingRequest.environment == environment, ReportingRequest.country == country))
+            if request is None:
+                return []
+            rows = (await session.scalars(select(PipelineExecutionDiagnostic).join(PipelineExecution)
+                .where(PipelineExecution.run_id == run_id)
+                .order_by(PipelineExecutionDiagnostic.observed_at, PipelineExecutionDiagnostic.task_name))).all()
+            return [dict(prefect_flow_run_id=str(row.prefect_flow_run_id), task_name=row.task_name,
+                         status=row.status, error_code=row.error_code, cache_hit=row.cache_hit,
+                         origin=row.origin, observed_at=row.observed_at.isoformat()) for row in rows]
+    except Exception:
+        raise ObservationUnavailable() from None
 
 
 def identities(run_id, prefect_flow_run_id):

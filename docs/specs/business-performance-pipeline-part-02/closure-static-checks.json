@@ -1,0 +1,10 @@
+{
+  "baseline": "f27e239",
+  "protected_files_checked": 281,
+  "protected_differences": [],
+  "authorized_shared_module": "services/central-api/app/telemetry/source_closure.py",
+  "briefing_preserved": true,
+  "official_copy_identical": true,
+  "ast": "PASS",
+  "introduced_secret_findings": []
+}

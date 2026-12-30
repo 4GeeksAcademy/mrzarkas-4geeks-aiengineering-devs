@@ -622,3 +622,13 @@ y espera60s al completar una pasada. Publicación20/ledgerACK/reintentos permane
 Checkpoint no certifica completitud mensual. Sin flagsretrospectivos, endpoint/dependencia,
 modificación de stock, activación compartida ni firmareal deCumplimiento. Calendario y
 gobernanza pendientes; plan en docs/specs/telemetry-remediation/observations-plan.md.
+
+## Resiliencia del Business Performance Pipeline
+
+El incremento sintético autorizado añade la migración0026 para diagnósticos
+secundarios y reutiliza Prefect en el despacho manual durable. DTOmensuales,
+políticas de seguridad y Parte3 se conservan. CLIraíz, caché regional persistente
+y evaluación opcional: ver
+[pipeline de datos](../../data/pipelines/business_performance/README.es.md).
+Las migraciones sólo se aplican en entornos autorizados; esta entrega valida
+almacenamiento nuevo exclusivamente en PostgreSQL sintético desechable.

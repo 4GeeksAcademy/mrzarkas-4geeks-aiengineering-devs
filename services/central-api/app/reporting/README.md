@@ -325,3 +325,29 @@ The module returns text; it installs no export daemon, UI, route, permission or
 external integration. A caller explicitly decides where to save/share a pack.
 All examples/tests are synthetic; public reporting contracts and calendar2027
 remain unchanged. Push and the joint Part2/Part3 PR stay deferred until the end.
+
+## Current synthetic resilience increment — 2026-12-30
+
+Migration0026 adds independent operational diagnostics, preserving the monthly
+table and all public DTOs. Manual lifespan dispatch uses Prefect with manual_only
+selection; scheduled requests remain opt-in through the local runner. The same
+existing development/test, loopback and private Prefect guards apply.
+The calculation task has content/version-aware persistent caching; its regional
+key index and aggregate JSON survive ephemeral servers. Optional evaluation
+failures are recorded separately and preserve successful publications.
+Use the pipeline's bilingual README for BPP_CACHE_DIRECTORY, BPP_COUNTRY, source
+read bounds and root CLIcommands. Older persistence/dispatcher descriptions below
+record earlier increments; no production/clinical approval is granted.
+
+Manual Prefect execution runs outside ASGI with an independent loop/DB pool for
+the same factory URL. Cooperative cancellation completes before lease recovery;
+only an API-owned ephemeral server is closed. Processed counts use a matching
+country/environment/window extraction checkpoint after later-stage failure.
+## Current manual month closure
+
+Manual requests and the root CLI accept closed UTC months outside2027 using an
+explicit internal source-validation policy. The public body, DTOs, permissions,
+two-month manual window and backfill requirements are unchanged. Holiday scheduling
+and advanced revision/batch adapters retain their existing scope. Earlier2027-only
+manual descriptions are historical. See the data pipeline README and the
+Part2 closure review for the real-clock CLI–SQL–HTTP test and regression evidence.

@@ -1,0 +1,27 @@
+{
+  "baseline": "f27e239",
+  "functional_points": {
+    "sdd_headings": "COMPLIANT",
+    "single_cli_sql_http_chain": "COMPLIANT",
+    "real_previous_utc_month": "COMPLIANT"
+  },
+  "full_suite": {
+    "tests": "1086",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "time": "403.213"
+  },
+  "manual_month_test": "2026-11-01",
+  "default_source_policy_preserved": true,
+  "public_openapi_identical": true,
+  "operational_cleanup": "COMPLIANT",
+  "cleanup_rejection": "Automatic review recognized authorization but prohibits retrying content-filter-blocked action; manual cleanup required",
+  "new_commits": true,
+  "cleanup_resolution": "User confirmed manual stop; postmaster.pid absent and final PostgreSQL log records database system is shut down",
+  "cleanup_check": "closure-cleanup-check.json",
+  "delivery_status": "PASS",
+  "runtime_commit": "3ed7728",
+  "documentation_commit": "Commit containing this document",
+  "git_operations_authorized": true
+}

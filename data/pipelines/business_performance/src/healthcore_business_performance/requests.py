@@ -49,7 +49,7 @@ async def monthly_pack(factory,environment,month_start):
 def validate_run(payload):
     now=clock.now();start=payload.month_start
     age=(now.year-start.year)*12+now.month-start.month
-    if start.year!=2027 or age<1:raise PipelineRequestError(422,'Unsupported or unclosed reporting month')
+    if age<1:raise PipelineRequestError(422,'Unsupported or unclosed reporting month')
     if age>2 and payload.mode!='backfill':raise PipelineRequestError(422,'Explicit backfill required')
 
 
@@ -99,8 +99,12 @@ async def run_status(factory,environment,countries,*,run_id=None,country=None):
         if row is not None:
             publication=await read_publication(factory,row.run_id)
             processed=row.records_processed
-            if publication:
-                source=await session.get(PipelineRun,row.run_id);processed=source.records_processed if source else processed
+            # Extraction checkpoints remain authoritative even if a later task
+            # fails. The request counter can still be zero after that failure.
+            source=await session.get(PipelineRun,row.run_id)
+            if (source is not None and source.environment==environment and source.country==row.country
+                    and source.window_start==row.month_start and source.window_end==row.month_end):
+                processed=source.records_processed
             return dict(run_id=row.run_id,status='Completed' if publication else row.status,
                 started_at=row.started_at,finished_at=publication['computed_at'] if publication else row.finished_at,
                 window_start=row.month_start,window_end=row.month_end,records_processed=processed,
