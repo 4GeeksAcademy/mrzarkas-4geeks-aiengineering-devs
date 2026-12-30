@@ -2,7 +2,7 @@
 
 [SPEC](spec.md) · [Tareas](tasks.md) · [RTM](traceability-matrix.md) · [Reconciliación](reconciliation-report.md).
 
-# # Estrategia y gates
+## Estrategia y gates
 
 La implementación futura conserva el ETL y la Parte3 ya integrados en `6e84af8`. Primero verificar lo existente; remediar únicamente fallos confirmados, funcionalidad ausente y documentación/evidencia pendiente. Una prueba faltante no demuestra un defecto. Esta sesión no ejecuta el plan de desarrollo.
 
@@ -10,7 +10,7 @@ G0: revisión/aprobación expresa del SPEC/PLAN/TASKS. G1: resolución de D2-05 
 
 Proponer `feature/business-performance-pipeline-resilience`, desde `main@6e84af8`. Rama no creada ni checkout/pull/rebase/merge ejecutados. Contiene diseño1e419e4 y correcciones576801f, más PR9/PR10. Working tree inicial sólo briefing no rastreado; no incluirlo en staging. Comprobar otra vez status/refs y autorización antes de cambiar rama. No hace falta reconstruir Parte1 ni integrar automáticamente main.
 
-# # Componentes y responsabilidades
+## Componentes y responsabilidades
 
 | Ubicación física | Reutilización / modificación mínima propuesta |
 |---|---|
@@ -29,7 +29,7 @@ Proponer `feature/business-performance-pipeline-resilience`, desde `main@6e84af8
 
 Ruta lógica `services/reporting/` equivale al módulo central; `services/telemetry/analysis.py` equivale a `app/telemetry/analysis.py`. No crear shim/segunda API. El diseño conceptual de transformaciones en data/process entra en conflicto con Rule04 y traslado aprobado: conservar cálculo puro en el paquete de pipelines. No modificar las aplicaciones ni subflows Parte3 por literalidad de rutas.
 
-# # Flow y contratos internos
+## Flow y contratos internos
 
 ```mermaid
 flowchart TD
@@ -57,7 +57,7 @@ Flow/subflows siguen UUID-only. extract_task devuelve número de inputs canónic
 
 Tras marker confirmado, invocar la task opcional con `return_state=True`, inspeccionar estado y recuperar fallo con `raise_on_failure=False`. Escribir resultado/diagnóstico interno y devolver salida de negocio explícita; no retornar el estado fallido opcional como resultado del flow, lo que podría convertirlo en Failed. Sus fallos nunca compensan ni borran publicación. Fallos críticos siguen Failed/Incomplete; la Parte3 mantiene mismas refs, parent-child y marker.
 
-# # Extracción y transformación
+## Extracción y transformación
 
 Reusar scan regional consistente y snapshot inmutable. SQL parametrizado por ventana/tipos/entorno/país; leer sólo campos permitidos. Input canónico: eventId, timestamp aware, schemaVersion1.4.0, tipo, clínica/país/departamento, movimiento/episodio/lote y coste/moneda según tipo. Ledger aporta recepción sólo para reconciliación, nunca decide mes. Inventory/control autorizados verifican actividad y cobertura; no aportan KPI sustituto. Sin control o coste/identidad histórica no reconstruible: Incomplete y última publicación intacta.
 
@@ -65,7 +65,7 @@ Límites R09: hoy _snapshot materializa eventos/dominio. Proponer presupuesto co
 
 Fórmulas y edge cases en SPEC. Mantener Decimal exacto y hash determinista. Cache se aplica al cálculo puro; `transform_business_metrics` conserva validación/persistencia por run. Eventos tardíos/revisiones se asignan por tiempo del hecho, recalculan grupos afectados y utilizan los dos meses cerrados ratificados; backfill antiguo explícito. Ningún evento de pacientes ni escritura fuente.
 
-# # Persistencia, idempotencia y concurrencia
+## Persistencia, idempotencia y concurrencia
 
 Reutilizar destino10columnas y UNIQUE `(clinic_id,month_start)` de0024; UUID estable, upsert sustituye totales completos. Campos run/version/hash/generación viven en linaje auxiliar, nunca se agregan al contrato mensual. Transacción regional de publicación contiene filas completas, linaje, marker, generación/estado; staging previo invisible a GET. Rollback preserva publicación anterior. Marker/hash/generación confirma ACK ambiguo.
 
@@ -73,7 +73,7 @@ Exclusión DB por source_instance/country/month con lease y fencing; solicitudes
 
 Mantener heartbeat30s, renovación timeout10s, lease manual120s/Prefect600s existentes; probar recuperación y token viejo. No extenderlos sin evidencia. Cada mes tiene transacción propia; backfill no es una transacción global multimes y nunca se presenta como pack completo mientras falte una partición. GET global lee generaciones completas de ambos países en snapshot; no mezcla publicaciones incompletas ni monedas.
 
-# # Resiliencia y retries propuestos
+## Resiliencia y retries propuestos
 
 | Categoría / task | Política | Máximo por ejecución | Fin / justificación |
 |---|---|---|---|
@@ -88,7 +88,7 @@ Clasificación explícita conserva causa segura antes de envolverla: desconexió
 
 Dispatcher tiene hasta3intentos durables existentes, aparte de retries Prefect; techo potencial3x3=9 intentos por task IO si cada ejecución llega a esa etapa. Documentar ambos contadores y probar el límite; no añadir retries de flow/subflows (siguen0). Reutilizar checkpoints/marker reduce repetición. Comentarios futuros explican valores locales sin afirmar SLA. No usar jitter/servicios distribuidos obligatorios nuevos.
 
-# # Caché: D2-01 pendiente de autorización
+## Caché: D2-01 pendiente de autorización
 
 No cachear transform_task completa: persiste staging y metadata. Añadir task de cálculo reutilizable y dejar IO esencial con NO_CACHE. `cache_key_fn` devuelve SHA256 de JSON canónico versionado compuesto por source_instance confiable, environment, country, UTC[start,end), input_hash ordenado de claves/contenidos, snapshot_hash de controles, catalogue_digest, policy_hash, versión de extracción, calculation_version y parámetros efectivos. Hash canónico excluye run UUID/received_at/tiempos operativos si no alteran cálculo; cambios de catálogo/cobertura/revisión/fórmula sí invalidan. No usar sólo mes ni cantidad de filas.
 
@@ -98,7 +98,7 @@ Reuso entre ejecuciones/procesos exige DOS persistencias: resultado en directori
 
 No reutilizar directorio entre países/entornos ni escribir en repo datos de runtime. Ubicación concreta y retención técnica requieren G2; usar temp regional persistente dentro de QA para pruebas. Si el runtime actual no soporta reuso con aislamiento, presentar alternativa mínima para aprobación; ningún servicio nuevo por defecto. Preservar guard local/sintético y no desactivar seguridad para habilitar caché.
 
-# # Metadata y evaluación: D2-02 pendiente de almacenamiento
+## Metadata y evaluación: D2-02 pendiente de almacenamiento
 
 Reutilizar pipeline_requests para ciclo durable, pipeline_runs/inputs/transformations/outputs para checkpoints, pipeline_executions para ejecuciones Prefect y publication marker para éxito de negocio. records_processed = inputs canónicos confirmados en staging, no rows_loaded ni filas físicas duplicadas; rejected se registra aparte cuando existe evidencia, sin inventar conteos. Inicio/fin/status/error_code ya existen; una caída en extracción puede dejar0 antes del snapshot. Cancelación/crash conserva evidencia Running/lease expirado hasta recuperación; timestamps no se inventan.
 
@@ -106,7 +106,7 @@ Los errores secundarios, origen CLI/API y cache_hit no caben hoy en schema cerra
 
 Snapshot opcional sólo un resumen agregado run/país/mes/counts/hash/status, path generado por UUID confiable sin input de ruta libre; escritura atómica/replay idempotente bajo directorio autorizado. No exportar el board pack existente otra vez ni datos fuente. Retención real requiere Claire; no heredar24meses Inventory. Fallo secundario: publicación Completed, diagnóstico Failed, CLI0, status HTTP existente Completed. Cambiar enum o exponer warnings requiere autorización pública adicional y no se propone para este incremento.
 
-# # CLI y API
+## CLI y API
 
 No sustituir `reporting-orchestrate`, que programa/dispatch y tiene --plan/--once. Falta comando finito de un mes cuyo éxito refleje ejecución, no sólo Dispatched. Nuevo `pipeline.py` importa paquete INSTALADO y delega en `cli.main`; no sys.path hack ni copia de ETL. El entorno Python3.12 configurado incluye rueda central y paquete data; Hatch editable externo se reinstala cuando cambie código, según README actual.
 
@@ -124,7 +124,7 @@ Validar configuración existente sin editar ni volcar .env; no carga implícita 
 
 API conserva tres rutas del briefing más polling, schemas y roles existentes. POST202durable y dispatcher actual siguen; no BackgroundTasks efímero ni cálculo en GET. Pruebas auth/scopes,422/409/503, petición paralela/event loop, restart y default último mes completo. Compatibilidad Parte3: mismos subflows UUID-only, hash/output y DTO mensual; board pack consume exactamente publicación existente.
 
-# # Validación y fases
+## Validación y fases
 
 | Fase | Incremento / gate de salida |
 |---|---|
@@ -142,7 +142,7 @@ Unitarias: cuatro fórmulas, nulos, cero cobertura, desorden/dedup/tardíos/lím
 
 Reutilizar `services/central-api/tests/reporting_test_database.py` y harness existentes tras demostrar aislamiento; no ejecutar suites SQL simplemente con .env actual. Evidencias JUnit/SQL/headers/estados sanitizadas y asociadas a V-IDs; los tests históricos no sustituyen nueva ejecución. No tests destructivos contra datos reales ni builds/deployments en esta sesión. Inspección documental sólo valida documentos.
 
-# # Rollback y control del diseño
+## Rollback y control del diseño
 
 Cambios futuros separados por responsabilidad; detener worker propio, volver a versión previa autorizada de código y conservar datos/publicaciones/metadata. Desactivar NUEVA evaluación/cache mediante configuración autorizada puede ser rollback del incremento; no desactivar Parte3 ni controles. Cache inválida se deja expirar/se excluye por versión, sin borrar archivos automáticamente. No ejecutar downgrade de auxiliares pobladas ni eliminación de datos; conservar evidencia y aprobar recuperación separada. Reusar marker para resolver commit incierto; no compensar por borrado de KPI.
 

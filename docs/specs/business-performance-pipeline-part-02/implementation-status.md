@@ -2,7 +2,7 @@
 
 2026-12-29. El usuario indicó «comienza» tras revisar el SDD: autoriza iniciar la implementación y satisface G0 para los cambios ordinarios del plan. No resuelve por sí mismo D2-05 ni los cambios protegidos de G2. La auditoría/documentación de la sesión anterior se conserva como baseline histórico; este informe registra el incremento posterior.
 
-# # Implementado y verificado
+## Implementado y verificado
 
 - `data/pipelines/pipeline.py`: entrada fina que importa el paquete instalado, sin sys.path ni ETL duplicado.
 - `healthcore_business_performance.cli`: solicitud durable/claim específico por run y país, flow existente, polling de propietario concurrente y éxito sólo con marker. Recuperación por --run-id, clave estable por operador/país/mes y clave explícita para otra corrida. Código0 publicación válida,1fallo crítico/Incomplete,2uso/configuración/periodo no válido,130interrupción. Espera local acotada a30minutos; no SLA nuevo. Sin carga implícita del.env raíz, sin sustituir credenciales ni Cloud, con guards existentes.
@@ -12,7 +12,7 @@
 
 La CLI requiere --country explícito mientras no exista configuración regional adicional aprobada. Selecciona por defecto el mes anterior UTC; el calendario sigue limitado2027, y la fecha actual2026 no se cambia ni se simula en uso normal. La recuperación de una solicitud ya existente verifica país/entorno/mes. El wrapper no se presenta como scheduler ni sustituye reporting-orchestrate.
 
-# # Evidencia ejecutada
+## Evidencia ejecutada
 
 | Verificación | Resultado | Evidencia |
 |---|---|---|
@@ -28,7 +28,7 @@ La primera comprobación44PASS produjo un warning de homePrefect no escribible f
 
 PostgreSQL se inició con binarios16.2ya disponibles, en cluster nuevo privado bajo tmp, usuario de pruebas y contraseña aleatoria fuera del repositorio, host127.0.0.1 y puerto libre. Se verificó SHOWdata_directory contra el directorio creado antes de migrar/sembrar cuatro bases sintéticas. Se aplicaron sólo migraciones existentes; ningún volumen/base/contendor compartido fue modificado. Las pruebas CLI crean además sus bases nuevas y las limpian mediante el helper que comprueba propiedad. El cluster propio se detiene al cerrar el incremento y sus archivos privados no se incorporan al repo.
 
-# # Estado por requisito/tarea afectado
+## Estado por requisito/tarea afectado
 
 | Alcance | Estado actual |
 |---|---|
@@ -44,7 +44,7 @@ PostgreSQL se inició con binarios16.2ya disponibles, en cluster nuevo privado b
 | T02/T05caducidad | BLOCKED: ninguna fórmula modificada |
 | T15aceptación total | NOT VERIFIED/BLOCKED: todavía no se cubren los91IDs por ejecución |
 
-# # Pendiente de decisión y autorización
+## Pendiente de decisión y autorización
 
 Se enviaron dos preguntas asíncronas, todavía sin respuesta al cierre:
 

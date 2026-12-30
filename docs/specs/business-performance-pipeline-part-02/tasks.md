@@ -6,7 +6,7 @@
 
 El estado de requisitos en SPEC describe el baseline; el estado de tarea describe trabajo futuro/documental. Los tests V son escenarios propuestos; ampliar tests existentes antes de crear duplicados. Rangos V-XXX-001..NNN corresponden a IDs individuales de la RTM, no evidencia agregada.
 
-# # BPP2-T01 — F00: Auditar baseline y cláusulas oficiales
+## BPP2-T01 — F00: Auditar baseline y cláusulas oficiales
 
 - **Descripción:** Sólo inspección documental: identificar capacidades conformes, ausencias, incumplimientos y pruebas pendientes; conservar historia/Parte3 y copia oficial.
 - **Requisitos EARS:** BPP2-ARC-001, BPP2-ARC-002, BPP2-ARC-003, BPP2-ARC-004, BPP2-ARC-005, BPP2-ARC-006, BPP2-ARC-007, BPP2-ARC-008, BPP2-EXT-002, BPP2-EXT-003, BPP2-TRF-005, BPP2-TRF-009, BPP2-LOD-001, BPP2-API-004, BPP2-SEC-004, BPP2-REG-002, BPP2-TST-005, BPP2-TST-006
@@ -18,7 +18,7 @@ El estado de requisitos en SPEC describe el baseline; el estado de tarea describ
 - **Estado:** COMPLETED_DOCUMENTATION
 - **Gate de autorización:** Encargo documental autorizado; sin operación Git
 
-# # BPP2-T02 — F00: Resolver conflicto de caducidad
+## BPP2-T02 — F00: Resolver conflicto de caducidad
 
 - **Descripción:** Preparar definición exacta B/D/código y ejemplos; ratificar A equivalencia bajo invariante o B count flags antes de cualquier modificación.
 - **Requisitos EARS:** BPP2-TRF-004
@@ -30,7 +30,7 @@ El estado de requisitos en SPEC describe el baseline; el estado de tarea describ
 - **Estado:** BLOCKED
 - **Gate de autorización:** G1: aprobación expresa de resolución; fórmulas/contratos no inferidos
 
-# # BPP2-T03 — F01: Verificar runtime e imports sin nueva dependencia
+## BPP2-T03 — F01: Verificar runtime e imports sin nueva dependencia
 
 - **Descripción:** Comprobar entorno Python3.12/uv frozen/Prefect3.9.5 e imports del paquete instalado; concretar configuración y autorización para cache/diagnósticos. No ejecutar uv add si dependency ya existe.
 - **Requisitos EARS:** BPP2-ARC-003, BPP2-CLI-002
@@ -42,7 +42,7 @@ El estado de requisitos en SPEC describe el baseline; el estado de tarea describ
 - **Estado:** PENDING_AUTHORIZATION
 - **Gate de autorización:** G0; G2 para cambios de configuración/almacenamiento; deps nuevas fuera de alcance
 
-# # BPP2-T04 — F02: Verificar extracción y diseñar límites efectivos
+## BPP2-T04 — F02: Verificar extracción y diseñar límites efectivos
 
 - **Descripción:** Reusar snapshot/whitelist/dedup/controles. Probar RO/quality; diseñar bounds previos a materialización en misma transacción sin editar telemetry. Si no existe vía compatible, documentar dependencia separada.
 - **Requisitos EARS:** BPP2-EXT-001, BPP2-EXT-004, BPP2-EXT-005, BPP2-EXT-006, BPP2-EXT-007, BPP2-EXT-008, BPP2-EXT-009
@@ -54,7 +54,7 @@ El estado de requisitos en SPEC describe el baseline; el estado de tarea describ
 - **Estado:** PENDING
 - **Gate de autorización:** G0; autorización de conexión/config si aplica; fuente fuera de alcance
 
-# # BPP2-T05 — F02: Verificar KPI existentes y remediar sólo caducidad aprobada
+## BPP2-T05 — F02: Verificar KPI existentes y remediar sólo caducidad aprobada
 
 - **Descripción:** Reusar calculate_metrics. Validar cuatro fórmulas y edge cases; sólo implementar el delta de D2-05 si decisión exige cambio, con compatibilidad Parte3.
 - **Requisitos EARS:** BPP2-TRF-001, BPP2-TRF-002, BPP2-TRF-003, BPP2-TRF-006, BPP2-TRF-007, BPP2-TRF-008
@@ -66,7 +66,7 @@ El estado de requisitos en SPEC describe el baseline; el estado de tarea describ
 - **Estado:** BLOCKED_FOR_EXPIRY
 - **Gate de autorización:** G0+G1 para fórmula; otras pruebas tras G0
 
-# # BPP2-T06 — F02: Verificar esquema/carga y rollback existentes
+## BPP2-T06 — F02: Verificar esquema/carga y rollback existentes
 
 - **Descripción:** Reusar0024/modelos/upsert/marker; ejecutar pruebas aisladas y corregir sólo defecto confirmado dentro de alcance aprobado, sin recrear destino.
 - **Requisitos EARS:** BPP2-LOD-002, BPP2-LOD-003, BPP2-LOD-004, BPP2-LOD-005
@@ -78,7 +78,7 @@ El estado de requisitos en SPEC describe el baseline; el estado de tarea describ
 - **Estado:** PENDING
 - **Gate de autorización:** G0; ningún cambio a migraciones existentes; defecto protegido requiere autorización
 
-# # BPP2-T07 — F03: Remediar retries y añadir task opcional
+## BPP2-T07 — F03: Remediar retries y añadir task opcional
 
 - **Descripción:** Clasificar causas transitorias/permanentes antes de wrapping; conservar policies externas explícitas. Añadir evaluation_snapshot_task después de marker, return_state=True e inspección; no reemplazar subflows/pack.
 - **Requisitos EARS:** BPP2-RES-001, BPP2-RES-002, BPP2-RES-003, BPP2-RES-004, BPP2-RES-006, BPP2-RES-007, BPP2-RES-008, BPP2-RES-009
@@ -90,7 +90,7 @@ El estado de requisitos en SPEC describe el baseline; el estado de tarea describ
 - **Estado:** PENDING_AUTHORIZATION
 - **Gate de autorización:** G0+G2 para output/diagnósticos; no fuentes/auth cambiadas
 
-# # BPP2-T08 — F03: Añadir caché sólo al cálculo reusable
+## BPP2-T08 — F03: Añadir caché sólo al cálculo reusable
 
 - **Descripción:** Separar cálculo cacheable de checkpoint de transform_task; cache_key_fn completa, TTL1h, persistencia local de índice/resultados por país y entorno; verificar viable cross-process3.9.5.
 - **Requisitos EARS:** BPP2-CCH-001, BPP2-CCH-002, BPP2-CCH-003, BPP2-CCH-004, BPP2-CCH-005, BPP2-CCH-006, BPP2-CCH-007, BPP2-CCH-008
@@ -102,7 +102,7 @@ El estado de requisitos en SPEC describe el baseline; el estado de tarea describ
 - **Estado:** PENDING_AUTHORIZATION
 - **Gate de autorización:** G0+G2config/almacenamiento; si exige infra externa proponer antes, no instalar
 
-# # BPP2-T09 — F04: Verificar idempotencia y carrera CLI/API
+## BPP2-T09 — F04: Verificar idempotencia y carrera CLI/API
 
 - **Descripción:** Reusar jobs/publication/request_key/leases/fencing; tests simultáneos y ventanas solapadas, reejecución/revisiones/tardíos. No reimplementar guard existente.
 - **Requisitos EARS:** BPP2-IDM-001, BPP2-IDM-002, BPP2-IDM-003, BPP2-IDM-004, BPP2-IDM-005, BPP2-IDM-006, BPP2-IDM-007
@@ -114,7 +114,7 @@ El estado de requisitos en SPEC describe el baseline; el estado de tarea describ
 - **Estado:** PENDING
 - **Gate de autorización:** G0; datos aislados; no cambios al dominio/fuente
 
-# # BPP2-T10 — F04: Registrar diagnósticos secundarios y verificar metadata
+## BPP2-T10 — F04: Registrar diagnósticos secundarios y verificar metadata
 
 - **Descripción:** Reusar requests/executions/checkpoints; añadir sólo auxiliar diagnostics aprobado para optional/cache/origin, con nueva migración autorizada y metadata separada del rollback.
 - **Requisitos EARS:** BPP2-RES-005, BPP2-MET-001, BPP2-MET-002, BPP2-MET-003, BPP2-MET-004, BPP2-MET-005, BPP2-MET-006, BPP2-MET-007, BPP2-MET-008
@@ -126,7 +126,7 @@ El estado de requisitos en SPEC describe el baseline; el estado de tarea describ
 - **Estado:** PENDING_AUTHORIZATION
 - **Gate de autorización:** G0+G2almacenamiento/auditoría; Claire para retención/privacidad real; jamás editar0025
 
-# # BPP2-T11 — F05: Añadir entrada CLI raíz que reutiliza runtime
+## BPP2-T11 — F05: Añadir entrada CLI raíz que reutiliza runtime
 
 - **Descripción:** Crear pipeline.py delegado y cli.main finito; registrar/claim solicitud existente, invocar flow actual y esperar marker; no duplicar scheduling/SQL/ETL.
 - **Requisitos EARS:** BPP2-CLI-001, BPP2-CLI-002, BPP2-CLI-003, BPP2-CLI-004, BPP2-CLI-005, BPP2-CLI-006
@@ -138,7 +138,7 @@ El estado de requisitos en SPEC describe el baseline; el estado de tarea describ
 - **Estado:** PENDING
 - **Gate de autorización:** G0; configuración regional nueva requiereG2; .env intocable
 
-# # BPP2-T12 — F06: Verificar API existente y contratos Parte3
+## BPP2-T12 — F06: Verificar API existente y contratos Parte3
 
 - **Descripción:** Ejecutar tres operaciones+polling, no-run/roles/errores/default/202durable/restart/event-loop; remediar sólo bug confirmado sin alterar contratos.
 - **Requisitos EARS:** BPP2-API-001, BPP2-API-002, BPP2-API-003, BPP2-API-005, BPP2-API-006, BPP2-API-007
@@ -150,7 +150,7 @@ El estado de requisitos en SPEC describe el baseline; el estado de tarea describ
 - **Estado:** PENDING
 - **Gate de autorización:** G0; cambio de contrato o seguridad requiere permiso adicional expreso
 
-# # BPP2-T13 — F07: Verificar seguridad y delimitar revisión real
+## BPP2-T13 — F07: Verificar seguridad y delimitar revisión real
 
 - **Descripción:** Probar origenRO/ámbitos/allowlists/credenciales ocultas; registrar si cambios de retención/auditoría/acceso requieren Claire; sin promover datos reales.
 - **Requisitos EARS:** BPP2-SEC-001, BPP2-SEC-002, BPP2-SEC-003, BPP2-SEC-005
@@ -162,7 +162,7 @@ El estado de requisitos en SPEC describe el baseline; el estado de tarea describ
 - **Estado:** PENDING_REAL_GOVERNANCE
 - **Gate de autorización:** G0; Claire si impacto protegido; desarrollo sintético no acredita uso real
 
-# # BPP2-T14 — F07: Ejecutar regresión telemetría y Parte3
+## BPP2-T14 — F07: Ejecutar regresión telemetría y Parte3
 
 - **Descripción:** Reusar tests existentes de telemetry/report/subflows/board_pack y source hashes; no modificar ni deshabilitar Parte3.
 - **Requisitos EARS:** BPP2-REG-001, BPP2-REG-003, BPP2-REG-004
@@ -174,7 +174,7 @@ El estado de requisitos en SPEC describe el baseline; el estado de tarea describ
 - **Estado:** PENDING
 - **Gate de autorización:** G0; cualquier cambio de telemetría requiere alcance separado
 
-# # BPP2-T15 — F07: Cerrar evidencias integrales y RTM
+## BPP2-T15 — F07: Cerrar evidencias integrales y RTM
 
 - **Descripción:** PGnuevo y dataset12clínicas9/3 calculado independientemente; CLI->SQL->API->pack y fault matrix; asociar cadaV con resultado, no sumar suites históricas.
 - **Requisitos EARS:** BPP2-TST-001, BPP2-TST-002, BPP2-TST-003, BPP2-TST-004
@@ -186,7 +186,7 @@ El estado de requisitos en SPEC describe el baseline; el estado de tarea describ
 - **Estado:** PENDING
 - **Gate de autorización:** G0+G3; operaciones de datos sólo QAaislada; no env compartido
 
-# # BPP2-T16 — F08: Completar documentación controlada del incremento
+## BPP2-T16 — F08: Completar documentación controlada del incremento
 
 - **Descripción:** Ampliar diseño con CLI/cadencia/cache/opcional/decisiones; actualizar README inglés/español locales de uso afectado. Conservar historia y no tocar briefing.
 - **Requisitos EARS:** BPP2-CLI-006, BPP2-TST-005, BPP2-TST-006
@@ -198,7 +198,7 @@ El estado de requisitos en SPEC describe el baseline; el estado de tarea describ
 - **Estado:** PENDING_IMPLEMENTATION
 - **Gate de autorización:** G0; cambios de decisiones relevantes/diseño requieren aprobación; esta sesión no edita diseño
 
-# # BPP2-T17 — F08: Revisar entrega documental y futura implementación
+## BPP2-T17 — F08: Revisar entrega documental y futura implementación
 
 - **Descripción:** Aplicar validate-delivery de forma read-only a criterios del alcance; separar PASSdelSDD de BLOCKEDimplementación. Futura entrega se revisa de nuevo tras pruebas.
 - **Requisitos EARS:** BPP2-ARC-008, BPP2-SEC-004, BPP2-TST-005, BPP2-TST-006
@@ -210,7 +210,7 @@ El estado de requisitos en SPEC describe el baseline; el estado de tarea describ
 - **Estado:** COMPLETED_DOCUMENTATION; revisión funcional futura PENDING
 - **Gate de autorización:** Skill no concede permisos; reporte autorizado como evidencia documental
 
-# # BPP2-T18 — F08: Preparar revisión Git sólo si se solicita
+## BPP2-T18 — F08: Preparar revisión Git sólo si se solicita
 
 - **Descripción:** Proponer partición runtime/cache/opcional/tests/docs y branch; comprobar diff/status/preexistentes. No ejecutar commit/push/PR en esta sesión.
 - **Requisitos EARS:** BPP2-SEC-004, BPP2-TST-006
@@ -223,7 +223,7 @@ El estado de requisitos en SPEC describe el baseline; el estado de tarea describ
 - **Gate de autorización:** G4 y autorización expresa separada commit/push/PR/merge/despliegue
 
 
-# # Incremento posterior autorizado: «comienza»
+## Incremento posterior autorizado: «comienza»
 
 La tabla anterior conserva el plan/baseline de la sesión SDD. Ver [estado de implementación](implementation-status.md): T03runtime/packaging verificado; T07clasificación completada, opcional pendienteG2; T11CLI configurada implementada y verificada con Prefect/PostgreSQL y comando exacto; T02caducidad y T08/T10protegidos siguen pendientes de respuestas. Suite enfocada69PASS más1caso independiente de CLIexacta, no suite completa ni suma con60unitarias.
 

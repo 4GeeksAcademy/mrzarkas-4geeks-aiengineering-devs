@@ -4,7 +4,7 @@
 
 Cobertura documental completa del enunciado confirmado: todas sus27secciones, cinco fases evaluables de§21, F00–F08 de§23 y19ítems del DoD/checklist§26. La cobertura documental no significa conformidad de runtime. Cada uno de los91IDs tiene prueba/comprobaciónV y tarea asociada; la evidencia esperada no es evidencia ejecutada.
 
-# # Auditoría de cada cláusula oficial
+## Auditoría de cada cláusula oficial
 
 IDs abreviados en esta tabla añaden el prefijo BPP2-. Cada test individual y tarea se resuelve en la matriz exhaustiva siguiente. Los estados compuestos indican cobertura parcial de una sección; los requisitos individuales conservan su propia clasificación.
 
@@ -38,7 +38,7 @@ IDs abreviados en esta tabla añaden el prefijo BPP2-. Cada test individual y ta
 | O§26: DoD futuro completo | official-statement.md §26 | CLI-001,RES-001,CCH-001,TRF-004,TST-002 | BLOCKED | Checklist individual abajo; fórmula sin resolver y requisitos ausentes |
 | O§27: Resumen/estado/finSDD/noimplementación | official-statement.md §27 | ARC-008,TST-005,TST-006 | COMPLIANT | Informe/estadísticas y preparaciónBLOCKED; no desarrollo |
 
-# # Cinco fases evaluables y fases de implementación
+## Cinco fases evaluables y fases de implementación
 
 | Fase evaluable O§21 | IDs EARS | Tarea / evidencia esperada |
 |---|---|---|
@@ -50,7 +50,7 @@ IDs abreviados en esta tabla añaden el prefijo BPP2-. Cada test individual y ta
 
 F00T01–02;F01T03;F02T04–06;F03T07–08;F04T09–10;F05T11;F06T12;F07T13–15;F08T16–18. Las fases12/14/16/17del enunciado son referencias de evaluación, no autorización de implementación.
 
-# # Checklist oficial O§26, cada ítem literal
+## Checklist oficial O§26, cada ítem literal
 
 | # | Ítem oficial | ID EARS | Estado actual | Método / tarea |
 |---|---|---|---|---|
@@ -74,7 +74,7 @@ F00T01–02;F01T03;F02T04–06;F03T07–08;F04T09–10;F05T11;F06T12;F07T13–15
 | 18 | Todos los requisitos oficiales estén cubiertos por evidencias verificables | TST-002,TST-005 | PARTIALLY COMPLIANT | Mapeo100%documental; ejecuciónactualfaltante/T15 |
 | 19 | Se hayan respetado los gates de AGENTS.md | SEC-004,ARC-008 | COMPLIANT | SóloSDDautorizado; futuroG0/G1/G2 |
 
-# # RTM exhaustiva de los requisitos EARS
+## RTM exhaustiva de los requisitos EARS
 
 O=obligatorio del ejercicio; B/D=heredado de Parte1; A/C=proyecto; R=derivado técnico de reconciliación. Propuestas de cache/optional/config no son autorizaciones; G0/G2 y D2-05 se registran en TASKS. V identifica escenario verificable; los nombres de archivos de tests son ubicaciones futuras/actuales, nunca ejecución implícita.
 
@@ -172,7 +172,7 @@ O=obligatorio del ejercicio; B/D=heredado de Parte1; A/C=proyecto; R=derivado t�
 | The audit shall classify every official clause and checklist item against implementation evidence. | O§§18–23,26–27; A | BPP2-TST-005 | validation/SDD | V-TST-005 | BPP2-T01 | Tabla oficial y RTM; categorías solicitadas y brechas enlazadas. |
 | The audit shall preserve historical SDD artifacts and an integral copy of the official statement. | O§§18–23,26–27; A | BPP2-TST-006 | validation/SDD | V-TST-006 | BPP2-T01 | Expediente nuevo; SHA256 source==copy; históricos sin modificación. |
 
-# # Disposición de casos no aplicables
+## Disposición de casos no aplicables
 
 Denominador cero: no ratio en los cuatro KPI, V-TRF-009 prueba alcance; no inventar fórmula. Scheduler/deployment/Cloud/Supabase: no requisitos obligatorios de esta revisión, runtime existente se reutiliza. Dashboard visual nuevo: fuera de alcance; Parte3 existente es board pack Markdown y subflows, V-REG-003/004. Pruebas de infraestructura/despliegue/PHIreal: no ejecutadas ni autorizadas. R05 no es N/A: queda BLOCKED hasta decisión. La ratificación de estas disposiciones corresponde a la revisión del SDD/evaluador cuando afecten equivalencia académica.
 

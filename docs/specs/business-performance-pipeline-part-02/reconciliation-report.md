@@ -2,7 +2,7 @@
 
 [Oficial íntegro](official-statement.md) · [SPEC](spec.md) · [PLAN](plan.md) · [TASKS](tasks.md) · [RTM](traceability-matrix.md).
 
-# # Baseline y método
+## Baseline y método
 
 Inspección del 2026-12-29: rama `main`, HEAD `6e84af8`, upstream `origin/main` local con0ahead/0behind. No se hizo fetch: no se afirma actualidad del servidor remoto. Working tree inicial: sólo `?? healthcore-BRIEFING.md`, sin staged/unstaged tracked. Se conserva ese archivo íntegro, sin staging. La rama sugerida `feature/business-performance-pipeline-resilience` no existe en las referencias inspeccionadas; no creada. El nuevo expediente es el único cambio de esta sesión.
 
@@ -10,7 +10,7 @@ Inspección del 2026-12-29: rama `main`, HEAD `6e84af8`, upstream `origin/main` 
 
 La petición adicional del usuario declara el adjunto fuente oficial y autoriza copiarlo íntegramente. También fija auditoría incremental, conservación de Parte3 y resolución previa de caducidad. No concede código/commit/dependencias/infra. El adjunto se conserva byte a byte en official-statement.md, sin añadir prefacio. Clasificación por requisito en SPEC y por cada sección/checklist en RTM; las etiquetas no sustituyen pruebas de ejecución.
 
-# # Fuentes consultadas y discrepancias históricas
+## Fuentes consultadas y discrepancias históricas
 
 Orden inicial: CONTEXT, AGENTS, product-context, technology-stack, current-state; después memory-bank/README y conventions, Rules/README y Rules01/07/09 activas;02/03/04/05/08 contrastadas según documentación y componentes futuros. Rule06 sin cambios de incidencias. No runtime de activación automática verificado; se leyeron explícitamente. skills/README y validate-delivery leídos; skill de revisión se aplica al finalizar documentos.
 
@@ -22,7 +22,7 @@ Parte1: PIPELINE_DESIGN y spec/plan/tasks, delivery/reconciliation/implementatio
 
 Código contrastado: pyproject/uv.lock central, app/main y db/session, auth/dependencies, telemetry/models/repository/analysis/report/router/source_closure/supply_schemas, reporting/router/schemas/policies/models y package extraction/metrics/transformation/publication/orchestration/local_runner/observability/jobs/requests. Migraciones0014–0025, en particular0024/0025; tests existentes de métricas, telemetry/report, schema/ETL/API/observability/subflows/board_pack y harness aislado. No se consultaron valores de .env ni datos de pacientes.
 
-# # Matriz de reconciliación
+## Matriz de reconciliación
 
 | Referencia | Requisito original | Estado actual | Evidencia | Discrepancia | Impacto | Resolución propuesta |
 |---|---|---|---|---|---|---|
@@ -39,7 +39,7 @@ Código contrastado: pyproject/uv.lock central, app/main y db/session, auth/depe
 | R11 O§7/17; D vigente | services/reporting y extracción/transform fuera del router | COMPLIANT por inspección | Central app.reporting, paquete data instalado/Hatch force-include | P3: rutas lógicas del ejercicio no son literales del monorepo | Crear segunda API o código data/process contradice traslado/Rules | Reutilizar arquitectura aprobada; ninguna reubicación nueva |
 | R12 O§20/21/26; usuario | Pruebas/evidencias y Parte3 intacta | NOT VERIFIED para runtime actual; histórico inspeccionado | XML final de traslado y tests existentes, pero no nueva ejecución | P1: no evidencia nueva de cache/optional/CLI y aceptación actual | Conteos anteriores no prueban requisitos nuevos | RTM de91IDs, ampliar sólo gaps y pruebas necesarias; no asumir dashboard visual existente |
 
-# # Caducidad: dos definiciones, código e impacto
+## Caducidad: dos definiciones, código e impacto
 
 B§2, texto exacto: **“How many supply batches at a clinic were flagged as approaching their expiry date during the month.”** B§4, texto exacto: **“expiry_risk_count — Expiry Risk Count: count of supply_expiry_flagged for the month”**. D§3: **“Número de lotes distintos marcados ese mes, COUNT(DISTINCT lot_id) por clínica, según D03 sintética”**. Es discrepancia entre redacción semántica de lotes y instrucción de agregado de eventos; no corregir B/D silenciosamente.
 
@@ -58,7 +58,7 @@ Los ejemplos son cálculo independiente de expresiones, no ejecución ni autoriz
 
 D2-05 ofrece dos resoluciones reviewables: (A) ratificar lote único y documentar que COUNT de flags canónicos es equivalente sólo bajo invariante demostrada1flag/lote/clínica/mes; mantener código, agregar prueba/clarificación; (B) ratificar count de flags/eventos como regla, evaluar cambio mínimo en cálculo/QA y efectos Parte3, sin modificar productores/telemetría ni tratarlo como editorial. Recomendación A concuerda con B§2 y política sintética previa; sigue pendiente de aprobación de la discrepancia. Si se necesita cambiar contratos de origen, queda fuera del alcance autorizado, dependencia separada.
 
-# # Decisiones propuestas y gates
+## Decisiones propuestas y gates
 
 | ID | Decisión | Estado / autorización |
 |---|---|---|
@@ -71,7 +71,7 @@ D2-05 ofrece dos resoluciones reviewables: (A) ratificar lote único y documenta
 | D2-07 | Mantener2027 sintético; ampliar años sólo con calendario/cobertura aprobado | EXISTING_SCOPE; ampliación OPEN por separado; no simular fechas operativas |
 | D2-08 | Conservar contratos API/Parte3 y almacenar diagnóstico opcional sólo interno | PROPOSED; sin nuevos contratos públicos; si son necesarios autorización separada |
 
-# # Riesgos y preparación
+## Riesgos y preparación
 
 No nuevos eventos/fórmulas/tablas de negocio se inventan. Fuente histórica sin coste/departamento/lote/cobertura queda Incomplete; ni ledger/outbox/scanner prueban cierre mensual automáticamente. Defecto de fuente que impida KPI se registra aparte, nunca se arregla aquí. Controles sintéticos permiten pruebas, no certificación real de12clínicas. Revisión de Claire, retención reporting/cache y acceso internacional reales siguen abiertos; no atribuir a Claire aprobación ni título corporativo distinto de CONTEXT.
 
@@ -79,7 +79,7 @@ P0 abierto: R05/D2-05. P1 abiertos: R02/R03/R04/R06/R08/R09/R10/R12. P2 propuest
 
 **BLOCKED para conformidad completa de implementación** hasta resolver D2-05. Los91requisitos cubren el ejercicio; las tareas futuras sólo remediaciones/pruebas/docs. SDD documental separado validable; G0/G2 y validaciones faltantes condicionan desarrollo. No se ejecuta implementación ni se declara runtime nuevoPASS. Parte3 conserva subflows/board_pack, sin evidencia de dashboard visual que deba reconstruirse.
 
-# # Integridad y estadísticas documentales
+## Integridad y estadísticas documentales
 
 Enunciado oficial y adjunto original: SHA256 `06712a615258a18782085c83429d4d528424d7f50b43da63ecd3fd413b6491bd`, igualdad byte a byte. Briefing preexistente conservado: SHA256 `81a5a688dd280ee11a975e7862d6d533ab8f8b9a58ead4ffaee404e358b945da`. No se incorpora a staging ni se modifica.
 

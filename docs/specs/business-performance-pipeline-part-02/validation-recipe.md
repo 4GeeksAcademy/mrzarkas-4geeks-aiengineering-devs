@@ -53,3 +53,11 @@ git diff --check
 El binario uv disponible en la sesión estaba en la caché local; se ejecutó con cache temporal privado. `--no-sync` evita una sincronización adicional de dependencias. El comando Python real con país/mes y el comando sin argumentos mediante `BPP_COUNTRY=US` se verificaron en las pruebas de CLI, con publicación SQL y fuente intacta.
 
 Después de revisar XML y sanitizar contraseñas, detener sólo el cluster creado mediante `pg_ctl -D <directorio-propio-verificado>/data -m fast stop`. Conservar archivos privados fuera del repositorio; no borrar bases, volúmenes o archivos del usuario. La validación no inicia servicios compartidos, no despliega y no modifica el calendario operativo.
+
+## Reejecución del cierre posterior
+
+Tras la autorización del validador compartido, se reconstruyó la rueda y se reinstaló únicamente healthcore-central-api offline/no-deps. `python3 /private/tmp/hc_bpp2_closure_calendar.py --prepared` pasó6casos en48.88s; `python3 /private/tmp/hc_bpp2_closure_full.py --prepared` pasó1086casos en403.22s sin fallos ni omisiones. El caso real_clock del E2E no sustituye clock.now: procesa noviembre2026mediante CLIraíz, SQL y HTTP de las mismas publicaciones, para US/UK. El2027QAse conserva como segundo caso.
+
+La nueva política UTC es interna y explícita; la fuente conserva2027por defecto. OpenAPI se comparó con una extracción privada de HEAD y sigue idéntico. El cluster propio continúa arrancado porque la revisión automática rechazó su parada incluso con autorización posterior; la limpieza manual exacta está en closure-progress.md. No repetir la operación mediante una vía alternativa.
+
+Resolución posterior: el usuario realizó la parada manual y confirmó «hecho». postmaster.pid ausente y el último log de apagado verifican el cierre del cluster; closure-cleanup-check.json. El bloqueo operativo anterior está resuelto.

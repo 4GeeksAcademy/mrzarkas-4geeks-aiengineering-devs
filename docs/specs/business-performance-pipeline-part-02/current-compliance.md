@@ -1,5 +1,7 @@
 # Conformidad vigente — prototipo sintético, 2026-12-30
 
+**Actualización posterior:** esta tabla conserva la evaluación anterior al cierre. CLI-003 y TST-004 ya tienen evidencia de la cadena única con el mes anterior real2026; los encabezados están corregidos y la regresión completa suma1086PASS. La evaluación funcional de cierre aparece al final y en [closure-delivery-review.md](closure-delivery-review.md). La limpieza manual del cluster ya fue ejecutada por el usuario y verificada; la revisión de cierre termina en PASS.
+
 Esta revisión sustituye **para el estado actual** las clasificaciones del baseline en SPEC/PLAN/TASKS/RTM y los informes de incremento inicial; conserva esos documentos como historia. [Autorización](authorization-2026-12-30.md) · [Revisión final](resilience-delivery-review.md) · [Reproducción](validation-recipe.md).
 
 Alcance verificado: prototipo regional development/test, PostgreSQL local y meses soportados de2027. COMPLIANT significa implementación o requisito documental verificado **dentro de ese alcance**, sin certificar HIPAA/UK GDPR, piloto o producción. ARC-008 se evalúa sobre la entrega SDD original, que antecedió a la autorización de implementar; no se aplica retroactivamente como prohibición al incremento autorizado.
@@ -188,3 +190,11 @@ D2-01/D2-02 autorizadas e implementadas; D2-03/D2-04/D2-06/D2-08 implementadas c
 T01–T17: completadas para el alcance sintético2027, mediante remediación cuando hubo defecto y verificación de funciones reutilizables cuando ya existían. T02 no modifica fórmula: cierra la discrepancia con decisión y test. T03 no añade dependencias ni modifica lock. T04 añade bounds en adaptador de data sin editar fuente. T06/T09/T12–T14 reutilizan contratos/publicación/seguridad/Parte3 existentes. T15 ejecuta la aceptación integrada; T16 actualiza diseño/README; T17 revisa el alcance autorizado, no un piloto. T18 mantiene su disposición: preparación de partición reviewable y propuesta de rama; operaciones Git **NOT AUTHORIZED**, no una tarea obligatoria de implementación pendiente.
 
 Las cinco fases evaluables (flows/tasks, resiliencia, idempotencia, script, endpoints) tienen evidencia en la tabla EARS. F00–F08 se cierran para el incremento aprobado; la generalización del calendario no se marca implementada.
+
+## Evaluación funcional posterior de cierre
+
+La nueva autorización resuelve el cambio compartido de source_closure. Los puntos CLI, documentación y E2E están COMPLIANT. Se mantienen los91IDs originales; no se redefine ningún KPI. CLI-003 se verifica con reloj real y entorno regional; TST-004 se verifica con las mismas publicaciones por comando raíz, SQL y HTTP. La ruta2027se conserva y la política UTC explícita atiende otros meses manuales cerrados.
+
+Las cláusulas6/16/20/22/26 antes parcialmente conformes tienen cierre funcional: meses manuales admitidos, cadena E2E única,60encabezados corregidos y suite1086PASS/0fallos/0skips. Los19ítems del checklist tienen evidencia funcional conforme en este alcance sintético. Scheduler, revisión avanzada y backfill por lotes mantienen sus límites anteriores, sin ampliar esos requisitos opcionales.
+
+El cierre operativo queda resuelto: el usuario ejecutó la parada manual, postmaster.pid está ausente y el último log confirma el apagado. La revisión del incremento termina en PASS. No implica aprobación clínica/producción.

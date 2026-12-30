@@ -4,7 +4,7 @@ Fecha: 2026-12-29 (Europe/Madrid). Baseline: `main` / `6e84af8`, igual a `origin
 
 [Enunciado oficial íntegro](official-statement.md) · [PLAN](plan.md) · [TASKS](tasks.md) · [RTM](traceability-matrix.md) · [Reconciliación](reconciliation-report.md).
 
-# # Contexto, objetivo y alcance
+## Contexto, objetivo y alcance
 
 HealthCore opera 12 clínicas, 9 US y 3 UK. El objetivo es conformidad del Monthly Clinic Supply Performance Report con Prefect 3: cuatro KPI de suministros mensuales por clínica, monedas separadas y sin información de pacientes. El informe técnico de telemetría sigue separado. Todo uso actual es prototipo sintético pre-MVP; no piloto/producción.
 
@@ -12,19 +12,19 @@ Esta sesión produce exclusivamente SDD. La futura remediación reutiliza extrac
 
 Fuera de alcance: modificar telemetría o sus contratos, crear dashboard/UI, revertir Parte3, cambiar fórmula sin decisión, instalar dependencias, alterar datos, nuevos servicios/Cloud/deployments, CI/infra/env/auth, modificar migraciones existentes, Memory Bank/Rules/CONTEXT o el briefing no rastreado; commits/push/PR/merge/despliegue.
 
-# # Referencias y precedencia
+## Referencias y precedencia
 
 O = [enunciado oficial](official-statement.md), confirmado por el usuario como fuente íntegra de fases/checklist; sus §§1–27 se conservan. B = [briefing de Data Pipelines](../../../healthcore-BRIEFING.md), original sin seguimiento, hash en reconciliación. T = [briefing de Telemetría embebido en ejercicio01](../../telemetry/ejercicio01.md#empresa-briefing); no son intercambiables. D = [PIPELINE_DESIGN aprobado](../../../data/pipelines/PIPELINE_DESIGN.md). A = [AGENTS](../../../AGENTS.md); C = [CONTEXT](../../../CONTEXT.md). E = código/configuración en las rutas físicas recogidas en PLAN y reconciliación. R = este expediente, discrepancias R01–R12.
 
 Otros documentos efectivamente contrastados: SDD histórico `../business-performance-pipeline/{spec,plan,tasks}.md`, matrices/revisiones Parte2 y traslado ETL, ratificaciones `synthetic-policy-authorization.md` y `source-correction-authorization.md`; cuatro ejercicios de telemetría, telemetry-plan, event-schemas y supply-event-schemas; remediación de telemetría/decisiones/readiness. Contexto obligatorio y Rules se detallan en reconciliación. Precedencia: negocio CONTEXT; estado técnico código/configuración; Memory Bank contexto histórico; README convenciones; Rules alcance. Las discrepancias no se corrigen en sus fuentes.
 
-# # Baseline y conformidad
+## Baseline y conformidad
 
 La Parte1 está guardada en commit `1e419e4`, ancestro de HEAD; la telemetría corregida `576801f` también. PR9 integró Partes2/3; PR10 trasladó el ETL. Prefect `3.9.5` está en lock central; Python `>=3.12,<3.13`. Falta `data/pipelines/pipeline.py`. Las tasks existentes tienen `NO_CACHE`, `persist_result=False` y home temporal. `return_state=True` existe para subflows críticos, sin task opcional. El clasificador reintenta casi todo salvo `PipelineIncomplete`. Caducidad calcula lotes distintos; briefing §4 dice contar flags: decisión bloqueante R05.
 
 COMPLIANT indica criterio confirmado por inspección cuando ésta basta; NOT VERIFIED indica comportamiento que necesita ejecución. PARTIALLY COMPLIANT describe cobertura parcial; NON-COMPLIANT, contradicción comprobada; NOT IMPLEMENTED, ausencia comprobada; BLOCKED, dependencia/decisión imprescindible. Evidencia histórica 1028 pruebas del traslado se conserva como histórica; no es ejecución de esta revisión.
 
-# # Contrato de KPI y calidad
+## Contrato de KPI y calidad
 
 Todos comparten ventana UTC `[month_start,siguiente_mes)`, grain `(clinic_id,month_start)`, atributo country y USD/GBP sin FX. Las propiedades canónicas 1.4.0 llegan en `tags` allowlisted; `tags.total_cost` aporta el coste, nunca `value`. Identidad de evento `(source_instance,eventId)` y clave semántica de movimiento/episodio/lote; no identificadores personales.
 
@@ -43,7 +43,7 @@ Todos comparten ventana UTC `[month_start,siguiente_mes)`, grain `(clinic_id,mon
 
 Nulos, NaN, alcance erróneo y overflow impiden publicación; no descartar silenciosamente contribuciones obligatorias. Duplicados idénticos cuentan una vez; conflictos requieren revisión autorizada. Fuera de orden no afecta hash; eventos tardíos se asignan al mes del hecho. Mes vacío sólo da cero con cobertura positiva de todas clínicas esperadas. No hay denominadores ni ratios en v1: el caso denominador cero es no aplicable, sin inventar KPI. Valores naive se rechazan; aware se normalizan UTC, incluido fin de año y límites de mes. Revisiones por hash conservan fuente y ambos grupos, bajo ratificación sintética previa; no anulación/FX.
 
-# # Persistencia y contratos públicos congelados
+## Persistencia y contratos públicos congelados
 
 Destino B§5: `id UUID PK DEFAULT gen_random_uuid()`, `clinic_id TEXT NOT NULL`, `country TEXT NOT NULL`, `month_start DATE NOT NULL`, `total_supply_cost NUMERIC NOT NULL DEFAULT 0`, tres counts `INTEGER NOT NULL DEFAULT 0`, `currency TEXT NOT NULL`, `computed_at TIMESTAMPTZ NOT NULL DEFAULT now()`, `UNIQUE(clinic_id,month_start)`. Son diez columnas. 0024 ya normaliza destino; linaje vive aparte. No recrear tabla ni modificar 0024.
 
@@ -56,7 +56,7 @@ Destino B§5: `id UUID PK DEFAULT gen_random_uuid()`, `clinic_id TEXT NOT NULL`,
 
 RunStatus mantiene `run_id,status,started_at,finished_at,window_start,window_end,records_processed,records_loaded,calculation_version,error_code`; status público Pending/Running/Completed/Incomplete/Failed. Fechas ISO, UUID texto y Decimal como número JSON exacto, no float ni string pública. Errores `{detail}` sanitizados, headers private/no-store/Vary Authorization. El contrato del GET mensual no incluye department ni computed_at: detalle interno, sin ampliar JSON. Tasks opcionales fallidas no introducen CompletedWithWarnings: publicación válida sigue Completed, diagnóstico secundario interno durable.
 
-# # Requisitos normativos EARS
+## Requisitos normativos EARS
 
 Sólo esta tabla define obligaciones normativas del incremento. Tipo EARS explícito, prioridad P0–P2 y estado auditado; cada criterio contiene su método. Los IDs V son pruebas/comprobaciones propuestas, no pruebas ejecutadas. Origen por fila distingue ejercicio (O), heredado (B/D), proyecto (A/C) y derivado técnico (R). Dependencia global G0 = revisión/aprobación del SDD; D2-05 bloquea caducidad; D2-01/02/03 requieren autorización de configuración/almacenamiento; T13 delimita gobernanza real. La RTM enlaza cada ID con prueba, tarea y evidencia esperada.
 
@@ -154,7 +154,7 @@ Sólo esta tabla define obligaciones normativas del incremento. Tipo EARS explí
 | BPP2-TST-005 | Ubiquitous | The audit shall classify every official clause and checklist item against implementation evidence. | P1 | O§§18–23,26–27; A | COMPLIANT | V-TST-005: Tabla oficial y RTM; categorías solicitadas y brechas enlazadas. | G0 / T01 |
 | BPP2-TST-006 | Ubiquitous | The audit shall preserve historical SDD artifacts and an integral copy of the official statement. | P0 | O§§18–23,26–27; A | COMPLIANT | V-TST-006: Expediente nuevo; SHA256 source==copy; históricos sin modificación. | G0 / T01 |
 
-# # No funcionales, riesgos, dependencias y aceptación
+## No funcionales, riesgos, dependencias y aceptación
 
 Mantenibilidad: una implementación ETL, funciones de cálculo puras, tipos/refs explícitas y docs bilingües locales. Testabilidad/reproducibilidad: uv frozen, Python3.12, fixtures de suministros, DB aislada, golden independiente; cache probado en procesos distintos. Resiliencia/consistencia: retries selectivos, checkpoints y marker, idempotencia/fencing y metadata separada. Rendimiento: medir volumen/tiempos/memoria en QA; no inventar SLA ni disponibilidad. Seguridad: mínimo privilegio y ámbito regional, resultados allowlisted, ninguna PHI real/simulada ni secreto en artefactos. Observabilidad: reutilizar reporting y Prefect local, sin segundo stack.
 
@@ -162,7 +162,7 @@ La aceptación documental exige copia íntegra, cinco artefactos coherentes, cob
 
 Riesgos abiertos: caducidad R05; calendario sólo2027 R06; cap de extracción R09; doble capa retries R08; cache y metadata requieren configuración/almacenamiento autorizado; caída total PostgreSQL limita registro inmediato; aprobación de Cumplimiento real, retención y transferencias pendientes para uso real. Las decisiones técnicas propuestas no alteran permisos ni comprometen infraestructura.
 
-# # Definition of Done y preparación
+## Definition of Done y preparación
 
 SDD terminado: criterios documentales verificados, diff sólo autorizado, trazabilidad sin huérfanos, revisión validate-delivery PASS del alcance documental. Desarrollo terminado: checklist O§26 y RTM completa con pruebas ejecutadas, KPI/contratos exactos, origen intacto, Parte3 preservada, gates satisfechos y limitaciones declaradas. BLOCKED no es PASS de implementación.
 

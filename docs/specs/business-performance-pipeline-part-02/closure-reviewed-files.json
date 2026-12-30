@@ -1,0 +1,172 @@
+[
+  {
+    "path": "services/central-api/tests/test_business_cli_sql_http_e2e.py",
+    "sha256": "a474541fc14c7232e9c21b70645d5de1801fd4071fed0f135189f3d7ed17678e",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "services/central-api/tests/test_business_manual_month_policy.py",
+    "sha256": "f0cad5989fc0c99f9b5e6e70e087d8853138037eff88f907e7ccd929d7abf01f",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "data/pipelines/PIPELINE_DESIGN.md",
+    "sha256": "120901cd819750ca7e7af9a4f2c208863466259ee9c031077a9b8222ff6ba4c5",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "data/pipelines/business_performance/README.es.md",
+    "sha256": "68e2770615ec0ba728ae8d1a93aaf38e6b408c4e3bdddb2c01fc4b39c339f6c7",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "data/pipelines/business_performance/README.md",
+    "sha256": "813b04474c5f1b5b965fa212810a9abe4269ce32dfaeb3559f83e50ea0f5ded5",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "data/pipelines/business_performance/src/healthcore_business_performance/extraction.py",
+    "sha256": "e3955209e347fb58140605e26d6cdb5912fd22636684fe40c8a575e3e4e645a6",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "data/pipelines/business_performance/src/healthcore_business_performance/metrics.py",
+    "sha256": "ec5d8b371ba7284bc9d37a6f48e45359039cc721bacc05dbb24822ec2b6f852b",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "data/pipelines/business_performance/src/healthcore_business_performance/publication.py",
+    "sha256": "ced58c15169af7019f97e362d5aa21c97edc40e9bd3bc9fd4e32d22a8681df74",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "data/pipelines/business_performance/src/healthcore_business_performance/requests.py",
+    "sha256": "9cb1fbfe69b8d53e58cd9275c951d076b02ff8317d1294d8e52e4a790ecfc43a",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "services/central-api/app/reporting/README.es.md",
+    "sha256": "a08d15f321dde8108c51769dd9f5cb8177ca19c1794d138fbeaf65e0a10c05cc",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "services/central-api/app/reporting/README.md",
+    "sha256": "9807f2aef131294d0c66219fac08f501c2a6fd28fb2c9448ae3a7d507acadc47",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "services/central-api/app/telemetry/source_closure.py",
+    "sha256": "82193a7dc4474d662ea6f0784349a4ad2493acf5bddc6e41aa71b31ec71f59d2",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "docs/specs/business-performance-pipeline-part-02/closure-authorization.md",
+    "sha256": "142e51dfa8ee7fa8807ef6508f61a5d0b59fd78a0a6db80a9dd90f09a3660bae",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "docs/specs/business-performance-pipeline-part-02/closure-calendar-tests.xml",
+    "sha256": "b1cd4724c1e8d9b33d25b44d547af565f79f505507e295774c7b3da33d233565",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "docs/specs/business-performance-pipeline-part-02/closure-cleanup-check.json",
+    "sha256": "4c63f73a0fc407a7bfd0a12173e66c932196e208b641471fc2d3d19595f41322",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "docs/specs/business-performance-pipeline-part-02/closure-contract-checks.json",
+    "sha256": "880a900a7cf3466d810d2107714963139aae23d90adf8b24b4d69ad53c97a2a6",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "docs/specs/business-performance-pipeline-part-02/closure-delivery-review.md",
+    "sha256": "b874933dc88205ce367cdf9f5c0e8a62d378af14a79aabf55e248af40f851fbb",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "docs/specs/business-performance-pipeline-part-02/closure-e2e-tests.xml",
+    "sha256": "7798b1c3638a80eecf31fbf409c2bf8ecb1bc4775c90a5ea76e9f397c5b6ee1a",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "docs/specs/business-performance-pipeline-part-02/closure-full-tests.xml",
+    "sha256": "a09e2cf07e8831536252da46435483f50f3aca4ee8306ac8877666dcb146f614",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "docs/specs/business-performance-pipeline-part-02/closure-progress.md",
+    "sha256": "e72545aa38881800fec6d6836ccc9d65c7bfb6e05ee2b7b50abc9e832f675c68",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "docs/specs/business-performance-pipeline-part-02/closure-runtime-hashes.json",
+    "sha256": "e0b8d8bf6fce6febeb426fd09081a5d18cab1bfd76b6a10b2b176fc18c8a349c",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "docs/specs/business-performance-pipeline-part-02/closure-static-checks.json",
+    "sha256": "884aaa9b0dc0dfb66ab9e4ea1116483fc46813e4c7a5790679fe24031028a75b",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "docs/specs/business-performance-pipeline-part-02/closure-verification.json",
+    "sha256": "46243c936a7a83a184c7907954c3f84ad72cd07a50cfbea7cbfea6ae57fbd456",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "docs/specs/business-performance-pipeline-part-02/README.md",
+    "sha256": "fbba3a40f7d918af2acbbe2bd1527413384b6b51b5cf2ebe816a1a554a61d639",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "docs/specs/business-performance-pipeline-part-02/current-compliance.md",
+    "sha256": "8897714a4328cd06466e326f8e9465abbf4c686cd315da53da005a73a36e4d8f",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "docs/specs/business-performance-pipeline-part-02/implementation-review.md",
+    "sha256": "64eb9278171a2a1e736a85e94b8764c95371c46524e887d8a5605326e2439608",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "docs/specs/business-performance-pipeline-part-02/implementation-status.md",
+    "sha256": "43450199d7c8274c056673deed76d633286bfb31935338a551bda83f5ab2ba67",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "docs/specs/business-performance-pipeline-part-02/plan.md",
+    "sha256": "ce297afd3a4ce9c28b9f58f3dc45896e346f9765ab5c94aaac3702d2f0a18596",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "docs/specs/business-performance-pipeline-part-02/reconciliation-report.md",
+    "sha256": "6126208dc03d9c6080e1a885878e441dff3c5aaa33adf841b4b7b858fb006ea4",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "docs/specs/business-performance-pipeline-part-02/spec.md",
+    "sha256": "2f1fed44989c24fd2976b34d0de68229e93513888f5cc28cb4893d4d74ae3ee1",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "docs/specs/business-performance-pipeline-part-02/tasks.md",
+    "sha256": "3e7dcc35ee48c4831b06786cb8f02a93bc3597752e01e55bfb6c11a79f805355",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "docs/specs/business-performance-pipeline-part-02/traceability-matrix.md",
+    "sha256": "af36693dbc8a9e32843eca974f51da79c3e93e704647feea635222be4da8387e",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "docs/specs/business-performance-pipeline-part-02/validation-recipe.md",
+    "sha256": "aadfe1ac12a4ccb7b832b5b1ed2aa6c76104acfedec933ff494fb22b2817d781",
+    "preexisting_user_file": false
+  },
+  {
+    "path": "healthcore-BRIEFING.md",
+    "sha256": "81a5a688dd280ee11a975e7862d6d533ab8f8b9a58ead4ffaee404e358b945da",
+    "preexisting_user_file": true
+  }
+]

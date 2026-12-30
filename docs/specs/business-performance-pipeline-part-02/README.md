@@ -1,6 +1,8 @@
 # Parte2: reconciliación y remediación sintética
 
-Estado vigente2026-12-30: [conformidad](current-compliance.md), [revisión final](resilience-delivery-review.md), [autorización](authorization-2026-12-30.md), [receta de validación](validation-recipe.md), [comprobaciones](final-verification.json).
+Cierre funcional vigente: [revisión de los tres puntos](closure-delivery-review.md), [verificación1086PASS](closure-verification.json) y [autorización posterior](closure-authorization.md). Los tres puntos están COMPLIANT y la revisión de cierre termina en PASS. El cluster temporal quedó detenido manualmente por el usuario y se verificó su apagado. Los informes siguientes conservan la historia anterior.
+
+Estado previo al cierre: [conformidad](current-compliance.md), [revisión final](resilience-delivery-review.md), [autorización](authorization-2026-12-30.md), [receta de validación](validation-recipe.md), [comprobaciones](final-verification.json).
 
 Siguiente paso preparado: [revisión y partición de los cambios](review-package.md), con manifiesto de archivos y propuesta de tres commits locales. No se han creado commits ni cambiado de rama.
 

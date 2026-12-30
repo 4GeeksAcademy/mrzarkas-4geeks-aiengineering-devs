@@ -1,14 +1,14 @@
 # Revisión de incremento — CLI y reintentos
 
-# # Task y referencia
+## Task y referencia
 
 Comenzar la remediación incremental del SDD tras la indicación del usuario «comienza». Revisión read-only con [validate-delivery](../../../.agents/skills/validate-delivery/SKILL.md). Se distingue el incremento ordinario autorizado de los cambios protegidos todavía pendientes. Rama main, baseline6e84af8; sin staging/commit/push/PR. La revisión SDD anterior sigue siendo histórica y no certifica este runtime.
 
-# # Archivos y evidencia inspeccionados
+## Archivos y evidencia inspeccionados
 
 Contexto obligatorio/MemoryBank/Rules/README de la sesión; SPEC/PLAN/TASKS/RTM/reconciliación del expediente; diff completo tracked y contenidos de untracked. Runtime nuevo: pipeline.py, cli.py, errors.py; cambio pequeño en orchestration.retry_transient. Tests nuevos CLI/clasificación y dos ajustes tipados de fixtures transitorios existentes; README inglés/español del paquete. Artefactos XML/resultados y [estado actual](implementation-status.md), más la rueda normal verificada y la instalación existente refrescada offline/no-deps. No se incluyen archivos de secretos ni estado privado de PostgreSQL.
 
-# # Matriz de aceptación
+## Matriz de aceptación
 
 | Criterio | Estado | Método / evidencia |
 |---|---|---|
@@ -30,7 +30,7 @@ Contexto obligatorio/MemoryBank/Rules/README de la sesión; SPEC/PLAN/TASKS/RTM/
 | AC-09 Scope | PASS | ListaexhaustivaGit: sólo paquete/entrada/tests/docsautorizados; briefingpreexistente conservado; stagingvacío |
 | AC-10 Evidencia | PASS | XMLs y comandos/estado verificables; límites y NOT VERIFIED declarados |
 
-# # Comandos y resultados
+## Comandos y resultados
 
 - `python3 /private/tmp/hc_bpp2_pg_validate.py`: PASS/exit0; PostgreSQL16.2nuevo, SHOWdata_directory verificado, cuatro bases QA con migraciones existentes/seeds; pytestseleccionado69PASS en79.09s. No usa.env ni datos compartidos.
 - `python3 /private/tmp/hc_bpp2_exact_validate.py --prepared`: PASS/exit0;1casoCLIexacto. Última ejecución desde instalación normal de la venv, sinHC_BPP_INSTALLED_RUNTIME;11.28s. Reloj de fixtureQA2027 explícito en sitecustomize, sin parámetro de reloj en producto.
@@ -42,7 +42,7 @@ Contexto obligatorio/MemoryBank/Rules/README de la sesión; SPEC/PLAN/TASKS/RTM/
 
 La primera prueba44PASS tuvo un warning de HOME noescribible; se corrigió el entorno de validación y las siguientes pasaron sinwarnings. El primer build no encontraba trove_classifiers; se añadió su copia cacheada al importpath de build, sin instalarla. uvno podía escribir en cacheexterna; se usó cachetemporal. No hubo rechazo del auto-review. Los resultados previos no se suman como nuevas pruebas de aceptación.
 
-# # Riesgos y recomendaciones
+## Riesgos y recomendaciones
 
 Quedan pendientes las dos preguntas asíncronas: ratificación de caducidad (lotes distintos/equivalencia frente a countflags) y cambios protegidos específicos de cache persistente regional/auxiliar de diagnósticos mediante migración nueva sólo QA. AGENTS exige confirmación expresa de almacenamiento/auditoría/configuración; no se infiere de «comienza» ni de opciones preseleccionadas sin respuesta.
 
@@ -50,7 +50,7 @@ La CLI exige país explícito; defaultprevmonth válido sólo cuando el calendar
 
 Continuar cache/optional/metadata trasG2, y KPItrasD2-05; completar T04–T16 según evidencia y mantener fuente/Parte3. No commit/push/PR/deploy sin autorización separada.
 
-# # Final status
+## Final status
 
 **BLOCKED** para entrega integral de la remediación Parte2 por decisiones/autorizaciones pendientes. El incremento autorizado de CLI y clasificación de reintentos pasó sus verificaciones; BLOCKED no equivale a PASSdelproyecto completo.
 
