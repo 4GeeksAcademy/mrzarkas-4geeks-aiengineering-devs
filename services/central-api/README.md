@@ -658,3 +658,7 @@ calculation cache and optional evaluation: see
 [data pipeline](../../data/pipelines/business_performance/README.md). Apply new
 migrations only to explicitly authorized environments; this delivery validates
 new storage solely on disposable synthetic PostgreSQL.
+
+## Offline sales experiment
+
+The root sales experiment uses this existing uv environment; its code remains in data/pipelines/sales_forecast, without an API or database integration. Approved ML dependencies and Jupyter development tools are in this project lock. See [sales pipeline README](../../data/pipelines/sales_forecast/README.md) for commands and limits.

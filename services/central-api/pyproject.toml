@@ -14,6 +14,9 @@ dependencies = [
     "healthcore-knowledge",
     "pandas>=2.2,<3",
     "prefect>=3.6,<4",
+    "numpy==2.5.5",
+    "scikit-learn>=1.6,<2",
+    "matplotlib>=3.9,<4",
 ]
 
 [build-system]
@@ -34,6 +37,9 @@ reporting-orchestrate = "healthcore_business_performance.local_runner:main"
 [dependency-groups]
 dev = [
     "httpx>=0.27,<1",
+    "ipykernel>=6.29,<8",
+    "nbconvert>=7.16,<8",
+    "nbformat>=5.10,<6",
     "pytest>=8.3,<9",
 ]
 
