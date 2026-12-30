@@ -1,0 +1,383 @@
+{
+  "baseline": "6e84af8",
+  "proposed_branch": "feature/business-performance-pipeline-resilience",
+  "status": "PREPARED_NOT_COMMITTED",
+  "self_hash": "Omitted to avoid recursive hash",
+  "files": [
+    {
+      "path": "data/pipelines/PIPELINE_DESIGN.md",
+      "batch": 2,
+      "sha256": "c834c3dc3191419ee2604de1768f216c4c6ae74f4640941a3d7848b08bdf3152"
+    },
+    {
+      "path": "data/pipelines/business_performance/README.es.md",
+      "batch": 2,
+      "sha256": "7db3dc736300d75efb7ee1b763385ab1a711f6537e137d337946b01a55962200"
+    },
+    {
+      "path": "data/pipelines/business_performance/README.md",
+      "batch": 2,
+      "sha256": "fc8af4f56956179f7ae89355bf1f0149ef091a7f3e7d3d3ec581336e3ba6d800"
+    },
+    {
+      "path": "data/pipelines/business_performance/src/healthcore_business_performance/cli.py",
+      "batch": 2,
+      "sha256": "f408da0c3289f3eb68a76537fa98f40fb05a7c22daabc3e507101fdebcb134ff"
+    },
+    {
+      "path": "data/pipelines/business_performance/src/healthcore_business_performance/computation_cache.py",
+      "batch": 2,
+      "sha256": "813477c7bb8f6ed55426acf6405137995fb7faf95826ab539f650d5ea891b0f9"
+    },
+    {
+      "path": "data/pipelines/business_performance/src/healthcore_business_performance/errors.py",
+      "batch": 2,
+      "sha256": "eccd92dc1a473404980e0faab831757f0cf2bb64ad733f7fdf5aaa334cc3aa81"
+    },
+    {
+      "path": "data/pipelines/business_performance/src/healthcore_business_performance/execution_context.py",
+      "batch": 2,
+      "sha256": "16d15c0eb8aa768cf8e0b9f06415c7e1c375a744d88a67be5607cb82838f8c68"
+    },
+    {
+      "path": "data/pipelines/business_performance/src/healthcore_business_performance/extraction.py",
+      "batch": 2,
+      "sha256": "464942a0c8bd32065c8ec88679ee31def702bc94d4a1b82e0f86ad8b0ccae751"
+    },
+    {
+      "path": "data/pipelines/business_performance/src/healthcore_business_performance/jobs.py",
+      "batch": 2,
+      "sha256": "a81c02c933d0b213238c8ae880a92a378a1ead1a11890f4941062392caa80200"
+    },
+    {
+      "path": "data/pipelines/business_performance/src/healthcore_business_performance/observability.py",
+      "batch": 2,
+      "sha256": "c363723726a75dc839c0de2cbfbf0ea454c9c45d2c26c00551baf496dc2f7fcf"
+    },
+    {
+      "path": "data/pipelines/business_performance/src/healthcore_business_performance/orchestration.py",
+      "batch": 2,
+      "sha256": "2b3f68e90111d695e8c2d2dce4c0492a1d3b9004dddbb9e12b3d1f69cc92c942"
+    },
+    {
+      "path": "data/pipelines/business_performance/src/healthcore_business_performance/publication.py",
+      "batch": 2,
+      "sha256": "d5b5a03a9930313be5b7fdbd442f991d761376a70f04f17e9cd5ff886696a5f4"
+    },
+    {
+      "path": "data/pipelines/business_performance/src/healthcore_business_performance/read_bounds.py",
+      "batch": 2,
+      "sha256": "17df0497482c9f5e7bf7850c9028591103403c0bbead2e845962bfff68297245"
+    },
+    {
+      "path": "data/pipelines/business_performance/src/healthcore_business_performance/requests.py",
+      "batch": 2,
+      "sha256": "e3c78fb5be0d770ddf4dd8a702391fafbab9a8b0fa044b07ceae9f47a5684d52"
+    },
+    {
+      "path": "data/pipelines/business_performance/src/healthcore_business_performance/threaded_execution.py",
+      "batch": 2,
+      "sha256": "9736765efca851eb5b218d17c49d1c0959b92d85964abd677f5f50d325ee72d3"
+    },
+    {
+      "path": "data/pipelines/business_performance/src/healthcore_business_performance/transformation.py",
+      "batch": 2,
+      "sha256": "b80caf47b4d7a961ae9abfbe239284ae27ac8594594428647152871a21335653"
+    },
+    {
+      "path": "data/pipelines/pipeline.py",
+      "batch": 2,
+      "sha256": "612278abd9d09474355049559c450464f5ff97e2b6489d98e5a481147a9cd54c"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/README.md",
+      "batch": 3,
+      "sha256": "65d65323cb33f7e01362310f8ed6481a81b675f3ddc73c1aaf6fb64476178d78"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/authorization-2026-12-30.md",
+      "batch": 3,
+      "sha256": "d9500afab308012e890015b5e3a80d4aa2c1d13576c6f1c665cca64530e732f0"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/cache-focused-tests.xml",
+      "batch": 3,
+      "sha256": "6d80741f30010fe16f810e578bf6395bd19dba4106b3170af56908bdd02f7cde"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/cache-persistence-tests.xml",
+      "batch": 3,
+      "sha256": "1ab854d3148d45f66a01e5e4c45209e65b10c8ae4725e2a13560a11dddd851fd"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/cache-unit-tests.xml",
+      "batch": 3,
+      "sha256": "218e4f189ff4a5e01363d29d9f2f73f5ca882d39b2bcc30165162b6cc4f139b7"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/cli-retry-integration-tests.xml",
+      "batch": 3,
+      "sha256": "8e54b0485cedcd174feb6fbb128f41f05c6e7867f535d46874158313039f5a52"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/cli-retry-unit-tests.xml",
+      "batch": 3,
+      "sha256": "d0638470ee7d432ad217c5e6d9f9d5f2787522655eb5eaf5c91f1fa123ec1277"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/contract-checks.json",
+      "batch": 3,
+      "sha256": "02295d718946fc7a4cf57f8f0eb7b6f3d146bff7435b2d0b94d5d703eab19cab"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/current-compliance.md",
+      "batch": 3,
+      "sha256": "f0beef0ac06b107f7c71dc374f5aaf737a1e98306c3a01fcd5dfb62e990eedc7"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/current-runtime-hashes.json",
+      "batch": 3,
+      "sha256": "8c4fb0ec8ac934883bb2b562c6aab4be840a2012003253b9cb9b79542bf0edde"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/delivery-review.md",
+      "batch": 3,
+      "sha256": "7ad5f56be9b71cbe06b257d5ed609dec03e458ae2dd7c77da7f2835f75e5af45"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/exact-cli-tests.xml",
+      "batch": 3,
+      "sha256": "1abb240a2b35cc9884f54451ef5039cd7f7428d8aa69e5407eae96266385cb3c"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/final-verification.json",
+      "batch": 3,
+      "sha256": "66582f596ccdaeb37d90f4c3207c3d8dd583272d2adce23095d04fa01963c9cc"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/implementation-review.md",
+      "batch": 3,
+      "sha256": "00d929178735401162e9c5d758bf6e49a0cf55e30f922da4a39a3d935b11c800"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/implementation-status.md",
+      "batch": 3,
+      "sha256": "eae0d629da5439767066f4dc51aa5a13b2c3e586dff94b4e389f880878d22455"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/incident-regression-recheck.xml",
+      "batch": 3,
+      "sha256": "59821f9569cf979d81143c88eea4a3b1ee513c2fa05295a9e71fd7060272e93e"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/official-statement.md",
+      "batch": 3,
+      "sha256": "06712a615258a18782085c83429d4d528424d7f50b43da63ecd3fd413b6491bd"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/plan.md",
+      "batch": 3,
+      "sha256": "313ead7175d48c404a7ba06649d504323e3851994ce2debc4ebdd1e622d315f7"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/reconciliation-report.md",
+      "batch": 3,
+      "sha256": "bd8073a7f804d9ac438fe63468073fc74d4201afb11f2d4a4216e4e8a250af18"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/resilience-delivery-review.md",
+      "batch": 3,
+      "sha256": "b8f6cf84b4f0e484bf2e5bdcbd6e6aee1f20e0caddbe6240621e63b44b23b82f"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/resilience-final-tests.xml",
+      "batch": 3,
+      "sha256": "a6d18d18aa20afd59c04ae6998191df79d69fb3f7b2499da94f8f1f7bfd93623"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/resilience-full-tests.xml",
+      "batch": 3,
+      "sha256": "890b17ef75829cb5fcb0c1b1b85c6442b1d260e179ce9287e491308989a34d37"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/resilience-validated-tests.xml",
+      "batch": 3,
+      "sha256": "c7c67f9ad40164333fc4f5373eace745a5c6183d36aced62cecf50108caafd8f"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/retry-focused-tests.xml",
+      "batch": 3,
+      "sha256": "a92a4719d431064e89c5a6a128aac311a03a3c7432b7c4f48276a9b6f70305e2"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/review-package-files.json",
+      "batch": 3,
+      "sha256": null
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/review-package.md",
+      "batch": 3,
+      "sha256": "0e2b3e94121f64b3477e604c1379d67d4d7f1bc98be24b5cb08db41e4135a40d"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/reviewed-files.json",
+      "batch": 3,
+      "sha256": "843228def097c17c0f204560f0994ee71e98f0bd7998984e627f4cfeb300c5e8"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/spec.md",
+      "batch": 3,
+      "sha256": "85d3a0357ae924cef94ec86fe4135bc369525c07bda69812189c520299a5b87a"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/tasks.md",
+      "batch": 3,
+      "sha256": "da08d8951e26fc2f986acb7b11974c59fd3f7d63bfbe158b4e26c4dd105168e0"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/threaded-api-tests.xml",
+      "batch": 3,
+      "sha256": "d1089f891536f2ddf8b5bec496ff207a7799fd6ee3ee1ff249dc8ea8d737ff53"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/threaded-cancellation-tests.xml",
+      "batch": 3,
+      "sha256": "b79751095dc65652b5a2393155c9561a4d2304ef727264b55c37359c58113939"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/traceability-matrix.md",
+      "batch": 3,
+      "sha256": "b6d2090be5c9bf7f30e63b3715ccc72eb01db4f4041fe2a52cd357089eeccd14"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/validation-recipe.md",
+      "batch": 3,
+      "sha256": "8c1689db4eecb60bbfebb7b24af93fb4a2f3790feac26385dd31857ecab946f8"
+    },
+    {
+      "path": "docs/specs/business-performance-pipeline-part-02/worker-unit-tests.xml",
+      "batch": 3,
+      "sha256": "ceac16b1aa20621e8849c42f5b8c08a1dc80d3c7471b86e8551f02351804c608"
+    },
+    {
+      "path": "healthcore-BRIEFING.md",
+      "batch": "EXCLUDED",
+      "sha256": "81a5a688dd280ee11a975e7862d6d533ab8f8b9a58ead4ffaee404e358b945da"
+    },
+    {
+      "path": "services/central-api/README.es.md",
+      "batch": 2,
+      "sha256": "6f25ab0c2a9cba1401e1537f59a381bfa139c1abf6811db9e890146699999542"
+    },
+    {
+      "path": "services/central-api/README.md",
+      "batch": 2,
+      "sha256": "3ba7e96068d4d50eaf0f4fe6de8d8ebdbf88f359ba5d66dcf0768fa8f3b1bba1"
+    },
+    {
+      "path": "services/central-api/alembic/versions/0026_execution_diagnostics.py",
+      "batch": 1,
+      "sha256": "4b2ea04b46dc244ed6c150b7bbc3d36cc03d61fddd1bcc261cbea2da25ca6d20"
+    },
+    {
+      "path": "services/central-api/app/reporting/README.es.md",
+      "batch": 2,
+      "sha256": "fe8473873809536df0f6b8d64281e8b5e9369fbf324e8802fe43b643f3b582b3"
+    },
+    {
+      "path": "services/central-api/app/reporting/README.md",
+      "batch": 2,
+      "sha256": "9a2877e8a78a877607a95c3c96bf8be1d847a79572e7795e327f4e01a5788314"
+    },
+    {
+      "path": "services/central-api/app/reporting/models.py",
+      "batch": 1,
+      "sha256": "2b3951fa9784e59297d6be0361bbb51ee6069ec974f8cde71bb971fa378dcbc6"
+    },
+    {
+      "path": "services/central-api/tests/test_business_cache.py",
+      "batch": 2,
+      "sha256": "e54ca267be683304217d6dfbe92e9f2eb0762c90d1fa57cb089a778892f72548"
+    },
+    {
+      "path": "services/central-api/tests/test_business_cache_invalidation.py",
+      "batch": 2,
+      "sha256": "38d20a7683617cdf6dfbbc1a5d2452db6639cb66bae34df2908720d842b65f38"
+    },
+    {
+      "path": "services/central-api/tests/test_business_cache_processes.py",
+      "batch": 2,
+      "sha256": "bcd6cec6ad2a8b26399c95d90dc0a5b94b7c2ce9f6089439dc219870fe215be7"
+    },
+    {
+      "path": "services/central-api/tests/test_business_cache_recovery.py",
+      "batch": 2,
+      "sha256": "01401d9d02c41d4c9b3481856b1718198eeb53e46f7168a10a64ef8a35baa11f"
+    },
+    {
+      "path": "services/central-api/tests/test_business_cli.py",
+      "batch": 2,
+      "sha256": "f09c3b0b15cc85337833cc091ec80ad46d99e58e168d5d357e845dc602788ffc"
+    },
+    {
+      "path": "services/central-api/tests/test_business_cli_defaults.py",
+      "batch": 2,
+      "sha256": "01a05d172764be63fc4973fe206ccea6404329eff75070ff543729037cb8f38c"
+    },
+    {
+      "path": "services/central-api/tests/test_business_diagnostic_schema.py",
+      "batch": 1,
+      "sha256": "c609ef5b14e4065d9d64ea4059cb4eb921ff65970d15946f8081453bf6ab1014"
+    },
+    {
+      "path": "services/central-api/tests/test_business_dispatch_errors.py",
+      "batch": 2,
+      "sha256": "7224f0adf5a9694c1c2c617f6a8627afdacd469e35924be72011ab5293803015"
+    },
+    {
+      "path": "services/central-api/tests/test_business_metrics.py",
+      "batch": 2,
+      "sha256": "53a685b82b34de27e01372767d34f5f3b992286333f485d39f643143cfb2d33c"
+    },
+    {
+      "path": "services/central-api/tests/test_business_optional_evaluation.py",
+      "batch": 2,
+      "sha256": "0dd4e10c4cf8852443cbef3c21d3b83390e03d798d417d4a6ad87207b267cd47"
+    },
+    {
+      "path": "services/central-api/tests/test_business_orchestration.py",
+      "batch": 2,
+      "sha256": "086c80b990ccff5bb6832bb1138f06202f254d439a807cbd6c9e7e7ae9b8cf4e"
+    },
+    {
+      "path": "services/central-api/tests/test_business_read_bounds.py",
+      "batch": 2,
+      "sha256": "ddbbad6784d8baef8f0957139f483b72d8efbec3c415318d057f1cff79957dbe"
+    },
+    {
+      "path": "services/central-api/tests/test_business_retry_classification.py",
+      "batch": 2,
+      "sha256": "4aae2e9a45a5c88ef74fd1b0624922ab8cfa9623e4d322f21a25af8495d7539e"
+    },
+    {
+      "path": "services/central-api/tests/test_business_subflows.py",
+      "batch": 2,
+      "sha256": "2ec8358bd1a10fc79bb8d85b286a403e36f8b192c0c731dcbed761a3e919618f"
+    },
+    {
+      "path": "services/central-api/tests/test_business_threaded_cancellation.py",
+      "batch": 2,
+      "sha256": "fbe862554ce419ba787954e86286664c2acc5ff0efd3182dcab8a2fa439b774e"
+    },
+    {
+      "path": "services/central-api/tests/test_business_threaded_execution.py",
+      "batch": 2,
+      "sha256": "fbf336ba316368a2b552b0f373f8d7d0081709a6f83d418635408c8a4f232589"
+    },
+    {
+      "path": "services/central-api/tests/test_business_worker_lifecycle.py",
+      "batch": 2,
+      "sha256": "459054b801a9ef5e207f9da20b47ffa2cf7d37066786ccd0af38c4912e0bf74f"
+    }
+  ]
+}

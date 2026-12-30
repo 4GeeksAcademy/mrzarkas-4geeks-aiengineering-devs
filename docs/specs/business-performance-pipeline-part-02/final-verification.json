@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-30",
+  "baseline": "6e84af8",
+  "branch": "main",
+  "staged_changes": false,
+  "protected_files_checked": 281,
+  "protected_differences": [],
+  "briefing_sha256": "81a5a688dd280ee11a975e7862d6d533ab8f8b9a58ead4ffaee404e358b945da",
+  "statement_sha256": "06712a615258a18782085c83429d4d528424d7f50b43da63ecd3fd413b6491bd",
+  "source_equals_copy": true,
+  "new_python_ast": "PASS",
+  "introduced_secret_pattern_findings": [],
+  "unchanged_baseline_pattern_matches": [
+    {
+      "path": "services/central-api/README.es.md",
+      "pattern": 2,
+      "introduced": false
+    },
+    {
+      "path": "services/central-api/README.md",
+      "pattern": 2,
+      "introduced": false
+    }
+  ],
+  "tests": {
+    "resilience-validated-tests.xml": {
+      "tests": "1079",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "301.998"
+    },
+    "threaded-cancellation-tests.xml": {
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "7.681"
+    },
+    "threaded-api-tests.xml": {
+      "tests": "37",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "13.369"
+    }
+  },
+  "owned_postgresql_stop_exit": 0,
+  "evidence_links": "PASS",
+  "ears_unique": 91,
+  "official_clauses": 27,
+  "checklist_items": 19
+}
