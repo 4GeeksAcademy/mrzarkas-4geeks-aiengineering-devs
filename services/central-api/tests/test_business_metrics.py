@@ -153,3 +153,14 @@ def test_one_lot_cannot_be_assigned_to_conflicting_products():
     snapshot['reference']['source_control']['clinics'][0]['expected'][-1] = 2
     with pytest.raises(MetricsInvalid, match='LOT_PRODUCT_CONFLICT'):
         calculate_metrics(rehash(snapshot))
+
+
+def test_ratified_expiry_count_matches_unique_canonical_flags_for_one_lot():
+    snapshot = golden()
+    original = calculate_metrics(snapshot)['rows'][0]['expiry_risk_count']
+    repeat = deepcopy(snapshot['inputs'][-1])
+    repeat['event_id'] = str(uuid4())
+    snapshot['inputs'].append(repeat)
+    # Two capture IDs of the same canonical flag still describe one lot/month.
+    result = calculate_metrics(rehash(snapshot))
+    assert original == result['rows'][0]['expiry_risk_count'] == 1

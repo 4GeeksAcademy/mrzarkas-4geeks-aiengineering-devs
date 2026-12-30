@@ -504,3 +504,48 @@ cuatro KPI, tablas US/USD y UK/GBP separadas. Sin UI/ruta/dependencia/migración
 nueva ni escritura de fuentes. Ejemplo sintético de dos fixtures; red12 verificada
 por aceptación previa. Suite final1.028 PASS/0skips y diez casos nuevos. PR conjunta
 Parte2/Parte3 al final; sin aprobación clínica/producción ni SLA real.
+
+## Resilience audit increment — 2026-12-30
+
+El usuario ratificó lotes distintos y autorizó caché persistente regional y
+diagnósticos auxiliares para el prototipo sintético. La fórmula expiry_risk_count
+permanece COUNT(DISTINCT lot_id) por clínica/mes. COUNT de flags canónicos equivale
+sólo bajo una bandera por lote/clínica/mes, además de deduplicación; conflictos
+siguen bloqueados. No se reescribe el briefing ni contratos de origen.
+
+La task calculate_metrics_task reutiliza el cálculo puro con cache_key_fn y
+cache_expiration de1hora. Identidad: instancia confiable, entorno/país/ventanaUTC,
+hashes de entradas/manifiesto/catálogo/política y versiones de extracción/cálculo.
+Key_storage y resultados JSON se guardan por entorno/país en BPP_CACHE_DIRECTORY,
+fuera del homePrefect efímero; índice y resultados sobreviven a otros procesos.
+Sólo agregados, sin eventos/DSN. Resultados corruptos/ausentes se regeneran.
+Transform_task conserva validación y staging por cada run; carga/metadata no se
+cachean. Un snapshot fresco y fencing siguen condicionando publicación.
+
+Evaluation_snapshot_task opcional retorna un resumen agregado, invocada con
+return_state=True e inspección explícita. Fallos secundarios conservan Completed
+y se registran en reporting.pipeline_execution_diagnostics (nueva0026), fuera
+de la transacción de negocio. El esquema mensual de10columnas y DTOpúblicos no
+cambian. Los subflows/boardpackParte3 se mantienen. Metadata no escribible durante
+una caída total dePG queda pendiente, nunca se anuncia guardada.
+
+Entrada CLI desde raíz con entorno Python3.12 instalado:
+
+```sh
+python data/pipelines/pipeline.py --country US --month-start 2027-08-01
+uv run --project services/central-api --frozen --no-sync python data/pipelines/pipeline.py --country US --month-start 2027-08-01
+```
+
+BPP_COUNTRY permite invocar sin flags y usa mesUTC anterior. Configuración local
+privada, PGloopback, migraciones actuales y controles sintéticos de cobertura son
+prerrequisitos. Código0 exige marker,1fallo crítico/Incomplete,2uso/config/período
+inválido,130interrupción; no carga.envraíz ni duplicaETL. Calendario2027 continúa
+limitando la ejecución por defecto en otros años; no se simula un año operativo.
+Cadencia mensual y cron opt-in15 0 1 * *UTC se conservan. Dispatcher HTTPmanual
+usará el mismo flow sin consumir solicitudes scheduled; API no calcula KPI.
+
+Un adaptador en data limita SELECTs de origen por COUNT(limit+1) dentro del mismo
+snapshotRR/RO antes de materializar, sin editar telemetría. BPP_MAX_SOURCE_ROWS
+es un presupuesto técnico inicial100000/SELECT, configurable y sin truncamiento.
+No SLAclínico, nuevo scheduler, Cloud, PHI ni migración de entorno compartido.
+Evidencia vigente del incremento en docs/specs/business-performance-pipeline-part-02/.

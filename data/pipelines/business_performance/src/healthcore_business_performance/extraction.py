@@ -11,6 +11,7 @@ from app.telemetry.models import SourceClosureManifest
 from app.telemetry.source_closure import (POLICY_HASH, SyntheticClosureControl, _snapshot,
     digest, month_bounds, normalized, semantic)
 from app.telemetry.supply_schemas import SUPPLY_MODELS
+from healthcore_business_performance.read_bounds import bounded_factory
 
 VERSION = 'synthetic-business-extraction-v1'
 
@@ -105,7 +106,7 @@ async def extract_business_events(factory, *, run_id: UUID, environment: str, co
         return confirmed(existing)
     try:
         extracted = []
-        manifest, at = await _snapshot(factory, environment, country, start, end, control, evaluated_at,
+        manifest, at = await _snapshot(bounded_factory(factory), environment, country, start, end, control, evaluated_at,
                                        extracted=extracted)
         rows = [dict(row, source_row_id=UUID(row['source_row_id']), event_id=UUID(row['event_id']),
                      content_hash=digest(row['payload']), run_id=run_id) for row in extracted]

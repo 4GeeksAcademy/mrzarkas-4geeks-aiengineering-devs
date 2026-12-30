@@ -648,3 +648,13 @@ limit and ledger ACK/retries. A checkpoint is progress, not a monthly completene
 certificate. No retrospective flags, new endpoint, dependency, stock mutation, shared
 activation or real production/Compliance approval. Calendar/governance remainpending.
 See observations-plan.md in docs/specs/telemetry-remediation at the repository root.
+
+## Business performance resilience
+
+The authorized synthetic increment adds migration0026 for secondary execution
+diagnostics and reuses Prefect for durable manual dispatch. Monthly DTOs, security
+policies and Part3 interfaces remain unchanged. Root CLI, persistent regional
+calculation cache and optional evaluation: see
+[data pipeline](../../data/pipelines/business_performance/README.md). Apply new
+migrations only to explicitly authorized environments; this delivery validates
+new storage solely on disposable synthetic PostgreSQL.

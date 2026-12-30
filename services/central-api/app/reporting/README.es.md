@@ -261,3 +261,21 @@ Devuelve texto: no instala exportador automático, UI, ruta, permiso o integraci
 externa. El llamador decide explícitamente dónde guardar/compartir. Ejemplos y
 pruebas sintéticos; contratos públicos/calendario2027 conservados. Push y PR
 conjunta Parte2/Parte3 se mantienen para el final.
+
+## Incremento sintético vigente de resiliencia — 2026-12-30
+
+La migración0026 añade diagnósticos operacionales separados y conserva tabla
+mensual y DTO públicos. El dispatcher manual del lifespan usa Prefect con
+manual_only; solicitudes programadas siguen opt-in en el runner local. Se
+conservan los guards development/test, PostgreSQLloopback y Prefectprivado.
+La task de cálculo cachea agregados por contenido/versiones con índice regional
+persistente entre servidores efímeros. Fallos de evaluación opcional se registran
+aparte y conservan publicaciones válidas. El README bilingüe del pipeline explica
+BPP_CACHE_DIRECTORY, BPP_COUNTRY, límites de origen y comandos CLIraíz. Los textos
+anteriores de persistencia/despacho son historia de incrementos; no autorización
+clínica ni de producción.
+
+Prefect manual se ejecuta fuera de ASGI con loop/pool DB independientes para la
+misma URL de la factory. La cancelación cooperativa termina antes de recuperar
+la reserva; sólo se cierra el servidor efímero propio. El conteo procesado usa
+un checkpoint de país/entorno/ventana coincidentes tras fallos posteriores.

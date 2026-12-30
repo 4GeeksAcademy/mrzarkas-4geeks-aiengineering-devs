@@ -99,8 +99,12 @@ async def run_status(factory,environment,countries,*,run_id=None,country=None):
         if row is not None:
             publication=await read_publication(factory,row.run_id)
             processed=row.records_processed
-            if publication:
-                source=await session.get(PipelineRun,row.run_id);processed=source.records_processed if source else processed
+            # Extraction checkpoints remain authoritative even if a later task
+            # fails. The request counter can still be zero after that failure.
+            source=await session.get(PipelineRun,row.run_id)
+            if (source is not None and source.environment==environment and source.country==row.country
+                    and source.window_start==row.month_start and source.window_end==row.month_end):
+                processed=source.records_processed
             return dict(run_id=row.run_id,status='Completed' if publication else row.status,
                 started_at=row.started_at,finished_at=publication['computed_at'] if publication else row.finished_at,
                 window_start=row.month_start,window_end=row.month_end,records_processed=processed,
