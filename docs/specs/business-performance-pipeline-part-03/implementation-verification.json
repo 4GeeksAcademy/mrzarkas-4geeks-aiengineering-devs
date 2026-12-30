@@ -46,5 +46,30 @@
     "pull_request_base": "main",
     "merge": false,
     "record": "git-authorization.md"
+  },
+  "git_delivery": {
+    "status": "PUBLISHED",
+    "base": "main",
+    "head": "feature/business-performance-pipeline-production",
+    "pull_request": 12,
+    "url": "https://github.com/4GeeksAcademy/mrzarkas-4geeks-aiengineering-devs/pull/12",
+    "state_at_creation": "OPEN",
+    "head_at_creation": "ad30daf9a066684f953f45753db8abd7928e696f",
+    "implementation_and_evidence_commits": [
+      {
+        "sha": "67c54f74bd68b3d5a64b70b253ea89fffee3782b",
+        "title": "refactor(pipeline): extract tested clinic supply KPI tasks"
+      },
+      {
+        "sha": "8d6109ccbfe1625224c926a5cf36c23333d630b5",
+        "title": "feat: refactor business performance pipeline into subflows, add unit tests, and add reporting dashboard"
+      },
+      {
+        "sha": "ad30daf9a066684f953f45753db8abd7928e696f",
+        "title": "docs(pipeline): record part three design validation and delivery evidence"
+      }
+    ],
+    "merge_executed": false,
+    "record": "git-publication.md"
   }
 }

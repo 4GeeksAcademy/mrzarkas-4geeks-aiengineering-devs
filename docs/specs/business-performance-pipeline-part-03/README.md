@@ -32,3 +32,9 @@ sintéticos y QA propia, sin autorización clínica o de producción.
 El desarrollador autorizó commits, push y PR contra main tras esta revisión.
 Ver [registro de autorización](git-authorization.md). Las restricciones de Git
 anteriores describen la fase previa; el merge y el despliegue no están autorizados.
+
+## PR publicada
+
+[PR #12 contra main](https://github.com/4GeeksAcademy/mrzarkas-4geeks-aiengineering-devs/pull/12) creada tras autorización expresa y push de los
+commits revisados. [Registro de publicación](git-publication.md). Pendiente de
+revisión y aprobación; no merge ni despliegue automático.

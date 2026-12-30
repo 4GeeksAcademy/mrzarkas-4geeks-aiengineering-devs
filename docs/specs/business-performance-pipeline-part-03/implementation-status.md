@@ -31,7 +31,7 @@ no borra historia ni requisitos. PASSdel prototipo no autoriza producción/Git.
 | F06-01 — Revisar mejoras opcionales previas | DONE | full-tests.xml; subflow-contract-tests.xml; orchestration.py; metrics.py/kpi_tasks.py |
 | F07-01 — Regresión, seguridad y componentes protegidos | DONE | implementation-static-checks.json; cli-evidence.json; dashboard-e2e.txt; implementation-authorization.md |
 | F07-02 — Completar informe y documentación bilingüe | DONE | dashboard-e2e.txt; dashboard.png; ui-tests.txt; ui-types.txt; ui-typecheck.txt; ui-build.txt; contract-checks.json |
-| F07-03 — Preparar commit, PR y comunicación autorizados | NOT_APPLICABLE | PRdraft preparado; commit/push/PR/comunicación NOT_APPLICABLEa la autorización actual |
+| F07-03 — Preparar commit, PR y comunicación autorizados | DONE | Commits y push autorizados completados; [PR #12](https://github.com/4GeeksAcademy/mrzarkas-4geeks-aiengineering-devs/pull/12); URL al solicitante; sin merge ni mensajes a terceros |
 | F07-04 — Revisar y cerrar exclusivamente el SDD | DONE | reconciliation-report.md / implementation-authorization.md / Git48e2fa8 |
 
 ## Gates
@@ -44,3 +44,10 @@ GATE01respaldado por autorizaciónposterior;gobiernoreal/operaciones Gitpendient
 El desarrollador autorizó commits, push y PR contra main tras esta revisión.
 Ver [registro de autorización](git-authorization.md). Las restricciones de Git
 anteriores describen la fase previa; el merge y el despliegue no están autorizados.
+
+## Publicación Git completada
+
+Los permisos Git posteriores se ejecutaron: commits revisados, push y PR contra
+main. El estado anterior de Git en las revisiones conserva su fase histórica.
+Ver [registro de publicación](git-publication.md). Aprobación y merge de la PR
+siguen pendientes; no se despliega por esta entrega.
