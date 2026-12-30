@@ -35,17 +35,17 @@ def output_digest(rows, department_counts, *, country, month_start, catalogue_di
         rows=rows, department_counts=department_counts))
 
 
-def calculate_metrics(snapshot):
-    """No database, source lookup, clock, mutation or currency conversion."""
+def prepare_clinic_supply_facts(snapshot):
+    """Validate a snapshot once and return canonical in-memory supply facts."""
     try:
-        return _calculate(snapshot)
+        return _prepare_clinic_supply_facts(snapshot)
     except MetricsInvalid:
         raise
     except Exception:
         raise MetricsInvalid('INVALID_SNAPSHOT') from None
 
 
-def _calculate(snapshot):
+def _prepare_clinic_supply_facts(snapshot):
     reference, inputs = snapshot['reference'], snapshot['inputs']
     if reference['status'] != 'Extracted' or reference['policy_hash'] != POLICY_HASH:
         raise MetricsInvalid('SNAPSHOT_NOT_READY')
@@ -94,50 +94,114 @@ def _calculate(snapshot):
             raise MetricsInvalid('CONFLICTING_EVENT')
         identities[identity] = signature
         facts[key] = (signature, event)
-    rows, departments, expected_counts, episodes, lots, lot_products = {}, {}, {}, {}, {}, {}
-    for clinic in sorted(clinics):
-        rows[clinic] = dict(clinic_id=clinic, country=country, month_start=start.date().isoformat(),
-            total_supply_cost=Decimal(0), supply_consumption_count=0, critical_stockout_count=0,
-            expiry_risk_count=0, currency=currency)
-        departments[clinic] = {department: 0 for department in DEPARTMENTS}
-        expected_counts[clinic], episodes[clinic], lots[clinic] = [0, 0, 0, 0], set(), set()
+    events = tuple(facts[key][1] for key in sorted(facts))
+    expected_counts = {clinic: [0, 0, 0, 0] for clinic in clinics}
+    for event in events:
+        expected_counts[str(event.properties.clinic_id)][NAMES.index(event.event_type)] += 1
+    for clinic, declared in clinics.items():
+        counts = declared.projected_expected if control.revisions else declared.expected
+        if counts is None or tuple(expected_counts[clinic]) != counts:
+            raise MetricsInvalid('ACTIVITY_NOT_RECONCILED')
+    return dict(events=events, clinic_ids=tuple(sorted(clinics)), country=country,
+        currency=currency, month_start=start.date().isoformat(), catalogue_digest=control.catalogue_digest)
+
+
+def clinic_supply_events(facts, event_type):
+    """Only prepared, typed facts may enter a KPI calculation."""
+    try:
+        clinics, events = facts['clinic_ids'], facts['events']
+        if not isinstance(clinics, tuple) or not clinics or len(set(clinics)) != len(clinics):
+            raise MetricsInvalid('INVALID_SUPPLY_FACTS')
+        if not isinstance(events, tuple):
+            raise MetricsInvalid('INVALID_SUPPLY_FACTS')
+        for event in events:
+            if (event.event_type not in NAMES or not isinstance(event, SUPPLY_MODELS[event.event_type])
+                    or str(event.properties.clinic_id) not in clinics):
+                raise MetricsInvalid('INVALID_SUPPLY_FACTS')
+        return tuple(event for event in events if event.event_type == event_type)
+    except MetricsInvalid:
+        raise
+    except Exception:
+        raise MetricsInvalid('INVALID_SUPPLY_FACTS') from None
+
+
+def supply_cost_per_clinic(facts):
+    events = clinic_supply_events(facts, NAMES[0])
+    totals = {clinic: Decimal(0) for clinic in facts['clinic_ids']}
     try:
         with localcontext() as arithmetic:
             arithmetic.prec = 60
             arithmetic.traps[Inexact] = True
             arithmetic.traps[Rounded] = True
-            for key in sorted(facts):
-                _, event = facts[key]
-                props, name = event.properties, event.event_type
-                clinic = str(props.clinic_id)
-                expected_counts[clinic][NAMES.index(name)] += 1
-                if name == NAMES[0]:
-                    rows[clinic]['total_supply_cost'] += props.total_cost
-                elif name == NAMES[1]:
-                    rows[clinic]['supply_consumption_count'] += 1
-                    departments[clinic][props.department] += 1
-                elif name == NAMES[2]:
-                    episodes[clinic].add(props.episode_id)
-                else:
-                    lot_key = (clinic, props.lot_id)
-                    if lot_key in lot_products and lot_products[lot_key] != props.product_id:
-                        raise MetricsInvalid('LOT_PRODUCT_CONFLICT')
-                    lot_products[lot_key] = props.product_id
-                    lots[clinic].add(props.lot_id)
-    except DecimalException:
+            for event in events:
+                totals[str(event.properties.clinic_id)] += event.properties.total_cost
+    except (DecimalException, TypeError):
         raise MetricsInvalid('ARITHMETIC_PRECISION_LOSS') from None
-    for clinic, row in rows.items():
-        row['critical_stockout_count'], row['expiry_risk_count'] = len(episodes[clinic]), len(lots[clinic])
-        declared = clinics[clinic].projected_expected if control.revisions else clinics[clinic].expected
-        if declared is None or tuple(expected_counts[clinic]) != declared:
-            raise MetricsInvalid('ACTIVITY_NOT_RECONCILED')
+    return {clinic: decimal_text(value) for clinic, value in totals.items()}
+
+
+def supply_consumption_volume(facts):
+    events = clinic_supply_events(facts, NAMES[1])
+    counts = {clinic: 0 for clinic in facts['clinic_ids']}
+    departments = {clinic: {department: 0 for department in DEPARTMENTS} for clinic in counts}
+    for event in events:
+        clinic, department = str(event.properties.clinic_id), event.properties.department
+        if department not in DEPARTMENTS:
+            raise MetricsInvalid('EVENT_QUALITY_INVALID')
+        counts[clinic] += 1
+        departments[clinic][department] += 1
+    return dict(counts=counts, department_counts=departments)
+
+
+def critical_stockout_frequency(facts):
+    events = clinic_supply_events(facts, NAMES[2])
+    episodes = {clinic: set() for clinic in facts['clinic_ids']}
+    for event in events:
+        episodes[str(event.properties.clinic_id)].add(event.properties.episode_id)
+    return {clinic: len(values) for clinic, values in episodes.items()}
+
+
+def expiry_risk_count(facts):
+    events = clinic_supply_events(facts, NAMES[3])
+    lots = {clinic: set() for clinic in facts['clinic_ids']}
+    products = {}
+    for event in events:
+        props = event.properties
+        clinic = str(props.clinic_id)
+        key = (clinic, props.lot_id)
+        if key in products and products[key] != props.product_id:
+            raise MetricsInvalid('LOT_PRODUCT_CONFLICT')
+        products[key] = props.product_id
+        lots[clinic].add(props.lot_id)
+    return {clinic: len(values) for clinic, values in lots.items()}
+
+
+def assemble_clinic_supply_metrics(facts, costs, consumption, stockouts, expiry):
+    """Finalize the same monthly contract and hash for direct and task callers."""
+    departments = consumption['department_counts']
+    rows = []
+    for clinic in facts['clinic_ids']:
+        row = dict(clinic_id=clinic, country=facts['country'], month_start=facts['month_start'],
+            total_supply_cost=costs[clinic], supply_consumption_count=consumption['counts'][clinic],
+            critical_stockout_count=stockouts[clinic], expiry_risk_count=expiry[clinic], currency=facts['currency'])
         if sum(departments[clinic].values()) != row['supply_consumption_count']:
             raise MetricsInvalid('DEPARTMENT_NOT_RECONCILED')
         if any(row[name] > INTEGER_MAX for name in ('supply_consumption_count', 'critical_stockout_count', 'expiry_risk_count')):
             raise MetricsInvalid('COUNT_OVERFLOW')
-        row['total_supply_cost'] = decimal_text(row['total_supply_cost'])
-    values = list(rows.values())
-    return dict(rows=values, department_counts=departments, calculation_version=CALCULATION_VERSION,
-        country=country, month_start=start.date().isoformat(), catalogue_digest=control.catalogue_digest,
-        output_hash=output_digest(values, departments, country=country,
-            month_start=start.date().isoformat(), catalogue_digest=control.catalogue_digest))
+        rows.append(row)
+    return dict(rows=rows, department_counts=departments, calculation_version=CALCULATION_VERSION,
+        country=facts['country'], month_start=facts['month_start'], catalogue_digest=facts['catalogue_digest'],
+        output_hash=output_digest(rows, departments, country=facts['country'],
+            month_start=facts['month_start'], catalogue_digest=facts['catalogue_digest']))
+
+
+def calculate_metrics(snapshot):
+    """No database, source lookup, clock, mutation or currency conversion."""
+    try:
+        facts = prepare_clinic_supply_facts(snapshot)
+        return assemble_clinic_supply_metrics(facts, supply_cost_per_clinic(facts),
+            supply_consumption_volume(facts), critical_stockout_frequency(facts), expiry_risk_count(facts))
+    except MetricsInvalid:
+        raise
+    except Exception:
+        raise MetricsInvalid('INVALID_SNAPSHOT') from None
