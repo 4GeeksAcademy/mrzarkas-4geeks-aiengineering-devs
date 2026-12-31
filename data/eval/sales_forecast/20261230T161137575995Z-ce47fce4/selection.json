@@ -1,0 +1,132 @@
+{
+  "selected": {
+    "n_estimators": 200,
+    "max_depth": 6,
+    "min_samples_leaf": 2,
+    "random_state": 42,
+    "n_jobs": 1,
+    "max_features": 1.0
+  },
+  "candidates": [
+    {
+      "config": {
+        "n_estimators": 200,
+        "max_depth": 3,
+        "min_samples_leaf": 2,
+        "random_state": 42,
+        "n_jobs": 1,
+        "max_features": 1.0
+      },
+      "folds": [
+        {
+          "origin": "2017-12-01",
+          "destination_end": "2019-12-01",
+          "horizon": 24,
+          "fit_rows_after_warmup": 12,
+          "mae_usd": 160450.80223962327,
+          "rmse_usd": 189522.25322175352
+        },
+        {
+          "origin": "2018-12-01",
+          "destination_end": "2020-12-01",
+          "horizon": 24,
+          "fit_rows_after_warmup": 24,
+          "mae_usd": 209693.3862437147,
+          "rmse_usd": 225848.0370946719
+        }
+      ],
+      "mae_usd": 185072.094241669,
+      "rmse_usd": 207685.1451582127
+    },
+    {
+      "config": {
+        "n_estimators": 200,
+        "max_depth": 3,
+        "min_samples_leaf": 4,
+        "random_state": 42,
+        "n_jobs": 1,
+        "max_features": 1.0
+      },
+      "folds": [
+        {
+          "origin": "2017-12-01",
+          "destination_end": "2019-12-01",
+          "horizon": 24,
+          "fit_rows_after_warmup": 12,
+          "mae_usd": 209214.1682787447,
+          "rmse_usd": 258121.58067010698
+        },
+        {
+          "origin": "2018-12-01",
+          "destination_end": "2020-12-01",
+          "horizon": 24,
+          "fit_rows_after_warmup": 24,
+          "mae_usd": 192175.33053122205,
+          "rmse_usd": 224786.0429322197
+        }
+      ],
+      "mae_usd": 200694.74940498336,
+      "rmse_usd": 241453.81180116333
+    },
+    {
+      "config": {
+        "n_estimators": 200,
+        "max_depth": 6,
+        "min_samples_leaf": 2,
+        "random_state": 42,
+        "n_jobs": 1,
+        "max_features": 1.0
+      },
+      "folds": [
+        {
+          "origin": "2017-12-01",
+          "destination_end": "2019-12-01",
+          "horizon": 24,
+          "fit_rows_after_warmup": 12,
+          "mae_usd": 160450.80223962327,
+          "rmse_usd": 189522.25322175352
+        },
+        {
+          "origin": "2018-12-01",
+          "destination_end": "2020-12-01",
+          "horizon": 24,
+          "fit_rows_after_warmup": 24,
+          "mae_usd": 208550.78732456002,
+          "rmse_usd": 224672.93902866263
+        }
+      ],
+      "mae_usd": 184500.79478209163,
+      "rmse_usd": 207097.59612520807
+    },
+    {
+      "config": {
+        "n_estimators": 200,
+        "max_depth": 6,
+        "min_samples_leaf": 4,
+        "random_state": 42,
+        "n_jobs": 1,
+        "max_features": 1.0
+      },
+      "folds": [
+        {
+          "origin": "2017-12-01",
+          "destination_end": "2019-12-01",
+          "horizon": 24,
+          "fit_rows_after_warmup": 12,
+          "mae_usd": 209214.1682787447,
+          "rmse_usd": 258121.58067010698
+        },
+        {
+          "origin": "2018-12-01",
+          "destination_end": "2020-12-01",
+          "horizon": 24,
+          "fit_rows_after_warmup": 24,
+          "mae_usd": 192175.33053122205,
+          "rmse_usd": 224786.0429322197
+        }
+      ],
+      "mae_usd": 200694.74940498336,
+      "rmse_usd": 241453.81180116333
+    }
+  ]
+}

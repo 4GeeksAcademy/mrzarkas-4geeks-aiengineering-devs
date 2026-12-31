@@ -1,5 +1,14 @@
 # Carpeta `scripts`
 
+## Pronóstico mensual offline
+
+`uv run --project services/central-api --frozen --no-sync python scripts/train_sales_forecast.py`
+invoca la implementación única de `data/pipelines/sales_forecast/`. El CSV
+sintético original se lee sin modificar; cada ejecución escribe un directorio
+de evaluación nuevo. `--output-base /private/tmp/healthcore-sales-validation`
+aísla la validación. No usa API, base de datos ni procesadores externos. K2=R² se adopta por supuesto del propietario para este ejercicio; código0 significa cálculo correcto, no modelo
+aprobado. Métodos y límites en el README del pipeline y SDD de ventas.
+
 ## Auditoría frontend
 
 `frontend-audit.mjs SALIDA website|backoffice|summary desktop|mobile [1-3]`

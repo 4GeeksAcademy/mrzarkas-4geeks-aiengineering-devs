@@ -1,5 +1,14 @@
 # `scripts` folder
 
+## Offline monthly sales forecast
+
+`uv run --project services/central-api --frozen --no-sync python scripts/train_sales_forecast.py`
+calls the single implementation in `data/pipelines/sales_forecast/`. The original
+synthetic CSV is read-only; each run writes a unique evaluation directory.
+`--output-base /private/tmp/healthcore-sales-validation` isolates validation.
+No API, database or external processor is used. K2=R² is adopted by user assumption for this exercise; exit 0 means computation succeeded, not that the
+model is approved. See the pipeline README and sales SDD for methods and limits.
+
 ## Frontend audit
 
 `frontend-audit.mjs OUTPUT website|backoffice|summary desktop|mobile [1-3]`

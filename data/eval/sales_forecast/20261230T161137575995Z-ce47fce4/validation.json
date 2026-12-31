@@ -1,0 +1,43 @@
+{
+  "status": "BLOCKED_K2_FINAL_DOD",
+  "forecast_tests": {
+    "tests": 54,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "regression_tests": {
+    "tests": 159,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "notebook_execution": "PASS; 18 sections, 15 executed code cells, no errors",
+  "full_reproducibility": "PASS; two CLI runs and notebook metrics/frozen CSV byte-identical",
+  "dataset_integrity": "PASS",
+  "original_source_sha256": "bb4dd5128049d7efdaccac4c3cd1d166b2e1fe56bcaca0bd9a4084b01345be7c",
+  "k2_test_tst_012": "BLOCKED_DEC_001; refusal test is not metric validation",
+  "database_integration_tests": "NOT_RUN; no DB changes or approved shared-state execution",
+  "git_publication": "NOT_RUN; not authorized",
+  "commands": {
+    "tests": "MPLCONFIGDIR=/private/tmp/healthcore-sales-matplotlib PYTHONDONTWRITEBYTECODE=1 /private/tmp/uv-aarch64-apple-darwin/uv run --project services/central-api --frozen --no-sync --cache-dir /private/tmp/healthcore-sales-uv-cache pytest tests/pipelines/sales_forecast -p no:cacheprovider --junitxml=/private/tmp/healthcore-sales-tests.xml -q",
+    "cli": "MPLCONFIGDIR=/private/tmp/healthcore-sales-matplotlib PYTHONDONTWRITEBYTECODE=1 /private/tmp/uv-aarch64-apple-darwin/uv run --project services/central-api --frozen --no-sync --cache-dir /private/tmp/healthcore-sales-uv-cache python scripts/train_sales_forecast.py",
+    "notebook": "JUPYTER_PATH=/private/tmp/healthcore-sales-jupyter/share/jupyter JUPYTER_RUNTIME_DIR=/private/tmp/healthcore-sales-jupyter-runtime IPYTHONDIR=/private/tmp/healthcore-sales-ipython MPLCONFIGDIR=/private/tmp/healthcore-sales-matplotlib PYTHONDONTWRITEBYTECODE=1 /private/tmp/uv-aarch64-apple-darwin/uv run --project services/central-api --frozen --no-sync --cache-dir /private/tmp/healthcore-sales-uv-cache python -m nbconvert --execute --to notebook --ExecutePreprocessor.timeout=180 --output-dir /private/tmp/healthcore-sales-notebook-final notebooks/sales_forecast.ipynb",
+    "regression": "Python through uv --project services/central-api --frozen --no-sync; Settings.model_config[env_file]=None, DATABASE_URL empty, RAG_ENABLED=false; pytest test_telemetry{,_context,_storage,_storage_mapping}.py -p no:cacheprovider --junitxml=/private/tmp/healthcore-sales-regression.xml"
+  },
+  "approvals": {
+    "sdd": "User: bueno pues empecemos",
+    "dependencies": "Explicit asynchronous user approval of NumPy, sklearn, matplotlib and Jupyter dev tools with uv"
+  },
+  "lock_check": {
+    "status": "PASS",
+    "exit_code": 0,
+    "command": "/private/tmp/uv-aarch64-apple-darwin/uv lock --project services/central-api --check --offline --cache-dir /private/tmp/healthcore-sales-uv-cache",
+    "result": "Resolved166packages; existing versions unchanged"
+  },
+  "scope_check": {
+    "status": "PASS",
+    "command": "python3 /private/tmp/validate_sales_implementation.py",
+    "result": "67requirements/23tasks,54forecast/159regression,15notebook cells, links/AST/manifest hashes/source/approved paths/staged0"
+  }
+}

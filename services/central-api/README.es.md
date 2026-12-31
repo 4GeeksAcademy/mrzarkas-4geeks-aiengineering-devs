@@ -632,3 +632,7 @@ y evaluación opcional: ver
 [pipeline de datos](../../data/pipelines/business_performance/README.es.md).
 Las migraciones sólo se aplican en entornos autorizados; esta entrega valida
 almacenamiento nuevo exclusivamente en PostgreSQL sintético desechable.
+
+## Experimento offline de ventas
+
+El experimento de ventas usa este entorno uv existente; su código permanece en data/pipelines/sales_forecast, sin integración de API o base de datos. Las dependencias ML autorizadas y herramientas Jupyter de desarrollo están en el lock de este proyecto. Comandos y límites en [README del pipeline](../../data/pipelines/sales_forecast/README.es.md).
